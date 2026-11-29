@@ -142,13 +142,13 @@
   ],
   "etats": {
     "nuit": {
-      "canvas_modulate": "#4E5A78"
+      "canvas_modulate": "#DCE2EE"
     },
     "aube_naissante": {
-      "canvas_modulate": "#4A4A60"
+      "canvas_modulate": "#E8E4EA"
     },
     "aube": {
-      "canvas_modulate": "#5E5C6C"
+      "canvas_modulate": "#F4F0EE"
     }
   },
   "transition": "nuit → aube_naissante → aube pendant le compte à rebours du C7 (même mécanique que orvane_rues)",
@@ -158,5 +158,6 @@
     "aube": "apercu_aube.png (20 %)"
   },
   "regles": "pas d'Œil d'Horus, aucun texte lisible, aucune image officielle",
-  "source": "etude-heresie/cA2/or_bloc_calques.py [--4k]"
+  "source": "etude-heresie/cA2/or_bloc_calques.py [--4k]",
+  "etats_note": "Lead 29/11, règle DA : décor en méthode A, la nuit est dans la peinture ; ambiance moteur proche du neutre (0,9 à 1,0, teinte froide légère)."
 }
