@@ -5,7 +5,7 @@
     5
   ],
   "etat": "pur",
-  "description": "Barge de bataille, galerie d'observation : une seule baie gothique d'acier (ogive, 3 meneaux, traverses rivetées, liseré d'or terni), plus petite et plus brute que la verrière du Vengeful Spirit. Dehors Orvane et la flotte du détachement ; contre-jour, Vaskar et Dremm en silhouette, ombres des meneaux projetées vers nous. Générateur : cA2/barge_galerie_calques.py [--4k] ; base : planche barge v2, B-5.",
+  "description": "Barge de bataille, galerie d'observation : une seule baie gothique d'acier (ogive, 3 meneaux, traverses rivetées, liseré d'or terni), plus petite et plus brute que la verrière du Vengeful Spirit. Dehors Orvane et la flotte du détachement ; contre-jour, Vaskar et Dremm en silhouette, ombres des meneaux projetées vers nous. Générateur : cA2/finition/barge_galerie_blender.py (base3d, méthode A) + retouche TP2 v2 (chaine-images/retouche/barge_galerie/v2/).",
   "cadre_px": [
     1920,
     1080
@@ -15,36 +15,38 @@
     "focale_px": 900,
     "point_de_fuite_px": [
       900,
-      600
-    ]
+      720
+    ],
+    "note": "cadrage relevé (29/11, méthode A) : horizon descendu de 120 px, sans changement de perspective"
   },
   "regle_palette": "acier #5E646A et acier sombre, or terni en liseré de l'ogive seulement ; la lumière vient du dehors (Orvane bleu-gris, aube chaude au limbe)",
   "echelle": {
     "baie_m": "9 de large, appui à 0,9, sommet de l'ogive à 6,5, à 9 m",
     "astartes_m": 2.3
   },
-  "eclairage": "calques en ALBÉDO ; ombres des meneaux et flaque de lumière cuites dans 20_baie_ombre (multiply, blanc neutre)",
+  "eclairage": "20_baie = rendu Blender éclairé à l'aube (base3d CA2) retouché par TP2 : lumière, ombres des meneaux et flaque cuites dans le calque (plus de 20_baie_ombre)",
   "cle": {
     "type": "lumière d'Orvane par la baie (DirectionalLight2D vers la caméra, ou PointLight2D large posée dans la baie)",
     "position_px": [
       900,
-      510
+      630
     ],
     "couleur": {
       "nuit": "#B8C8E0",
       "aube": "mélange #B8C8E0 / #E8C8A0 à 55 %"
     },
     "energie": {
-      "nuit": 0.9,
-      "aube": 1.25
+      "nuit": 0.35,
+      "aube": 0.5
     },
-    "portee_px": 950
+    "portee_px": 950,
+    "energie_note": "Lead 29/11 : énergies réduites (0,9 / 1,25 avant) pour ne pas doubler la lumière cuite (méthode A)"
   },
   "appoints": [
     {
       "type": "CanvasModulate",
-      "couleur": "#474C55",
-      "note": "ambiant froid calé en jeu par le Lead sur l'aperçu validé (27/11) ; aucune autre source"
+      "couleur": "#D8DEE8",
+      "note": "Lead 29/11, règle DA méthode A : la lumière est cuite dans 20_baie ; ambiant moteur près du neutre (avant : #474C55, calé sur une maquette plate)"
     }
   ],
   "etats": {
@@ -57,23 +59,24 @@
       "auteur": "CA2",
       "distance_m": 10000.0,
       "contenu": "étoiles, Orvane (pierre bleu-gris, terminateur), flotte du détachement en silhouettes gothiques",
-      "note": "distance : infini m (valeur représentative ci-dessus)"
+      "note": "distance : infini m (valeur représentative ci-dessus) ; recadré 29/11 (+120 px, haut complété en miroir) pour le nouveau cadrage"
     },
     {
       "fichier": "calques/00_exterieur_aube.png",
       "auteur": "CA2",
       "distance_m": 10000.0,
       "contenu": "même cadre, limbe chaud et soleil qui point à droite",
-      "note": "distance : infini m (valeur représentative ci-dessus)"
+      "note": "distance : infini m (valeur représentative ci-dessus) ; recadré 29/11 (+120 px, haut complété en miroir) pour le nouveau cadrage"
     },
     {
       "fichier": "calques/20_baie.png",
       "normal": "calques/20_baie_normal.png",
-      "ombre": "calques/20_baie_ombre.png",
-      "auteur": "CA2",
+      "auteur": "CA2 (base3d Blender) / TP2 (retouche v2)",
       "distance_m": 5.25,
-      "contenu": "mur d'acier, pilastres rivetés, allège et appui, ogive percée dans l'alpha, meneaux et traverses opaques, liseré d'or terni, plancher ; ombres des meneaux vers nous",
-      "note": "distance : 1,5 à 9 m (valeur représentative ci-dessus)"
+      "contenu": "intérieur éclairé : mur d'acier, pilastres à conduites et câbles, consoles à crânes, bannières os au croissant, lumens et chandeliers éteints, ogive percée dans l'alpha, meneaux, plancher à bandes d'or, rambarde et colonne d'avant-plan (l'ancien 50_avant_plan est intégré ici)",
+      "note": "distance : 1,5 à 9 m ; 4k = agrandissement Lanczos provisoire du 1080",
+      "retouche": "calques/20_baie.retouche.json (force 0,7, ControlNet profondeur 0,5)",
+      "statut": "essai TP2 v2, en attente de la DA"
     },
     {
       "fichier": "calques/40_personnages.png",
@@ -84,7 +87,15 @@
       "normal": "calques/40_personnages_normal.png",
       "ombre": "calques/40_personnages_ombre.png (multiply, noir + alpha, sous 40 ; ombres longues vers nous)",
       "generateur": "cA1/barge_galerie/rendu_bg.py + post_bg.py (-- 1920|3840)",
-      "statut": "v1b CA1 (contre-jour franc), validé DA, retouche TP2"
+      "statut": "v1b CA1 (contre-jour franc), validé DA, retouche TP2",
+      "position_px": [
+        0,
+        120
+      ],
+      "position_px_4k": [
+        0,
+        240
+      ]
     },
     {
       "fichier": "calques/41_lisere_froid.png",
@@ -94,7 +105,15 @@
         "nuit",
         "aube"
       ],
-      "contenu": "liseré froid #B8C8E0 de la baie sur les arêtes de Vaskar et Dremm (contre-jour)"
+      "contenu": "liseré froid #B8C8E0 de la baie sur les arêtes de Vaskar et Dremm (contre-jour)",
+      "position_px": [
+        0,
+        120
+      ],
+      "position_px_4k": [
+        0,
+        240
+      ]
     },
     {
       "fichier": "calques/41_lisere_soleil_vs.png",
@@ -103,22 +122,30 @@
       "etats": [
         "vs"
       ],
-      "contenu": "liseré de soleil #FFE8B0 côté gauche sur Vaskar et Dremm (état vs, ép. 2 ch. 1), d'après le gabarit de CA2 ; remplace 41_lisere_froid dans cet état"
-    },
-    {
-      "fichier": "calques/50_avant_plan.png",
-      "normal": "calques/50_avant_plan_normal.png",
-      "auteur": "CA2",
-      "distance_m": 2.2,
-      "contenu": "colonne d'acier presque noire coupée à droite (liseré froid), rambarde basse en bas du cadre",
-      "note": "distance : 2 à 2,4 m (valeur représentative ci-dessus)"
+      "contenu": "liseré de soleil #FFE8B0 côté gauche sur Vaskar et Dremm (état vs, ép. 2 ch. 1), d'après le gabarit de CA2 ; remplace 41_lisere_froid dans cet état",
+      "position_px": [
+        0,
+        120
+      ],
+      "position_px_4k": [
+        0,
+        240
+      ]
     },
     {
       "fichier": "calques/90_particules.png",
       "auteur": "CA2",
       "distance_m": 6.25,
       "contenu": "poussière dans la lumière de la baie ; à animer",
-      "note": "distance : 4 à 8,5 m (valeur représentative ci-dessus)"
+      "note": "distance : 4 à 8,5 m (valeur représentative ci-dessus)",
+      "position_px": [
+        0,
+        120
+      ],
+      "position_px_4k": [
+        0,
+        240
+      ]
     }
   ],
   "normales": "convention OpenGL (Y+), alpha = alpha du calque",
@@ -150,5 +177,6 @@
       "note": "la baie se remplit d'un seul vaisseau : le flanc du Vengeful Spirit, en biais (proche à gauche, la proue fuit à droite et laisse voir le vide), coque ivoire dans l'ombre qui tombe dans le noir vers le bas, liseré de soleil (gauche) sur les arêtes hautes et les flèches ; lignes de ponts en diagonale, contreforts, bandeaux d'or, superstructure-cathédrale ; hublots ~20 % en lignes fines ; pinces d'amarrage ; quatre remorqueurs minuscules avec feux rouge/vert (à animer : dérive lente, feux clignotants). Animer en glissant lentement 00_exterieur_vs vers la gauche (le vaisseau se range). Lumière intérieure : PointLight2D large à la baie, #C8C0A8"
     }
   },
-  "ambiance": "#474C55"
+  "ambiance": "#D8DEE8",
+  "sauvegarde_avant_base3d": "avant_base3d_2026-11-29/ (ancien JSON, 20_baie, 20_baie_ombre, extérieurs, 50_avant_plan)"
 }
