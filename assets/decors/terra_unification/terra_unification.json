@@ -121,5 +121,6 @@
     "apercu_terra_flashback.png"
   ],
   "chaine": "base procédurale CA1 -> retouche img2img TP2 (soldats en priorité ; ne JAMAIS laisser une figure naître dans la lumière) -> peindre_plan.py -> traitement flash-back dans Godot",
-  "statut": "essai"
+  "statut": "essai",
+  "pret_jeu": true
 }
