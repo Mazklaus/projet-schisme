@@ -48,7 +48,26 @@
       "normal": "calques/30_facade_normal.png",
       "ombre": "calques/30_facade_ombre.png",
       "eclaire": true,
-      "note": "façade, balcons, impacts, drapeaux du gouverneur ; l'ombre des balcons ne vaut qu'avec la lumière d'aube"
+      "note": "façade de nuit ; l'ombre des balcons (30_facade_ombre) ne s'applique qu'ici, les aubes l'ont peinte",
+      "etat": "nuit"
+    },
+    {
+      "fichier": "calques/30_facade_aube_naissante.png",
+      "ordre": 30,
+      "etat": "aube_naissante",
+      "normal": "calques/30_facade_normal.png",
+      "ombre": false,
+      "eclaire": true,
+      "note": "façade aube_naissante (TP3, fini_sans_peindre_plan) : ombre des balcons déjà peinte"
+    },
+    {
+      "fichier": "calques/30_facade_aube.png",
+      "ordre": 30,
+      "etat": "aube",
+      "normal": "calques/30_facade_normal.png",
+      "ombre": false,
+      "eclaire": true,
+      "note": "façade aube (TP3, fini_sans_peindre_plan) : ombre des balcons déjà peinte"
     },
     {
       "fichier": "calques/gabarit_36_fenetres.png",
@@ -101,7 +120,7 @@
       "couleur_intensite_par_etat": {
         "nuit": [
           "#FFE6B0",
-          0.25
+          0.1
         ],
         "aube_naissante": [
           "#C8B0B8",
@@ -111,7 +130,8 @@
           "#E8B48A",
           0.6
         ]
-      }
+      },
+      "note": "nuit 0,1 : la margelle v2 porte déjà un liseré de lune peint (0,25 le doublait)"
     },
     {
       "fichier": "calques/90_particules.png",
