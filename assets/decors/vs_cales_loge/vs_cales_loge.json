@@ -266,5 +266,7 @@
   "etats": {
     "sans_vaskar": "40_personnages : les deux frères de dos (défaut, choix_ep01_loge != 1)",
     "vaskar": "40_personnages_vaskar : idem + Vaskar dans la porte (choix_ep01_loge == 1)"
-  }
+  },
+  "pret_jeu": true,
+  "pret_jeu_note": "décor validé DA en jeu (29/11) ; personnages en essai (chaîne 5b de CA1)"
 }
