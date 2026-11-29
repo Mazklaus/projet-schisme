@@ -494,6 +494,9 @@ static func depuis_guide(g: Dictionary, dossier: String) -> Dictionary:
 		# Le guide écrit « additif » ou « addition ».
 		if String(c.get("melange", "")) in ["additif", "add", "ADD"]:
 			c.melange = "addition"
+		# « position_px » du guide : calque plus petit que le cadre, ou décalé (recadrage caméra).
+		if typeof(k.get("position_px")) == TYPE_ARRAY and k.position_px.size() >= 2:
+			c.position = [float(k.position_px[0]), float(k.position_px[1])]
 		# Réglages par état (comme les planches) : le ciel qui pâlit d'un état à l'autre.
 		for cle_etat in ["intensite_par_etat", "couleur_intensite_par_etat", "modulate_par_etat"]:
 			if typeof(k.get(cle_etat)) == TYPE_DICTIONARY:
