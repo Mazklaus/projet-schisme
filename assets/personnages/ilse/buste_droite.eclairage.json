@@ -81,5 +81,5 @@
    "normal": "buste_droite_inquiete_normal.png"
   }
  },
- "variantes_note": "Buste CA1 (maquette soldat_pied, retouche TP2 g32 identité ilse_g32, casque lissé et joues nettoyées à la main), 27/11. Pas de corps Tools : buste_<cote>.png n'existe pas pour Ilse."
+ "variantes_note": "Buste CA1 v2b (corps vareuse buste_soldat_v2 retouché par TP2, col refait et insigne de Kalthar par CA1 ; tête TP2 g32, inquiète = fondu TP2), 29/11. Pas de corps Tools : buste_<cote>.png n'existe pas pour Ilse."
 }
