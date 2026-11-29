@@ -90,8 +90,9 @@
       "intensite_par_etat": {
         "nuit": 1.0,
         "aube_naissante": 0.7,
-        "aube": 0.3
-      }
+        "aube": 0.08
+      },
+      "note": "aube 0,08 : soleil rasant sur le haut de la façade, trois fenêtres seulement restent allumées dans la peinture (TP3)"
     },
     {
       "fichier": "calques/46_tirs.png",
