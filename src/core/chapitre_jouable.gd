@@ -21,6 +21,7 @@ extends Chapitre
 ##     "declencheurs": [{"x": 2400, "noeud": "cthonia_proche", "apres": ["poi_lampe"],
 ##                       "max_s": 300}],     passer x (ou attendre max_s secondes après avoir vu
 ##                                           les points « apres ») lance le nœud
+##                                           ; « x_max » : franchir vers la gauche
 ##     "relance": {"s": 30, "noeud": "vox_relance"}   réplique au vox après s d'inactivité
 ##   }
 ## Un déclencheur termine l'exploration : son dialogue mène la suite (un autre @jeu, ou la fin
@@ -1731,7 +1732,7 @@ func declencheur_pret() -> int:
 	# max_s, jamais par la règle « tout vu » (assaut du ch. 4 : la suite est au bout de la rue).
 	var par_position := false
 	for d in config.get("declencheurs", []):
-		par_position = par_position or (d as Dictionary).has("x")
+		par_position = par_position or (d as Dictionary).has("x") or (d as Dictionary).has("x_max")
 	if not par_position and _tout_vu_depuis < 0.0 and tous_pois_vus():
 		_tout_vu_depuis = temps_jeu
 	var tout_vu := _tout_vu_depuis >= 0.0 and temps_jeu - _tout_vu_depuis >= TOUT_VU_S
@@ -1754,7 +1755,10 @@ func declencheur_pret() -> int:
 		if not _vus_depuis.has(i):
 			_vus_depuis[i] = temps_jeu
 		var par_temps: bool = d.has("max_s") and temps_jeu - _vus_depuis[i] >= float(d.max_s)
-		if joueur.position.x >= float(d.get("x", INF)) or par_temps or i == suite:
+		# « x » : franchi vers la droite ; « x_max » : franchi vers la gauche (marche d'une porte
+		# à droite vers le fond de la pièce, loge et codicier).
+		if joueur.position.x >= float(d.get("x", INF)) or joueur.position.x <= float(d.get("x_max", -INF)) \
+				or par_temps or i == suite:
 			return i
 	return -1
 
