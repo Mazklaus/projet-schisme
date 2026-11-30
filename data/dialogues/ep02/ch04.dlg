@@ -19,6 +19,7 @@
 === sommet
 @decor xenobia_sommet
 @ambiance e2_xenobia_sommet 2
+@musique e2_interex 3
 @jeu
 > Xenobia Principis.
 // MONTRER : des jardins suspendus ; des humains et des êtres longs et fins, côte à côte, sans armes (état paix, gabarit_34_interex).
@@ -126,6 +127,7 @@ VASKAR: …
 // CANON : la Salle est pillée, le conservateur tué, l'Interex accuse l'Imperium. Aucun coupable montré.
 @decor xenobia_sommet_alarme
 @ambiance e2_xenobia_alarme 1
+@musique stop 0.2
 // MONTRER : des alarmes (état alarme : lampes rouges pulsées, fumées).
 > Des cris dans une langue qu'il ne comprend pas.
 FRÈRE (vox): La Salle des Objets a été pillée. Le conservateur est mort.

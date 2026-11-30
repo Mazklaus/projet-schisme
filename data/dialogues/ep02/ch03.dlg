@@ -80,6 +80,8 @@ FRÈRE: Ils disent « merci » au vox. Au milieu de ça.
 // ================================================================ 2. Sanguinius (scène dirigée)
 === sanguinius
 // CANON : Sanguinius arrive au secours de ses fils. Scène dirigée, sans réplique de lui.
+// Motif de Sanguinius (Sound Designer) : « lumière, pas triomphe ». Une seule fois dans l'épisode.
+@musique e2_sanguinius 2
 @plan sanguinius_ciel
 // MONTRER : au-dessus de la mêlée, une lumière descend ; des ailes (état sanguinius, gabarit_48_sanguinius_ciel).
 // MONTRER : le combat s'arrête une seconde ; même les créatures lèvent la tête.
@@ -92,6 +94,7 @@ DREMM: …
 DREMM: Celui-là, je le suivrais aussi.
 @geste krenn hocher
 KRENN: Celui-là ne te le demanderait jamais.
+@musique stop 3
 -> six_mois
 
 // ================================================================ 3. Six mois (ellipse)
@@ -170,6 +173,8 @@ KRENN: Ils partent toujours avant qu'on sache leurs noms.
 @decor murder_ciel
 @ambiance e2_murder_ciel 2
 @plan trois_vaisseaux
+// Motif de l'Interex (Sound Designer) : « étranger et raffiné ». Repris au sommet de Xenobia, coupé net à l'alarme.
+@musique e2_interex 3
 // MONTRER : dans le ciel de Murder, trois vaisseaux inconnus ; leurs lignes ne ressemblent à rien (état arrivee).
 FRÈRE: Xenos ?
 KRENN: Ils ne tirent pas.
