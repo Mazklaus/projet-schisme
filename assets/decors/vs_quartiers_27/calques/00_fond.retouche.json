@@ -37,10 +37,10 @@
   "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
   "force": 0.7,
   "profondeur": "chaine-images/finition-ep01/vs_quartiers_27/base3d_v2b/profondeur.png",
-  "base_blender": "chaine-images/finition-ep01/vs_quartiers_27/base3d_v2b/rendu.png (passes par calque dans calques/), assombri : chaine-images/retouche/vs_quartiers_27/methode_A/rendu_sombre.png",
-  "finition": "fin_vs27.py (lampes inventées retirées, braises 95 %, découpe visible peint / caché 3D), verre_etoiles.py (ogive repeinte, deux meneaux sans traverse), lames.py + lames2.py (lames plantées 90 %), flamme.py (45_braises en boucle de 8 images), etendard.py (étoffe 50)",
-  "choix": "DA 30/11 04:10 (sous réserves corrigées) (00_fond)",
-  "installe": "2026-11-30T04:14:55",
+  "base_blender": "chaine-images/finition-ep01/vs_quartiers_27/base3d_v2b/rendu.png (passes par calque dans calques/) ; épées : base3d_v2c (sans garde, CA2 30/11), assombri : chaine-images/retouche/vs_quartiers_27/methode_A/rendu_sombre.png",
+  "finition": "fin_vs27.py (lampes inventées retirées, braises 95 %, découpe visible peint / caché 3D), verre_etoiles.py (ogive repeinte, deux meneaux sans traverse), lames.py + lames2.py (lames plantées 90 %), flamme.py (45_braises en boucle de 8 images), etendard.py (étoffe 50) ; epees_v2c.py (DA 30/11 : épées sans garde de la v2c recollées sur les zones d'épée v2b et v2c, plus de croix ni de garde horizontale aux mains)",
+  "choix": "DA 30/11 13:08 (épées sans garde v2c, à valider) (00_fond)",
+  "installe": "2026-11-30T14:12:54",
   "methode": "A (GD 29/11) : base 3D éclairée + img2img 0,7 / ControlNet 0,5 ; émissifs restitués ; détails recollés par ids",
   "note_4k": "4k = agrandissement provisoire, à refaire au lot 4k de fin"
 }
