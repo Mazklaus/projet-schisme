@@ -119,6 +119,7 @@ VARO: Merci. Les autres insistent toujours.
 === ordre_depart
 @decor barge_quartiers_27
 @ambiance ep03_barge 2
+@plan krenn_bolter
 VOX DE BORD: Le détachement rejoint la flotte de la 63e expédition. Cap sur le système 63-19.
 @geste krenn tete_levee
 KRENN: La flotte du Maître de Guerre. On rentre à la maison.
