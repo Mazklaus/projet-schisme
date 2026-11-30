@@ -442,6 +442,22 @@
           "peint": "40_personnages"
         }
       ]
+    },
+    "annonce": {
+      "particules": [
+        {
+          "type": "poussiere",
+          "zone_px": [
+            900,
+            640,
+            320,
+            200
+          ],
+          "densite": 0.15,
+          "_note": "poussière dans la lumière de la lampe, la seule vie du plan pendant le vox",
+          "son": "vox_crepite"
+        }
+      ]
     }
   }
 }

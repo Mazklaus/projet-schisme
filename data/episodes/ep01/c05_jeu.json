@@ -108,6 +108,20 @@
           "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; le frère assis qui nettoie son bolter, au bord de la couchette ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
           "peint": "40_personnages"
         }
+      ],
+      "particules": [
+        {
+          "type": "poussiere",
+          "zone_px": [
+            1450,
+            520,
+            320,
+            220
+          ],
+          "densite": 0.12,
+          "son": "vox_crepite",
+          "_note": "crépitement du vox à l'ouverture du plan krenn_bolter"
+        }
       ]
     },
     "galerie_fin": {
