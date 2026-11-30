@@ -24,7 +24,7 @@
     "hangar": "mur du fond à 28 m, voûte à 20 m, travées de 7 m",
     "navette_m": "8 de large, 15 de long, 7 de haut, face avant à 12 m",
     "rampe_m": "3,2 de large, 3,6 de long",
-    "astartes_m": 2.3,
+    "astartes_m": 2.45,
     "civils_m": 1.75,
     "px_par_m_a_la_rampe": 100
   },

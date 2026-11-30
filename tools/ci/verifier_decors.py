@@ -3,7 +3,8 @@
 
 Échoue (code 1) si un décor est invalide : version, fichiers absents, nommage <NN>_<nom>.png,
 normales d'une autre taille que l'image, côté > 8192 px, calque hors du décor,
-gabarit_* chargé dans une scène (règle GD 30/11 : les personnages viennent des rigs).
+gabarit_* chargé dans une scène (règle GD 30/11 : les personnages viennent des rigs),
+« echelle.astartes_m » différente de la taille des Astartes de docs/echelle-personnages.md (GD 30/11).
 Usage : python3 tools/ci/verifier_decors.py [racine_du_depot]
 """
 import json
@@ -116,8 +117,38 @@ def verifier(dossier):
     return erreurs
 
 
+def taille_astartes_doc(racine):
+    """Taille des Astartes (m) dans docs/echelle-personnages.md, ligne « Astartes » du tableau."""
+    chemin = os.path.join(racine, "docs", "echelle-personnages.md")
+    if not os.path.isfile(chemin):
+        return None
+    for ligne in open(chemin, encoding="utf-8"):
+        if ligne.startswith("|") and "Astartes" in ligne:
+            m = re.search(r"(\d+[,.]\d+)\s*m", ligne)
+            if m:
+                return float(m.group(1).replace(",", "."))
+    return None
+
+
+def verifier_echelle(dossier, taille):
+    erreurs = []
+    for f in sorted(os.listdir(dossier)):
+        if not f.endswith(".json") or f.endswith(".retouche.json"):
+            continue
+        try:
+            d = json.load(open(os.path.join(dossier, f), encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        e = d.get("echelle") if isinstance(d, dict) else None
+        if isinstance(e, dict) and "astartes_m" in e and abs(float(e["astartes_m"]) - taille) > 1e-6:
+            erreurs.append(f"{f} : echelle.astartes_m = {e['astartes_m']}, la doc dit {taille} m "
+                           f"(docs/echelle-personnages.md)")
+    return erreurs
+
+
 def main():
     racine = sys.argv[1] if len(sys.argv) > 1 else "."
+    taille = taille_astartes_doc(racine)
     base = os.path.join(racine, "assets", "decors")
     total = 0
     ko = 0
@@ -126,7 +157,7 @@ def main():
         if not os.path.isdir(dossier):
             continue
         total += 1
-        for e in verifier(dossier):
+        for e in verifier(dossier) + (verifier_echelle(dossier, taille) if taille else []):
             ko += 1
             print(f"::error file=assets/decors/{nom}/decor.json::{nom} : {e}")
     print(f"{total} décor(s) vérifié(s), {ko} erreur(s)")

@@ -22,7 +22,7 @@
   "regle_palette": "acier #5E646A et acier sombre, or terni en liseré de l'ogive seulement ; la lumière vient du dehors (Orvane bleu-gris, aube chaude au limbe)",
   "echelle": {
     "baie_m": "9 de large, appui à 0,9, sommet de l'ogive à 6,5, à 9 m",
-    "astartes_m": 2.3
+    "astartes_m": 2.45
   },
   "eclairage": "20_baie = rendu Blender éclairé à l'aube (base3d CA2) retouché par TP2 : lumière, ombres des meneaux et flaque cuites dans le calque (plus de 20_baie_ombre)",
   "cle": {

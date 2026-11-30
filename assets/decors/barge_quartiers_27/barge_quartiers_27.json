@@ -24,7 +24,7 @@
   "regle_palette": "acier #5E646A, acier sombre #2A2E33, or terni #8F7A44 en liseré seulement (doubleaux, liseré des plastrons, bord de l'étendard) ; blanc LW éteint sur les armures",
   "echelle": {
     "nef_m": "12 de large, naissance des arcs à 7, clé à 12, travées de 5, profondeur 38",
-    "astartes_m": 2.3,
+    "astartes_m": 2.45,
     "px_par_m_a_l_etabli": 90
   },
   "eclairage": "méthode A : lumière peinte dans 20_nef (rendu Blender éclairé + retouche TP2) ; lumières moteur réduites à l'appoint",
