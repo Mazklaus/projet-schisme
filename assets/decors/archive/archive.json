@@ -176,9 +176,10 @@
     {
       "fichier": "calques/40_main_archiviste.png",
       "normal": "calques/40_main_archiviste_normal.png",
-      "auteur": "CA1",
+      "auteur": "CA2 (Blender, provisoire) ; CA1 peindra sur ce gabarit",
       "distance_m": 1.0,
-      "contenu": "main droite âgée qui entre par la gauche dans une manche de laine sombre, posée sur la plaque ; trace d'encre sur l'index (rime avec Sefa). Jamais de visage. Animation cutout : glisser depuis le bord gauche, se poser, rester."
+      "contenu": "main droite âgée en volume, mitaine de laine sombre (doigts nus, encre au bout de l'index), manche de laine à revers qui sort par le bord gauche ; ombre portée de la lampe dans l'alpha. Jamais de visage. Animation cutout : glisser depuis le bord gauche, se poser, rester.",
+      "fiche": "calques/40_main_archiviste.retouche.json"
     },
     {
       "fichier": "calques/50_avant_plan.png",

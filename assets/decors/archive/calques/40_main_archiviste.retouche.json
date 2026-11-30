@@ -1,0 +1,11 @@
+{
+ "calque": "40_main_archiviste",
+ "decor": "archive",
+ "auteur": "CA2",
+ "date": "2026-11-30",
+ "methode": "blender (main_archiviste.py : main en maillage skin subdivisé, mitaine de laine, manche à revers, ombre portée de la lampe dans l'alpha)",
+ "statut": "provisoire_volume",
+ "note": "remplace l'aplat de CA1 (retour DA via le Lead). La DA prévoit que CA1 peigne la main sur ce gabarit : ce calque sert de base de volume et d'ombre.",
+ "sources": "cA2/finition/main_archiviste.py ; rendu 4k ech 96",
+ "sauvegarde": "archive/avant_main_volume_2026-11-30/"
+}

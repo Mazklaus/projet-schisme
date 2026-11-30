@@ -1,7 +1,7 @@
 {
  "archive": {
   "fichiers": {
-   "archive.json": "603c16f922d9dcf90f98745ebf875597",
+   "archive.json": "4a533c797299312a98b246f0e2dd0a0d",
    "calques/10_fond.peint.json": "d83a1033d055dce4b617888f8316dcd4",
    "calques/10_fond.png": "1644b09102dd503955c08f9165e3aabc",
    "calques/10_fond.retouche.json": "e2d14fb7624829588b0781f7023048e4",
@@ -34,8 +34,9 @@
    "calques/37_liste_longue.png": "382b260372f07f9b26740ae6610b02c6",
    "calques/37_liste_longue.retouche.json": "06c77d048e085362fe74652b6789963b",
    "calques/37_liste_longue_normal.png": "6527c8a0484235c5c35f825e494ce8bc",
-   "calques/40_main_archiviste.png": "6c22d7162a329df3340d93e575cf1bbf",
-   "calques/40_main_archiviste_normal.png": "23acaa0004ca5621c79874693e9b084e",
+   "calques/40_main_archiviste.png": "06c7503fa459e6a36cedd0320ec681c8",
+   "calques/40_main_archiviste.retouche.json": "91833047e2949561fce48062fc613f8d",
+   "calques/40_main_archiviste_normal.png": "dc474b333fb45495af86fc9541d4affe",
    "calques/50_avant_plan.png": "87fe80ae1aeb19532668ea517d078907",
    "calques/90_particules.png": "27c68e1bb18a39baeb63db71caf60ebd"
   },
