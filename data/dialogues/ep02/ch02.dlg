@@ -1,0 +1,170 @@
+// Épisode 2, chapitre 2 « Les Whisperheads » : répliques, v0.1 (Narrative Designer, 27/11).
+// Structure : ep02-sequenciers.md v0.2. Clés : ep02-game-design.md v0.1. Traits : spec v1.2 (trait_vaskar_<nom>).
+// Garde-fous : l'incident canonique (Jubal, abattu par Loken) a lieu AILLEURS le même jour, entendu seulement au vox.
+// Venn est un second foyer, effacé de l'histoire officielle. Sefa ne parle à aucun remembrancer canonique.
+// Premier éclat de surnaturel : une voix, des yeux, une lumière. Aucun monstre ni symbole.
+
+// ================================================================ 0. L'archive
+=== archive_ep02_ch2
+@decor archive
+@plan archive_vox
+> Un vox de casque. La grille est fendue.
+-> corps_principal
+
+// ================================================================ 1. Le corps principal des remembrancers
+=== corps_principal
+@decor vs_galerie_haute
+@titre 3 Trois mois plus tard.
+> Des navettes de civils, par dizaines, se posent dans le hangar du *Vengeful Spirit*.
+> De loin : des silhouettes, des malles, des appareils. Des centaines de gens qui vont écrire.
+POÈTE: Venez ! Ils sont des centaines ! Il y a des peintres de Terra !
+SEFA: Allez-y.
+@plan serre:sefa
+> Le poète court. Sefa reste à la rambarde, et elle regarde.
+SEFA: Nous étions les premiers. Ça ne durera pas.
+-> forteresse
+
+// ================================================================ 2. La forteresse
+=== forteresse
+@decor whisperheads
+@jeu
+> Des montagnes dans le brouillard. Une forteresse, au loin, sur une crête.
+DREMM (vox): La Dixième monte à la forteresse. La 27e tient la crête voisine.
+KRENN (vox): Le brouillard est trop épais. Les auspex ne voient rien.
+-> FIN
+
+=== poi_brouillard
+> Le brouillard bouge contre le vent.
+VASKAR: Le vent souffle à l'est. Le brouillard va à l'ouest.
+FRÈRE: Les montagnes font des choses bizarres.
+-> FIN
+
+// ================================================================ 3. La voix
+=== voix
+// Au loin, au vox général : l'incident canonique, ailleurs (non montré).
+> Le vox général crépite. Des cris, très loin, dans la forteresse. Puis des tirs.
+> Puis le vox de l'escouade grésille, tout bas.
+> Une voix. Pas un frère. Elle dit un nom, lentement.
+> « Samus. »
+> Le frère Tarl Venn s'arrête au milieu de la pente.
+@effet venn_yeux
+// Ses pupilles s'élargissent. La lumière vacille sur son visage, comme une flamme qu'on n'aurait pas allumée.
+@plan serre:venn
+VENN: Vous l'entendez ?
+VASKAR: J'entends le vent.
+VENN: Il connaît mon nom, Hol. Il connaît mon nom.
+-> venn_crise
+
+// ================================================================ 4. Le choix : C2
+=== venn_crise
+@plan serre:venn
+> Venn lève son bolter vers le brouillard. Puis vers Vaskar. Ses mains tremblent.
+> Puis il le baisse.
+VENN: Ne le dis pas. Je t'en supplie. Ne le dis à personne.
+* Le désarmer et le ramener -> venn_desarmer
+* Le couvrir et te taire -> venn_couvrir
+* Le signaler à Krenn -> venn_signaler
+*! 8 -> venn_signaler
+
+=== venn_desarmer
+~ choix_ep02_venn = 1
+~ vivant_venn = true
+~ relation_venn += 1
+~ relation_krenn += 0
+~ trait_vaskar_fraternite += 1
+> Vaskar pose la main sur le bolter. Venn le lâche.
+VASKAR: Je te ramène. On ne laisse personne dans le brouillard.
+VENN: Il n'y a plus de voix. Elle est partie quand tu m'as touché.
+@carton 3 Venn s'en souviendra.
+-> version_officielle
+
+=== venn_signaler
+~ choix_ep02_venn = 2
+~ vivant_venn = true
+~ relation_venn -= 1
+~ relation_krenn += 1
+~ trait_vaskar_obeissance += 1
+VASKAR (vox): Sergent. Venn a besoin d'aide. Il entend quelque chose.
+KRENN (vox): Ramène-le. Ne le laisse pas armé.
+@plan serre:venn
+> Venn regarde Vaskar comme s'il ne le connaissait pas.
+@carton 3 Krenn s'en souviendra.
+-> version_officielle
+
+=== venn_couvrir
+~ choix_ep02_venn = 3
+~ vivant_venn = true
+~ relation_venn += 2
+~ relation_krenn += 0
+~ trait_vaskar_orgueil += 1
+VASKAR: On règle ça entre frères. Personne n'en saura rien.
+VENN: Merci. Merci, Hol.
+@plan serre:venn
+> Ses yeux redeviennent normaux. Presque.
+@carton 3 Venn s'en souviendra.
+-> version_officielle
+
+// ================================================================ 5. La version officielle
+=== version_officielle
+@decor vs_quartiers_27
+> Une annonce de la Légion, sur tous les vox.
+> « Un sergent de la Dixième s'est retourné contre ses frères. Le capitaine Loken l'a abattu. »
+> « Une maladie de l'esprit, due aux montagnes. L'affaire est close. »
+FRÈRE: Une maladie. Ça arrive.
+> Rien n'est dit de Venn.
+@plan serre:krenn
+> Krenn ne regarde pas le vox. Il regarde Vaskar.
+* Regarder Krenn -> officielle_krenn
+* Y croire -> officielle_croire
+
+=== officielle_croire
+~ trait_vaskar_obeissance += 1
+~ trait_vaskar_doute += 0
+VASKAR: Une maladie. Les montagnes.
+KRENN: Si tu le dis.
+-> sefa_voix
+
+=== officielle_krenn
+~ trait_vaskar_obeissance += 0
+~ trait_vaskar_doute += 1
+> Vaskar soutient le regard du vieux sergent.
+KRENN: Il y avait deux foyers sur cette montagne, Hol. Ils n'en ont compté qu'un.
+-> sefa_voix
+
+// ================================================================ 6. Sefa
+=== sefa_voix
+@decor vs_quartiers_sefa
+SEFA: On dit que des frères ont entendu des choses, dans le brouillard.
+SEFA: Vous étiez là-bas. Qu'avez-vous entendu ?
+* Le lui dire -> sefa_dire
+* Te taire -> sefa_taire
+
+=== sefa_dire
+~ connait_sefa_voix = true
+~ relation_sefa += 1
+~ trait_vaskar_compassion += 1
+VASKAR: Une voix. Dans le vox. Elle disait un nom.
+SEFA: Lequel ?
+VASKAR: Je ne veux pas l'écrire.
+-> archive_ep02_ch2_fin
+
+=== sefa_taire
+~ connait_sefa_voix = false
+~ relation_sefa += 0
+~ trait_vaskar_compassion += 0
+VASKAR: Le vent.
+SEFA: Tout le monde me dit « le vent ».
+-> archive_ep02_ch2_fin
+
+// ================================================================ 7. L'archive
+=== archive_ep02_ch2_fin
+@decor archive
+@plan archive_vox
+-> archive_voix_connue [si connait_sefa_voix == true]
+@carton 5.5 Personne n'a entendu de voix. C'est ce qui a été écrit.
+-> FIN
+
+=== archive_voix_connue
+@carton 5.5 Personne n'a entendu de voix. C'est ce qui a été écrit.
+@carton 3 Un seul me l'a dit.
+-> FIN

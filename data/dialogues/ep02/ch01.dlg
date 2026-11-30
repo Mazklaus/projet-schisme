@@ -1,0 +1,152 @@
+// Épisode 2, chapitre 1 « 63-19 » : répliques, v0.1 (Narrative Designer, 27/11).
+// Structure : ep02-sequenciers.md v0.2 (validé). Clés : ep02-game-design.md v0.1 (Game Designer). Traits : spec v1.2, propres au personnage (trait_vaskar_<nom>).
+// Garde-fou : Loken et le Mournival seulement en arrière-plan. Horus tue lui-même l'« Empereur » (canon).
+// Aucune voix. Répliques de 2 lignes au plus. Les @ sont indicatifs.
+
+// ================================================================ 0. L'archive
+=== archive_ep02_ch1
+@decor archive
+@plan archive_couronne
+> Une couronne d'or terni, cabossée.
+@carton 4.5 001.M31. Un monde qui se croyait Terra.
+-> ralliement
+
+// ================================================================ 1. Le ralliement
+=== ralliement
+@decor barge_galerie
+@plan vs_dans_la_baie
+> La baie se remplit d'un seul vaisseau. Le *Vengeful Spirit*.
+KRENN: La maison.
+-> ralliement_retard [si choix_ep01_orvane >= 2]
+DREMM: Avant l'aube, Orvane. Il s'en souvient. Il nous a fait boire dans sa coupe.
+-> fausse_terra
+
+=== ralliement_retard
+KRENN: « En retard, capitaine. » La flotte entière l'a entendu.
+@plan serre:dremm
+> Dremm serre les mâchoires. Il ne répond pas.
+-> fausse_terra
+
+// ================================================================ 2. La fausse Terra
+=== fausse_terra
+@decor vs_salle_briefing
+> Briefing. Un monde humain, perdu depuis l'Ère des Luttes.
+DREMM: Ils disent qu'ils sont Terra. La vraie.
+DREMM: Et ils ont un Empereur. Le leur.
+FRÈRE: Alors ça fait deux.
+KRENN: Non. Ça fait un, et un menteur.
+DREMM: Un envoyé est parti leur parler. Sejanus. Le meilleur d'entre nous pour ça.
+-> nouvelle
+
+// ================================================================ 3. La nouvelle
+=== nouvelle
+// CANON : Sejanus est assassiné pendant la négociation.
+> Les vox se taisent, l'un après l'autre, sur toute la barge.
+FRÈRE: Sejanus est mort.
+FRÈRE: Ils l'ont tué pendant qu'il parlait.
+> Un silence. Puis un grondement qui monte dans tout le vaisseau.
+DREMM: Ils ont tué l'un des nôtres pendant qu'il leur tendait la main.
+-> assaut_palais
+
+// ================================================================ 4. L'assaut du palais
+=== assaut_palais
+@decor palais_6319
+@jeu
+// Séquence légère. La 10e monte au palais en arrière-plan (Loken non nommé à l'écran).
+DREMM (vox): La 27e tient le flanc ouest. La Dixième monte à la tour.
+-> FIN
+
+=== poi_garde
+> Un garde en uniforme d'apparat, mort, une médaille à l'aigle sur la poitrine.
+VASKAR: Il porte notre aigle.
+FRÈRE: Il porte une copie.
+-> FIN
+
+// Petit choix (Game Designer) : le garde d'apparat. Déclenché pendant le jeu.
+=== garde_apparat
+> Un garde en uniforme d'apparat, désarmé, à genoux. Il serre une médaille à l'aigle.
+GARDE: Pour l'Empereur… le vrai… je vous en prie.
+* « Ils ont tué Sejanus. » -> garde_abattre
+* L'épargner -> garde_epargner
+*! 5 -> garde_epargner
+
+=== garde_epargner
+~ trait_vaskar_compassion += 1
+~ trait_vaskar_orgueil += 0
+> Vaskar passe. Derrière lui, le garde reste à genoux, la médaille dans le poing.
+-> FIN
+
+=== garde_abattre
+~ trait_vaskar_compassion += 0
+~ trait_vaskar_orgueil += 1
+VASKAR: Ils ont tué Sejanus.
+> Un seul tir. La médaille roule sur les dalles d'or.
+-> FIN
+
+=== poi_fresque
+> Une fresque immense : un Empereur doré qui bénit des foules. Ce n'est pas le nôtre.
+VASKAR: Ils l'aimaient.
+-> FIN
+
+// ================================================================ 5. Horus tue l'Empereur (vu de loin)
+=== tour
+// CANON : Horus se téléporte au sommet de la tour et tue l'« Empereur » d'un seul tir.
+@plan tour_loin
+> Au sommet de la tour, un éclair blanc. Une silhouette immense, apparue de nulle part.
+> Un seul tir.
+> Quelque chose tombe de la tour, lentement, avec une cape d'or.
+@plan horus_loin
+> Le Maître de Guerre, minuscule à cette distance. Son visage ne montre rien.
+-> soir_trone
+
+// ================================================================ 6. Le soir : le trône vide
+=== soir_trone
+@decor palais_salle_trone
+> La salle du trône, prise. Le trône est vide. La couronne a roulé dans un coin.
+@plan serre:dremm
+> Dremm la ramasse. Il la pose sur sa tête.
+DREMM: Empereur Asaro. Premier du nom.
+@plan large
+> Les frères rient. Dremm aussi. Puis il la jette au sol.
+DREMM: Tu l'as vu tirer, Hol ? Un seul coup.
+DREMM: Dis-moi ce que tu as vu.
+* « Il fallait le faire. » -> trone_fallait
+* « Il a aimé ça. » -> trone_aime
+* Ne rien dire -> trone_silence
+*! 8 -> trone_silence
+
+// C1 : choix invisible, sans écho. Lu dans la pente de la loyauté (Isstvan III).
+=== trone_fallait
+~ choix_ep02_trone = 1
+~ trait_vaskar_obeissance += 1
+~ trait_vaskar_doute += 0
+VASKAR: Il fallait le faire. Ils ont tué un envoyé.
+DREMM: Voilà. Une seule balle, et une guerre de moins.
+-> archive_deux_recits
+
+=== trone_aime
+~ choix_ep02_trone = 2
+~ trait_vaskar_obeissance += 0
+~ trait_vaskar_doute += 1
+VASKAR: Il a aimé ça.
+> Le rire des frères s'arrête net.
+DREMM: Ne redis jamais ça, Hol. Pas ici.
+-> archive_deux_recits
+
+=== trone_silence
+~ choix_ep02_trone = 3
+~ trait_vaskar_obeissance += 0
+~ trait_vaskar_doute += 0
+@plan serre:vaskar
+> Vaskar regarde la couronne au sol.
+DREMM: Tu as raison. Il n'y a rien à dire. Il a gagné.
+-> archive_deux_recits
+
+// ================================================================ 7. L'archive : les deux récits
+=== archive_deux_recits
+@decor archive
+@plan archive_couronne
+@carton 3 Deux récits.
+@carton 4 Dans le premier, un tyran tombe.
+@carton 5 Dans le second, un homme qui croyait en l'Empereur.
+-> FIN

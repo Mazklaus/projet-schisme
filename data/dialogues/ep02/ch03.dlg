@@ -1,0 +1,113 @@
+// Épisode 2, chapitre 3 « Murder » : répliques, v0.1 (Narrative Designer, 27/11).
+// Structure : ep02-sequenciers.md v0.2. Clés : ep02-game-design.md v0.1. Traits : spec v1.2 (trait_vaskar_<nom>).
+// Sanguinius en scène dirigée seulement. L'horreur est alienne et franche, sans rien de surnaturel.
+
+// ================================================================ 0. L'archive
+=== archive_ep02_ch3
+@decor archive
+@plan archive_carapace
+> Un fragment de carapace, plus grand qu'une main. Il a été poli par le temps.
+@carton 6.5 Un monde qui s'appelait Murder. Ce n'était pas nous qui l'avions nommé.
+-> descente
+
+// ================================================================ 1. La descente
+=== descente
+@decor murder_epines
+@jeu
+> Des forêts d'épines hautes comme des tours. Le ciel crépite.
+DREMM (vox): Les Blood Angels sont encerclés au nord. On descend les chercher.
+FRÈRE: Des Blood Angels qui ont besoin d'aide. J'aurai tout vu.
+-> FIN
+
+// Petit choix (Game Designer) : l'auxiliaire blessé, pendant le jeu.
+=== auxiliaire_blesse
+> Un serf auxiliaire, la jambe prise sous une carapace, appelle à l'aide. Les mégarachnides approchent.
+* Le porter jusqu'à l'abri -> aux_porter
+* Le laisser aux serfs -> aux_laisser
+*! 5 -> aux_laisser
+
+=== aux_porter
+~ trait_vaskar_compassion += 1
+> Vaskar le charge sur son épaule comme un enfant.
+AUXILIAIRE: Pourquoi vous… ?
+VASKAR: Parce que je passais par là.
+-> FIN
+
+=== aux_laisser
+~ trait_vaskar_compassion += 0
+> D'autres serfs arrivent en courant. Vaskar ne s'arrête pas.
+-> FIN
+
+=== poi_carapace
+> Une mégarachnide morte, couchée sur le flanc. Ses pattes ont la finesse d'une lame.
+VASKAR: Ils ne savent pas qu'ils sont des monstres.
+FRÈRE: Ils le sauront quand on aura fini.
+-> FIN
+
+// ================================================================ 2. Sanguinius (scène dirigée)
+=== sanguinius
+// CANON : Sanguinius arrive au secours de ses fils. Scène dirigée, sans réplique de lui.
+@plan sanguinius_ciel
+> Au-dessus de la mêlée, une lumière descend. Des ailes.
+> Le combat s'arrête une seconde. Même les créatures lèvent la tête.
+@plan sanguinius_sol
+> Il touche le sol. Autour de lui, tout ce qui était sombre paraît moins sombre.
+DREMM: …
+DREMM: Celui-là, je le suivrais aussi.
+KRENN: Celui-là ne te le demanderait jamais.
+-> six_mois
+
+// ================================================================ 3. Six mois (ellipse)
+=== six_mois
+@titre 3 Six mois.
+@decor murder_campagne
+> Une campagne commune. Le blanc et le rouge, côte à côte, dans la boue.
+> Un Blood Angel couvre Vaskar dans une tranchée. Puis Vaskar le couvre à son tour.
+CASSE: Aurel Casse. Neuvième compagnie.
+CASSE: Tu tires comme un homme qui a grandi dans le noir.
+VASKAR: Les tunnels de Cthonia.
+CASSE: Les déserts de Baal. On a eu soif tous les deux, alors.
+* Lui tendre la main -> casse_lier
+* Hocher la tête, simplement -> casse_distance
+
+=== casse_lier
+~ relation_casse += 1
+~ trait_vaskar_fraternite += 1
+> Ils se serrent l'avant-bras, à la manière des deux Légions à la fois.
+CASSE: Si tu passes un jour près de Baal, cherche-moi.
+-> ilse_reaffectee
+
+=== casse_distance
+~ relation_casse += 0
+~ trait_vaskar_fraternite += 0
+> Casse sourit et retourne à sa compagnie.
+-> ilse_reaffectee
+
+// ================================================================ 4. Ilse, réaffectée
+=== ilse_reaffectee
+-> ilse_reaffectee_vivante [si vivant_ilse == true]
+// Défaut : une réplique de Krenn.
+KRENN: Les régiments de l'Armée partent ce soir. Des garnisons, loin d'ici.
+KRENN: Ils partent toujours avant qu'on sache leurs noms.
+-> trois_vaisseaux
+
+=== ilse_reaffectee_vivante
+> Un mot, posé sur son casque, plié serré.
+> « Le 4e de Kalthar part en garnison. Loin. Je garde la place sur la plaque. — I.V. »
+-> ilse_mot_plaque [si choix_ep01_plaque == 1]
+-> trois_vaisseaux
+
+=== ilse_mot_plaque
+> Sous le plastron, la plaque est toujours là. Il ne la sort pas.
+-> trois_vaisseaux
+
+// ================================================================ 5. Trois vaisseaux
+=== trois_vaisseaux
+@decor murder_ciel
+@plan trois_vaisseaux
+> Dans le ciel de Murder, trois vaisseaux inconnus. Leurs lignes ne ressemblent à rien.
+FRÈRE: Xenos ?
+KRENN: Ils ne tirent pas.
+> Les vaisseaux allument des feux de salut. Lentement. Poliment.
+DREMM: Ils nous saluent.
+-> FIN
