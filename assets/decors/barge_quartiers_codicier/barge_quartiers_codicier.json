@@ -73,7 +73,30 @@
     },
     {
       "type": "CanvasModulate",
-      "couleur": "#24202A"
+      "couleur": "#8A93A6",
+      "couleur_avant_methode_a": "#24202A",
+      "note": "remplissage froid et faible (DA 30/11) : #24202A rendait la moitié du cadre noire"
+    },
+    {
+      "type": "lanterne suspendue du fond, gauche (PointLight2D)",
+      "position_px": [
+        1168,
+        215
+      ],
+      "couleur": "#FFB868",
+      "energie": 0.25,
+      "portee_px": 260,
+      "note": "halo chaud faible qui détache le haut des rayonnages (DA 30/11)"
+    },
+    {
+      "type": "lanterne suspendue du fond, droite (PointLight2D)",
+      "position_px": [
+        1250,
+        215
+      ],
+      "couleur": "#FFB868",
+      "energie": 0.25,
+      "portee_px": 260
     }
   ],
   "calques": [
@@ -88,19 +111,20 @@
       "statut": "validé DA (v2 TP2, fini_sans_peindre_plan)"
     },
     {
-      "fichier": "calques/25_personnages_fond.png",
-      "auteur": "CA1 / kit Blender",
-      "distance_m": 6.85,
-      "contenu": "Aun Varo assis derrière le pupitre, de trois quarts, penché, mains vers le livre ; capuchon psychique bleu à trois cristaux, liserés librarius bleus (coupé à la taille par le calque 35)",
-      "normal": "calques/25_personnages_fond_normal.png",
-      "ombre": "calques/40_personnages_ombre.png (multiply, noir + alpha, À PLACER SOUS 25 : ombres de Varo et de Vaskar vers la gauche, depuis la lumen et le couloir)"
-    },
-    {
       "fichier": "calques/30_bibliotheque.png",
       "auteur": "CA2 / TP2 (v2)",
       "contenu": "bibliothèque et rayonnages (mur du fond et mur gauche) découpé de la même 20_salle retouchée (alpha de la découpe éclairée CA2) : à poser devant les personnages qui passent derrière",
       "retouche": "calques/30_bibliotheque.retouche.json",
       "distance_m": 5.6
+    },
+    {
+      "fichier": "calques/25_personnages_fond.png",
+      "auteur": "CA1 / kit Blender",
+      "distance_m": 6.85,
+      "contenu": "Aun Varo assis derrière le pupitre, de trois quarts, penché, mains vers le livre ; capuchon psychique bleu à trois cristaux, liserés librarius bleus (coupé à la taille par le calque 35)",
+      "normal": "calques/25_personnages_fond_normal.png",
+      "ombre": "calques/40_personnages_ombre.png (multiply, noir + alpha, À PLACER SOUS 25 : ombres de Varo et de Vaskar vers la gauche, depuis la lumen et le couloir)",
+      "note_lead": "placé après 30_bibliotheque le 30/11 : les rayonnages peints passaient devant Varo et le rendaient translucide (DA)"
     },
     {
       "fichier": "calques/35_pupitre.png",
