@@ -858,6 +858,10 @@ func poser_figures_de_plan(liste, d: Node2D) -> int:
 		if typeof(e.get("si")) == TYPE_STRING and not MiseEnScene.condition_vraie(String(e.si), Jeu.etat.drapeaux):
 			continue
 		var id := String(e.get("id", perso))
+		# « peint » : le personnage est déjà peint dans ce calque du décor ; le rig ne le double pas
+		# tant que le calque est là (il le remplacera quand la DA retirera la figure peinte).
+		if typeof(e.get("peint")) == TYPE_STRING and calque_peint_present(d, String(e.peint)):
+			continue
 		# Déjà en scène : figurant de zone du même nom, ou le personnage joué.
 		if is_instance_valid(props.get(id)) or is_instance_valid(props.get(perso)) \
 				or (joueur and joueur.visible and joueur.sprite and String(joueur.sprite.name) == perso):
@@ -1241,6 +1245,14 @@ static func condition_de_zone(config: Dictionary, cle: String, drapeaux_partie: 
 	if texte.is_valid_identifier():
 		return bool(drapeaux_partie.get(texte, false))
 	return MiseEnScene.condition_vraie(texte, drapeaux_partie)
+
+
+## Le calque peint « nom » (sans préfixe Calque_) est dans le décor, visible et livré (pas un gabarit).
+static func calque_peint_present(d: Node, nom: String) -> bool:
+	if d == null or nom.is_empty():
+		return false
+	var c := d.get_node_or_null(NodePath("Calque_" + nom)) as CanvasItem
+	return c != null and c.visible and not bool(c.get_meta("gabarit", false))
 
 
 ## Le décor a ses personnages peints (calque 40_personnages livré, pas son gabarit).

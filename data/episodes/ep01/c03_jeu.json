@@ -62,19 +62,21 @@
           "id": "vaskar",
           "perso": "vaskar",
           "de": [
-            760,
-            940
+            1150,
+            904
           ],
-          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Vaskar dans le rang de la haie ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
+          "peint": "40_personnages"
         },
         {
           "id": "sefa",
           "perso": "sefa",
           "de": [
-            1160,
-            940
+            844,
+            840
           ],
-          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Sefa au pied de la rampe, entre les deux autres civils ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
+          "peint": "40_personnages"
         }
       ]
     },
@@ -84,10 +86,11 @@
           "id": "dremm",
           "perso": "dremm",
           "de": [
-            760,
-            960
+            1060,
+            905
           ],
-          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; assis par terre à gauche de la table de Sefa, à sa hauteur (dremm_sefa_loin) ; geste assis à venir (sprite CA1)",
+          "regard": "d"
         }
       ]
     },
@@ -97,10 +100,11 @@
           "id": "dremm",
           "perso": "dremm",
           "de": [
-            760,
-            940
+            1196,
+            752
           ],
-          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Dremm penché sur l'établi ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
+          "peint": "40_personnages"
         }
       ]
     }
