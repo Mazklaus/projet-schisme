@@ -171,6 +171,7 @@ ILSE (vox de l'Armée): Il y a des familles dans les caves. On peut les sortir p
 -> percer_suite
 
 === percer_suite
+@attendre 4
 @carton 3.5 Orvane s'en souviendra.
 -> citadelle
 
@@ -205,6 +206,7 @@ ILSE (vox de l'Armée): On y va.
 @plan citadelle_tombe
 -> citadelle_a_l_heure [si choix_ep01_orvane == 1]
 // Défaut (2 ou 3) : en retard.
+@attendre 4
 @musique ep01_horus 1.5
 @plan hololithe_horus
 HORUS: En retard, capitaine.
@@ -212,6 +214,7 @@ DREMM: Il ne l'oubliera pas, Hol.
 -> respiration_aube
 
 === citadelle_a_l_heure
+@attendre 7
 @musique ep01_horus 1.5
 > Le soleil se lève sur la citadelle prise.
 @plan hololithe_horus
