@@ -70,16 +70,6 @@
       "note": "façade aube (TP3, fini_sans_peindre_plan) : ombre des balcons déjà peinte"
     },
     {
-      "fichier": "calques/gabarit_36_fenetres.png",
-      "ordre": 36,
-      "note": "gabarit : tireurs et « visages qui ne tirent pas », à moitié cachés par les cadres ; CA1 fera les vrais"
-    },
-    {
-      "fichier": "calques/gabarit_40_personnages.png",
-      "ordre": 40,
-      "note": "gabarit : Vaskar accroupi derrière la margelle, Dremm debout au vox ; pas un asset. Figures en rigs animés (GD 30/11 : le calque peint 40_personnages aux figurines de kit est retiré, archivé dans calques/retire_2026-11-30/)"
-    },
-    {
       "fichier": "calques/45_fenetres_allumees.png",
       "ordre": 45,
       "fusion": "additif",
@@ -181,5 +171,25 @@
   "source": "etude-heresie/cA2/or_bloc_calques.py [--4k]",
   "etats_note": "Lead 29/11, règle DA : décor en méthode A, la nuit est dans la peinture ; ambiance moteur proche du neutre (0,9 à 1,0, teinte froide légère).",
   "statut_note": "v2 (31e millénaire) validée GD 30/11 00:25 ; personnages en rigs animés (GD 30/11, calque peint retiré)",
-  "pret_jeu": true
+  "pret_jeu": true,
+  "calques_retires": [
+    {
+      "calque": {
+        "fichier": "calques/gabarit_36_fenetres.png",
+        "ordre": 36,
+        "note": "gabarit : tireurs et « visages qui ne tirent pas », à moitié cachés par les cadres ; CA1 fera les vrais"
+      },
+      "retire": "2026-11-30",
+      "raison": "règle GD : aucun gabarit dans une scène, personnages par les rigs (Lead)"
+    },
+    {
+      "calque": {
+        "fichier": "calques/gabarit_40_personnages.png",
+        "ordre": 40,
+        "note": "gabarit : Vaskar accroupi derrière la margelle, Dremm debout au vox ; pas un asset. Figures en rigs animés (GD 30/11 : le calque peint 40_personnages aux figurines de kit est retiré, archivé dans calques/retire_2026-11-30/)"
+      },
+      "retire": "2026-11-30",
+      "raison": "règle GD : aucun gabarit dans une scène, personnages par les rigs (Lead)"
+    }
+  ]
 }
