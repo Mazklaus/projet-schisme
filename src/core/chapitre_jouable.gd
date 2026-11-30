@@ -925,7 +925,8 @@ func _jouer_mise_en_scene(m: Dictionary) -> void:
 ## « figures » d'une mise en scène : points de rig {id, perso, de, echelle, miroir, geste, vue, si}
 ## (règle GD 30/11 : les personnages viennent des rigs). Une figure n'apparaît que si son
 ## personnage a un rig ou un sprite peint : la silhouette provisoire n'est jamais posée, le point
-## s'active seul à la livraison. Les entrées sans « de » (gestes en cours de plan) restent à faire.
+## s'active seul à la livraison. Trajets, entrée différée et sons : voir _lancer_figure. Les entrées
+## sans point (gestes en cours de plan, « apres_ligne ») restent à faire.
 ## Retirées au changement de décor (groupe props_de_plan). Rend le nombre de figures posées.
 func poser_figures_de_plan(liste, d: Node2D) -> int:
 	if typeof(liste) != TYPE_ARRAY or d == null:
@@ -935,9 +936,8 @@ func poser_figures_de_plan(liste, d: Node2D) -> int:
 		if typeof(e) != TYPE_DICTIONARY:
 			continue
 		var perso := String(e.get("perso", ""))
-		var de = e.get("de")
-		if perso.is_empty() or typeof(de) != TYPE_ARRAY or de.size() < 2 \
-				or typeof(de[0]) == TYPE_ARRAY or typeof(de[1]) == TYPE_ARRAY:
+		var trajet := points_du_trajet(e)
+		if perso.is_empty() or trajet.is_empty():
 			continue
 		if typeof(e.get("si")) == TYPE_STRING and not MiseEnScene.condition_vraie(String(e.si), Jeu.etat.drapeaux):
 			continue
@@ -956,14 +956,14 @@ func poser_figures_de_plan(liste, d: Node2D) -> int:
 		var ech = e.get("echelle", 1.0)
 		var spec := spec_figure({"nom": perso, "geste": e.get("geste", ""), "miroir": e.get("miroir", false),
 			"regard": e.get("regard", ""), "vue": e.get("vue", ""), "posture": e.get("posture", ""),
-			"boucle": e.get("boucle", []),
+			"boucle": e.boucle if typeof(e.get("boucle")) == TYPE_ARRAY else [],
 			"echelle": float(ech[0]) if typeof(ech) == TYPE_ARRAY else (float(ech) if ech != null else 1.0)})
 		var f := _figure(perso, String(spec.vue))
 		if bool(f.get_meta("provisoire", false)):
 			f.free()
 			continue
 		f.name = id
-		f.position = Vector2(float(de[0]), float(de[1]))
+		f.position = trajet[0]
 		var monde := monde_de(d)
 		monde.add_child(f)
 		f.add_to_group("props_de_plan")
@@ -977,8 +977,89 @@ func poser_figures_de_plan(liste, d: Node2D) -> int:
 			Decor25D.accorder_sprite(f)
 			VieFigure.animer(f)
 		poser_figure(f, spec)
+		_lancer_figure(f, e, trajet)
 		n += 1
 	return n
+
+
+## Points d'une figure : « de » seul (point fixe), « de » + « vers », ou « chemin » / « trajet »
+## (liste de points). Un point peut tirer une coordonnée dans un intervalle, comme les effets.
+## Vide si la figure n'a pas de point (geste en cours de plan, à « apres_ligne »).
+static func points_du_trajet(e: Dictionary) -> Array:
+	var pts := []
+	for cle in ["chemin", "trajet"]:
+		if typeof(e.get(cle)) == TYPE_ARRAY:
+			for q in e[cle]:
+				if typeof(q) == TYPE_ARRAY and q.size() >= 2:
+					pts.append(MiseEnScene.point(q))
+			if not pts.is_empty():
+				return pts
+	var de = e.get("de")
+	if typeof(de) != TYPE_ARRAY or de.size() < 2:
+		return []
+	pts.append(MiseEnScene.point(de))
+	var vers = e.get("vers")
+	if typeof(vers) == TYPE_ARRAY and vers.size() >= 2:
+		pts.append(MiseEnScene.point(vers))
+	return pts
+
+
+## Entrée d'une figure : « debut_s » (cachée jusque-là), « son » (bruitage à l'entrée),
+## « son_boucle » (boucle tant que la figure est en scène), trajet sur « duree » s, en boucle si
+## « boucle »: true ; une « echelle » [a, b] va de a à b le long du trajet.
+func _lancer_figure(f: Node2D, e: Dictionary, trajet: Array) -> void:
+	var debut := float(e.get("debut_s", 0.0))
+	if debut > 0.0:
+		f.visible = false
+		await get_tree().create_timer(debut).timeout
+		if not is_instance_valid(f) or not f.is_inside_tree():
+			return
+		f.visible = true
+	var son := MiseEnScene._son()
+	if son and mise_en_scene and not mise_en_scene._coupe:
+		if not String(e.get("son", "")).is_empty():
+			son.bruitage(String(e.son))
+		if not String(e.get("son_boucle", "")).is_empty():
+			mise_en_scene.accrocher_boucle(f, String(e.son_boucle))
+	var duree := maxf(float(e.get("duree", 3.0)), 0.05)
+	var ech = e.get("echelle")
+	if typeof(ech) == TYPE_ARRAY and ech.size() >= 2:
+		var t_e := f.create_tween()
+		t_e.tween_method(_echelle_figure_de_plan.bind(f), float(ech[0]), float(ech[1]), duree)
+	if trajet.size() < 2:
+		return
+	var longueur := 0.0
+	for i in range(1, trajet.size()):
+		longueur += (trajet[i] as Vector2).distance_to(trajet[i - 1])
+	var t := f.create_tween()
+	if e.get("boucle") == true:
+		t.set_loops()
+		t.tween_callback(_placer_figure_de_plan.bind(f, trajet[0]))
+	for i in range(1, trajet.size()):
+		var seg := (trajet[i] as Vector2).distance_to(trajet[i - 1])
+		var d_seg := duree * (seg / longueur if longueur > 0.0 else 1.0 / (trajet.size() - 1))
+		t.tween_method(func(p: Vector2): _placer_figure_de_plan(f, p), trajet[i - 1], trajet[i], d_seg)
+
+
+static func _placer_figure_de_plan(f: Node2D, p: Vector2) -> void:
+	if not is_instance_valid(f):
+		return
+	f.position = p
+	var integ := IntegrationFigure.de(f)
+	if integ:
+		integ.actualiser()
+
+
+static func _echelle_figure_de_plan(e: float, f: Node2D) -> void:
+	if not is_instance_valid(f):
+		return
+	var integ := IntegrationFigure.de(f)
+	if integ:
+		integ.facteur = e
+		integ.actualiser()
+	else:
+		f.scale = Vector2(signf(f.scale.x) if f.scale.x != 0.0 else 1.0, 1.0) * e * _echelle_figure(f) \
+			* (ChapitreJouable.echelle_prop(String(f.get_meta("perso", ""))) if f is Sprite2D else 1.0)
 
 
 ## Vrai si le nœud change de décor avant sa première réplique ou son premier choix.

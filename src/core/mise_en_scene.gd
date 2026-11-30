@@ -399,8 +399,16 @@ func _son_particules(e: Dictionary, p: Node) -> void:
 	if s.has("coup"):
 		son.bruitage(s.coup)
 		return
-	# Une seule boucle par son dans le décor (trois fumées : une boucle), comptée par émetteur.
-	var nom := String(s.boucle)
+	accrocher_boucle(p, String(s.boucle))
+
+
+## Boucle sonore portée par un nœud (émetteur de particules, figure en trajet) : une seule
+## boucle par son dans le décor (trois fumées : une boucle), comptée par porteur, éteinte en
+## fondu quand le dernier porteur quitte l'arbre.
+func accrocher_boucle(p: Node, nom: String) -> void:
+	var son := _son()
+	if nom.is_empty() or son == null or _coupe or p.has_meta("son_boucle"):
+		return
 	if not _boucles.has(nom) or not is_instance_valid(_boucles[nom][0]):
 		var lecteur: AudioStreamPlayer = son.boucle_bruitage(nom)
 		if lecteur == null:
