@@ -456,6 +456,12 @@ static func depuis_guide(g: Dictionary, dossier: String) -> Dictionary:
 			push_warning("Décor %s : calque absent, ignoré : %s" % [g.get("plan", "?"), f])
 			continue
 		var c := {"fichier": f}
+		# « etats » / « etat » posés sur le calque (barge_galerie v3 : 20_baie_aube ["aube", "vs"]) :
+		# le calque n'est visible que dans ces états, avant la règle du suffixe <nom>_<etat>.
+		if typeof(k.get("etats")) == TYPE_ARRAY and not k.etats.is_empty():
+			c.etat = k.etats[0] if k.etats.size() == 1 else k.etats.duplicate()
+		elif typeof(k.get("etat")) == TYPE_STRING and String(k.etat) != "":
+			c.etat = k.etat
 		var base := f.get_basename()
 		if distance_guide(k.get("distance_m")) > 0.0:
 			var d := distance_guide(k.distance_m)
