@@ -40,7 +40,7 @@
     ],
     "couleur": "#FFC27A",
     "energie": {
-      "veille": 1.8,
+      "veille": 0.5,
       "nuit_lampe": 2.0,
       "nuit_lampe_serre": 2.4
     },
@@ -54,7 +54,8 @@
       "note": "quasi fixe : lampe électrique civile, pas une flamme"
     },
     "energie_avant_methode_a": 1.8,
-    "calque": "45_lampe"
+    "calque": "45_lampe",
+    "energie_veille_avant_methode_a": 1.8
   },
   "appoints": [
     {
@@ -66,7 +67,7 @@
       "couleur": "#B8C4D0",
       "calque": "00_coque",
       "energie": {
-        "veille": 0.6,
+        "veille": 0.3,
         "nuit_lampe": 0.12,
         "nuit_lampe_serre": 0.12
       },
@@ -75,7 +76,7 @@
     },
     {
       "type": "CanvasModulate",
-      "couleur": "#17161A"
+      "couleur": "#CDD5E2"
     }
   ],
   "calques": [
@@ -159,11 +160,16 @@
     "apercu.png"
   ],
   "statut": "essai v2",
+  "pret_jeu": true,
+  "reserves_da": [
+    "malle 50_avant_plan (Tools) : aplat cel-shadé, à repasser en méthode A (TP2)"
+  ],
   "_note": "Tools 27/11, retours DA : nuit « lampe seule » (Sefa écrit), plans serrés resserrés, lumières qui suivent la parallaxe de leur calque",
   "etats": {
     "veille": {
-      "canvas_modulate": "#17161A",
-      "note": "état de base : lampe-lumen, hublot et ambiance de la cabine"
+      "canvas_modulate": "#CDD5E2",
+      "note": "état de base : lampe-lumen, hublot et ambiance de la cabine",
+      "canvas_modulate_avant_methode_a": "#17161A"
     },
     "nuit_lampe": {
       "canvas_modulate": "#0B0C11",
@@ -174,5 +180,6 @@
       "note": "DA 27/11 20:07 : plans serrés sefa_ecrit et sefa_trait ; flaque resserrée autour de la lampe (bords et haut du mur −40 %)"
     }
   },
-  "etat_initial": "veille"
+  "etat_initial": "veille",
+  "_note_methode_a": "Lead 30/11 : état veille en méthode A (lumière peinte) : ambiant froid #CDD5E2 (contraste chaud-froid, DA), lampe 0,5, hublot 0,3. États nuit inchangés."
 }
