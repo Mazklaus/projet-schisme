@@ -1,5 +1,5 @@
 {
-  "_doc": "Gestes des rigs de personnages (RigPersonnage). Angles en degrés, ajoutés à la pose de repos ; négatif = vers l'avant (le personnage regarde à droite). « main » : variante de main_avant (pointe, poing). « tete » : « face » montre la tête de face. « bassin_y » : descente du bassin en px source. « entree_s » : entrée propre au geste (geste lent, ex. graver), à la place de celle du profil. « tenir » : le geste reste posé jusqu'au suivant (ou @geste <perso> repos). « son » : ample ou fin (bruitage choisi selon le type du rig). Transitions avec anticipation et dépassement (RigPersonnage.courbe_geste). « montre » / « cache » : pièces dédiées affichées ou masquées pendant le geste (bras_croises, mains_graver). « profils » : mouvement par type de rig (pas_rad_s, marche = amplitude, poids_px = descente du bassin au contact, entree_s / sortie_s, gestes = ampleur, souffle_s / souffle). Un geste peut porter un bloc propre à un type (« astartes »: {\"os\": …}). « casque »: \"main\" : casque tenu (tete_casque cachée, casque_main montrée). Règle Astartes (GD) : tout geste qui doit dégager la silhouette de l'armure a sa pièce de remplacement (bras_croises, bras_tendu, plus tard arme_levee) ; le rig bascule au milieu du geste, au moment le plus rapide.",
+  "_doc": "Gestes des rigs de personnages (RigPersonnage). Angles en degrés, ajoutés à la pose de repos ; négatif = vers l'avant (le personnage regarde à droite). « main » : variante de main_avant (pointe, poing). « tete » : « face » montre la tête de face. « bassin_y » : descente du bassin en px source. « duree » : temps tenu (un bloc de type peut porter la sienne). « entree_s » : entrée propre au geste (geste lent, ex. graver), à la place de celle du profil. « tenir » : le geste reste posé jusqu'au suivant (ou @geste <perso> repos). « son » : ample ou fin (bruitage choisi selon le type du rig). Transitions avec anticipation et dépassement (RigPersonnage.courbe_geste). « montre » / « cache » : pièces dédiées affichées ou masquées pendant le geste (bras_croises, mains_graver). « profils » : mouvement par type de rig (pas_rad_s, marche = amplitude, poids_px = descente du bassin au contact, entree_s / sortie_s, gestes = ampleur, souffle_s / souffle). Un geste peut porter un bloc propre à un type (« astartes »: {\"os\": …}). « casque »: \"main\" : casque tenu (tete_casque cachée, casque_main montrée). Règle Astartes (GD) : tout geste qui doit dégager la silhouette de l'armure a sa pièce de remplacement (bras_croises, bras_tendu, plus tard arme_levee) ; le rig bascule au milieu du geste, au moment le plus rapide.",
   "gestes": {
     "montrer": {
       "duree": 1.6,
@@ -13,6 +13,7 @@
         "tete": -4
       },
       "astartes": {
+        "duree": 2.4,
         "montre": [
           "bras_tendu_arriere"
         ],

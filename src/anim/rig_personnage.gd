@@ -387,7 +387,14 @@ func jouer_geste(nom: String) -> bool:
 ## Temps avant que le geste soit lisible (posé) : l'entrée, plus la durée s'il ne se tient pas.
 func duree_visible(nom: String) -> float:
 	var g: Dictionary = _gestes.get("gestes", {}).get(nom, {})
-	return _entree_du_geste(g) + (0.0 if g.get("tenir", false) else float(g.get("duree", 0.0)))
+	return _entree_du_geste(g) + (0.0 if g.get("tenir", false) else _duree_du_geste(g, 0.0))
+
+
+## Durée tenue d'un geste : celle de son bloc propre au type (« astartes »: {"duree": …}) si
+## elle existe (geste plus long à lire sur une armure), sinon celle du geste.
+func _duree_du_geste(g: Dictionary, defaut := 1.0) -> float:
+	var propre: Dictionary = g.get(type_rig, {})
+	return float(propre.get("duree", g.get("duree", defaut)))
 
 
 ## Durée d'entrée : celle du profil, sauf si le geste en fixe une (« entree_s », geste lent).
@@ -458,7 +465,7 @@ func avancer(delta: float) -> void:
 	var g: Dictionary = _gestes.get("gestes", {}).get(_geste, {})
 	_temps_geste += delta
 	var actif: bool = not g.is_empty() and _geste != "repos" \
-		and (g.get("tenir", false) or _temps_geste < _entree_du_geste(g) + float(g.get("duree", 1.0)))
+		and (g.get("tenir", false) or _temps_geste < _entree_du_geste(g) + _duree_du_geste(g))
 	if actif != _transition_vers_geste or _relancer:
 		_relancer = false
 		_lancer_transition(os_du_geste(g) if actif else {}, bassin_du_geste(g) if actif else 0.0, actif)
