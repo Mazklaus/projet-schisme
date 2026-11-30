@@ -835,6 +835,53 @@ func _jouer_mise_en_scene(m: Dictionary) -> void:
 		return
 	mise_en_scene.drapeaux = Jeu.etat.drapeaux
 	mise_en_scene.jouer(m, d, monde_de(d))
+	poser_figures_de_plan(m.get("figures", []), d)
+
+
+## « figures » d'une mise en scène : points de rig {id, perso, de, echelle, miroir, geste, vue, si}
+## (règle GD 30/11 : les personnages viennent des rigs). Une figure n'apparaît que si son
+## personnage a un rig ou un sprite peint : la silhouette provisoire n'est jamais posée, le point
+## s'active seul à la livraison. Les entrées sans « de » (gestes en cours de plan) restent à faire.
+## Retirées au changement de décor (groupe props_de_plan). Rend le nombre de figures posées.
+func poser_figures_de_plan(liste, d: Node2D) -> int:
+	if typeof(liste) != TYPE_ARRAY or d == null:
+		return 0
+	var n := 0
+	for e in liste:
+		if typeof(e) != TYPE_DICTIONARY:
+			continue
+		var perso := String(e.get("perso", ""))
+		var de = e.get("de")
+		if perso.is_empty() or typeof(de) != TYPE_ARRAY or de.size() < 2 \
+				or typeof(de[0]) == TYPE_ARRAY or typeof(de[1]) == TYPE_ARRAY:
+			continue
+		if typeof(e.get("si")) == TYPE_STRING and not MiseEnScene.condition_vraie(String(e.si), Jeu.etat.drapeaux):
+			continue
+		var id := String(e.get("id", perso))
+		# Déjà en scène : figurant de zone du même nom, ou le personnage joué.
+		if is_instance_valid(props.get(id)) or is_instance_valid(props.get(perso)) \
+				or (joueur and joueur.visible and joueur.sprite and String(joueur.sprite.name) == perso):
+			continue
+		var f := _figure(perso, String(e.get("vue", "")))
+		if bool(f.get_meta("provisoire", false)):
+			f.free()
+			continue
+		f.name = id
+		f.position = Vector2(float(de[0]), float(de[1]))
+		var monde := monde_de(d)
+		monde.add_child(f)
+		f.add_to_group("props_de_plan")
+		props[id] = f
+		if f is RigPersonnage:
+			IntegrationFigure.integrer(f, d as Decor25D)
+		elif f is Sprite2D:
+			Decor25D.accorder_sprite(f)
+			VieFigure.animer(f)
+		var ech = e.get("echelle", 1.0)
+		poser_figure(f, spec_figure({"geste": e.get("geste", ""), "miroir": e.get("miroir", false),
+			"echelle": float(ech[0]) if typeof(ech) == TYPE_ARRAY else (float(ech) if ech != null else 1.0)}))
+		n += 1
+	return n
 
 
 ## Vrai si le nœud change de décor avant sa première réplique ou son premier choix.
@@ -1101,6 +1148,7 @@ func _sprite_provisoire(nom: String) -> Sprite2D:
 	s.name = nom
 	s.texture = ImageTexture.create_from_image(img)
 	s.offset = Vector2(0, -130)
+	s.set_meta("provisoire", true)
 	if etiquettes_de_debogage():
 		var l := Label.new()
 		l.name = "EtiquetteDebogage"

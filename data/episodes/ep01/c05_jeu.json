@@ -55,5 +55,78 @@
         "noeud": "rumeur_nom"
       }
     ]
+  },
+  "mises_en_scene": {
+    "graver": {
+      "figures": [
+        {
+          "id": "dremm",
+          "perso": "dremm",
+          "de": [
+            943,
+            856
+          ],
+          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)",
+          "_hauteur_gabarit_px": 356
+        }
+      ]
+    },
+    "codicier": {
+      "figures": [
+        {
+          "id": "varo",
+          "perso": "varo",
+          "de": [
+            760,
+            940
+          ],
+          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+        },
+        {
+          "id": "vaskar",
+          "perso": "vaskar",
+          "de": [
+            1160,
+            940
+          ],
+          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+        }
+      ]
+    },
+    "ordre_depart": {
+      "figures": [
+        {
+          "id": "krenn",
+          "perso": "krenn",
+          "de": [
+            760,
+            940
+          ],
+          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+        }
+      ]
+    },
+    "galerie_fin": {
+      "figures": [
+        {
+          "id": "dremm",
+          "perso": "dremm",
+          "de": [
+            760,
+            940
+          ],
+          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+        },
+        {
+          "id": "vaskar",
+          "perso": "vaskar",
+          "de": [
+            1160,
+            940
+          ],
+          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+        }
+      ]
+    }
   }
 }
