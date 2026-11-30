@@ -299,6 +299,18 @@
    ],
    "parent": "torse"
   },
+  "bras_croises": {
+   "fichier": "bras_croises.png",
+   "pose": [
+    66,
+    148
+   ],
+   "pivot": [
+    5,
+    65
+   ],
+   "parent": "torse"
+  },
   "yeux_fermes_face": {
    "fichier": "yeux_fermes_face.png",
    "pose": [
