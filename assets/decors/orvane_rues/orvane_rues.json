@@ -1,7 +1,7 @@
 {
   "nom": "orvane_rues",
   "lieu": "Orvane, la rue habitée (OR-2), ép. 1 ch. 4, choix minuté C7",
-  "statut": "v2 (corrections DA : avant-plan, nuit, aube), en revue DA",
+  "statut": "essai (méthode A, TP4)",
   "resolution": [
     1920,
     1080
@@ -49,15 +49,43 @@
       "fichier": "calques/10_fond.png",
       "ordre": 10,
       "parallaxe": 0.05,
-      "note": "citadelle à 600 m, place"
+      "note": "citadelle à 600 m, place",
+      "etat": [
+        "aube_naissante",
+        "aube",
+        "matin"
+      ],
+      "methode_a": "TP4 (méthode A) ; variante nuit : 10_fond_nuit.png"
+    },
+    {
+      "fichier": "calques/10_fond_nuit.png",
+      "ordre": 10,
+      "parallaxe": 0.05,
+      "note": "citadelle à 600 m, place",
+      "etat": "nuit",
+      "methode_a": "TP4 : brasero, flaque sur les pavés et ciel froid peints"
     },
     {
       "fichier": "calques/30_facades.png",
       "ordre": 30,
       "parallaxe": 1.0,
       "normal": "calques/30_facades_normal.png",
-      "ombre": "calques/30_facades_ombre.png",
-      "eclaire": true
+      "eclaire": true,
+      "etat": [
+        "aube_naissante",
+        "aube",
+        "matin"
+      ],
+      "methode_a": "TP4 (méthode A) ; variante nuit : 30_facades_nuit.png"
+    },
+    {
+      "fichier": "calques/30_facades_nuit.png",
+      "ordre": 30,
+      "parallaxe": 1.0,
+      "normal": "calques/30_facades_normal.png",
+      "eclaire": true,
+      "etat": "nuit",
+      "methode_a": "TP4 : brasero, flaque sur les pavés et ciel froid peints"
     },
     {
       "fichier": "calques/32_linge.png",
@@ -70,14 +98,47 @@
         "aube": 0.28,
         "matin": 0.75
       },
-      "note": "fanions en silhouette à contre-jour à l'aube"
+      "note": "fanions en silhouette à contre-jour à l'aube",
+      "etat": [
+        "aube_naissante",
+        "aube",
+        "matin"
+      ],
+      "methode_a": "TP4 (méthode A) ; variante nuit : 32_linge_nuit.png"
+    },
+    {
+      "fichier": "calques/32_linge_nuit.png",
+      "ordre": 32,
+      "parallaxe": 1.0,
+      "anim": "vent : ondulation verticale lente, amplitude 6 px, déphasée par fil",
+      "note": "fanions en silhouette à contre-jour à l'aube",
+      "etat": "nuit",
+      "methode_a": "TP4 : brasero, flaque sur les pavés et ciel froid peints",
+      "modulate_par_etat": {
+        "nuit": 1.0
+      }
     },
     {
       "fichier": "calques/35_barricade.png",
       "ordre": 35,
       "parallaxe": 1.0,
       "normal": "calques/35_barricade_normal.png",
-      "eclaire": true
+      "eclaire": true,
+      "etat": [
+        "aube_naissante",
+        "aube",
+        "matin"
+      ],
+      "methode_a": "TP4 (méthode A) ; variante nuit : 35_barricade_nuit.png"
+    },
+    {
+      "fichier": "calques/35_barricade_nuit.png",
+      "ordre": 35,
+      "parallaxe": 1.0,
+      "normal": "calques/35_barricade_normal.png",
+      "eclaire": true,
+      "etat": "nuit",
+      "methode_a": "TP4 : brasero, flaque sur les pavés et ciel froid peints"
     },
     {
       "fichier": "calques/37_brume.png",
@@ -122,7 +183,23 @@
       "parallaxe": 1.15,
       "normal": "calques/50_avant_plan_normal.png",
       "eclaire": true,
-      "note": "pilier de boutique (~9 % de la largeur) collé au bord droit, auvent, lanterne éteinte à cage de laiton"
+      "note": "pilier de boutique (~9 % de la largeur) collé au bord droit, auvent, lanterne éteinte à cage de laiton",
+      "etat": [
+        "aube_naissante",
+        "aube",
+        "matin"
+      ],
+      "methode_a": "TP4 (méthode A) ; variante nuit : 50_avant_plan_nuit.png"
+    },
+    {
+      "fichier": "calques/50_avant_plan_nuit.png",
+      "ordre": 50,
+      "parallaxe": 1.15,
+      "normal": "calques/50_avant_plan_normal.png",
+      "eclaire": true,
+      "note": "pilier de boutique (~9 % de la largeur) collé au bord droit, auvent, lanterne éteinte à cage de laiton",
+      "etat": "nuit",
+      "methode_a": "TP4 : brasero, flaque sur les pavés et ciel froid peints"
     },
     {
       "fichier": "calques/51_lisere.png",
@@ -183,11 +260,18 @@
       "rayon_px": 920,
       "scintillement": true,
       "energie_par_etat": {
+        "nuit": 0.7,
+        "aube_naissante": 0.9,
+        "aube": 0.3,
+        "matin": 0.0
+      },
+      "energie_par_etat_avant_methode_a": {
         "nuit": 2.3,
         "aube_naissante": 0.9,
         "aube": 0.3,
         "matin": 0.0
-      }
+      },
+      "note_methode_a": "nuit à ~0,3 de l'ancienne énergie : la lumière est peinte dans les _nuit, il ne reste que le scintillement"
     },
     {
       "nom": "feu_flaque_sol",
@@ -197,26 +281,37 @@
         683,
         633
       ],
-      "note": "flaque chaude sur les pavés, ~4 m autour du brasero, même énergie que feu_barricade × 0.4"
+      "note": "flaque chaude sur les pavés, ~4 m autour du brasero, même énergie que feu_barricade × 0.4",
+      "energie_par_etat": {
+        "nuit": 0.28,
+        "aube_naissante": 0.36,
+        "aube": 0.12,
+        "matin": 0.0
+      },
+      "note_methode_a": "× 0,4 de feu_barricade (nuit réduite à ~0,3, méthode A)"
     }
   ],
   "etats": {
     "nuit": {
       "ciel": "00_ciel_nuit",
-      "canvas_modulate": "#46506E"
+      "canvas_modulate": "#E4E8F0",
+      "canvas_modulate_avant_methode_a": "#46506E"
     },
     "aube_naissante": {
       "ciel": "00_ciel_aube_naissante",
-      "canvas_modulate": "#4C4458"
+      "canvas_modulate": "#9A90A8",
+      "canvas_modulate_avant_methode_a": "#4C4458"
     },
     "aube": {
       "ciel": "00_ciel_aube",
-      "canvas_modulate": "#5E5664"
+      "canvas_modulate": "#C8B4A8",
+      "canvas_modulate_avant_methode_a": "#5E5664"
     },
     "matin": {
       "ciel": "00_ciel_matin",
-      "canvas_modulate": "#7A7C86",
-      "note": "brasero éteint (46_feu masqué), fenêtres éteintes, fumée (37_brume 0.6)"
+      "canvas_modulate": "#C4C8D2",
+      "note": "brasero éteint (46_feu masqué), fenêtres éteintes, fumée (37_brume 0.6)",
+      "canvas_modulate_avant_methode_a": "#7A7C86"
     }
   },
   "transition": "le choix C7 est minuté : interpoler nuit → aube_naissante → aube sur la durée du compte à rebours (ciel en fondu, modulate, énergies)",
