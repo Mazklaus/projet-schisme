@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ehohcni0bxp5"
-path="res://.godot/imported/32_linge.png-904fcd9e2b114eef8255a55e5470120c.ctex"
+uid="uid://diqoupyy7hma6"
+path="res://.godot/imported/22_palais.png-f92f4974732d9abf6052b2dbba2aa552.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/decors/orvane_nuit/calques/32_linge.png"
-dest_files=["res://.godot/imported/32_linge.png-904fcd9e2b114eef8255a55e5470120c.ctex"]
+source_file="res://assets/decors/orvane_nuit/calques/22_palais.png"
+dest_files=["res://.godot/imported/22_palais.png-f92f4974732d9abf6052b2dbba2aa552.ctex"]
 
 [params]
 

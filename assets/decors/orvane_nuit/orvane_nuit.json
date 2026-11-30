@@ -1,7 +1,7 @@
 {
   "nom": "orvane_nuit",
   "lieu": "Orvane vue du vaisseau d'assaut qui descend (ép. 1 ch. 4 §2, @plan stormbirds, ciné)",
-  "statut": "v1.1 (correctif DA : porte sans linteau, plus de coins noirs)",
+  "statut": "fini_sans_peindre_plan",
   "resolution": [
     1920,
     1080
@@ -41,10 +41,11 @@
       "note": "îlots, tours, toits de tuiles à deux pans, toits-terrasses, drapeaux du gouverneur"
     },
     {
-      "fichier": "calques/32_linge.png",
-      "ordre": 32,
-      "parallaxe": 0.85,
-      "anim": "ondule dans le souffle des réacteurs quand le vaisseau passe"
+      "fichier": "calques/22_palais.png",
+      "ordre": 22,
+      "parallaxe": 0.7,
+      "auteur": "TP4 (méthode A v3)",
+      "note": "masse impériale et feux de position, ramenée dans le cadre"
     },
     {
       "fichier": "calques/45_fenetres_allumees.png",
@@ -112,9 +113,12 @@
       "note": "détache le dessus du second vaisseau et les toits"
     }
   ],
-  "canvas_modulate": "#5A6890",
+  "canvas_modulate": "#E4E8F0",
   "parallaxe_note": "pour la descente : faire glisser 10-45 vers le haut à des vitesses croissantes (0.6 → 0.85) donne la profondeur",
   "apercu": "apercu_nuit.png (47 % : ciné de nuit, les fenêtres portent l'image)",
   "regles": "vaisseaux = silhouettes originales, pas d'Œil d'Horus, aucun texte lisible, aucune image officielle",
-  "source": "etude-heresie/cA2/or_nuit_calques.py [--4k]"
+  "source": "etude-heresie/cA2/or_nuit_calques.py [--4k]",
+  "canvas_modulate_avant_methode_a": "#5A6890",
+  "canvas_modulate_note": "méthode A (règle DA 29/11) : la nuit est dans la peinture, ambiant proche du neutre",
+  "statut_note": "méthode A v3 TP4, validée DA 30/11 (passe sans diffusion faite)"
 }

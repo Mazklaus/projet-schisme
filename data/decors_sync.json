@@ -330,21 +330,21 @@
  "orvane_nuit": {
   "fichiers": {
    "calques/00_ciel_nuit.png": "de43fcf292f1f911aebeafce99123466",
-   "calques/10_sol.png": "a27b179359d6816380462db8daca197b",
-   "calques/12_rues.png": "7d774f678caf471aeedbc910daea3176",
-   "calques/20_ville.png": "27bb7c0261088ea489398170c3cf2e99",
-   "calques/20_ville_normal.png": "9689c9531f08acec3067f3facf083cb8",
-   "calques/32_linge.png": "add8d90bc1d93e6c88522580fc6977b2",
-   "calques/45_fenetres_allumees.png": "486e256d21862a0554c3e1d3df8da829",
-   "calques/50_porte.png": "7bb9ed944b66fc7ac399e533fce27e5b",
-   "calques/50_porte_normal.png": "3c13da0ce0bc3adfd5945fe2a62f2cac",
+   "calques/10_sol.png": "814671b00bf61eb92e7d46efa3eb9569",
+   "calques/12_rues.png": "de471f804beb406fd2f1364734243b91",
+   "calques/20_ville.png": "9473dca33504395ef7bfed79f1d1a67e",
+   "calques/20_ville_normal.png": "3670947dd051e543a179437326afc757",
+   "calques/22_palais.png": "d26b3cce04a80d59c7030820df1952bb",
+   "calques/45_fenetres_allumees.png": "cf4387a74824081a7ea344343c70dfa3",
+   "calques/50_porte.png": "2fe3da7f9d9b99a56f0772357f5ac66d",
+   "calques/50_porte_normal.png": "a38128fbbaa8a0b2db52b5eb07e0939f",
    "calques/51_lisere.png": "80fbae61672ddbe5a93c08bdfbc54c52",
-   "calques/55_vaisseau.png": "b3d303e63928c4a674ea9ec605dc429f",
-   "calques/55_vaisseau_normal.png": "fb7fe851989d8c66a463bfb7c47e1461",
+   "calques/55_vaisseau.png": "12fb2e4a573f8e5abddefd6fbd16b7d9",
+   "calques/55_vaisseau_normal.png": "7b8ec040f85dc1d265bdbbd867e65945",
    "calques/56_phares.png": "edb77608d123ce8f91e2f480340075e7",
    "calques/90_particules.png": "534539b05e49d20ae457955f7c7cafe1",
    "calques/gabarit_48_vaskar.png": "aefefe5d94cc0a30efdab759997699cb",
-   "orvane_nuit.json": "d5c7095d3d7ded2fe5d75393027f3377"
+   "orvane_nuit.json": "2a0aa88308db6399ac1d0d9beeb2f187"
   },
   "source": "episode-01/orvane_nuit"
  },
