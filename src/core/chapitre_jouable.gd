@@ -946,9 +946,12 @@ func poser_figures_de_plan(liste, d: Node2D) -> int:
 		# tant que le calque est là (il le remplacera quand la DA retirera la figure peinte).
 		if typeof(e.get("peint")) == TYPE_STRING and calque_peint_present(d, String(e.peint)):
 			continue
-		# Déjà en scène : figurant de zone du même nom, ou le personnage joué.
+		# Déjà en scène : figurant de zone du même nom, ou le personnage joué pendant le jeu.
+		# Hors du jeu (ciné), le point du plan remplace le personnage joué : celui-ci reste sinon
+		# « visible » dans le monde de sa dernière zone, et le rig du plan n'apparaissait jamais.
+		var est_joueur: bool = joueur != null and joueur.sprite != null and String(joueur.sprite.name) == perso
 		if is_instance_valid(props.get(id)) or is_instance_valid(props.get(perso)) \
-				or (joueur and joueur.visible and joueur.sprite and String(joueur.sprite.name) == perso):
+				or (est_joueur and joueur.visible and phase == "jeu"):
 			continue
 		var ech = e.get("echelle", 1.0)
 		var spec := spec_figure({"nom": perso, "geste": e.get("geste", ""), "miroir": e.get("miroir", false),
@@ -963,7 +966,10 @@ func poser_figures_de_plan(liste, d: Node2D) -> int:
 		var monde := monde_de(d)
 		monde.add_child(f)
 		f.add_to_group("props_de_plan")
+		f.set_meta("perso", perso)
 		props[id] = f
+		if est_joueur:
+			joueur.visible = false
 		if f is RigPersonnage:
 			IntegrationFigure.integrer(f, d as Decor25D)
 		elif f is Sprite2D:
@@ -1838,6 +1844,11 @@ func _placer_joueur(d: Node2D) -> void:
 	# Un rig respire et marche de lui-même.
 	if joueur.sprite is Sprite2D:
 		VieFigure.animer(joueur.sprite).reprendre()
+	# Le point de plan qui tenait le personnage joué pendant la ciné lui rend la place.
+	for n in get_tree().get_nodes_in_group("props_de_plan"):
+		if String(n.get_meta("perso", "")) == perso:
+			props.erase(String(n.name))
+			n.queue_free()
 	joueur.visible = true
 
 
