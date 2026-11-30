@@ -398,7 +398,8 @@ static func depuis_planche(g: Dictionary, dossier: String) -> Dictionary:
 	var ambiant := String(g.get("canvas_modulate", ""))
 	return {"version": VERSION_FORMAT, "taille": g.resolution, "calques": calques, "source": "planche",
 		"lumieres": lum, "ambiant": ambiant, "etats": etats, "veille": {},
-		"etat_initial": g.get("etat_initial", etats.keys()[0] if not etats.is_empty() else "")}
+		"etat_initial": g.get("etat_initial", etats.keys()[0] if not etats.is_empty() else ""),
+		"boucles": g.get("boucles", null)}
 
 
 ## Vrai si le moteur éclaire ce plan (lumières d'état, ou clé / appoint prévus en Light2D) :
@@ -695,7 +696,8 @@ static func depuis_guide(g: Dictionary, dossier: String) -> Dictionary:
 		# Plan à lumière peinte sans « ambiance » (Ullanor) : posé à 1,0, comme assembler.py.
 		"peint_sans_ambiance": not g.has("ambiance") and not plan_eclaire(g), "ambiant": ambiant, "veille": veille,
 		"etats": etats_guide, "etat_initial": etats_guide.keys()[0] if not etats_guide.is_empty() else "",
-		"particules": g.particules if typeof(g.get("particules")) == TYPE_ARRAY else []}
+		"particules": g.particules if typeof(g.get("particules")) == TYPE_ARRAY else [],
+		"boucles": g.get("boucles", null)}
 
 
 ## Lumières ponctuelles décrites par la clé ou un appoint du guide de la DA : une seule
@@ -831,6 +833,67 @@ func construire() -> void:
 	etats = d.get("etats", {})
 	if not String(d.get("etat_initial", "")).is_empty():
 		appliquer_etat(d.etat_initial, 0.0)
+	boucles = boucles_sonores(d)
+	_maj_boucles()
+
+
+# --------------------------------------------------------------------------- son
+
+## Boucles sonores du décor (règle GD 27/11 : un effet visible porte son son) : une seule par nom,
+## même avec deux braseros. Jouées tant que le décor est affiché.
+var boucles := PackedStringArray()
+var _lecteurs_boucles: Array[AudioStreamPlayer] = []
+const VOLUME_BOUCLE_DB := -8.0
+## Volumes propres (Sound Designer 30/11) : la lampe sodium d'orvane_bloc très bas.
+const VOLUMES_BOUCLES := {"lampe_sodium_boucle": -22.0}
+
+
+## « boucles » du JSON (liste de noms sfx_<nom>.ogg, [] : muet), sinon déduites des effets :
+## lumières « brasero… » qui scintillent, particules « braises ».
+static func boucles_sonores(d: Dictionary) -> PackedStringArray:
+	if typeof(d.get("boucles")) == TYPE_ARRAY:
+		return PackedStringArray(d.boucles)
+	var r := PackedStringArray()
+	for L in d.get("lumieres", []):
+		if typeof(L) == TYPE_DICTIONARY and String(L.get("nom", "")).begins_with("brasero") \
+				and float(L.get("scintillement", 0.0)) > 0.0 and not r.has("brasero_boucle"):
+			r.append("brasero_boucle")
+	for p in d.get("particules", []):
+		if typeof(p) == TYPE_DICTIONARY and p.get("type") == "braises" and not r.has("brasero_boucle"):
+			r.append("brasero_boucle")
+	return r
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_VISIBILITY_CHANGED or what == NOTIFICATION_ENTER_TREE:
+		_maj_boucles.call_deferred()
+	elif what == NOTIFICATION_EXIT_TREE:
+		_couper_boucles()
+
+
+func _maj_boucles() -> void:
+	if not is_inside_tree() or not is_visible_in_tree() or boucles.is_empty():
+		_couper_boucles()
+		return
+	if not _lecteurs_boucles.is_empty():
+		return
+	var son := get_tree().root.get_node_or_null(^"Son")
+	if son == null:
+		return
+	for nom in boucles:
+		var l: AudioStreamPlayer = son.boucle_bruitage(nom)
+		if l:
+			l.create_tween().tween_property(l, "volume_db", float(VOLUMES_BOUCLES.get(nom, VOLUME_BOUCLE_DB)), 1.5)
+			_lecteurs_boucles.append(l)
+
+
+func _couper_boucles() -> void:
+	for l in _lecteurs_boucles:
+		if is_instance_valid(l) and l.is_inside_tree():
+			var t := l.create_tween()
+			t.tween_property(l, "volume_db", -60.0, 1.0)
+			t.tween_callback(l.queue_free)
+	_lecteurs_boucles.clear()
 
 
 # --------------------------------------------------------------------------- états

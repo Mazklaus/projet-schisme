@@ -160,6 +160,12 @@
         }
       ],
       "_note_methode_a": "Lead 30/11 : état veille en méthode A (lumière peinte) : ambiant froid #CDD5E2 (contraste chaud-froid, DA), lampe 0,5, hublot 0,3. États nuit inchangés."
+    },
+    "orvane_bloc": {
+      "boucles": [
+        "lampe_sodium_boucle"
+      ],
+      "_note_boucles": "Lead 30/11 (Sound Designer) : une boucle de lampe sodium pour les fenêtres, très bas"
     }
   }
 }

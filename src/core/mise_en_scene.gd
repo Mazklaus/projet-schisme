@@ -44,7 +44,12 @@ const SON_PARTICULES := {
 	"fumee": {"boucle": "fumee_boucle"},
 	"bougie": {"boucle": "bougie_boucle"},
 	"vitres": {"coup": "vitre"},
+	"gravats": {"coup": "gravats"},
+	"braises": {"boucle": "brasero_boucle"},
 }
+## Ricochet d'impact (Sound Designer 30/11) : bas, et pas à chaque impact quand la cadence est forte.
+const VOLUME_RICOCHET_DB := -10.0
+const CHANCE_RICOCHET := 0.5
 const SON_TIRS := {"laser": "tir_laser", "bolter": "tir_bolter", "projectile": "tir_projectile"}
 const VOLUME_BOUCLE_DB := -8.0
 const VOLUME_TIR_DB := -4.0
@@ -597,6 +602,9 @@ static func _courbe_tete() -> Curve:
 
 
 func _impact(pos: Vector2, bolter: bool) -> void:
+	var son := _son()
+	if son and randf() < CHANCE_RICOCHET:
+		son.bruitage("ricochet", VOLUME_RICOCHET_DB, randf_range(0.92, 1.08))
 	_particules({"type": "etincelles", "zone_px": [pos.x - 6, pos.y - 6, 12, 12], "duree": 0.3,
 		"densite": 0.6 if bolter else 0.35})
 	if bolter:
@@ -657,9 +665,13 @@ func _explosions(e: Dictionary) -> void:
 		pos = Vector2(randf_range(z[0], z[0] + z[2]), randf_range(z[1], z[1] + z[3]))
 	else:
 		return
+	var son := _son()
+	if son:
+		son.bruitage("explosion")
 	_eclair({"position_px": [pos.x, pos.y], "couleur": e.get("couleur", "#FFD8A0"),
 		"energie": e.get("energie", 2.0), "rayon_px": 700})
-	_particules({"type": "gravats", "zone_px": [pos.x - 60, pos.y - 30, 120, 60], "duree": 0.6, "densite": 1.0})
+	# Les gravats de l'explosion sont dans son son : pas de coup « gravats » en plus.
+	_particules({"type": "gravats", "zone_px": [pos.x - 60, pos.y - 30, 120, 60], "duree": 0.6, "densite": 1.0, "son": ""})
 	# Muette : une boucle par obus s'empilerait ; la fumée d'ambiance de la scène porte le son.
 	_particules({"type": "fumee", "zone_px": [pos.x - 50, pos.y - 40, 100, 60], "duree": 6.0, "densite": 0.4, "son": ""})
 	if float(e.get("tremblement_px", 0.0)) > 0.0:
