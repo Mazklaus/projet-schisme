@@ -38,5 +38,9 @@
   "choix": "méthode A, corrections DA 30/11 00:31, à valider (30_facades_final)",
   "installe": "2026-11-30T00:43:37",
   "methode": "A (GD 29/11) : base 3D éclairée + img2img 0,7 / ControlNet 0,5 ; émissifs restitués ; détails recollés par ids",
-  "note_4k": "4k = agrandissement provisoire, à refaire au lot 4k de fin"
+  "note_4k": "4k = agrandissement provisoire, à refaire au lot 4k de fin",
+  "force": 0.7,
+  "profondeur": "chaine-images/retouche/orvane_barricade/methode_A/base/30_facades_profondeur.png",
+  "base_blender": "chaine-images/retouche/orvane_barricade/methode_A/base/30_facades_eclaire_nuit.png",
+  "note_base": "base 3D éclairée numpy (rayons.py) : orvane_barricade_3d.py + orvane_barricade_eclaire.py"
 }
