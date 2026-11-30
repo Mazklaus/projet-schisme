@@ -37,6 +37,10 @@ func _process(delta: float) -> void:
 		var vie := VieFigure.de(sprite)
 		if vie:
 			vie.intensite = move_toward(vie.intensite, 0.25 if en_mouvement else 1.0, delta * 3.0)
+	# Un rig intégré au décor prend sa taille de la perspective du décor (IntegrationFigure).
+	if sprite and IntegrationFigure.de(sprite):
+		scale = Vector2.ONE
+		return
 	var k := inverse_lerp(limites.position.y, limites.end.y, position.y)
 	scale = Vector2.ONE * lerpf(0.9, 1.05, clampf(k, 0.0, 1.0))
 
