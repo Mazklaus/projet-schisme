@@ -101,6 +101,19 @@
       "methode_a": "TP4 (méthode A)"
     },
     {
+      "fichier": "calques/32_vie.png",
+      "ordre": 32,
+      "eclaire": true,
+      "etat": "soir",
+      "note": "bannière lie-de-vin, anneaux et crochets (TP4 v2, DA 30/11)"
+    },
+    {
+      "fichier": "calques/32_vie_crepuscule.png",
+      "ordre": 32,
+      "eclaire": true,
+      "etat": "crepuscule"
+    },
+    {
       "fichier": "calques/34_gravures.png",
       "ordre": 34,
       "normal": "calques/34_gravures_normal.png",

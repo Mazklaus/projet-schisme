@@ -9,7 +9,7 @@
   "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/orvane_soir/base3d_v4/34_gravures_neutre.png",
   "auteur": "TP4",
   "choix": "base v2 validée DA 30/11 03:47 (direction), réglages v3/v4 appliqués (g81)",
-  "post": "fin_soir.py : recollage ids impacts 70 % (30), fer et laiton 85 % (38), suie peinte au-dessus du brasero proche (30) ; états = calque x lumière état/neutre (rendus Blender par calque, flou 2,5 px)",
+  "post": "fin_soir.py : recollage ids impacts 70 % (30), fer et laiton 85 % (38), suie peinte au-dessus du brasero proche (30) ; états = calque x lumière état/neutre (rendus Blender par calque, flou 2,5 px) ; v2 (DA 30/11) : gravure peinte (gravure_soir.py) : teinte de la pierre, paroi éclairée côté lumière, paroi d'ombre, rebord clair, usure ; tracé illisible de la base 3D",
   "variantes": {
     "soir": "34_gravures.png",
     "crepuscule": "34_gravures_crepuscule.png"
