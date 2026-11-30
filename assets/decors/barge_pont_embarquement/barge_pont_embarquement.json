@@ -28,7 +28,7 @@
     "civils_m": 1.75,
     "px_par_m_a_la_rampe": 100
   },
-  "eclairage": "calques en ALBÉDO + occlusion ; ombres portées cuites dans 20_pont_ombre (multiply, blanc neutre) dans la direction de la clé UNIQUEMENT",
+  "eclairage": "20_pont = rendu Blender éclairé (méthode A) retouché : clé d'arrivée, ombres, rais et poussière cuits (85_rais, 20_pont_ombre retirés)",
   "cle": {
     "type": "lumière de la baie (DirectionalLight2D, ou PointLight2D large posée dans la baie)",
     "position_px": [
@@ -38,52 +38,64 @@
     "direction_sol": "vers la gauche (x -1, z +0,18)",
     "couleur": "#E8F0FF",
     "energie": {
-      "arrivee": 1.6,
-      "orbite": 0.7
+      "arrivee": 0.5,
+      "orbite": 0.3
     },
     "portee_px": 1100,
-    "note": "tombe sur le pont côté baie et meurt vers la gauche ; le premier plan reste sombre"
+    "note": "tombe sur le pont côté baie et meurt vers la gauche ; le premier plan reste sombre",
+    "energie_avant_methode_a": {
+      "arrivee": 0.5,
+      "orbite": 0.3
+    }
   },
   "appoints": [
     {
       "type": "CanvasModulate",
-      "couleur": "#2A2E36",
-      "note": "ambiant froid très bas ; aucune autre source"
+      "couleur": "#D8DEE8",
+      "note": "méthode A (règle DA 29/11) : la lumière est peinte, ambiant proche du neutre, légèrement froid",
+      "couleur_avant_methode_a": "#2A2E36"
     }
   ],
   "variantes": {
-    "arrivee": "05_exterieur_arrivee + 85_rais + 90_particules visibles, clé 1,6 (scène d'arrivée)",
-    "orbite": "05_exterieur_orbite (Orvane), rais et poussière masqués, clé 0,7"
+    "arrivee": "00_exterieur_arrivee + 90_particules visibles (rais et poussière cuits dans le pont), clé 0,5 (scène d'arrivée)",
+    "orbite": "00_exterieur_orbite (Orvane), poussière masquée, clé 0,3"
   },
   "calques": [
     {
-      "fichier": "calques/00_fond.png",
-      "auteur": "CA2",
-      "distance_m": 26,
-      "contenu": "mur latéral du hangar : pilastres rivetés, arcs brisés aveugles d'or terni, lancettes, panneaux, passerelle haute ; doubleaux de la voûte"
-    },
-    {
-      "fichier": "calques/05_exterieur_arrivee.png",
+      "fichier": "calques/00_exterieur_arrivee.png",
       "auteur": "CA2",
       "distance_m": 10000.0,
-      "contenu": "le champ de la baie saturé de lumière (variante arrivée)",
-      "note": "distance : infini m (valeur représentative ci-dessus)"
+      "contenu": "dehors de la baie à l'arrivée : étoiles, Orvane, halo du soleil d'arrivée (derrière le verre sale du 20_pont)",
+      "etats": [
+        "arrivee"
+      ]
     },
     {
-      "fichier": "calques/05_exterieur_orbite.png",
+      "fichier": "calques/00_exterieur_orbite.png",
       "auteur": "CA2",
       "distance_m": 10000.0,
-      "contenu": "le noir, étoiles, Orvane (variante orbite)",
-      "note": "distance : infini m (valeur représentative ci-dessus)"
+      "contenu": "le noir, étoiles, limbe d'Orvane avec atmosphère : plein cadre, recadré pour la nouvelle baie (derrière le verre sale du 20_pont)",
+      "note": "distance : infini m (valeur représentative ci-dessus)",
+      "etats": [
+        "orbite"
+      ]
     },
     {
       "fichier": "calques/20_pont.png",
       "normal": "calques/20_pont_normal.png",
-      "ombre": "calques/20_pont_ombre.png",
-      "auteur": "CA2",
+      "auteur": "CA2 (base3d Blender v2) / TP2 (retouche v3)",
       "distance_m": 13.6,
-      "contenu": "pont d'acier, chevrons de danger au pourtour de l'aire seulement, mur droit et baie gothique en ogive (percée dans l'alpha) avec meneaux et traverses d'acier opaques en silhouette ; ombres de la navette, de la rampe et du fret ; occlusion du premier plan",
-      "note": "distance : 1,2 à 26 m (valeur représentative ci-dessus)"
+      "contenu": "hangar entier plein cadre : mur aux arcs gothiques, passerelle et lampes sodium, voûte, pont habillé (huile, patins, câbles, anneaux, fûts, palan, trappe), mur droit et baie au verre sale (alpha partiel), montant, caisses, rambarde et chaîne du premier plan ; clé d'arrivée, ombres et poussière cuites",
+      "note": "distance : 1,2 à 26 m (valeur représentative ci-dessus)",
+      "retouche": "calques/20_pont.retouche.json",
+      "statut": "validé DA (v3 TP2)"
+    },
+    {
+      "fichier": "calques/29_navette_ombre.png",
+      "auteur": "TP2",
+      "melange": "multiply",
+      "contenu": "ombre portée de la navette au sol par la clé de la baie (blanc = sans effet), sous 30_navette",
+      "note": "provisoire : sera reprojetée depuis l'alpha de la navette 30K de CA2 (ombre_navette.py)"
     },
     {
       "fichier": "calques/30_navette.png",
@@ -91,7 +103,7 @@
       "auteur": "CA2",
       "distance_m": 17.7,
       "contenu": "navette de Légion de l'Hérésie, massive et en brique : coque blindée épaisse, glacis chanfreiné, cockpit à petites vitres rectangulaires renforcées, contreforts, ailes courtes en flèche inversée, bloc réacteurs dorsal, trains épais, liseré d'or terni ; RAMPE FRONTALE abaissée vers nous ; caisses de fret à gauche",
-      "note": "distance : 8,4 à 27 m (valeur représentative ci-dessus)"
+      "note": "distance : 8,4 à 27 m (valeur représentative ci-dessus) ; rééclairée par TP2 (clé chaude de la baie droite), intermédiaire en attendant la navette 30K de CA2"
     },
     {
       "fichier": "calques/40_personnages.png",
@@ -103,21 +115,6 @@
       "generateur": "cA1/barge_pont_embarquement/rendu_pe.py (kit Astartes + kit_civil, -- 1920|3840) puis post_pe.py",
       "statut": "v2 CA1 (civils kit_civil, Astartes 2,45 m, ast_2 avancé, ombres = projection vraie), à valider DA",
       "note": "distance : 6,6 à 10 m (valeur représentative ci-dessus)"
-    },
-    {
-      "fichier": "calques/50_avant_plan.png",
-      "normal": "calques/50_avant_plan_normal.png",
-      "auteur": "CA2",
-      "distance_m": 3.0,
-      "contenu": "montant presque noir à gauche (liseré froid), main courante de passerelle en bas, caisses sombres en bas à droite, chaîne qui pend",
-      "note": "distance : 2,3 à 3,7 m (valeur représentative ci-dessus)"
-    },
-    {
-      "fichier": "calques/85_rais.png",
-      "auteur": "CA2",
-      "distance_m": 17.0,
-      "contenu": "rais de lumière de la baie, en ADDITIF (variante arrivée)",
-      "note": "distance : 10 à 24 m (valeur représentative ci-dessus)"
     },
     {
       "fichier": "calques/90_particules.png",
@@ -133,5 +130,6 @@
     "apercu_arrivee.png",
     "apercu_orbite.png"
   ],
-  "statut": "essai v2"
+  "statut": "essai v2",
+  "sauvegarde_avant_base3d": "avant_base3d_2026-11-30/"
 }

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0fi8vbpht1hs"
-path="res://.godot/imported/05_exterieur_orbite.png-d0b0e7c9078918bbaf225646f957ac7f.ctex"
+uid="uid://ceo1ma03lxmc2"
+path="res://.godot/imported/00_exterieur_orbite.png-ff5413f90f61b76358daec3fa760ff9c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/decors/barge_pont_embarquement/calques/05_exterieur_orbite.png"
-dest_files=["res://.godot/imported/05_exterieur_orbite.png-d0b0e7c9078918bbaf225646f957ac7f.ctex"]
+source_file="res://assets/decors/barge_pont_embarquement/calques/00_exterieur_orbite.png"
+dest_files=["res://.godot/imported/00_exterieur_orbite.png-ff5413f90f61b76358daec3fa760ff9c.ctex"]
 
 [params]
 

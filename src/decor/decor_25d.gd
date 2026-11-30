@@ -1292,6 +1292,11 @@ func _creer_calque(dossier: String, k: Dictionary, index: int) -> Parallax2D:
 		ml.set_shader_parameter("force", float(k.get("force", 1.0)))
 		ml.set_shader_parameter("durete", float(k.get("durete", 1.0)))
 		sprite.material = ml
+	elif k.get("melange", "") in ["multiply", "multiplication"]:
+		# Ombre portée peinte (blanc = sans effet), en multiplication comme les « ombre » des
+		# calques ; hors des Light2D, sinon une lampe l'éclaire comme un rectangle.
+		sprite.material = materiau_ombre()
+		sprite.light_mask = 0
 	elif k.get("melange", "") == "addition":
 		var add := CanvasItemMaterial.new()
 		add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
