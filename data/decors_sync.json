@@ -354,8 +354,10 @@
   "fichiers": {
    "calques/00_ciel_nuit.png": "de43fcf292f1f911aebeafce99123466",
    "calques/10_sol.png": "a27b179359d6816380462db8daca197b",
+   "calques/10_sol.retouche.json": "340b94476cd721630f474708dc560717",
    "calques/12_rues.png": "7d774f678caf471aeedbc910daea3176",
    "calques/20_ville.png": "27bb7c0261088ea489398170c3cf2e99",
+   "calques/20_ville.retouche.json": "a7a5113977cb8fd8c0a3692a0a2a2624",
    "calques/20_ville_normal.png": "9689c9531f08acec3067f3facf083cb8",
    "calques/32_linge.png": "add8d90bc1d93e6c88522580fc6977b2",
    "calques/45_fenetres_allumees.png": "486e256d21862a0554c3e1d3df8da829",
@@ -363,6 +365,7 @@
    "calques/50_porte_normal.png": "3c13da0ce0bc3adfd5945fe2a62f2cac",
    "calques/51_lisere.png": "80fbae61672ddbe5a93c08bdfbc54c52",
    "calques/55_vaisseau.png": "b3d303e63928c4a674ea9ec605dc429f",
+   "calques/55_vaisseau.retouche.json": "300da61f4d3543a5232f5576d9990702",
    "calques/55_vaisseau_normal.png": "fb7fe851989d8c66a463bfb7c47e1461",
    "calques/56_phares.png": "edb77608d123ce8f91e2f480340075e7",
    "calques/90_particules.png": "534539b05e49d20ae457955f7c7cafe1",
