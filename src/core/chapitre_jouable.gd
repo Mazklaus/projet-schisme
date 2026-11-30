@@ -74,6 +74,8 @@ func _ready() -> void:
 		if n is Decor25D:
 			decors[n.id_decor] = n
 			decors[String(n.name).to_lower()] = n
+			# Muet tant qu'aucun @decor ne l'a montré (lancement sous le noir).
+			n.sons_coupes = true
 	if decor == null:
 		for n in get_children():
 			if n is Decor25D:
@@ -1613,6 +1615,8 @@ func _changer_decor(id_demande: String) -> void:
 	if not r.etat_selon.is_empty():
 		etat = etat_selon(r.etat_selon, Jeu.etat.drapeaux)
 	if cible.visible and decor_courant == id:
+		if cible is Decor25D:
+			cible.sons_coupes = false
 		if cible is Decor25D and not etat.is_empty() and cible.etat != etat:
 			cible.appliquer_etat(etat, 1.5)
 		if mise_en_scene and not _mise_en_scene_en_attente.is_empty():
@@ -1622,10 +1626,16 @@ func _changer_decor(id_demande: String) -> void:
 		if _voile_noir.modulate.a > 0.0 and phase != "ecran_fin":
 			await _fondu_noir(0.0, 0.35)
 		return
+	# Plus de tir ni de boucle pendant le fondu de sortie (relevé QA 30/11 : des tirs de
+	# l'Unification débordaient sur les quartiers).
+	if mise_en_scene:
+		mise_en_scene.couper()
 	await _fondu_noir(1.0, 0.35)
 	var sortie_souvenir := reinitialiser_image()
 	for d in decors.values():
 		d.visible = d == cible
+		if d is Decor25D:
+			d.sons_coupes = d != cible
 	decor_courant = id
 	if cible is Decor25D:
 		decor = cible
