@@ -131,5 +131,9 @@
   "pret_jeu": true,
   "reserves_da": [
     "figures : kit brut non peint, passent devant le mobilier peint ; en attente des découpes TP2 (mobilier, avant-plan) et du 5b peint"
-  ]
+  ],
+  "boucles": [
+    "lumen_boucle"
+  ],
+  "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus"
 }

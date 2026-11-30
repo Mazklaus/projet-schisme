@@ -118,8 +118,8 @@ def gobelet(r):
 def amb_loge():
     """La salle de la loge en veillée (réalignement du GD, 27/11, d'après la DA) : des frères autour
     d'une caisse-table, visages découverts. Des conversations graves et inintelligibles qui se
-    croisent, des gobelets posés, un rire bref de temps en temps, les bougies qui grésillent, le cœur
-    du vaisseau étouffé par les murs. C'est chaleureux : le malaise vient de ce que le joueur sait,
+    croisent, des gobelets posés, un rire bref de temps en temps, le cœur du vaisseau étouffé par les
+    murs. Les bougies sont visibles : elles portent leur boucle depuis le décor (méthode A, 30/11). C'est chaleureux : le malaise vient de ce que le joueur sait,
     jamais du son. 45 s."""
     r = nouveau_hasard(5002)
     L = mk(45.0)
@@ -146,7 +146,7 @@ def amb_loge():
     gestes = np.zeros(n)
     for _ in range(14):
         place(gestes, gobelet(r) * r.uniform(0.3, 0.7), r.uniform(0, 44.0))
-    mono = coeur * 0.12 + bougies * 1.0 + gestes * 0.12 + rires * 0.35
+    mono = coeur * 0.12 + bougies * 0.0 + gestes * 0.12 + rires * 0.35
     m = np.stack([mono, mono], 1) + paroles * 0.18
     st = np.stack([reverb_st(m[:, 0], 1.6, 0.3, 5102, sombre=4000)[:, 0],
                    reverb_st(m[:, 1], 1.6, 0.3, 5104, sombre=4000)[:, 1]], 1)[:n]

@@ -175,6 +175,7 @@ ILSE (vox de l'Armée): Il y a des familles dans les caves. On peut les sortir p
 -> citadelle
 
 === attendre
+@ambiance ep04_orvane_bloc_treve 3
 ~ choix_ep01_orvane = 2
 ~ relation_dremm -= 1
 ~ relation_ilse += 0

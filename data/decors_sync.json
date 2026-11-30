@@ -1,7 +1,7 @@
 {
  "archive": {
   "fichiers": {
-   "archive.json": "5bb2b0797dd48193ded4893136c405af",
+   "archive.json": "aac19cff56ad3191ab3e9f9deade660a",
    "calques/10_fond.peint.json": "d83a1033d055dce4b617888f8316dcd4",
    "calques/10_fond.png": "1644b09102dd503955c08f9165e3aabc",
    "calques/10_fond.retouche.json": "e2d14fb7624829588b0781f7023048e4",
@@ -122,7 +122,7 @@
  },
  "barge_quartiers_27": {
   "fichiers": {
-   "barge_quartiers_27.json": "c11dfe2a9137e2fd14e0b8ee8e44e0ef",
+   "barge_quartiers_27.json": "63151eb933ed42853fb8fd551def4af9",
    "calques/20_nef.png": "6cfb1db653e175c1ebd65f9141378bf2",
    "calques/20_nef.retouche.json": "455949cbefaf81d72befe980609214d2",
    "calques/20_nef_normal.png": "a088bdbbc30e666d6272564e43aacc77",
@@ -207,7 +207,7 @@
  },
  "barge_quartiers_codicier": {
   "fichiers": {
-   "barge_quartiers_codicier.json": "f3075e74d6ed7c29fc0bbd1e0aa3ad00",
+   "barge_quartiers_codicier.json": "c4edfb15e9040e8e78ef0a225ba57282",
    "calques/10_voute.png": "6c152c9ed43e52d33a7d17b4924cd905",
    "calques/10_voute_normal.png": "08a4221254f8de95230ac23d454e51d0",
    "calques/20_salle.png": "1f4a2a566c1c57f8eaab27fbdc9f4fe7",
@@ -470,7 +470,7 @@
    "calques/60_brume.png": "a62f91538c9ffcd6b49d7c6753d095cb",
    "calques/90_particules.png": "7fd268f2c1203dcf317e3541a4322a80",
    "calques/gabarit_40_personnages.png": "e88a687e68a90d922fae5f69892cceaf",
-   "orvane_rues.json": "dc15ef93bd86f1f5c5f11ed1b4273e22"
+   "orvane_rues.json": "557359bc33e97051d23e598a862c7c7e"
   },
   "source": "episode-01/orvane_rues"
  },
@@ -624,7 +624,7 @@
    "calques/50_avant_plan.png": "953650d41a235f3220282d4a993116ca",
    "calques/50_avant_plan.retouche.json": "7451d5aa34e419e3ca85c6ba454b29c9",
    "calques/90_particules.png": "0c6d8030c02058df3146eb1ff485718c",
-   "ullanor_nuit.json": "b82b218b0b717ba238761286a0d05332"
+   "ullanor_nuit.json": "db0848adb2d0b0650692f2801364959b"
   },
   "source": "episode-01/ullanor_nuit"
  },
@@ -695,7 +695,7 @@
    "calques/90_particules.png": "96efbaa220d160f8cc2d65d9d1595388",
    "calques/gabarit_25_personnages_fond.png": "7cee6ed9312dcadd76a5f137488754a4",
    "calques/gabarit_40_personnages.png": "c102b78237d3cd5a8ba2000930950b6c",
-   "vs_cales_loge.json": "a5c003a24864e7244be4b8f40b00694d"
+   "vs_cales_loge.json": "94ed1bc36145689386eeadc3207d253b"
   },
   "source": "episode-01/vs_cales_loge"
  },
@@ -783,7 +783,7 @@
    "calques/50_avant_plan_normal.png": "514a0ea0182385009a77786e24e5a231",
    "calques/90_particules.png": "0ec2194098c986b68c35c32d2861aea6",
    "calques/gabarit_40_personnages.png": "f8f7e34849a7a6b1a2b9911f508b9de0",
-   "vs_quartiers_27.json": "dbd685872295e26970720f4185e53f86"
+   "vs_quartiers_27.json": "5400b9bcba74612023515b865f812925"
   },
   "source": "episode-01/vs_quartiers_27"
  },

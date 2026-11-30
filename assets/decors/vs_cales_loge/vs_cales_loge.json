@@ -271,5 +271,9 @@
       "ombre": "calques/40_personnages_vaskar_ombre.png",
       "retire": "Lead 30/11, aval DA : Vaskar joue en rig (marches dirigées), la variante peinte le doublait"
     }
-  ]
+  ],
+  "boucles": [
+    "bougie_boucle"
+  ],
+  "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus"
 }

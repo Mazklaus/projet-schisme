@@ -22,7 +22,7 @@ godot --headless --import
 | `mus_ullanor_horus` | `mus_horus` | 1003 | 5b–5c | Boucle de 20 s : la note tenue (ré à l'unisson et à l'octave : orgue, chœur, cuivre grave) |
 | `amb_ullanor_triomphe` | `amb_triomphe` | 2001 | 1a, 1c | Boucle de 40 s : tambours de défilé lointains, des millions de pas, armures, vent |
 | `amb_ullanor_vent` | `amb_vent` | 2002 | 1b, ciné de fin | Boucle de 30 s : vent et poussière sur la plaine, sans foule |
-| `amb_ullanor_bivouac` | `amb_bivouac` | 2003 | jeu (bivouac) | Boucle de 60 s : vent, feux de camp, outils sur le métal, moteur au ralenti, un tambour très loin |
+| `amb_ullanor_bivouac` | `amb_bivouac` | 2003 | jeu (bivouac) | Méthode A (30/11) : feux réduits au lointain, le feu proche porte `sfx_brasero_boucle` depuis le décor. Boucle de 60 s : vent, feux de camp, outils sur le métal, moteur au ralenti, un tambour très loin |
 | `sfx_clameur_maitre` | `sfx_clameur_maitre` | 3001 | 1c–1d | La plaine exulte (vagues de joie, armes levées) ; à 1d, environ 3,2 s plus tard, la clameur retombe, inquiète (16 s avec la réverbération) |
 | `sfx_clameur_lupercal` | `sfx_clameur_lupercal` | 3002 | 5d | La Légion scande en trois temps (LU-PER-CAL) : trois frappes de poings sur les plastrons et trois cris de gorge sur u, e, a, sans syllabes articulées ; le dernier tient |
 | `sfx_vox_crepite_01`, `sfx_vox_crepite_02`, `sfx_vox_crepite_03` | `sfx_vox_crepite` | 3010–3012 | lignes vox de Dremm | Clic de micro et parasites en bande étroite |
@@ -44,7 +44,7 @@ python3 tools/son/encoder_ogg.py /tmp/wav_ep01 assets/audio
 | `mus_ep01_luna_wolves` | `mus_luna_wolves` | 4001 | épisode 1, thème de la Légion | Boucle de 58 s : sol mixolydien, deux cors à l'unisson (la fraternité), quintes à vide, timbales ; la reprise ajoute l'octave, le chœur et un tambour discret ; la phrase finit sur la quinte, ouverte |
 | `mus_ep01_horus` | `mus_horus_motif` | 4002 | épisode 1, motif d'Horus | Boucle de 19 s : ré – la – ré – do# – ré au cor grave et au chœur sur un ré majeur d'orgue ; à la reprise, le do# glisse sur do naturel et y reste (la note qui doute) |
 | `amb_ep01_cthonia` | `amb_cthonia` | 4003 | flash-backs, tunnels de Cthonia | Boucle de 45 s : roche, gouttes, vapeur dans les conduites, pilon de mine lointain (1 coup / 1,5 s), étais qui travaillent, coups sourds dans une galerie voisine ; espace étroit et sombre |
-| `amb_archive` | `amb_archive` | 4004 | l'archive (cadre, 017.M31), ch. 1 et 2 | Boucle de 40 s : petite salle fermée la nuit, lampe à huile qui vacille, une page tournée, le bois qui craque ; très calme |
+| `amb_archive` | `amb_archive` | 4004 | l'archive (cadre, 017.M31), ch. 1 et 2 | Méthode A (30/11) : la lampe n'est plus mixée, le globe-lumen visible porte `sfx_lumen_boucle`. Boucle de 40 s : petite salle fermée la nuit, lampe à huile qui vacille, une page tournée, le bois qui craque ; très calme |
 | `amb_ep02_unification` | `amb_unification` | 4005 | ch. 2, flash-back de Krenn (Terra, l'Unification) | Boucle de 45 s : boue et ruines, rafales et tirs isolés lointains avec écho, explosions qui roulent, feu, vent chargé de cendres |
 
 ### Épisode 2 et 3 : Vengeful Spirit (`tools/son/generer_ep02.py`, mêmes outils que `generer_ullanor.py`)
@@ -57,7 +57,7 @@ python3 tools/son/encoder_ogg.py /tmp/wav_ep02 assets/audio
 | Fichier | Fonction du générateur | Graine | Où il sonne | Ce que c'est |
 |---|---|---|---|---|
 | `amb_ep02_vengeful_spirit` | `amb_vengeful_spirit` | 5001 | chapitres 2 et 3, le vaisseau à l'état pur | Boucle de 60 s : cœur du vaisseau (harmoniques stables de 32 Hz), air dans les gaines, relais régulier, escouade qui passe en cadence, sas lourds, machines des ponts inférieurs ; réverbération de cathédrale (6,5 s) |
-| `amb_ep02_loge` | `amb_loge` | 5002 | chapitres 2 et 3, la salle de la loge | Boucle de 45 s, veillée chaleureuse : conversations graves et inintelligibles de cinq frères (syllabes voisées sans mots, filtrées), gobelets posés sur la caisse-table, un rire bref de temps en temps, bougies qui grésillent, cœur du vaisseau étouffé ; rien d'occulte, aucun mot |
+| `amb_ep02_loge` | `amb_loge` | 5002 | chapitres 2 et 3, la salle de la loge | Méthode A (30/11) : les bougies ne sont plus mixées, elles portent `sfx_bougie_boucle` depuis le décor. Boucle de 45 s, veillée chaleureuse : conversations graves et inintelligibles de cinq frères (syllabes voisées sans mots, filtrées), gobelets posés sur la caisse-table, un rire bref de temps en temps, bougies qui grésillent, cœur du vaisseau étouffé ; rien d'occulte, aucun mot |
 
 ### Épisode 1, chapitres 3 à 5 : barge et Orvane (`tools/son/generer_ep01_ch3_5.py`, mêmes outils)
 
@@ -73,9 +73,10 @@ python3 tools/son/encoder_ogg.py /tmp/wav_ch35 assets/audio
 | `amb_ep03_quartiers_civils` | `amb_quartiers_civils` | 6003 | ch. 3, quartiers des remembrancers (`barge_quartiers_civils`) | Boucle de 45 s : conversations d'hommes et de femmes sans mots, plume, papier, tasses, rires, la barge assourdie |
 | `amb_ep03_cabine` | `amb_cabine` | 6004 | ch. 3 et 5, Sefa la nuit, quartiers du codicier (`barge_quartiers_codicier`) | Boucle de 40 s : cabine close, barge étouffée, aération ; rien d'étrange (le frisson du codicier passe par ses yeux) |
 | `amb_ep04_orvane_nuit` | `amb_orvane_nuit` | 6005 | ch. 4, approche et émissaire (`orvane_nuit`) | Boucle de 50 s : cité-ruche humaine la nuit, grondement de la ville, sirène lointaine, vent, générateur, coups sourds |
-| `amb_ep04_orvane_rues` | `amb_orvane_rues` | 6006 | ch. 4, assaut (`orvane_rues`, `or-rue`, `orvane_barricade`) | Boucle de 50 s : tirs laser et à projectiles à moyenne distance, ricochets, sirène, feu, gravats, foule qui fuit au loin (sans mots) |
+| `amb_ep04_orvane_rues` | `amb_orvane_rues` | 6006 | ch. 4, assaut (`orvane_rues`, `or-rue`, `orvane_barricade`) | Refaite le 30/11 (méthode A) : tirs proches, impacts, grenades et feu de barricade sont des effets visibles ; reste le combat des rues voisines étouffé, la sirène, la foule qui fuit. Boucle de 50 s : tirs laser et à projectiles à moyenne distance, ricochets, sirène, feu, gravats, foule qui fuit au loin (sans mots) |
 | `amb_ep04_orvane_bloc` | `amb_orvane_bloc` | 6007 | ch. 4, le bloc d'habitation de la nuit à l'aube (`orvane_bloc`, crise C7) | Refaite le 30/11 pour la méthode A : les tirs et le verre visibles portent leur son. Boucle de 45 s : siège au loin (artillerie qui roule, salves laser étouffées), voix étouffées de civils (sans mots), vent dans la rue, quelques oiseaux |
-| `amb_ep04_orvane_matin` | `amb_orvane_matin` | 6008 | ch. 4, retombée (`orvane_aube`) | Boucle de 45 s : feux qui finissent, conduite qui goutte, sirène qui s'éloigne, cendre dans le vent, quelques oiseaux ; identique pour toutes les branches |
+| `amb_ep04_orvane_bloc_treve` | `amb_orvane_bloc(avec_siege=False)` | 6007 | ch. 4, nœud « attendre » (la trêve) | Le même lit que `amb_ep04_orvane_bloc`, sans le siège : le cessez-le-feu s'entend |
+| `amb_ep04_orvane_matin` | `amb_orvane_matin` | 6008 | ch. 4, retombée (`orvane_aube`) | Méthode A (30/11) : feux réduits au lointain, les fumées et braises visibles portent leur son. Boucle de 45 s : feux qui finissent, conduite qui goutte, sirène qui s'éloigne, cendre dans le vent, quelques oiseaux ; identique pour toutes les branches |
 | `amb_ep05_orvane_soir` | `amb_orvane_soir` | 6009 | ch. 5, graver les morts (`orvane_soir`) | Refaite le 30/11 pour la méthode A : les braseros sont des lumières qui portent `sfx_brasero_boucle`. Boucle de 45 s : vent sur le rempart par rafales, qui siffle dans les créneaux, générateur, insectes du soir, et loin deux ciseaux qui frappent la pierre (on grave des noms) |
 
 ### Épisode 2 (`tools/son/generer_episode02.py`, préfixe `e2_`, mêmes outils)
@@ -155,6 +156,7 @@ python3 tools/son/encoder_ogg.py /tmp/wav_fin assets/audio
 | `sfx_ricochet_01`, `sfx_ricochet_02`, `sfx_ricochet_03` | `ricochet` | 9220–9222 | impact d'un tir (étincelles) | Claquement sec, éclats ; la 02 siffle |
 | `sfx_gravats_01`, `sfx_gravats_02` | `gravats` | 9240–9241 | gerbe de gravats | Poussière et pierres qui retombent |
 | `sfx_brasero_boucle` | `brasero_boucle` | 9260 | brasero ou feu visible | Boucle de 6 s : flamme qui vacille, charbon qui craque, braise qui éclate |
+| `sfx_lumen_boucle` | `lumen_boucle` | 9280 | globe-lumen visible (archive, codicier, servo-lampe des quartiers de la barge) | Boucle de 5 s : bourdonnement électrique très doux, filament qui grésille ; à peine audible |
 | `sfx_lampe_sodium_boucle` | `lampe_sodium_boucle` | 9270 | lampe au sodium visible | Boucle de 4 s : ballast à 100 Hz, grésillement qui va et vient |
 | `amb_ep02_vs_galerie` | `amb_vs_galerie` | 9300 | ch. 2, la galerie du Vengeful Spirit (`vs_galerie`) | Boucle de 60 s : verrière qui ronronne, cœur du vaisseau lointain, air qui glisse, coque qui travaille très loin ; ni escouade ni sas |
 | `amb_ep05_barge_galerie` | `amb_barge_galerie` | 9310 | ch. 5, la galerie de la barge (`barge_galerie`) | Boucle de 50 s : baie d'acier qui vibre avec les moteurs, rivets qui travaillent, ventilation basse, navettes de la flotte qui passent loin |

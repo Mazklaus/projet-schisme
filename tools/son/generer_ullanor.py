@@ -331,7 +331,9 @@ def amb_vent():
 
 def amb_bivouac():
     """Le champ après la fête : vent et poussière, feux de camp, outils sur le métal au loin, un moteur
-    au ralenti, un tambour isolé très loin. Aucune voix (pas de murmures de foule)."""
+    au ralenti, un tambour isolé très loin. Aucune voix (pas de murmures de foule). Méthode A (GD,
+    30/11) : le feu le plus proche est une lumière du décor qui porte sa boucle ; ici les feux ne sont
+    plus que lointains."""
     r = nouveau_hasard(2003)
     L = mk(60.0)
     n = L + mk(5)
@@ -359,7 +361,7 @@ def amb_bivouac():
     for tc in (14.0, 15.25, 16.5, 44.0, 45.25):
         place(tambour, tambour_guerre(r, 0.25), tc)
     tambour = filtre(tambour, hi=400)
-    m = vent + feu + moteur
+    m = vent + feu * 0.25 + moteur
     st = np.stack([m + metal * 0.8, m * 0.97 + metal * 0.5], 1)
     st = st[:n] + reverb_st(tambour, 4.0, 0.8, 2113, sombre=1200)[:n]
     st = st + np.stack([reverb(metal, 2.0, 1.0, 2121)[:n], reverb(metal, 2.0, 1.0, 2122)[:n]], 1) * 0.3
