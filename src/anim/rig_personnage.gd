@@ -410,7 +410,8 @@ func geste_en_cours() -> String:
 ## propre au geste (Sound Designer, 30/11 : sfx_geste_<nom>, ou sfx_geste_<nom>_civil pour un
 ## humain) s'il existe ; sinon le repli par ampleur (céramite ample, servo fin).
 func _son_geste(nom: String, ampleur: String) -> void:
-	var son := get_node_or_null(^"/root/Son")
+	# Hors de l'arbre (joueur retiré pendant une ciné), pas de chemin absolu : pas de son.
+	var son: Node = get_node_or_null(^"/root/Son") if is_inside_tree() else null
 	if son == null or nom == "repos":
 		return
 	var specifique := nom_son_geste(nom, type_rig)
@@ -559,7 +560,8 @@ static func poids_marche(phi: float) -> float:
 
 func _appui() -> void:
 	evenement_anim.emit(&"pas", perso)
-	var son := get_node_or_null(^"/root/Son")
+	# Hors de l'arbre (joueur retiré pendant une ciné), pas de chemin absolu : pas de son.
+	var son: Node = get_node_or_null(^"/root/Son") if is_inside_tree() else null
 	if son:
 		son.bruitage("pas_armure" if type_rig == "astartes" else "pas_civil")
 
