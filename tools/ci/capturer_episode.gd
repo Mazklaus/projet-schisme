@@ -22,6 +22,7 @@ var _scene: Node = null
 var _echecs := 0
 ## ChapitreJouable chargé à l'exécution : il cite l'autoload Jeu, inconnu à la compilation d'un -s.
 var _cj: GDScript
+var _gp := {}
 
 
 func _initialize() -> void:
@@ -48,6 +49,7 @@ func _suivant() -> void:
 	if _scene:
 		_scene.queue_free()
 		_scene = null
+	_gp = {}
 	_i += 1
 	if _i >= _travaux.size():
 		print("Captures : %d travaux, %d échecs" % [_travaux.size(), _echecs])
@@ -77,6 +79,10 @@ func _process(_d: float) -> bool:
 	if _attente <= 0 or _scene == null:
 		return false
 	_attente -= 1
+	# Exposition mesurée sur le buste rendu, comme le jeu (ChapitreJouable._accorder_visage).
+	if _attente == IMAGES_ATTENTE / 2 and not _gp.is_empty() and is_instance_valid(_gp.vue):
+		_gp.mat.set_shader_parameter("exposition", _cj.exposition_mesuree(_gp.vue.get_texture().get_image(), _gp.accord))
+		_gp = {}
 	if _attente == 0:
 		var t: Dictionary = _travaux[_i]
 		var chemin := _sortie.path_join(String(t.id) + ".png")
@@ -164,7 +170,11 @@ func _poser_gros_plan(t: Dictionary) -> String:
 	var ecran := Sprite2D.new()
 	ecran.centered = false
 	ecran.texture = vue.get_texture()
-	ecran.material = _cj.materiau_premultiplie()
+	ecran.material = _cj.materiau_premultiplie().duplicate()
+	# Même accord que le jeu (teinte, plafond, exposition, liseré) : sans lui, le buste sortait
+	# identique sur tous les fonds (retour DA 30/11).
+	_cj.appliquer_accord_buste(ecran.material, fond.get_meta("accord", {}), perso)
+	_gp = {"vue": vue, "mat": ecran.material, "accord": fond.get_meta("accord", {})}
 	couche_buste.add_child(ecran)
 	var zones: Dictionary = fond.get_meta("zones", {})
 	var tete: Dictionary = _cj.tete_du_fond(id_fond, cote, zones)

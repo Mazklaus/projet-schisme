@@ -1,0 +1,37 @@
+{
+  "entree": "/home/user/essais/trophees2/entree.png",
+  "sortie": "/home/user/essais/trophees2/peint_34.png",
+  "date": "2026-11-30T15:57:06",
+  "modeles": [
+    "Lykon/dreamshaper-xl-lightning",
+    "diffusers/controlnet-depth-sdxl-1.0-small",
+    "madebyollin/sdxl-vae-fp16-fix"
+  ],
+  "invite": "still life of war trophies on a dark wooden chest in a gothic barracks at night, a large curved yellowed ork fang, a scorched torn dark red cloth banner hanging flat from a bronze rod, burnt ragged holes with charred edges, a battered engraved metal armour plate lying flat, warm firelight from the right, deep shadows, oil painting, painterly, muted, space marine, giant warrior in ornate white ceramite power armour with gold trim, huge rounded pauldrons, purity seals, scratched enamel, battle-worn, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+  "invite_negative": "text, letters, words, writing, runes, scroll, rolled parchment, sword, blade, knife, candles, flames, skull, eye, face, cross, emblem, symbol on banner, glossy, plastic, toy, bright, white, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon, glowing visor",
+  "reglages": {
+    "modele": "xl",
+    "preset": "astartes",
+    "invite": "still life of war trophies on a dark wooden chest in a gothic barracks at night, a large curved yellowed ork fang, a scorched torn dark red cloth banner hanging flat from a bronze rod, burnt ragged holes with charred edges, a battered engraved metal armour plate lying flat, warm firelight from the right, deep shadows, oil painting, painterly, muted",
+    "force": 0.45,
+    "pas": 8,
+    "cfg": 2.0,
+    "controle": 0.7,
+    "largeur": 1024,
+    "profondeur": "/home/user/essais/trophees2/prof.png",
+    "fond": "3C322A",
+    "marge": 0.08,
+    "alpha_nouveau": false,
+    "lumiere": 10.0,
+    "couleur": 0.7,
+    "composantes": false,
+    "masque": "",
+    "proteger": "/home/user/essais/trophees2/proteger.png",
+    "negatif": "text, letters, words, writing, runes, scroll, rolled parchment, sword, blade, knife, candles, flames, skull, eye, face, cross, emblem, symbol on banner, glossy, plastic, toy, bright, white",
+    "identite": "",
+    "identite_force": 0.6,
+    "graines": "34"
+  },
+  "statut": "essai",
+  "note": "passer statut a 'fige' quand la DA a choisi et le GD valide"
+}

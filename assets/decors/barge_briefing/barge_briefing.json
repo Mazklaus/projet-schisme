@@ -114,7 +114,8 @@
       "fichier": "calques/45_hololith.png",
       "auteur": "CA2",
       "distance_m": 12,
-      "contenu": "figure de lumière en ADDITIF : armure (plastron, épaulières en dôme, bras, jambes, gorgerin, tête nue sans traits, pan de cape), lignes de balayage, deux glitchs, cône de projection. À animer : défilement des lignes, glitchs, légère respiration d'opacité. Le Lead peut aussi l'animer en shader"
+      "contenu": "figure de lumière en ADDITIF (v3, DA 30/11) : Horus, silhouette de Primarque (+30 %, épaulières massives, cape tombant d'une épaule), BRAS LE LONG DU CORPS, trois quarts, tête nue sans traits, aucun symbole ; lignes de balayage, deux glitchs, cône de projection. À animer : défilement des lignes, glitchs, respiration d'opacité.",
+      "retouche": "calques/45_hololith.retouche.json"
     },
     {
       "fichier": "calques/50_avant_plan.png",

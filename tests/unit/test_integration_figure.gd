@@ -110,6 +110,22 @@ func test_camera_inclinee() -> void:
 	assert_almost_eq(float(c.get("horizon", 0.0)) / d.taille.y * 1080.0, 540.0 + 1000.0 * tan(deg_to_rad(16.0)), 0.5)
 
 
+func test_teinte_des_bustes_suit_l_accord_des_figures() -> void:
+	# Retour DA 30/11 : le buste prend la teinte du fond comme une figure en pied.
+	var sarcelle := {"chroma": Color(0.55, 1.0, 1.1), "teinte": Color.WHITE}
+	var t := ChapitreJouable.teinte_buste(sarcelle, "vaskar")
+	assert_gt(t.b, t.r, "fond sarcelle sans source chaude : l'ivoire bleuit (%s)" % t)
+	assert_true(t.g <= maxf(t.r, t.b) + 0.0001, "pas de dominante verte")
+	var ambre := {"chroma": Color(1.3, 0.95, 0.6), "teinte": Color.WHITE}
+	var a := ChapitreJouable.teinte_buste(ambre, "vaskar")
+	assert_gt(a.r, a.b, "fond chaud : ivoire réchauffé")
+	assert_true(a.g <= a.r, "jamais kaki")
+	assert_eq(ChapitreJouable.teinte_buste({"chroma": Color.RED, "teinte": Color.GREEN, "force_teinte_reglee": true}, "ilse"),
+		Color.GREEN, "dosage réglé par la DA gardé")
+	assert_true(ChapitreJouable.buste_astartes("krenn"))
+	assert_false(ChapitreJouable.buste_astartes("ilse"))
+
+
 func test_contre_jour_du_decor() -> void:
 	# vs_galerie : baie peinte dans un calque opaque, contre-jour imposé par son JSON (DA 30/11).
 	var d := Decor25D.new()

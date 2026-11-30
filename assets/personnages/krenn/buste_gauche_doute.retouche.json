@@ -1,0 +1,7 @@
+{
+ "methode": "kit 5b v4c + chaîne figée peindre_5b (graine 13, force corps 0,68)",
+ "profondeur": "cA1/gros_plans/bustes_5b/krenn/buste_g_prof.png",
+ "base_blender": "cA1/gros_plans/bustes_5b/vues_buste_5b.py",
+ "tete": "tête §5 du buste installé reposée sans diffusion (tete_installee.py), ombre de contact et lumière accordée en 2D",
+ "valide": "DA 30/11 (armure 5b v2, neutres)"
+}
