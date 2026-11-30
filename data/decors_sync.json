@@ -132,7 +132,7 @@
  },
  "barge_quartiers_civils": {
   "fichiers": {
-   "barge_quartiers_civils.json": "eba2b8d78498cc42e686f05bd7e98d2b",
+   "barge_quartiers_civils.json": "ee6c2e1dabf829cbf74dcd0c26df1fe6",
    "calques/00_coque.png": "b43023959cd7324f3542c1c7307843d0",
    "calques/00_coque_normal.png": "17882b1d535aac6739c6d525f55bc3f0",
    "calques/05_hublot.png": "668325fd02899bcf72e51d6d4c6d215a",
@@ -151,7 +151,7 @@
    "calques/45_lampe.png": "66561fb720b0ade316381c9ba77072e7",
    "calques/45_lampe_normal.png": "55593fe1a0f06dd5d527828600718ef7",
    "calques/45_lampe_prof.png": "86f30df1d16b1ab6e57deae570967ac8",
-   "calques/50_avant_plan.png": "e3c1db9f943c686a859b292167f392b1",
+   "calques/50_avant_plan.png": "1c51dffcf2521ad48ea94d72438a627c",
    "calques/50_avant_plan_normal.png": "3ad2bc928e5b3cb4f99f792fbf5584a7",
    "calques/50_avant_plan_prof.png": "4861308d14d1bba129fbccd48f01d1d6",
    "calques/90_particules.png": "7917096200e13d2857d19c073dea3b60",

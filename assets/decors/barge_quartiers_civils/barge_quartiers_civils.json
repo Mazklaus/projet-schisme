@@ -161,9 +161,6 @@
   ],
   "statut": "essai v2",
   "pret_jeu": true,
-  "reserves_da": [
-    "malle 50_avant_plan (Tools) : aplat cel-shadé, à repasser en méthode A (TP2)"
-  ],
   "_note": "Tools 27/11, retours DA : nuit « lampe seule » (Sefa écrit), plans serrés resserrés, lumières qui suivent la parallaxe de leur calque",
   "etats": {
     "veille": {
