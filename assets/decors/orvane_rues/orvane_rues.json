@@ -249,10 +249,17 @@
       "note": "contre-jour du fond de rue ; n'éclaire que la profondeur > 14 m (masque de profondeur ou occluders sur les façades proches)",
       "energie_par_etat": {
         "nuit": 0.0,
+        "aube_naissante": 0.4,
+        "aube": 0.8,
+        "matin": 0.5
+      },
+      "energie_par_etat_avant_methode_a": {
+        "nuit": 0.0,
         "aube_naissante": 0.95,
         "aube": 1.9,
         "matin": 0.5
-      }
+      },
+      "note_methode_a": "appoint (méthode A) : la lumière d'aube est peinte"
     },
     {
       "nom": "feu_barricade",
@@ -331,5 +338,9 @@
   "facades_note": "base en aplats ; passe de retouche TP2 prévue ensuite",
   "alias": {
     "orvane_matin": "même lieu, état matin (retombée, ch. 4 §7)"
-  }
+  },
+  "pret_jeu": true,
+  "reserves_da": [
+    "silhouettes provisoires : les deux figures noires (gabarit 40_personnages)"
+  ]
 }
