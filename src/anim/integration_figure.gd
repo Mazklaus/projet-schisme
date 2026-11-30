@@ -31,6 +31,8 @@ const LISERE_DURETE := 2.2
 const OS_TEINTE_RIG := Color("#D8CDB4")
 const ACCORD_ASTARTES_RIG := 0.6
 const CHAUD_ASTARTES := Vector3(1.0, 0.985, 0.95)
+## Accord de teinte d'un Astartes dans une ombre froide sans source chaude (DA 30/11 : 65-70 %).
+const ACCORD_ASTARTES_FROID := 0.68
 ## Part de la teinte de scène prise par un humain (l'Astartes suit data/blanc_os.json).
 const ACCORD_HUMAIN := 0.75
 ## Luminance du décor autour de la figure : sous la première, elle est dans l'ombre peinte et ne
@@ -379,7 +381,8 @@ func ambiance_locale(p: Vector2) -> Color:
 	# Le soleil n'est reçu que là où le décor est peint au soleil (luminance haute).
 	_soleil = smoothstep(SOLEIL_SEUILS.x, SOLEIL_SEUILS.y, l)
 	var force := clampf(l * ACCORD_VALEUR / maxf(_albedo, 0.05), AMBIANCE_MIN, AMBIANCE_MAX)
-	var teinte := teinte_accordee(m / maxf(m.x, maxf(m.y, m.z)), rig.type_rig == "astartes")
+	var chaleur := maxf(_soleil, chaleur_lumieres(p - Vector2(0.0, h * 0.5)))
+	var teinte := teinte_accordee(m / maxf(m.x, maxf(m.y, m.z)), rig.type_rig == "astartes", chaleur)
 	return Color(teinte.x * force, teinte.y * force, teinte.z * force)
 
 
@@ -388,15 +391,53 @@ func ambiance_locale(p: Vector2) -> Color:
 ## kaki : le vert ne dépasse pas le rouge. Rig (GD 30/11) : l'ivoire reste
 ## chaud, ombres brun-gris et non gris bleu : la teinte de scène est réduite (ACCORD_ASTARTES_RIG
 ## × accord_force) et réchauffée (CHAUD_ASTARTES).
-static func teinte_accordee(teinte: Vector3, astartes: bool) -> Vector3:
+## Ombre froide (DA 30/11) : sans source chaude, sur un décor bleu, l'accord monte à
+## ACCORD_ASTARTES_FROID, le réchauffement disparaît et le bleu final rattrape le rouge de l'ivoire
+## (os_teinte × teinte : B ≥ R), sinon l'ivoire × ambiant sombre vire au taupe olive.
+## « chaleur » : 1 au soleil ou sous une lampe chaude, 0 dans l'ombre sans source.
+static func teinte_accordee(teinte: Vector3, astartes: bool, chaleur := 1.0) -> Vector3:
 	if not astartes:
 		# Humain : une teinte de scène saturée (aube bleue) éteindrait les bruns ; 75 %.
 		var th := Vector3.ONE.lerp(teinte, ACCORD_HUMAIN)
 		return th / maxf(th.x, maxf(th.y, th.z))
-	var accord := float(Decor25D.blanc_os().get("accord_force", 0.5)) * ACCORD_ASTARTES_RIG
-	var t := Vector3.ONE.lerp(teinte, accord) * CHAUD_ASTARTES
+	var froid := clampf((teinte.z - teinte.x) * 10.0, 0.0, 1.0) * (1.0 - clampf(chaleur, 0.0, 1.0))
+	var accord_chaud := float(Decor25D.blanc_os().get("accord_force", 0.5)) * ACCORD_ASTARTES_RIG
+	var accord := lerpf(accord_chaud, ACCORD_ASTARTES_FROID, froid)
+	var t := Vector3.ONE.lerp(teinte, accord) * CHAUD_ASTARTES.lerp(Vector3.ONE, froid)
 	t.y = minf(t.y, t.x)  # jamais plus vert que rouge : sur l'ivoire, ça vire au kaki
+	if froid > 0.0:
+		var os := OS_TEINTE_RIG
+		# Bleu final ≥ rouge final sur l'ivoire, au prorata du froid.
+		t.z = maxf(t.z, lerpf(t.z, t.x * os.r / os.b, froid))
+		t.y = minf(t.y, t.x * os.r / os.g)
+		# Même valeur que l'accord chaud : le bleu ne doit pas assombrir la figure.
+		var tc := Vector3.ONE.lerp(teinte, accord_chaud) * CHAUD_ASTARTES
+		tc.y = minf(tc.y, tc.x)
+		tc /= maxf(tc.x, maxf(tc.y, tc.z))
+		var tn := t / maxf(t.x, maxf(t.y, t.z))
+		var luma := func(v: Vector3) -> float: return 0.2126 * v.x + 0.7152 * v.y + 0.0722 * v.z
+		return tn * lerpf(1.0, luma.call(tc) / maxf(luma.call(tn), 0.01), froid)
 	return t / maxf(t.x, maxf(t.y, t.z))
+
+
+## Chaleur reçue des lampes chaudes du décor (PointLight2D à dominante rouge) au point p (mi-hauteur
+## de la figure) : 0 à 1. Une lampe qui touche la figure, même faible (liseré sodium), compte pleinement.
+func chaleur_lumieres(p: Vector2) -> float:
+	var c := 0.0
+	for l in _lumieres:
+		if not is_instance_valid(l):
+			continue
+		var lum := l as PointLight2D
+		if lum == null or not lum.enabled or not lum.is_visible_in_tree() or lum.energy <= 0.01:
+			continue
+		if lum.color.r < lum.color.b * 1.15:
+			continue
+		var lp := decor.to_local(lum.global_position) if decor else lum.global_position
+		var portee := (lum.texture.get_size().x * lum.texture_scale * 0.5) if lum.texture else 512.0
+		var dist := lp.distance_to(p)
+		if dist < portee:
+			c = maxf(c, smoothstep(0.02, 0.1, lum.energy * (1.0 - dist / portee)))
+	return c
 
 
 ## Carte basse définition du décor peint tel qu'il est composé (calques visibles, du fond vers
@@ -494,8 +535,8 @@ static var _noyau: Texture2D
 static func tache_noyau() -> Texture2D:
 	if _noyau == null:
 		var g := Gradient.new()
-		g.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
-		g.colors = PackedColorArray([Color(0.09, 0.08, 0.09, 0.85), Color(0.09, 0.08, 0.09, 0.5), Color(0.09, 0.08, 0.09, 0.0)])
+		g.offsets = PackedFloat32Array([0.0, 0.6, 0.85, 1.0])
+		g.colors = PackedColorArray([Color(0.05, 0.045, 0.055, 0.95), Color(0.05, 0.045, 0.055, 0.85), Color(0.05, 0.045, 0.055, 0.35), Color(0.05, 0.045, 0.055, 0.0)])
 		var t := GradientTexture2D.new()
 		t.gradient = g
 		t.fill = GradientTexture2D.FILL_RADIAL
