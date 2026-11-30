@@ -115,6 +115,30 @@ class TestFinition(Base):
         self.assertFalse(f["maquette"])
         self.assertGreater(f["pct"], 0)
 
+    def test_methode_a(self):
+        ret = f"{self.r}/assets/decors/salle_reelle/calques/10_salle.retouche.json"
+        fiche = {"sortie": "x.png", "date": "2020-01-01T00:00:00", "methode": "A (GD 29/11)",
+                 "reglages": {"force": 0.5, "profondeur": "10_salle_profondeur.png"}}
+        ecrire(ret, fiche)
+        self.assertTrue(self.analyser()["scenes"][0]["f"]["maquette"])          # base_blender manquante
+        fiche["base_blender"] = "base3d/rendu.png"
+        ecrire(ret, fiche)
+        self.assertFalse(self.analyser()["scenes"][0]["f"]["maquette"])         # complète : peinte (force libre)
+
+    def test_fini_sans_fiche(self):
+        p = f"{self.r}/assets/decors/salle_reelle/salle_reelle.json"
+        with open(p, encoding="utf-8") as f:
+            d = json.load(f)
+        d["pret_jeu"] = True; ecrire(p, d)
+        err = self.analyser()["erreurs"]
+        self.assertTrue(any("pret_jeu : calques/10_salle.png sans fiche" in e for e in err))
+        self.assertFalse(any("00_ciel" in e for e in err))                       # ciel : lissé, exempté
+        for c in ("10_salle", "20_table", "30_mur"):
+            ecrire(f"{self.r}/assets/decors/salle_reelle/calques/{c}.retouche.json",
+                   {"sortie": "x.png", "date": "2020-01-01T00:00:00", "methode": "A", "reglages": {"force": 0.7}})
+        err = self.analyser()["erreurs"]
+        self.assertTrue(any("10_salle.png incomplète (manque profondeur, base_blender)" in e for e in err))
+
     def test_style_verifie_sur_la_capture(self):
         cap = f"{self.r}/qa/captures/build"
         ecrire(f"{self.r}/assets/decors/salle_reelle/calques/20_table.retouche.json",
@@ -155,7 +179,7 @@ class TestFinition(Base):
         d = json.load(open(p)); d["statut"] = "fini"; ecrire(p, d)
         self.assertTrue(any("sans capture" in e for e in self.analyser()["erreurs"]))
         png(f"{self.r}/qa/captures/salle_reelle_build.png")
-        self.assertEqual(self.analyser()["erreurs"], [])
+        self.assertFalse(any("sans capture" in e for e in self.analyser()["erreurs"]))
 
     def test_historique(self):
         h = f"{self.r}/qa/historique_ep09.csv"

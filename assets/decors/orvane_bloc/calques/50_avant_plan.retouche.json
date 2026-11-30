@@ -1,0 +1,42 @@
+{
+  "entree": "50_avant_plan_eclaire_nuit.png",
+  "sortie": "calques/50_avant_plan.png",
+  "date": "2026-11-29T23:31:19",
+  "modeles": [
+    "Lykon/dreamshaper-xl-lightning",
+    "diffusers/controlnet-depth-sdxl-1.0-small",
+    "madebyollin/sdxl-vae-fp16-fix"
+  ],
+  "invite": ", night, foreground old stone fountain rim in deep shadow, worn chipped edge, moss in the cracks, cold moonlight rim on the top edge, pebbles and rubble, dark, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+  "invite_negative": "people, faces, text, letters, neon, smooth, flat, plain, clean, candles, sconces, flames, bright, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+  "reglages": {
+    "modele": "xl",
+    "preset": "night, foreground old stone fountain rim in deep shadow, worn chipped edge, moss in the cracks, cold moonlight rim on the top edge, pebbles and rubble, dark",
+    "invite": "",
+    "force": 0.7,
+    "pas": 8,
+    "cfg": 2.0,
+    "controle": 0.5,
+    "largeur": 1536,
+    "profondeur": "50_avant_plan_profondeur.png",
+    "fond": "0E1220",
+    "marge": 0.08,
+    "alpha_nouveau": false,
+    "lumiere": 10.0,
+    "couleur": 0.7,
+    "composantes": false,
+    "masque": "",
+    "proteger": "",
+    "origine": "",
+    "negatif": "people, faces, text, letters, neon, smooth, flat, plain, clean, candles, sconces, flames, bright",
+    "identite": "",
+    "identite_force": 0.6,
+    "graines": "61"
+  },
+  "statut": "fini_sans_peindre_plan",
+  "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
+  "choix": "DA 29/11 consigne margelle (50_marg_final)",
+  "installe": "2026-11-29T23:34:57",
+  "methode": "A (GD 29/11) : base 3D éclairée + img2img 0,7 / ControlNet 0,5 ; émissifs restitués ; détails recollés par ids",
+  "note_4k": "4k = agrandissement provisoire, à refaire au lot 4k de fin"
+}

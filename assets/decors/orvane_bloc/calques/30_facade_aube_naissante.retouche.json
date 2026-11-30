@@ -1,0 +1,42 @@
+{
+  "entree": "30_facade_eclaire_aube_naissante.png",
+  "sortie": "calques/30_facade_aube_naissante.png",
+  "date": "2026-11-30T00:12:38",
+  "modeles": [
+    "Lykon/dreamshaper-xl-lightning",
+    "diffusers/controlnet-depth-sdxl-1.0-small",
+    "madebyollin/sdxl-vae-fp16-fix"
+  ],
+  "invite": ", pre-dawn, cold blue hour, dim, low key, massive brutalist gothic hab-block of the 31st millennium, cast concrete and heavy stone, thick buttresses between bays, small deep slit windows with iron grilles, heavy sheet metal service walkways on brackets, large industrial pipes and valve boxes along the facade, engraved plaques, gothic pointed arch porch, gargoyles, corbelled watchtower, banners, grime streaks, imperial, grimdark, a few warm lit windows, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+  "invite_negative": "people, faces, text, letters, glyphs, neon, modern, smooth, flat, plain, clean, candles, sconces, flames, lit candles, glowing lamps, new light sources, fire escape, new york, brooklyn, modern apartment, air conditioner, power lines, sash windows, contemporary, daylight, sun, overcast, grey, fog, bright, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+  "reglages": {
+    "modele": "xl",
+    "preset": "pre-dawn, cold blue hour, dim, low key, massive brutalist gothic hab-block of the 31st millennium, cast concrete and heavy stone, thick buttresses between bays, small deep slit windows with iron grilles, heavy sheet metal service walkways on brackets, large industrial pipes and valve boxes along the facade, engraved plaques, gothic pointed arch porch, gargoyles, corbelled watchtower, banners, grime streaks, imperial, grimdark, a few warm lit windows",
+    "invite": "",
+    "force": 0.7,
+    "pas": 8,
+    "cfg": 2.0,
+    "controle": 0.5,
+    "largeur": 1536,
+    "profondeur": "30_facade_profondeur.png",
+    "fond": "222A40",
+    "marge": 0.08,
+    "alpha_nouveau": false,
+    "lumiere": 10.0,
+    "couleur": 0.7,
+    "composantes": false,
+    "masque": "",
+    "proteger": "",
+    "origine": "",
+    "negatif": "people, faces, text, letters, glyphs, neon, modern, smooth, flat, plain, clean, candles, sconces, flames, lit candles, glowing lamps, new light sources, fire escape, new york, brooklyn, modern apartment, air conditioner, power lines, sash windows, contemporary, daylight, sun, overcast, grey, fog, bright",
+    "identite": "",
+    "identite_force": 0.6,
+    "graines": "62"
+  },
+  "statut": "fini_sans_peindre_plan",
+  "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
+  "choix": "v2 31e millénaire, DA 30/11 00:16, à soumettre au GD (30_facade_final_aube_naissante)",
+  "installe": "2026-11-30T00:21:24",
+  "methode": "A (GD 29/11) : base 3D éclairée + img2img 0,7 / ControlNet 0,5 ; émissifs restitués ; détails recollés par ids",
+  "note_4k": "4k = agrandissement provisoire, à refaire au lot 4k de fin"
+}

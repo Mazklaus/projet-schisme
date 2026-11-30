@@ -6,7 +6,7 @@ Un décor est synchronisé s'il est « prêt » :
   - son JSON source a un « statut » qui commence par « figé » ou contient « validé DA », ou
     « pret_jeu »: true ;
   - ou son id est listé dans data/decors_prets.json (« prets »), tenu par le Lead sur l'avis de la DA.
-Ce qui est copié : <id>.json et calques/*.png en 1080 (pas calques/4k/, base_plate/, apercus ni
+Ce qui est copié : <id>.json, calques/*.png en 1080 et leurs fiches *.retouche.json / *.peint.json (pas calques/4k/, base_plate/, apercus ni
 gabarits : gabarit_*.png sont des repères de composition, jamais affichés).
 
 Le JSON source fait foi, sauf :
@@ -18,6 +18,7 @@ Le JSON source fait foi, sauf :
 Usage :
   python3 tools/synchroniser_decors.py <etude-heresie> [id …]     synchronise (tous les prêts)
   python3 tools/synchroniser_decors.py <etude-heresie> --verifier  écarts dépôt / projet, code 1 s'il y en a
+  python3 tools/synchroniser_decors.py <etude-heresie> --fiches    ne copie que les fiches de retouche
 Le verrou (md5 de chaque fichier copié) est contrôlé en CI par tools/ci/verifier_sync_decors.py.
 """
 import hashlib
@@ -56,7 +57,13 @@ def est_pret(src: pathlib.Path, ident: str, m: dict) -> bool:
 
 
 def calques_source(src: pathlib.Path) -> list:
-    return [f for f in sorted((src / "calques").glob("*.png")) if not f.name.startswith("gabarit_")]
+    """Calques 1080 (*.png hors gabarits) et leurs fiches de traçabilité (*.retouche.json, *.peint.json)."""
+    c = src / "calques"
+    pngs = [f for f in sorted(c.glob("*.png")) if not f.name.startswith("gabarit_")]
+    noms = {f.stem for f in pngs}
+    fiches = [f for motif in ("*.retouche.json", "*.peint.json") for f in sorted(c.glob(motif))
+              if f.name.split(".")[0] in noms]
+    return pngs + fiches
 
 
 def fusion(base, sur):
@@ -83,7 +90,11 @@ def json_cible(src: pathlib.Path, ident: str, m: dict, extras: list) -> dict:
     return fusion(plan, m.get("surcharges", {}).get(ident, {}))
 
 
-def synchroniser(etude: pathlib.Path, ident: str, m: dict, verrou: dict) -> list:
+def est_fiche(f: pathlib.Path) -> bool:
+    return f.name.endswith((".retouche.json", ".peint.json"))
+
+
+def synchroniser(etude: pathlib.Path, ident: str, m: dict, verrou: dict, fiches_seules: bool = False) -> list:
     src = source_de(etude, ident)
     cible = DEPOT / "assets/decors" / ident
     (cible / "calques").mkdir(parents=True, exist_ok=True)
@@ -91,12 +102,14 @@ def synchroniser(etude: pathlib.Path, ident: str, m: dict, verrou: dict) -> list
     plan = json_cible(src, ident, m, extras)
     changes = []
     for f in calques_source(src) + extras:
+        if fiches_seules and not est_fiche(f):
+            continue
         d = cible / "calques" / f.name
         if not d.exists() or md5(d) != md5(f):
             shutil.copy2(f, d)
             changes.append(f"calques/{f.name}")
     jc = cible / f"{ident}.json"
-    if ident not in m.get("garder_json", []):
+    if ident not in m.get("garder_json", []) and not fiches_seules:
         texte = json.dumps(plan, ensure_ascii=False, indent=2) + "\n"
         if not jc.exists() or jc.read_text(encoding="utf-8") != texte:
             jc.write_text(texte, encoding="utf-8")
@@ -130,6 +143,7 @@ def main() -> int:
     etude = pathlib.Path(sys.argv[1])
     args = sys.argv[2:]
     verifier = "--verifier" in args
+    fiches_seules = "--fiches" in args
     ids = [a for a in args if not a.startswith("--")]
     m = manifeste()
     if not ids:
@@ -150,7 +164,7 @@ def main() -> int:
                 print(f"::error::{ident} : {x}")
             total += len(e)
         else:
-            c = synchroniser(etude, ident, m, verrou)
+            c = synchroniser(etude, ident, m, verrou, fiches_seules)
             if c:
                 print(f"{ident} : {len(c)} fichier(s) mis à jour : {', '.join(c[:6])}{' …' if len(c) > 6 else ''}")
             total += len(c)

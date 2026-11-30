@@ -332,11 +332,28 @@ def style_en_jeu(dossier, nom, fichiers):
     return res
 
 
+CHAMPS_METHODE_A = ("force", "profondeur", "base_blender")
+# Calques d'effet sans peinture à tracer (pas de fiche exigée en fini / pret_jeu), en plus d'AUTO_LISSE
+SANS_FICHE = ("noir", "poussiere", "poussière", "feux", "tirs", "fenetres_allumees", "bougies")
+
+
+def methode_a(retouche):
+    return isinstance(retouche, dict) and str(retouche.get("methode", "")).strip().upper().startswith("A")
+
+
+def manques_methode_a(retouche):
+    """Champs absents d'une fiche méthode A (GD 30/11) : force, carte de profondeur, base Blender d'origine."""
+    reg = retouche.get("reglages") or {}
+    return [c for c in CHAMPS_METHODE_A if retouche.get(c) in (None, "") and reg.get(c) in (None, "")]
+
+
 def retouche_suffisante(retouche, nom_decor, peint_json):
     if nom_decor in DECORS_REFERENCE and peint_json:
         return True
     if not isinstance(retouche, dict) or not retouche.get("sortie"):
         return False
+    if methode_a(retouche):                          # méthode A : comptée peinte si la fiche est complète
+        return not manques_methode_a(retouche)
     try:
         return float((retouche.get("reglages") or {}).get("force", 0)) >= FORCE_MIN - 1e-6
     except (TypeError, ValueError):
@@ -401,6 +418,20 @@ def finition_decor(dossier, racine):
                     if e > SEUIL_4K:
                         r["erreurs"].append(f"calques/4k/{os.path.basename(p)} ne correspond pas au calque retouché "
                                             f"(écart moyen {e:.0f}/255) : 4k d'avant la retouche ?")
+    if "fini" in str(r["statut"]).lower() or (isinstance(d, dict) and d.get("pret_jeu") is True):
+        etat = "fini" if "fini" in str(r["statut"]).lower() else "pret_jeu"
+        for f, _, _ in calques:
+            p = os.path.join(dossier, f)
+            b = os.path.basename(f)
+            if not os.path.isfile(p) or b.startswith("gabarit_") or any(x in b for x in AUTO_LISSE + SANS_FICHE):
+                continue
+            fiche = p[:-4] + ".retouche.json"
+            ret = charger_json(fiche)[0] if os.path.isfile(fiche) else None
+            if not isinstance(ret, dict):
+                r["erreurs"].append(f"{etat} : calques/{b} sans fiche {b[:-4]}.retouche.json (méthode, force, profondeur, base)")
+            elif methode_a(ret) and manques_methode_a(ret):
+                r["erreurs"].append(f"{etat} : fiche méthode A de calques/{b} incomplète (manque "
+                                    f"{', '.join(manques_methode_a(ret))})")
     if "fini" in str(r["statut"]).lower():
         captures = [c for motif in (os.path.join(racine, "qa", "captures", nom + "*"),
                                     os.path.join(racine, "qa", "captures", "*", nom + "*"),
@@ -681,7 +712,7 @@ def rapport_md(r):
     i = indicateurs(r)
     L += [f"**Thermomètre** : {i['peint']} % peint, {i['anime']} % des personnages en plan large animés, "
           f"{i['fini']} % des décors finis. (Ancienne mesure, fiches seules : {i['peint_ancien']} % peint.)", "",
-          f"*Peint = retouche appliquée à force ≥ {FORCE_MIN:.2f} et zone du calque hors aplats sur la capture en jeu "
+          f"*Peint = retouche appliquée à force ≥ {FORCE_MIN:.2f} (méthode A : fiche complète avec force, profondeur et base_blender) et zone du calque hors aplats sur la capture en jeu "
           f"(seuil {SEUIL_STYLE:.2f}, étalonné sur Ullanor et la galerie de la barge)"
           + ("" if CAPTURES else " ; sans build de captures, seule la retouche est vérifiée") + ".*", ""]
     if r.get("historique"):

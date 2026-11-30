@@ -1,0 +1,79 @@
+{
+  "statut": "fige",
+  "choix": "DA 27/11 05:45",
+  "face": {
+    "entree": "/mnt/project-files/etude-heresie/episode-01/barge_briefing/calques/4k/40_personnages.png",
+    "sortie": "essais/bb/40.png",
+    "date": "2026-11-27T05:39:58",
+    "modeles": [
+      "Lykon/dreamshaper-xl-lightning",
+      "diffusers/controlnet-depth-sdxl-1.0-small",
+      "madebyollin/sdxl-vae-fp16-fix"
+    ],
+    "invite": ", oil painting, flat even diffuse lighting, space marine in heavy mark II power armour, bareheaded, weathered cream ceramite plates, tarnished gold trim, leather joints and cables under the plates, armoured gauntlets, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+    "invite_negative": "rim light, dramatic lighting, strong shadows, specular highlights, glow, glowing eyes, text, letters, eye emblem, chaos symbols, helmet on head, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+    "reglages": {
+      "modele": "xl",
+      "preset": "oil painting, flat even diffuse lighting, space marine in heavy mark II power armour, bareheaded, weathered cream ceramite plates, tarnished gold trim, leather joints and cables under the plates, armoured gauntlets",
+      "invite": "",
+      "force": 0.65,
+      "pas": 8,
+      "cfg": 2.0,
+      "controle": 0.5,
+      "largeur": 1024,
+      "profondeur": "",
+      "fond": "6A625A",
+      "marge": 0.08,
+      "alpha_nouveau": false,
+      "lumiere": 10.0,
+      "couleur": 0.7,
+      "composantes": true,
+      "masque": "",
+      "proteger": "essais/bb/proteger.png",
+      "negatif": "rim light, dramatic lighting, strong shadows, specular highlights, glow, glowing eyes, text, letters, eye emblem, chaos symbols, helmet on head",
+      "identite": "",
+      "identite_force": 0.6,
+      "graines": "74"
+    },
+    "statut": "essai",
+    "note": "passer statut a 'fige' quand la DA a choisi et le GD valide"
+  },
+  "dos": {
+    "entree": "/mnt/project-files/etude-heresie/episode-01/barge_briefing/calques/4k/40_personnages.png",
+    "sortie": "essais/bb/40dos.png",
+    "date": "2026-11-27T05:43:37",
+    "modeles": [
+      "Lykon/dreamshaper-xl-lightning",
+      "diffusers/controlnet-depth-sdxl-1.0-small",
+      "madebyollin/sdxl-vae-fp16-fix"
+    ],
+    "invite": ", oil painting, space marine in heavy mark II power armour seen from behind, back view, dark silhouette in shadow, backpack power unit with vents, ceramite plates, leather joints and cables, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+    "invite_negative": "rim light, dramatic lighting, strong shadows, specular highlights, glow, glowing eyes, text, letters, eye emblem, chaos symbols, helmet on head, eagle, front view, chest plate, face, lit from the front, bright, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+    "reglages": {
+      "modele": "xl",
+      "preset": "oil painting, space marine in heavy mark II power armour seen from behind, back view, dark silhouette in shadow, backpack power unit with vents, ceramite plates, leather joints and cables",
+      "invite": "",
+      "force": 0.5,
+      "pas": 8,
+      "cfg": 2.0,
+      "controle": 0.6,
+      "largeur": 1024,
+      "profondeur": "",
+      "fond": "3A3530",
+      "marge": 0.08,
+      "alpha_nouveau": false,
+      "lumiere": 10.0,
+      "couleur": 0.7,
+      "composantes": true,
+      "masque": "",
+      "proteger": "",
+      "negatif": "rim light, dramatic lighting, strong shadows, specular highlights, glow, glowing eyes, text, letters, eye emblem, chaos symbols, helmet on head, eagle, front view, chest plate, face, lit from the front, bright",
+      "identite": "",
+      "identite_force": 0.6,
+      "graines": "74"
+    },
+    "statut": "essai",
+    "note": "passer statut a 'fige' quand la DA a choisi et le GD valide"
+  },
+  "post": "pixels sombres (figures de dos) pris dans la passe dos, le reste dans la passe face ; officiers fondus à droite mélangés à 60 % avec la base"
+}
