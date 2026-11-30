@@ -11,6 +11,11 @@
     "hauteur_m": 1.7,
     "focale_px_1080p": 1050,
     "lacet_deg": -23,
+    "point_de_fuite_px": [
+      1406,
+      600
+    ],
+    "_point_de_fuite": "horizon du rendu Blender (HZ 600) ; sans lui, IntegrationFigure ne calcule pas l'échelle des rigs au sol (soldat et Dremm trop petits, DA 30/11)",
     "note": "le mur à gauche en trois-quarts, la cour et le parapet à droite ; le mur fuit vers le tiers droit"
   },
   "echelle": {
@@ -118,7 +123,7 @@
       "ordre": 34,
       "normal": "calques/34_gravures_normal.png",
       "eclaire": true,
-      "note": "les trois noms : entailles de couteau illisibles + poussière de pierre au pied du mur",
+      "note": "les trois rangées : encoches de décompte gravées (groupes de traits barrés), aucun texte ; DA 30/11 v3",
       "etat": "soir",
       "methode_a": "TP4 (méthode A) ; variante crépuscule : 34_gravures_crepuscule.png"
     },
@@ -127,7 +132,7 @@
       "ordre": 34,
       "normal": "calques/34_gravures_normal.png",
       "eclaire": true,
-      "note": "les trois noms : entailles de couteau illisibles + poussière de pierre au pied du mur",
+      "note": "les trois rangées : encoches de décompte gravées (groupes de traits barrés), aucun texte ; DA 30/11 v3",
       "etat": "crepuscule",
       "methode_a": "TP4 (méthode A)"
     },
