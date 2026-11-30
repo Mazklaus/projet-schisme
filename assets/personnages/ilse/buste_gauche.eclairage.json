@@ -1,6 +1,6 @@
 {
- "buste": "buste_gauche_neutre.png",
- "normal": "buste_gauche_neutre_normal.png",
+ "buste": "buste_gauche_A_neutre.png",
+ "normal": "buste_gauche_A_neutre_normal.png",
  "personnage": "ilse",
  "cote_ecran": "gauche",
  "note": "albédo peint sans lumière cuite ; éclairer par Light2D avec la clé et le contre du fond visé. Les valeurs du fond sont pour le personnage à gauche ; côté gauche = valeurs du fond telles quelles ; côté droit = x symétrisé (position_px x -> 1920-x, direction_camera x -> -x).",
@@ -73,6 +73,17 @@
  },
  "variantes": {
   "neutre": {
+   "buste": "buste_gauche_A_neutre.png",
+   "normal": "buste_gauche_A_neutre_normal.png"
+  },
+  "inquiete": {
+   "buste": "buste_gauche_A_inquiete.png",
+   "normal": "buste_gauche_A_inquiete_normal.png"
+  }
+ },
+ "variantes_note": "Méthode A v3 (CA1, validée DA 30/11) : corps 3D éclairé en contre-jour lunaire + img2img 0,5 ControlNet profondeur ; tête TP2 g32 recollée sans diffusion. Anciennes variantes v2b : variantes_v2b.",
+ "variantes_v2b": {
+  "neutre": {
    "buste": "buste_gauche_neutre.png",
    "normal": "buste_gauche_neutre_normal.png"
   },
@@ -80,6 +91,5 @@
    "buste": "buste_gauche_inquiete.png",
    "normal": "buste_gauche_inquiete_normal.png"
   }
- },
- "variantes_note": "Buste CA1 (maquette soldat_pied, retouche TP2 g32 identité ilse_g32, casque lissé et joues nettoyées à la main), 27/11. Pas de corps Tools : buste_<cote>.png n'existe pas pour Ilse."
+ }
 }

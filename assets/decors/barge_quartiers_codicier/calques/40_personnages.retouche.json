@@ -5,17 +5,17 @@
   "note": "Figures 5b peintes avec la lumière du décor : pas de normale (le moteur ne les rééclaire pas).",
   "figures": [
     {
-      "fichier": "casque_porte.retouche.json",
+      "fichier": "casque_porte.png",
       "reglages": {
         "modele": "xl",
         "preset": "astartes",
-        "invite": "standing warrior in profile, closed Mk V helmet with short beak and dark small lenses, ivory bone-white ceramite power armour, matte weathered ceramite, worn plates, gold trim only on rims, chipped beveled edges, few rivets at the joints, oil painting",
-        "force": 0.55,
+        "invite": "standing warrior in profile, closed Mk V helmet with beaked muzzle, small dark almond lenses, ivory bone-white ceramite power armour, matte weathered ceramite, heavy wear, scratched dull plates, gold trim only on rims, chipped beveled edges, dark grey rubber joint bellows, cold blue night light, oil painting",
+        "force": 0.5,
         "pas": 8,
         "cfg": 2.0,
-        "controle": 0.6,
+        "controle": 0.65,
         "largeur": 1024,
-        "profondeur": "/home/user/essais/fig_codi/casque_porte_prof.png",
+        "profondeur": "/home/user/essais/fig_codi3/rendu/casque_porte_prof.png",
         "fond": "3C322A",
         "marge": 0.08,
         "alpha_nouveau": false,
@@ -24,7 +24,7 @@
         "composantes": false,
         "masque": "",
         "proteger": "",
-        "negatif": "glowing eyes, glowing lenses, cross, skull, gear, glyphs, letters, runes, emblem, symbol, robot, toy, mannequin, clean plastic, glossy, blue, cyan, rust, orange streaks, speckles, face on the backpack, new light sources, glow",
+        "negatif": "face, grimace, eyebrows, mouth, teeth, glossy, shiny, plastic, toy, figurine, glowing eyes, glowing lenses, cross, skull, gear, glyphs, letters, runes, emblem, robot, mannequin, pendant, necklace, trousers, warm light, orange, rust, speckles, new light sources, glow",
         "identite": "",
         "identite_force": 0.6,
         "graines": "13"
@@ -38,10 +38,11 @@
     }
   ],
   "statut": "essai",
-  "force": 0.55,
-  "controle": 0.6,
+  "force": 0.5,
+  "controle": 0.65,
   "profondeur": [
-    "/home/user/essais/fig_codi/casque_porte_prof.png"
+    "/home/user/essais/fig_codi3/rendu/casque_porte_prof.png"
   ],
-  "base_blender": "cA1/scenes_5b/barge_quartiers_codicier/ (caméra du base3d de CA2)"
+  "base_blender": "cA1/scenes_5b/barge_quartiers_codicier/ (caméra du base3d de CA2)",
+  "version": "v4 (TP2 sur rendus CA1 v3d, 30/11)"
 }

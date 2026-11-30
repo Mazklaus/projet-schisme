@@ -452,6 +452,17 @@
           "son": "vox_crepite"
         }
       ]
+    },
+    "plaque_rangee": {
+      "plein_ecran": {
+        "dossier": "res://assets/plans/trophees_plaque",
+        "image": "trophees_plaque.png",
+        "couleur_entree": "#0B0A09",
+        "entree_s": 0.6,
+        "tenue_s": 3.6,
+        "sortie_s": 0.8,
+        "_note": "Plan des trophées (choix_ep01_plaque == 2) : la plaque entre le croc d'ork et la bannière brûlée. TP2 v2b sur rendu CA1, commande GD 30/11."
+      }
     }
   },
   "depart": {

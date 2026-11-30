@@ -1,0 +1,10 @@
+{
+ "methode": "A",
+ "force": 0.5,
+ "controle": 0.6,
+ "graine": 13,
+ "profondeur": "cA1/gros_plans/ilse_A/rendu/gauche_prof.png",
+ "base_blender": "cA1/gros_plans/ilse_A/buste_ilse_A.py",
+ "composition": "cA1/gros_plans/ilse_A/composer_A.py (tête §5 recollée sans diffusion, ré-éclairage 2D)",
+ "valide": "DA 30/11 (v3)"
+}
