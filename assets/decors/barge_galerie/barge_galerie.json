@@ -100,7 +100,7 @@
     {
       "fichier": "calques/41_lisere_froid.png",
       "auteur": "CA1",
-      "melange": "additif",
+      "melange": "addition",
       "etats": [
         "nuit",
         "aube"
@@ -113,12 +113,16 @@
       "position_px_4k": [
         0,
         240
-      ]
+      ],
+      "distance_m": 7.85,
+      "force": 1.8,
+      "note_lead": "force 1,8 (DA 30/11 : en contre-jour le liseré dessine l'Astartes) ; même distance que 40_personnages",
+      "durete": 2.2
     },
     {
       "fichier": "calques/41_lisere_soleil_vs.png",
       "auteur": "CA1",
-      "melange": "additif",
+      "melange": "addition",
       "etats": [
         "vs"
       ],
@@ -130,7 +134,11 @@
       "position_px_4k": [
         0,
         240
-      ]
+      ],
+      "distance_m": 7.85,
+      "force": 1.8,
+      "note_lead": "force 1,8 (DA 30/11 : en contre-jour le liseré dessine l'Astartes) ; même distance que 40_personnages",
+      "durete": 2.2
     },
     {
       "fichier": "calques/90_particules.png",
@@ -179,5 +187,8 @@
   },
   "ambiance": "#D8DEE8",
   "sauvegarde_avant_base3d": "avant_base3d_2026-11-29/ (ancien JSON, 20_baie, 20_baie_ombre, extérieurs, 50_avant_plan)",
-  "pret_jeu": true
+  "pret_jeu": true,
+  "reserves_da": [
+    "candélabres à bougies de part et d'autre de la baie (charte) : à remplacer par des lumens (CA2)"
+  ]
 }
