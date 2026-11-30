@@ -120,5 +120,10 @@
   "source": "etude-heresie/cA2/or_nuit_calques.py [--4k]",
   "canvas_modulate_avant_methode_a": "#5A6890",
   "canvas_modulate_note": "méthode A (règle DA 29/11) : la nuit est dans la peinture, ambiant proche du neutre",
-  "statut_note": "méthode A v3 TP4, validée DA 30/11 (passe sans diffusion faite)"
+  "statut_note": "méthode A v3 TP4, validée DA 30/11 (passe sans diffusion faite)",
+  "pret_jeu": true,
+  "reserves_da": [
+    "55_vaisseau : forme de kit plate, à refaire en méthode A (TP4)",
+    "gabarit_48_vaskar : attend le sprite 5b de Vaskar"
+  ]
 }
