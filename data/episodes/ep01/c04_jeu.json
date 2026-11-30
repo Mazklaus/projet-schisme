@@ -328,7 +328,7 @@
         },
         {
           "id": "capitaine_*",
-          "geste": "se_redresser",
+          "geste": "tete_face",
           "apres_ligne": 7
         },
         {
@@ -487,7 +487,7 @@
         },
         {
           "id": "dremm",
-          "geste": "tourner_tete",
+          "geste": "tete_face",
           "regard": "g",
           "apres_ligne": 5
         }
@@ -530,7 +530,7 @@
       "figures": [
         {
           "id": "emissaire",
-          "geste": "baisser_tete"
+          "geste": "tete_baissee"
         },
         {
           "id": "emissaire",
@@ -772,7 +772,7 @@
             700,
             1010
           ],
-          "geste": "couvrir",
+          "geste": "accroupi",
           "_point": "LD 30/11 : à couvert derrière le muret du premier plan, à gauche de la porte"
         },
         {
@@ -782,7 +782,7 @@
             1240,
             1000
           ],
-          "geste": "vox",
+          "geste": "parler",
           "_point": "LD 30/11 : à couvert derrière le muret, à droite de la porte, au vox ; plus dans l'axe des fenêtres tireuses"
         }
       ],
@@ -900,7 +900,7 @@
             990
           ],
           "duree": 1.0,
-          "geste": "debout"
+          "geste": "repos"
         },
         {
           "id": "civil_0",
@@ -1417,7 +1417,7 @@
             995
           ],
           "echelle": 0.6,
-          "geste": "assis_couverture",
+          "geste": "assis",
           "si": "choix_ep01_orvane != 1"
         },
         {
@@ -1428,7 +1428,7 @@
             995
           ],
           "echelle": 0.6,
-          "geste": "assis_couverture",
+          "geste": "assis",
           "si": "choix_ep01_orvane != 1"
         },
         {
@@ -1439,7 +1439,7 @@
             995
           ],
           "echelle": 0.45,
-          "geste": "assis_couverture",
+          "geste": "assis",
           "si": "choix_ep01_orvane != 1"
         },
         {
@@ -1450,7 +1450,7 @@
             995
           ],
           "echelle": 0.45,
-          "geste": "assis_couverture",
+          "geste": "assis",
           "si": "choix_ep01_orvane != 1"
         },
         {
@@ -1461,7 +1461,7 @@
             995
           ],
           "echelle": 0.6,
-          "geste": "assis_couverture",
+          "geste": "assis",
           "si": "choix_ep01_orvane != 1"
         },
         {
@@ -1472,7 +1472,7 @@
             995
           ],
           "echelle": 0.6,
-          "geste": "assis_couverture",
+          "geste": "assis",
           "si": "choix_ep01_orvane != 1"
         },
         {
@@ -1504,7 +1504,7 @@
             400,
             880
           ],
-          "geste": "debout_casque_bras",
+          "geste": "casque_sous_bras",
           "regard": "d",
           "si": "choix_ep01_orvane == 1"
         },
@@ -1515,7 +1515,7 @@
             1450,
             880
           ],
-          "geste": "debout_casque_bras",
+          "geste": "casque_sous_bras",
           "regard": "d",
           "si": "choix_ep01_orvane == 1"
         },
