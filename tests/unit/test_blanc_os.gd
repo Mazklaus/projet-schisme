@@ -5,7 +5,7 @@ extends GutTest
 func test_reglages_actifs() -> void:
 	var b := Decor25D.blanc_os()
 	assert_false(b.is_empty(), "data/blanc_os.json actif")
-	assert_eq(String(b.teinte), "#E6DCC4")
+	assert_eq(String(b.teinte), "#DCD5C6")
 
 
 func test_figurant_astartes_seulement() -> void:

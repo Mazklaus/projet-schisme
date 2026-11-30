@@ -1605,7 +1605,10 @@ func _accorder_blanc_os(d: Dictionary) -> void:
 			acc.plafond = lums[int(clampf(float(b.get("plafond_centile", 0.97)), 0.0, 1.0) * (lums.size() - 1))]
 	var cle: Dictionary = d.get("cle", {}) if typeof(d.get("cle")) == TYPE_DICTIONARY else {}
 	acc.source_px = Vector2(cle.position_px[0], cle.position_px[1]) if typeof(cle.get("position_px")) == TYPE_ARRAY else Vector2(-1, -1)
-	acc.source_couleur = couleur_guide(cle.get("couleur", "#FFFFFF")) if cle.has("couleur") else Color.WHITE
+	var coul = cle.get("couleur", "#FFFFFF")
+	if typeof(coul) == TYPE_DICTIONARY and not coul.is_empty():
+		coul = coul.values()[0]
+	acc.source_couleur = couleur_guide(coul) if typeof(coul) in [TYPE_STRING, TYPE_COLOR] else Color.WHITE
 	set_meta("accord_os", acc)
 	for c in calques:
 		var spr := c.get_node_or_null("Image") as Sprite2D
