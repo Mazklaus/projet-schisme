@@ -53,24 +53,6 @@
       "note": "déjà éclairé et flou : ne pas rééclairer"
     },
     {
-      "fichier": "calques/gabarit_40_gauche.png",
-      "pour": "CA1"
-    },
-    {
-      "fichier": "calques/gabarit_40_droite.png",
-      "pour": "CA1"
-    },
-    {
-      "fichier": "calques/gabarit_41_lisere_gauche.png",
-      "mode": "additif",
-      "pour": "CA1"
-    },
-    {
-      "fichier": "calques/gabarit_41_lisere_droite.png",
-      "mode": "additif",
-      "pour": "CA1"
-    },
-    {
       "fichier": "calques/90_particules.png",
       "auteur": "CA2",
       "contenu": "poussière froide, à animer"
@@ -79,5 +61,41 @@
   "valeurs_sous_1A1612_pct": 9.4,
   "generateur": "cA2/gros_plans_ep01.py barge_galerie [--4k]",
   "4k": "calques/4k/ (mêmes noms)",
-  "statut": "VALIDÉ par le DA (27/11), 1080 et 4k"
+  "statut": "VALIDÉ par le DA (27/11), 1080 et 4k",
+  "calques_retires": [
+    {
+      "calque": {
+        "fichier": "calques/gabarit_40_gauche.png",
+        "pour": "CA1"
+      },
+      "retire": "2026-11-30",
+      "raison": "règle GD : aucun gabarit dans une scène, personnages par les rigs (Lead)"
+    },
+    {
+      "calque": {
+        "fichier": "calques/gabarit_40_droite.png",
+        "pour": "CA1"
+      },
+      "retire": "2026-11-30",
+      "raison": "règle GD : aucun gabarit dans une scène, personnages par les rigs (Lead)"
+    },
+    {
+      "calque": {
+        "fichier": "calques/gabarit_41_lisere_gauche.png",
+        "mode": "additif",
+        "pour": "CA1"
+      },
+      "retire": "2026-11-30",
+      "raison": "règle GD : aucun gabarit dans une scène, personnages par les rigs (Lead)"
+    },
+    {
+      "calque": {
+        "fichier": "calques/gabarit_41_lisere_droite.png",
+        "mode": "additif",
+        "pour": "CA1"
+      },
+      "retire": "2026-11-30",
+      "raison": "règle GD : aucun gabarit dans une scène, personnages par les rigs (Lead)"
+    }
+  ]
 }

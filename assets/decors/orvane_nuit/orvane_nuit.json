@@ -94,11 +94,6 @@
       "note": "montant gauche vertical de la porte latérale, rivets, poignée (pas de linteau)"
     },
     {
-      "fichier": "calques/gabarit_48_vaskar.png",
-      "ordre": 48,
-      "note": "gabarit : épaulière de Vaskar, coupée par le bas du cadre"
-    },
-    {
       "fichier": "calques/51_lisere.png",
       "ordre": 51,
       "fusion": "additif",
@@ -134,5 +129,16 @@
   "pret_jeu": true,
   "reserves_da": [
     "gabarit_48_vaskar : attend le sprite 5b de Vaskar"
+  ],
+  "calques_retires": [
+    {
+      "calque": {
+        "fichier": "calques/gabarit_48_vaskar.png",
+        "ordre": 48,
+        "note": "gabarit : épaulière de Vaskar, coupée par le bas du cadre"
+      },
+      "retire": "2026-11-30",
+      "raison": "règle GD : aucun gabarit dans une scène, personnages par les rigs (Lead)"
+    }
   ]
 }

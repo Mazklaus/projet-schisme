@@ -2,7 +2,8 @@
 """Vérifie les décors 2.5D (assets/decors/*/decor.json) selon le contrat moteur ↔ chaîne d'images.
 
 Échoue (code 1) si un décor est invalide : version, fichiers absents, nommage <NN>_<nom>.png,
-normales d'une autre taille que l'image, côté > 8192 px, calque hors du décor.
+normales d'une autre taille que l'image, côté > 8192 px, calque hors du décor,
+gabarit_* chargé dans une scène (règle GD 30/11 : les personnages viennent des rigs).
 Usage : python3 tools/ci/verifier_decors.py [racine_du_depot]
 """
 import json
@@ -28,9 +29,10 @@ def verifier_guide(dossier, chemin, g):
     for k in g.get("calques") or []:
         f = k.get("fichier", "")
         p = os.path.join(dossier, f)
-        gabarit = os.path.join(dossier, os.path.dirname(f), "gabarit_" + os.path.basename(f))
-        if not os.path.isfile(p) and os.path.isfile(gabarit):
-            p = gabarit
+        if os.path.basename(f).startswith("gabarit_"):
+            # Règle GD (30/11) : aucun gabarit dans une scène, les personnages viennent des rigs.
+            erreurs.append(f"{f} : gabarit chargé dans la scène (à retirer du JSON, voir calques_retires)")
+            continue
         if not os.path.isfile(p):
             print(f"::warning file={chemin}::{f} absent (calque ignoré par le moteur)")
             continue
@@ -85,6 +87,8 @@ def verifier(dossier):
         erreurs.append(f"{len(calques)} calques (max {CALQUES_MAX})")
     for i, k in enumerate(calques):
         f = k.get("fichier", "")
+        if os.path.basename(f).startswith("gabarit_"):
+            erreurs.append(f"calque {i} : gabarit « {f} » chargé dans la scène (règle GD)")
         if not NOM.match(f):
             erreurs.append(f"calque {i} : nom « {f} » hors convention <NN>_<nom>.png")
         p = os.path.join(dossier, f)

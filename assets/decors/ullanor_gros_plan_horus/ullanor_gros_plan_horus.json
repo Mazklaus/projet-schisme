@@ -52,24 +52,34 @@
       "auteur": "CA2",
       "distance_m": 12,
       "contenu": "flammes des braseros, floues (vacillement léger)"
-    },
-    {
-      "fichier": "calques/gabarit_40_horus.png",
-      "auteur": "CA2",
-      "pour": "CA1",
-      "distance_m": 3,
-      "contenu": "zone d'Horus : épaulières en dôme, gorgerin à col haut, tête au tiers haut"
-    },
-    {
-      "fichier": "calques/gabarit_41_lisere_horus.png",
-      "mode": "additif",
-      "auteur": "CA2",
-      "pour": "CA1",
-      "distance_m": 3,
-      "contenu": "liseré chaud côté droit (soleil #FFE8B0), à reporter sur le calque d'Horus"
     }
   ],
   "valeurs_sous_1A1612_pct": 0.0,
   "generateur": "cA2/ullanor_gros_plan_horus_calques.py [--4k]",
-  "statut": "validé DA (27/11), correctif dégradé appliqué (flou en flottant + dither)"
+  "statut": "validé DA (27/11), correctif dégradé appliqué (flou en flottant + dither)",
+  "calques_retires": [
+    {
+      "calque": {
+        "fichier": "calques/gabarit_40_horus.png",
+        "auteur": "CA2",
+        "pour": "CA1",
+        "distance_m": 3,
+        "contenu": "zone d'Horus : épaulières en dôme, gorgerin à col haut, tête au tiers haut"
+      },
+      "retire": "2026-11-30",
+      "raison": "règle GD : aucun gabarit dans une scène, personnages par les rigs (Lead)"
+    },
+    {
+      "calque": {
+        "fichier": "calques/gabarit_41_lisere_horus.png",
+        "mode": "additif",
+        "auteur": "CA2",
+        "pour": "CA1",
+        "distance_m": 3,
+        "contenu": "liseré chaud côté droit (soleil #FFE8B0), à reporter sur le calque d'Horus"
+      },
+      "retire": "2026-11-30",
+      "raison": "règle GD : aucun gabarit dans une scène, personnages par les rigs (Lead)"
+    }
+  ]
 }

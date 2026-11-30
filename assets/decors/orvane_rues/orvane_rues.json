@@ -158,11 +158,6 @@
       "note": "nappe et voile de fond de rue, masqués par la profondeur (façades proches nettes) ; sous les personnages"
     },
     {
-      "fichier": "calques/gabarit_40_personnages.png",
-      "ordre": 40,
-      "note": "gabarit : Vaskar (de dos), Dremm (trois-quarts), civils derrière la barricade ; pas un asset"
-    },
-    {
       "fichier": "calques/45_fenetres_allumees.png",
       "ordre": 45,
       "fusion": "additif",
@@ -379,5 +374,16 @@
   "reserves_da": [
     "silhouettes provisoires : les deux figures noires (gabarit 40_personnages)"
   ],
-  "pret_jeu": true
+  "pret_jeu": true,
+  "calques_retires": [
+    {
+      "calque": {
+        "fichier": "calques/gabarit_40_personnages.png",
+        "ordre": 40,
+        "note": "gabarit : Vaskar (de dos), Dremm (trois-quarts), civils derrière la barricade ; pas un asset"
+      },
+      "retire": "2026-11-30",
+      "raison": "règle GD : aucun gabarit dans une scène, personnages par les rigs (Lead)"
+    }
+  ]
 }

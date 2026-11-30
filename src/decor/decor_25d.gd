@@ -305,10 +305,24 @@ static func lire(id: String, dossier_decors := DOSSIER) -> Dictionary:
 		d = depuis_guide(d, chemin.get_base_dir())
 	elif typeof(d) == TYPE_DICTIONARY and d.has("resolution") and d.has("calques"):
 		d = depuis_planche(d, chemin.get_base_dir())
+	if typeof(d) == TYPE_DICTIONARY and typeof(d.get("calques")) == TYPE_ARRAY:
+		d.calques = sans_gabarits(d.calques, id)
 	var erreurs := valider(d)
 	if not erreurs.is_empty():
 		return {"erreurs": erreurs}
 	return d
+
+
+## Règle GD (30/11) : aucun gabarit_* dans une scène. Les silhouettes de mise en place de la DA
+## ne vont plus en jeu (les personnages viennent des rigs) ; on les écarte à la lecture, avant
+## que les indices des calques ne soient fixés (appliquer_etat s'appuie sur eux).
+static func sans_gabarits(calques: Array, id := "") -> Array:
+	return calques.filter(func(k):
+		var f := String(k.get("fichier", "")) if typeof(k) == TYPE_DICTIONARY else ""
+		if f.get_file().begins_with("gabarit_"):
+			push_warning("Décor %s : gabarit écarté (règle GD) : %s" % [id, f])
+			return false
+		return true)
 
 
 ## Convertit un <plan>.json du guide de style (§6) au format moteur :
@@ -330,9 +344,6 @@ static func depuis_planche(g: Dictionary, dossier: String) -> Dictionary:
 	var calques := []
 	for k in liste:
 		var f: String = k.fichier
-		var gabarit := f.get_base_dir().path_join("gabarit_" + f.get_file())
-		if not ResourceLoader.exists(dossier.path_join(f)) and ResourceLoader.exists(dossier.path_join(gabarit)):
-			f = gabarit
 		if not ResourceLoader.exists(dossier.path_join(f)):
 			push_warning("Décor %s : calque absent, ignoré : %s" % [g.get("nom", "?"), f])
 			continue
@@ -446,11 +457,6 @@ static func depuis_guide(g: Dictionary, dossier: String) -> Dictionary:
 			k = k.duplicate()
 			k.distance_m = "infini"
 		var f: String = k.fichier
-		var gabarit := f.get_base_dir().path_join("gabarit_" + f.get_file())
-		if not ResourceLoader.exists(dossier.path_join(f)) and ResourceLoader.exists(dossier.path_join(gabarit)):
-			# Personnages pas encore livrés : le gabarit de la DA (silhouettes) tient leur place.
-			push_warning("Décor %s : %s remplacé par son gabarit" % [g.get("plan", "?"), f])
-			f = gabarit
 		if not ResourceLoader.exists(dossier.path_join(f)):
 			# Calque pas encore livré (la DA génère certains calques à l'assemblage) : on le saute.
 			push_warning("Décor %s : calque absent, ignoré : %s" % [g.get("plan", "?"), f])
