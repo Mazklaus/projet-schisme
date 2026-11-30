@@ -9,20 +9,20 @@
   "contenu": "même cadre, limbe chaud et soleil qui point à droite",
   "statut": "fini_sans_peindre_plan",
   "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
-  "date": "2026-11-30T20:05:16",
+  "date": "2026-11-30T20:09:30",
   "methode_detail": "fond spatial à l'infini peint et composé par CA2, sans img2img ; posé derrière la baie (20_baie en méthode A)",
-  "entree": "terra_pre.png",
+  "entree": "terra_pre_s21.png",
   "modeles": [
     "Lykon/dreamshaper-xl-lightning",
     "diffusers/controlnet-depth-sdxl-1.0-small",
     "madebyollin/sdxl-vae-fp16-fix"
   ],
-  "invite": "an earth-like human world seen from high orbit, deep blue oceans, dusty brown continents, white cloud systems in swirls and spirals, organic coastlines, thin blue atmosphere glowing at the limb, sunrise at the terminator, black space, painterly brushstrokes, space marine, giant warrior in ornate white ceramite power armour with gold trim, huge rounded pauldrons, purity seals, scratched enamel, battle-worn, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+  "invite": "an earth-like human world seen from high orbit, deep blue oceans, dusty brown continents, white cloud systems in swirls and spirals, organic coastlines, inland seas, archipelagos, thin blue atmosphere glowing at the limb, sunrise at the terminator, black space, painterly brushstrokes, space marine, giant warrior in ornate white ceramite power armour with gold trim, huge rounded pauldrons, purity seals, scratched enamel, battle-worn, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
   "invite_negative": "hexagons, scales, cells, repeating pattern, tiles, gas giant, bands, stripes, space station, machinery, mechanical, metal, structures, craters, moon, nebula, text, flat colour, smooth gradient, airbrushed, blurry, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon, glowing visor",
   "reglages": {
     "modele": "xl",
     "preset": "astartes",
-    "invite": "an earth-like human world seen from high orbit, deep blue oceans, dusty brown continents, white cloud systems in swirls and spirals, organic coastlines, thin blue atmosphere glowing at the limb, sunrise at the terminator, black space, painterly brushstrokes",
+    "invite": "an earth-like human world seen from high orbit, deep blue oceans, dusty brown continents, white cloud systems in swirls and spirals, organic coastlines, inland seas, archipelagos, thin blue atmosphere glowing at the limb, sunrise at the terminator, black space, painterly brushstrokes",
     "force": 0.65,
     "pas": 8,
     "cfg": 2.0,
@@ -41,10 +41,10 @@
     "negatif": "hexagons, scales, cells, repeating pattern, tiles, gas giant, bands, stripes, space station, machinery, mechanical, metal, structures, craters, moon, nebula, text, flat colour, smooth gradient, airbrushed, blurry",
     "identite": "",
     "identite_force": 0.6,
-    "graines": "82"
+    "graines": "81"
   },
   "controle": 0.5,
-  "pretraitement": "terra_pre.py : monde tellurique procédural (océan, continents ocre à côtes organiques, nuages en volutes, ombrage de la planète d'origine, limbe bleu côté soleil), puis img2img 0,65 graine 82 ; disque recollé dans le cercle de la planète d'origine",
+  "pretraitement": "terra_pre (graine de terres 21 : grande masse nord, mers intérieures, archipels), puis img2img 0,65 graine 81 ; disque recollé dans le cercle de la planète d'origine",
   "passe_aplats_2026-11-30": {
     "par": "TP3",
     "demande": "GD 30/11 : calques retouchés mais encore en aplats en jeu",
@@ -54,14 +54,14 @@
     },
     "mesure_en_jeu": {
       "avant": 0.937,
-      "apres": 0.611,
+      "apres": 0.712,
       "seuil": 0.86,
       "outil": "tools/ci/verifier_episode.py (carte_aplats), captures capturer_episode"
     },
     "travail": "barge_galerie__00_exterieur_aube"
   },
-  "coherence": "GD/DA 30/11 : « un monde qui se croit Terra » (ch05, 63-19) ; même planète que 00_exterieur_nuit",
-  "choix": "DA 30/11 (monde tellurique, raccord aube/nuit) (terra2_aube_final)",
-  "installe": "2026-11-30T20:06:42",
+  "coherence": "GD/DA 30/11 : « un monde qui se croit Terra » (ch05, 63-19) mais aucune géographie terrestre reconnaissable ; même planète que 00_exterieur_nuit",
+  "choix": "DA 30/11 (monde tellurique sans géographie terrestre) (terra3_aube)",
+  "installe": "2026-11-30T20:11:58",
   "note_4k": "4k = agrandissement provisoire, à refaire au lot 4k de fin"
 }
