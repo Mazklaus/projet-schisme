@@ -158,3 +158,33 @@ python3 tools/son/encoder_ogg.py /tmp/wav_fin assets/audio
 | `sfx_lampe_sodium_boucle` | `lampe_sodium_boucle` | 9270 | lampe au sodium visible | Boucle de 4 s : ballast à 100 Hz, grésillement qui va et vient |
 | `amb_ep02_vs_galerie` | `amb_vs_galerie` | 9300 | ch. 2, la galerie du Vengeful Spirit (`vs_galerie`) | Boucle de 60 s : verrière qui ronronne, cœur du vaisseau lointain, air qui glisse, coque qui travaille très loin ; ni escouade ni sas |
 | `amb_ep05_barge_galerie` | `amb_barge_galerie` | 9310 | ch. 5, la galerie de la barge (`barge_galerie`) | Boucle de 50 s : baie d'acier qui vibre avec les moteurs, rivets qui travaillent, ventilation basse, navettes de la flotte qui passent loin |
+
+### Épisode 2, chapitres 3 à 6 (`tools/son/generer_episode02_ch3_6.py`, graines 7100 à 7271)
+
+Noms d'ambiance repris des `@ambiance` déjà posées dans `etude-heresie/episode-02/chNN-repliques.dlg`. Méthode A : les sources visibles portent leur boucle (`sfx_champ_boucle`, `sfx_peinture_boucle`, `sfx_brasero_boucle`, `sfx_lumen_boucle`) et l'éclair de Murder son tonnerre.
+
+```
+python3 tools/son/generer_episode02_ch3_6.py /tmp/wav_e2b
+python3 tools/son/encoder_ogg.py /tmp/wav_e2b assets/audio
+```
+
+| Fichier | Fonction du générateur | Graine | Où il sonne | Ce que c'est |
+|---|---|---|---|---|
+| `mus_e2_sanguinius` | `mus_sanguinius` | 7100 | motif de Sanguinius (« lumière, pas triomphe ») | La majeur lydien, cordes aiguës, chœur bouche fermée, harpe ; ni cuivre ni timbale ; la ligne se pose sur la quinte. 48 s en boucle |
+| `mus_e2_interex` | `mus_interex` | 7110 | motif de l'Interex (« étranger et raffiné ») | Échelle à intervalles neutres, cloches de verre à partiels presque harmoniques, harpe, bourdon de cordes. 45 s en boucle |
+| `amb_e2_murder_epines` | `amb_murder_epines` | 7120 | ch. 3, la forêt d'épines (`murder_epines`) | Pluie sur la boue, vent qui siffle entre les épines, épines qui craquent, orage lointain, mégarachnides qui claquent au loin. 50 s |
+| `sfx_tonnerre_01`, `sfx_tonnerre_02`, `sfx_tonnerre_03` | `tonnerre` | 7130–7132 | éclair visible de `murder_epines` | Craquement puis roulement entre les épines, 5 s |
+| `amb_e2_murder_ciel` | `amb_murder_ciel` | 7140 | ch. 3, le ciel (`murder_ciel`) | Vent en hauteur sur les pointes, orage qui s'éloigne, bourdon grave de moteurs inconnus, sans menace. 45 s |
+| `amb_e2_murder_campagne` | `amb_murder_campagne` | 7150 | ch. 3, la tranchée (`murder_campagne`) | Pluie, eau qui ruisselle, voix basses sans mots des deux Légions, armures, artillerie et mégarachnides au loin. 50 s |
+| `amb_e2_xenobia_sommet` | `amb_xenobia_sommet` | 7160 | ch. 4, le sommet en paix (`xenobia_sommet`) | Brise, eau dans le feuillage, oiseaux, cloches de verre lointaines. 50 s |
+| `amb_e2_xenobia_alarme` | `amb_xenobia_alarme` | 7170 | ch. 4, le sommet en alarme (`xenobia_sommet_alarme`) | Signal à deux notes pulsé à 1,2 Hz (en phase avec les lampes), cris sans mots et tirs loin dans la ville. 40 s |
+| `amb_e2_xenobia_salle` | `amb_xenobia_salle` | 7180 | ch. 4, la Salle des Objets (`xenobia_salle_objets`) | Air feutré, climatisation, pas d'un gardien, cloche de l'heure très loin. 45 s |
+| `amb_e2_xenobia_coursive` | `amb_xenobia_coursive` | 7190 | ch. 4, la coursive de nuit (`xenobia_coursive_nuit`) | Conduites, ventilation, clics de dilatation. 40 s |
+| `amb_e2_nikaea_amphi` | `amb_nikaea_amphi` | 7200 | ch. 5, l'amphithéâtre (`nikaea_amphitheatre`) | Rumeur grave sans mots dans la cavea, armures, vent, bannières. 50 s |
+| `amb_e2_nikaea_exterieur` | `amb_nikaea_exterieur` | 7210 | ch. 5, l'arrivée (`nikaea_exterieur`) | Vent de montagne, rapaces, rumeur assourdie de l'amphithéâtre. 50 s |
+| `amb_e2_nikaea_feu` | `amb_nikaea_feu` | 7220 | ch. 5, la nuit entre les pavillons (`nikaea_feu`) | Vent dans les toiles, haubans, insectes, voix basses lointaines ; le feu visible porte `sfx_brasero_boucle`. 50 s |
+| `amb_e2_nikaea_tente` | `amb_nikaea_tente` | 7230 | ch. 5, la tente d'Akhenet (`nikaea_tente`) | Toile qui respire, hauban, camp étouffé dehors. 45 s |
+| `amb_e2_hangar_legion` | `amb_hangar_legion` | 7240 | ch. 6, la Légion au grand hangar (`vs_grand_hangar`) | Cœur du vaisseau, des milliers d'armures qui bougent à peine, réverbération d'acier. 50 s |
+| `sfx_champ_boucle` | `champ_boucle` | 7250 | champ de force visible de la bouche du hangar | Boucle de 6 s : bourdonnement profond qui respire, grésillement fin |
+| `amb_e2_ateliers` | `amb_ateliers` | 7260 | ch. 6, les ateliers (`vs_ateliers`) | Compresseurs, pistolets à peinture lointains, outils sur la céramite, serfs qui s'appellent sans mots. 50 s |
+| `sfx_peinture_boucle` | `peinture_boucle` | 7270 | cabine de peinture visible | Boucle de 5 s : pistolet qui souffle, compresseur |
