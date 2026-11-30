@@ -69,14 +69,31 @@
       "note": "distance : infini m (valeur représentative ci-dessus) ; recadré 29/11 (+120 px, haut complété en miroir) pour le nouveau cadrage"
     },
     {
-      "fichier": "calques/20_baie.png",
-      "normal": "calques/20_baie_normal.png",
-      "auteur": "CA2 (base3d Blender) / TP2 (retouche v2)",
+      "fichier": "calques/20_baie_aube.png",
+      "normal": "calques/20_baie_aube_normal.png",
+      "auteur": "CA2 (base3d v3b Blender) / TP2 (retouche v3, graine 81)",
+      "etats": [
+        "aube",
+        "vs"
+      ],
       "distance_m": 5.25,
-      "contenu": "intérieur éclairé : mur d'acier, pilastres à conduites et câbles, consoles à crânes, bannières os au croissant, lumens et chandeliers éteints, ogive percée dans l'alpha, meneaux, plancher à bandes d'or, rambarde et colonne d'avant-plan (l'ancien 50_avant_plan est intégré ici)",
-      "note": "distance : 1,5 à 9 m ; 4k = agrandissement Lanczos provisoire du 1080",
-      "retouche": "calques/20_baie.retouche.json (force 0,7, ControlNet profondeur 0,5)",
-      "statut": "essai TP2 v2, en attente de la DA"
+      "contenu": "intérieur éclairé (aube) : mur d'acier, pilastres à conduites et câbles, consoles à crânes, bannières os au croissant (galons, franges), rosace et tuyaux d'orgue, frise de plaques, colonne cannelée, grille sous la baie, deux lumens électriques sur pied (globe froid faible, plus de candélabres)",
+      "note": "distance : 1,5 à 9 m (valeur représentative ci-dessus) ; état vs (ép. 2) : intérieur d’aube provisoire, à confirmer par la DA",
+      "retouche": "calques/20_baie_aube.retouche.json",
+      "statut": "essai TP2 v3 (méthode A, fini_sans_peindre_plan), en attente de la DA"
+    },
+    {
+      "fichier": "calques/20_baie_nuit.png",
+      "normal": "calques/20_baie_nuit_normal.png",
+      "auteur": "CA2 (base3d v3b Blender) / TP2 (retouche v3, graine 81)",
+      "etats": [
+        "nuit"
+      ],
+      "distance_m": 5.25,
+      "contenu": "intérieur éclairé (nuit) : mur d'acier, pilastres à conduites et câbles, consoles à crânes, bannières os au croissant (galons, franges), rosace et tuyaux d'orgue, frise de plaques, colonne cannelée, grille sous la baie, deux lumens électriques sur pied (globe froid faible, plus de candélabres)",
+      "note": "distance : 1,5 à 9 m (valeur représentative ci-dessus)",
+      "retouche": "calques/20_baie_nuit.retouche.json",
+      "statut": "essai TP2 v3 (méthode A, fini_sans_peindre_plan), en attente de la DA"
     },
     {
       "fichier": "calques/40_personnages.png",
@@ -187,7 +204,6 @@
   },
   "ambiance": "#D8DEE8",
   "sauvegarde_avant_base3d": "avant_base3d_2026-11-29/ (ancien JSON, 20_baie, 20_baie_ombre, extérieurs, 50_avant_plan)",
-  "reserves_da": [
-    "candélabres à bougies de part et d'autre de la baie (charte) : à remplacer par des lumens (CA2)"
-  ]
+  "reserves_da": [],
+  "sauvegarde_avant_v3": "avant_v3_lumens_2026-11-30/"
 }
