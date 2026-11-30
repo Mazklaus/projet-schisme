@@ -1,7 +1,7 @@
 {
   "nom": "orvane_bloc",
   "lieu": "Orvane, l'immeuble d'habitation du choix minuté C7 (ép. 1 ch. 4 §5)",
-  "statut": "essai v1, en revue DA",
+  "statut": "peint",
   "resolution": [
     1920,
     1080
@@ -105,7 +105,7 @@
         "aube_naissante": 1.0,
         "aube": 0.8
       },
-      "note_lead": "gardé à l'aube : les tirs continuent pendant le compte à rebours du choix (bloc_choix)"
+      "note_lead": "gerbes de bouche (tools/eclairs_bouche.py, positions : chaine-images/retouche/orvane_bloc/tirs/) à la place des croix refusées ; gardées à l'aube (les tirs continuent pendant le choix)"
     },
     {
       "fichier": "calques/50_avant_plan.png",
@@ -183,6 +183,5 @@
   "regles": "pas d'Œil d'Horus, aucun texte lisible, aucune image officielle",
   "source": "etude-heresie/cA2/or_bloc_calques.py [--4k]",
   "etats_note": "Lead 29/11, règle DA : décor en méthode A, la nuit est dans la peinture ; ambiance moteur proche du neutre (0,9 à 1,0, teinte froide légère).",
-  "pret_jeu": true,
-  "pret_jeu_note": "décor validé DA en jeu (30/11), trois états ; personnages en essai (5b de CA1)"
+  "statut_note": "refusé GD 30/11 (architecture new-yorkaise du XXe s., hors charte 30K) : TP3 refait géométrie et façades aux mêmes noms ; réglages d'ambiance et d'états du Lead gardés"
 }
