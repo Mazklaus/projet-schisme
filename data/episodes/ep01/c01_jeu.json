@@ -354,13 +354,24 @@
         {
           "debut_s": 2.0,
           "amplitude_px": 6,
-          "duree": 0.6,
-          "son": "pas_titan"
+          "duree": 0.6
         },
         {
           "debut_s": 6.0,
           "amplitude_px": 6,
-          "duree": 0.6,
+          "duree": 0.6
+        },
+        {
+          "debut_s": 1.75,
+          "amplitude_px": 0,
+          "duree": 0.1,
+          "son": "pas_titan",
+          "_note": "porteur du son seul : l'impact de pas_titan tombe 0,25 s après son départ (Sound 30/11)"
+        },
+        {
+          "debut_s": 5.75,
+          "amplitude_px": 0,
+          "duree": 0.1,
           "son": "pas_titan"
         }
       ],
