@@ -987,10 +987,14 @@ func _preparer_plan(p: Dictionary) -> void:
 	if p.has("etat") and d is Decor25D and d.etat != String(p.etat):
 		d.appliquer_etat(String(p.etat), float(p.get("fondu_etat", 0.0)))
 	# « props » : {nom: [x, y]} posés sur le décor le temps du plan (la plaque à l'aube).
-	# Forme objet : {nom: {"position": [x, y], "miroir": true, "decalage": [0, 0], "echelle": 1.0}}.
+	# Forme objet : {nom: {"position": [x, y], "miroir": true, "decalage": [0, 0], "echelle": 1.0, "si": "…"}}.
+	# « si » (forme objet) : condition du .dlg, comme pour les figures (« choix_ep01_plaque == 2 »).
 	for nom in p.get("props", {}):
 		if not is_instance_valid(props.get(nom)):
 			var v = p.props[nom]
+			if typeof(v) == TYPE_DICTIONARY and typeof(v.get("si")) == TYPE_STRING \
+					and not MiseEnScene.condition_vraie(String(v.si), Jeu.etat.drapeaux):
+				continue
 			var spec := spec_figure(v if typeof(v) == TYPE_DICTIONARY else {"position": v})
 			var pos: Array = spec.position
 			# Dans le « Monde » du décor (z 10) : posé à la racine, il passait sous tous les calques.
