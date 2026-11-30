@@ -175,6 +175,33 @@
       }
     },
     {
+      "fichier": "calques/46_feu.png",
+      "ordre": 46,
+      "fusion": "additif",
+      "emissif": true,
+      "note": "flammes + braises montantes",
+      "boucle": {
+        "images": [
+          "calques/46_feu.png",
+          "calques/46_feu_f01.png",
+          "calques/46_feu_f02.png",
+          "calques/46_feu_f03.png",
+          "calques/46_feu_f04.png",
+          "calques/46_feu_f05.png",
+          "calques/46_feu_f06.png",
+          "calques/46_feu_f07.png"
+        ],
+        "ips": 10
+      },
+      "intensite_par_etat": {
+        "nuit": 1.0,
+        "aube_naissante": 0.5,
+        "aube": 0.25,
+        "matin": 0.12
+      },
+      "auteur": "TP4 (boucle peinte, braises et étincelles)"
+    },
+    {
       "fichier": "calques/50_avant_plan.png",
       "ordre": 50,
       "parallaxe": 1.15,
@@ -332,18 +359,6 @@
     "orvane_matin": "même lieu, état matin (retombée, ch. 4 §7)"
   },
   "reserves_da": [
-    "silhouettes provisoires : les deux figures noires (gabarit 40_personnages)",
-    "GD : bande noire et filet au bord droit, mur droit vide la nuit, couronne 2D du brasero (TP4/Lead)"
-  ],
-  "calques_retires": [
-    {
-      "fichier": "calques/46_feu.png",
-      "ordre": 46,
-      "fusion": "additif",
-      "emissif": true,
-      "anim": "scintillement 6-9 Hz, échelle verticale 0.9-1.1",
-      "note": "flammes + braises montantes",
-      "raison": "Lead 30/11 : couronne 2D aplat relevée par le GD ; le brasero est peint (variantes _nuit). À remplacer par des flammes peintes en boucle (comme 33_feux d'orvane_barricade)."
-    }
+    "silhouettes provisoires : les deux figures noires (gabarit 40_personnages)"
   ]
 }
