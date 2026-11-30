@@ -99,7 +99,8 @@
         {
           "debut_s": 0.5,
           "amplitude_px": 4,
-          "duree": 1.0
+          "duree": 1.0,
+          "son": "eboulement"
         }
       ],
       "calques": [
@@ -353,12 +354,14 @@
         {
           "debut_s": 2.0,
           "amplitude_px": 6,
-          "duree": 0.6
+          "duree": 0.6,
+          "son": "pas_titan"
         },
         {
           "debut_s": 6.0,
           "amplitude_px": 6,
-          "duree": 0.6
+          "duree": 0.6,
+          "son": "pas_titan"
         }
       ],
       "_note": "Version longue du Triomphe (fiche 11). La gerbe de cendres de « Maître de Guerre » et le départ de l'Empereur s'accrochent au @plan 1c et au @plan 1g_depart (Narrative).",
