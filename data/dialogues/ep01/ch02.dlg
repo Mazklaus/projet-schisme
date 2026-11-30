@@ -16,6 +16,11 @@
 === depart
 @decor vs_galerie
 @ambiance ep02_vengeful_spirit 2
+@jeu
+-> FIN
+
+// Marche dirigée jusqu'à la verrière (zone depart, LD).
+=== depart_verriere
 @plan galerie_flotte
 > La flotte blanche s'arrache à Ullanor.
 @geste dremm montrer
@@ -155,7 +160,7 @@ KRENN: N'oublie jamais lequel nous a faits.
 ~ choix_ep01_plaque = 3
 DREMM: Les mortels de l'Armée sont sur les transports. Loin derrière.
 DREMM: Ils nous suivent. Ils nous suivront toujours.
--> loge
+-> avant_loge
 
 === message_ilse_vivante
 > Un serviteur apporte une plaque de blindage et un mot plié.
@@ -174,17 +179,27 @@ DREMM: Ils nous suivent. Ils nous suivront toujours.
 === plaque_gardee
 ~ choix_ep01_plaque = 1
 > Il glisse la plaque sous son plastron.
--> loge
+-> avant_loge
 
 === plaque_rangee
 ~ choix_ep01_plaque = 2
 > Il la range avec les trophées. Entre un croc d'ork et une bannière brûlée.
--> loge
+-> avant_loge
 
 // ================================================================ 6. La loge (cales basses)
+// Retour libre aux quartiers avant la loge (zone avant_loge, LD) ; poi_trophees y est relisible.
+=== avant_loge
+@jeu
+-> FIN
+
 === loge
 @decor vs_cales_loge
 @ambiance ep02_loge 2
+@jeu loge_entree
+-> FIN
+
+// Marche dirigée jusqu'à la table (zone loge_entree, LD).
+=== loge_table
 DREMM: Personne ne commande ici. Ni capitaine, ni sergent.
 DREMM: Juste des frères qui se parlent sans casque.
 FRÈRE DE LA LOGE: Asaro dit que tu es le meilleur de sa compagnie.

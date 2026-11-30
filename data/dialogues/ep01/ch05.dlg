@@ -86,6 +86,16 @@ DREMM: Toujours ailleurs, toi.
 @decor barge_quartiers_codicier
 @ambiance ep03_cabine 2
 > Des livres. Une lumière tamisée. Aun Varo ne lève pas les yeux de sa page.
+@jeu codicier_entree
+-> FIN
+
+// Marche dirigée jusqu'au pupitre (zone codicier_entree, LD).
+=== poi_rayonnages
+> Un livre ouvert sur un lutrin. La page est blanche.
+> Le reste du volume est écrit. Pas celle-là.
+-> FIN
+
+=== codicier_pupitre
 VARO: Les frères ne viennent pas ici. Ils ont peur de ce que je sais.
 VASKAR: Et qu'est-ce que vous savez ?
 VARO: Ce que je vois. Je préfère ne pas le dire.
