@@ -341,6 +341,21 @@ SANS_FICHE = ("noir", "poussiere", "poussière", "feux", "tirs", "fenetres_allum
 CHAMPS_PAR_METHODE = {"a": CHAMPS_METHODE_A, "retouche": ("force",), "main": ("auteur",)}
 
 
+def fiche_retouche(p):
+    """Fiche <calque>.retouche.json d'un calque, ou celle d'un calque voisin qui le déclare dans
+    « variantes » (orvane_rues : 10_fond.retouche.json couvre 10_fond_nuit.png). None sinon."""
+    fiche = p[:-4] + ".retouche.json"
+    if os.path.isfile(fiche):
+        return charger_json(fiche)[0]
+    b = os.path.basename(p)
+    for f in sorted(glob.glob(os.path.join(os.path.dirname(p), "*.retouche.json"))):
+        ret = charger_json(f)[0]
+        v = ret.get("variantes") if isinstance(ret, dict) else None
+        if isinstance(v, dict) and b in v.values() or isinstance(v, list) and b in v:
+            return ret
+    return None
+
+
 def methode_de(retouche):
     m = str(retouche.get("methode", "")).strip().lower() if isinstance(retouche, dict) else ""
     if m.startswith("a"):
@@ -440,10 +455,10 @@ def finition_decor(dossier, racine):
         for f, _, _ in calques:
             p = os.path.join(dossier, f)
             b = os.path.basename(f)
-            if not os.path.isfile(p) or b.startswith("gabarit_") or any(x in b for x in AUTO_LISSE + SANS_FICHE):
+            if not os.path.isfile(p) or b.startswith("gabarit_") or any(x in b for x in AUTO_LISSE + SANS_FICHE) \
+                    or b.endswith("_feu.png"):           # boucle de flamme (46_feu + _fNN)
                 continue
-            fiche = p[:-4] + ".retouche.json"
-            ret = charger_json(fiche)[0] if os.path.isfile(fiche) else None
+            ret = fiche_retouche(p)
             if not isinstance(ret, dict):
                 r["erreurs"].append(f"{etat} : calques/{b} sans fiche {b[:-4]}.retouche.json (méthode, force, profondeur, base)")
             elif manques_methode(ret):
