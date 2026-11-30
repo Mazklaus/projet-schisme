@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7j7a450mlmvn"
-path="res://.godot/imported/20_nef_ombre.png-943db0d45b60fc483ee7dab9c8534929.ctex"
+uid="uid://yh0tw7lrec1k"
+path="res://.godot/imported/33_feux_f06.png-a0fac6e25ef01f1eb7c50d19ee53b383.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/decors/barge_quartiers_27/calques/20_nef_ombre.png"
-dest_files=["res://.godot/imported/20_nef_ombre.png-943db0d45b60fc483ee7dab9c8534929.ctex"]
+source_file="res://assets/decors/orvane_barricade/calques/33_feux_f06.png"
+dest_files=["res://.godot/imported/33_feux_f06.png-a0fac6e25ef01f1eb7c50d19ee53b383.ctex"]
 
 [params]
 

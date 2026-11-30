@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ehohcni0bxp5"
-path="res://.godot/imported/32_linge.png-904fcd9e2b114eef8255a55e5470120c.ctex"
+uid="uid://5iicscgksroj"
+path="res://.godot/imported/33_feux_f02.png-a3f0853ebd70a3ac4ba7d5433b0c404a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/decors/orvane_nuit/calques/32_linge.png"
-dest_files=["res://.godot/imported/32_linge.png-904fcd9e2b114eef8255a55e5470120c.ctex"]
+source_file="res://assets/decors/orvane_barricade/calques/33_feux_f02.png"
+dest_files=["res://.godot/imported/33_feux_f02.png-a3f0853ebd70a3ac4ba7d5433b0c404a.ctex"]
 
 [params]
 

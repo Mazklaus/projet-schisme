@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cml7v8ktfcyq1"
-path="res://.godot/imported/10_voute.png-92ef7ad94e6acdb98fb956b7c07f7609.ctex"
+uid="uid://bh4fp3vnrxmtx"
+path="res://.godot/imported/57_feux_vaisseau.png-495e2f04588bba5cab439c89f8b56390.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/decors/barge_quartiers_27/calques/10_voute.png"
-dest_files=["res://.godot/imported/10_voute.png-92ef7ad94e6acdb98fb956b7c07f7609.ctex"]
+source_file="res://assets/decors/orvane_nuit/calques/57_feux_vaisseau.png"
+dest_files=["res://.godot/imported/57_feux_vaisseau.png-495e2f04588bba5cab439c89f8b56390.ctex"]
 
 [params]
 

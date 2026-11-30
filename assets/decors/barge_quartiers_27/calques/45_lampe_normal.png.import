@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0pphupntdk44"
-path="res://.godot/imported/10_voute_normal.png-dfdff73d77e3a707b3561da439a89e7d.ctex"
+uid="uid://dt8dulydveuqb"
+path="res://.godot/imported/45_lampe_normal.png-b29d61d9a97a1f93d74687bcfefa0ed2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/decors/barge_quartiers_27/calques/10_voute_normal.png"
-dest_files=["res://.godot/imported/10_voute_normal.png-dfdff73d77e3a707b3561da439a89e7d.ctex"]
+source_file="res://assets/decors/barge_quartiers_27/calques/45_lampe_normal.png"
+dest_files=["res://.godot/imported/45_lampe_normal.png-b29d61d9a97a1f93d74687bcfefa0ed2.ctex"]
 
 [params]
 

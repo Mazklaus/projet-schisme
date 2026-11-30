@@ -38,7 +38,7 @@
   "force": 0.7,
   "profondeur": "/mnt/project-files/etude-heresie/chaine-images/retouche/orvane_nuit/methodeA_v3/base3d_vaisseau/55_vaisseau_profondeur.png",
   "base_blender": "/mnt/project-files/etude-heresie/chaine-images/retouche/orvane_nuit/methodeA_v3/base3d_vaisseau/55_vaisseau_eclaire.png",
-  "choix": "DA 30/11 (g81)",
-  "post": "croissant et verrière recollés de la base (masque proteger) ; masque de diffusion 60/255 sur ces zones",
+  "choix": "DA 30/11 (g81, correctif croissant)",
+  "post": "croissant entier sur plaque pleine (arête coupée, prises d air écartées), recollé de la base (masque proteger) ; masque de diffusion 60/255 ; glyphe de proue et fentes « yeux » recollés de la base ; croissant v3 en lune (disque moins disque décalé, épais au centre, cornes effilées, ivoire usé), plaque recollée à 70 %, croissant à 100 %",
   "auteur": "TP4"
 }

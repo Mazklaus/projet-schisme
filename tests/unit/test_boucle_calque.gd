@@ -1,0 +1,12 @@
+extends GutTest
+## Boucle d'images d'un calque (« boucle » : feux de la barricade).
+
+
+func test_planche_garde_la_boucle() -> void:
+	var g := {"resolution": [1920, 1080], "calques": [
+		{"fichier": "calques/46_tirs.png", "ordre": 46, "fusion": "additif",
+		 "boucle": {"images": ["calques/33_feux.png", "calques/33_feux_f01.png"], "ips": 9}}]}
+	var d := Decor25D.depuis_planche(g, "res://assets/decors/orvane_bloc")
+	assert_eq(d.calques.size(), 1)
+	assert_true(d.calques[0].has("boucle"))
+	assert_eq(int(d.calques[0].boucle.ips), 9)

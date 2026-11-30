@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwsr2kovsatbj"
-path="res://.godot/imported/00_fond.png-3f2ac9b0ddfd200bbd89dd439bdb6e36.ctex"
+uid="uid://baqfe0lr6ffna"
+path="res://.godot/imported/33_feux_f04.png-2353c30833354119ca2cf645a635eca1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/decors/barge_quartiers_27/calques/00_fond.png"
-dest_files=["res://.godot/imported/00_fond.png-3f2ac9b0ddfd200bbd89dd439bdb6e36.ctex"]
+source_file="res://assets/decors/orvane_barricade/calques/33_feux_f04.png"
+dest_files=["res://.godot/imported/33_feux_f04.png-2353c30833354119ca2cf645a635eca1.ctex"]
 
 [params]
 
