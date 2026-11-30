@@ -3,21 +3,27 @@
 // POV : Akhenet Sor, Thousand Sons original de la garde de Magnus. Daté de l'année SEULEMENT (règle du GD).
 // Le Concile est canonique : Malcador préside, l'Empereur arbitre (une lumière), les Primarques témoignent.
 // Aucune réplique inventée n'est prêtée à un Primarque pour le fond du débat : on montre, on ne cite pas.
+// MAJ 30/11 (Narrative Designer, pré-production) : @ambiance après chaque @decor, @geste, et les narrations que
+// la mise en scène montrera deviennent des commentaires « // MONTRER : » (voir mise-en-scene/01-gestes-regards-coupes.md).
+// Ambiances e2_nikaea_* : à créer par le Sound Designer. Akhenet n'a pas encore de rig : ses @geste attendent.
 
 // ================================================================ 0. L'archive
 === archive_ep02_ch5
 @decor archive
+@ambiance archive 1.5
 @plan archive_parchemin
-> Un parchemin scellé. Le sceau est brisé.
+// MONTRER : un parchemin scellé, le sceau brisé (plan archive_parchemin).
 @carton 3 001.M31. Ailleurs.
 -> arrivee_nikaea
 
 // ================================================================ 1. Akhenet Sor
 === arrivee_nikaea
 @decor nikaea_exterieur
+@ambiance e2_nikaea_exterieur 2
 @titre 3 Nikaea.
 @jeu
-> Un amphithéâtre de pierre claire, creusé dans une montagne. Des bannières de toutes les Légions.
+// MONTRER : un amphithéâtre de pierre claire, creusé dans une montagne ; des bannières de toutes les Légions le long de l'allée.
+@geste akhenet tete_levee
 AKHENET: Ils sont tous venus. Pour juger ce que nous sommes.
 FRÈRE THOUSAND SONS: Pour juger ce que nous savons, Akhenet. Ce n'est pas pareil.
 AKHENET: Pour eux, si.
@@ -25,6 +31,7 @@ AKHENET: Pour eux, si.
 
 === poi_bannieres
 > Des bannières de Légions, côte à côte. Certaines ne se regardent pas.
+@geste akhenet montrer
 AKHENET: Dix-huit fils. Et pas une seule voix qui chante juste.
 -> FIN
 
@@ -37,21 +44,27 @@ AKHENET: Il écrit tout. Même ce que personne ne dit.
 === concile
 // CANON : le Concile de Nikaea. Malcador préside, l'Empereur arbitre. Montage sans dialogue de fond.
 @decor nikaea_amphitheatre
+@ambiance e2_nikaea_amphi 2
 @plan nikaea_large
-> Les gradins se remplissent de géants. Au centre, un vieil homme en robe tient le bâton du Régent.
+// MONTRER : les gradins se remplissent de géants.
+> Au centre, un vieil homme en robe tient le bâton du Régent.
 > Tout en haut, une lumière. Personne ne la regarde en face.
 @plan magnus_loin
-> En bas, son père. Il parle longtemps. Les autres écoutent, ou font semblant.
+> En bas, son père. Il parle longtemps.
+// MONTRER : les autres écoutent, ou font semblant.
 @plan primarques_loin
-> D'autres fils se lèvent. Certains accusent. D'autres défendent. Leurs voix ne montent pas jusqu'à lui.
+// MONTRER : d'autres fils se lèvent ; certains accusent, d'autres défendent.
+> Leurs voix ne montent pas jusqu'à lui.
 FRÈRE THOUSAND SONS: Ils le regardent comme une maladie.
+@geste akhenet croiser_bras
 AKHENET: Il les regarde comme des enfants. C'est pire.
 -> nuit_nikaea
 
 // ================================================================ 3. Une nuit à Nikaea
 === nuit_nikaea
 @decor nikaea_feu
-> La nuit, un feu entre les tentes. Un Space Wolf est assis de l'autre côté. Grand, tressé, une hache sur les genoux.
+@ambiance e2_nikaea_feu 2
+// MONTRER : la nuit, un feu entre les tentes ; un Space Wolf assis de l'autre côté, grand, tressé, une hache sur les genoux (gabarit_40_loup).
 LOUP: Ton père fait des tours de magie. Le mien chasse.
 AKHENET: Ton père a des devins. Il les appelle autrement, c'est tout.
 LOUP: …
@@ -62,6 +75,7 @@ LOUP: Bjarn. Bjarn Hjalti.
 === loup_lier
 ~ relation_bjarn += 1
 ~ trait_akhenet_fraternite += 1
+@geste akhenet hocher
 AKHENET: Akhenet Sor.
 BJARN: Si on doit se battre un jour, Akhenet Sor, je te le dirai en face.
 AKHENET: C'est plus que ce que font les autres.
@@ -77,6 +91,7 @@ AKHENET: C'est plus que ce que font les autres.
 === decret
 // CANON : le Librarius est dissous ; Magnus est déclaré « non prouvé ».
 @decor nikaea_amphitheatre
+@ambiance e2_nikaea_amphi 2
 @plan nikaea_decret
 > Le vieil homme lit. Sa voix ne tremble pas.
 @carton 4.5 Les Librarius des Légions sont dissous.
@@ -88,7 +103,10 @@ FRÈRE THOUSAND SONS: « Non prouvé ». C'est tout ce qu'ils lui ont laissé.
 // ================================================================ 5. Le choix d'Akhenet : C4
 === choix_akhenet
 @decor nikaea_tente
-> Seul, dans sa tente. Il ouvre la main. Une lumière bleue, minuscule, danse au-dessus de sa paume.
+@ambiance e2_nikaea_tente 2
+// MONTRER : seul dans sa tente, il ouvre la main ; une lumière bleue, minuscule, danse au-dessus de sa paume (effet à créer).
+@attendre 2
+@geste akhenet tete_baissee
 AKHENET: C'est moi. Ça a toujours été moi.
 * Garder ton don, en secret -> decret_garder
 * Obéir au décret -> decret_obeir

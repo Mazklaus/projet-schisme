@@ -1,20 +1,25 @@
 // Épisode 2, chapitre 3 « Murder » : répliques, v0.1 (Narrative Designer, 27/11).
 // Structure : ep02-sequenciers.md v0.2. Clés : ep02-game-design.md v0.1. Traits : spec v1.2 (trait_vaskar_<nom>).
 // Sanguinius en scène dirigée seulement. L'horreur est alienne et franche, sans rien de surnaturel.
+// MAJ 30/11 (Narrative Designer, pré-production) : @ambiance après chaque @decor, @geste, et les narrations que
+// la mise en scène montrera deviennent des commentaires « // MONTRER : » (voir mise-en-scene/01-gestes-regards-coupes.md).
+// Ambiances e2_murder_* : à créer par le Sound Designer (voir le relevé).
 
 // ================================================================ 0. L'archive
 === archive_ep02_ch3
 @decor archive
+@ambiance archive 1.5
 @plan archive_carapace
-> Un fragment de carapace, plus grand qu'une main. Il a été poli par le temps.
+// MONTRER : un fragment de carapace, plus grand qu'une main, poli par le temps (plan archive_carapace).
 @carton 6.5 Un monde qui s'appelait Murder. Ce n'était pas nous qui l'avions nommé.
 -> descente
 
 // ================================================================ 1. La descente
 === descente
 @decor murder_epines
+@ambiance e2_murder_epines 2
 @jeu
-> Des forêts d'épines hautes comme des tours. Le ciel crépite.
+// MONTRER : des forêts d'épines hautes comme des tours ; le ciel crépite (état orage, éclairs).
 DREMM (vox): Les Blood Angels sont encerclés au nord. On descend les chercher.
 FRÈRE: Des Blood Angels qui ont besoin d'aide. J'aurai tout vu.
 -> FIN
@@ -48,12 +53,16 @@ FRÈRE: Ils le sauront quand on aura fini.
 === sanguinius
 // CANON : Sanguinius arrive au secours de ses fils. Scène dirigée, sans réplique de lui.
 @plan sanguinius_ciel
-> Au-dessus de la mêlée, une lumière descend. Des ailes.
-> Le combat s'arrête une seconde. Même les créatures lèvent la tête.
+// MONTRER : au-dessus de la mêlée, une lumière descend ; des ailes (état sanguinius, gabarit_48_sanguinius_ciel).
+// MONTRER : le combat s'arrête une seconde ; même les créatures lèvent la tête.
+@attendre 3
 @plan sanguinius_sol
-> Il touche le sol. Autour de lui, tout ce qui était sombre paraît moins sombre.
+// MONTRER : il touche le sol ; autour de lui, tout ce qui était sombre paraît moins sombre (47_rayon_sanguinius).
+@attendre 3
+@geste dremm tete_levee
 DREMM: …
 DREMM: Celui-là, je le suivrais aussi.
+@geste krenn hocher
 KRENN: Celui-là ne te le demanderait jamais.
 -> six_mois
 
@@ -61,8 +70,9 @@ KRENN: Celui-là ne te le demanderait jamais.
 === six_mois
 @titre 3 Six mois.
 @decor murder_campagne
-> Une campagne commune. Le blanc et le rouge, côte à côte, dans la boue.
-> Un Blood Angel couvre Vaskar dans une tranchée. Puis Vaskar le couvre à son tour.
+@ambiance e2_murder_campagne 2
+// MONTRER : une campagne commune, le blanc et le rouge côte à côte dans la boue (état jour).
+// MONTRER : un Blood Angel couvre Vaskar dans une tranchée, puis Vaskar le couvre à son tour.
 CASSE: Aurel Casse. Neuvième compagnie.
 CASSE: Tu tires comme un homme qui a grandi dans le noir.
 VASKAR: Les tunnels de Cthonia.
@@ -88,11 +98,12 @@ CASSE: Si tu passes un jour près de Baal, cherche-moi.
 -> ilse_reaffectee_vivante [si vivant_ilse == true]
 // Défaut : une réplique de Krenn.
 KRENN: Les régiments de l'Armée partent ce soir. Des garnisons, loin d'ici.
+@geste krenn tete_baissee
 KRENN: Ils partent toujours avant qu'on sache leurs noms.
 -> trois_vaisseaux
 
 === ilse_reaffectee_vivante
-> Un mot, posé sur son casque, plié serré.
+// MONTRER : un mot, posé sur son casque, plié serré (accessoire).
 > « Le 4e de Kalthar part en garnison. Loin. Je garde la place sur la plaque. — I.V. »
 -> ilse_mot_plaque [si choix_ep01_plaque == 1]
 -> trois_vaisseaux
@@ -104,10 +115,12 @@ KRENN: Ils partent toujours avant qu'on sache leurs noms.
 // ================================================================ 5. Trois vaisseaux
 === trois_vaisseaux
 @decor murder_ciel
+@ambiance e2_murder_ciel 2
 @plan trois_vaisseaux
-> Dans le ciel de Murder, trois vaisseaux inconnus. Leurs lignes ne ressemblent à rien.
+// MONTRER : dans le ciel de Murder, trois vaisseaux inconnus ; leurs lignes ne ressemblent à rien (état arrivee).
 FRÈRE: Xenos ?
 KRENN: Ils ne tirent pas.
-> Les vaisseaux allument des feux de salut. Lentement. Poliment.
+// MONTRER : les vaisseaux allument des feux de salut, un par un (état saluts, feux 46 à 0,6 s).
+@attendre 3
 DREMM: Ils nous saluent.
 -> FIN

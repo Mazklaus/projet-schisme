@@ -2,56 +2,76 @@
 // Structure : ep02-sequenciers.md v0.2. Clés : ep02-game-design.md v0.1. Traits : spec v1.2 (trait_vaskar_<nom>).
 // Le conseil de Sanguinius (canon) est montré SANS réplique inventée : c'est un moment privé du canon.
 // L'Œil d'Horus apparaît sur les bannières, sans date affirmée. Ce n'est pas un symbole du Chaos.
+// MAJ 30/11 (Narrative Designer, pré-production) : @ambiance après chaque @decor, @geste, et les narrations que
+// la mise en scène montrera deviennent des commentaires « // MONTRER : » (voir mise-en-scene/01-gestes-regards-coupes.md).
+// Ambiances e2_hangar_legion et e2_ateliers : à créer par le Sound Designer.
 
 // ================================================================ 0. L'archive
 === archive_ep02_ch6
 @decor archive
+@ambiance archive 1.5
 @plan archive_epaulieres
-> Deux épaulières côte à côte. L'une est repeinte. L'autre ne l'est pas.
+// MONTRER : deux épaulières côte à côte, l'une repeinte, l'autre non (plan archive_epaulieres).
+@attendre 2
 -> conseil
 
 // ================================================================ 1. Le conseil de Sanguinius (scène dirigée, muette)
 === conseil
 @decor vs_galerie_privee
+@ambiance ep02_vs_galerie 2
 @plan conseil_loin
-> Très loin, au bout d'une galerie, deux silhouettes devant une baie. L'une a des ailes.
-> Elles parlent longtemps. On n'entend rien.
-> La silhouette blanche finit par hocher la tête.
+// MONTRER : très loin, au bout d'une galerie, deux silhouettes devant une baie ; l'une a des ailes (gabarit_40_conseil).
+// MONTRER : elles parlent longtemps ; on n'entend rien.
+// MONTRER : la silhouette blanche finit par hocher la tête.
+@attendre 3
 -> decret_nom
 
 // ================================================================ 2. Le décret du nom
 === decret_nom
 // CANON : Horus décrète que la Légion s'appellera les Sons of Horus.
 @decor vs_grand_hangar
+@ambiance e2_hangar_legion 2
 @plan horus_legion
-> Toute la Légion, rangée dans le plus grand hangar du vaisseau.
+// MONTRER : toute la Légion, rangée dans le plus grand hangar du vaisseau (gabarit_25_legion, Horus en contre-jour).
 HORUS: Mon père m'a offert un nom pour vous. Je l'ai refusé.
 HORUS: Je voulais être sûr que vous le méritiez. Je le suis.
 HORUS: À partir d'aujourd'hui, vous êtes mes fils. Et l'Imperium le saura.
 @carton 3 SONS OF HORUS
 > La clameur. Plus forte qu'à Ullanor.
 @plan bannieres_oeil
-> Sur les bannières, un œil ouvert, nouveau, brodé d'or et de noir.
+// MONTRER : sur les bannières, un œil ouvert, nouveau, brodé d'or et de noir (35_bannieres).
+@attendre 3
 -> ateliers
 
 // ================================================================ 3. Les ateliers
 === ateliers
 @decor vs_ateliers
+@ambiance e2_ateliers 2
 @jeu
-> Les serfs repeignent les armures. Le blanc d'os devient vert d'eau. L'odeur de peinture partout.
+// MONTRER : les serfs repeignent les armures ; le blanc d'os devient vert d'eau (état repeinte, cabines, brume de peinture).
+> L'odeur de peinture, partout.
+-> FIN
+
+// Points de la zone (Game Designer) : les cuves, Dremm, puis le frère blessé (obligatoire, ateliers_choix).
+=== poi_cuves
+> Des cuves de vert d'eau, grandes comme des citernes. Le blanc d'os s'en va par une rigole.
+-> FIN
+
+=== poi_dremm
 -> ateliers_nom_accepte [si choix_ep01_nom == 1]
 -> ateliers_nom_raison [si choix_ep01_nom == 2]
--> ateliers_choix
+DREMM: Vert d'eau. La couleur ne va à personne. Le nom, si.
+-> FIN
 
 === ateliers_nom_accepte
 DREMM: Tu l'avais dit, Hol. Sur le mur d'Orvane. Il l'a pris.
--> ateliers_choix
+-> FIN
 
 === ateliers_nom_raison
 DREMM: Même toi, tu le portes. Toi qui disais qu'il avait raison de refuser.
--> ateliers_choix
+-> FIN
 
-// Petit choix (Game Designer) : les ateliers.
+// Petit choix (Game Designer) : les ateliers. Point obligatoire de la zone.
 === ateliers_choix
 > Un frère de l'escouade, le bras en écharpe, regarde son épaulière qu'il ne peut pas repeindre seul.
 * Repeindre l'épaulière du frère blessé -> ateliers_frere
@@ -61,7 +81,7 @@ DREMM: Même toi, tu le portes. Toi qui disais qu'il avait raison de refuser.
 ~ trait_vaskar_fraternite += 1
 ~ trait_vaskar_orgueil += 0
 > Vaskar prend le pinceau. Le frère ne dit rien. Il n'a pas besoin.
--> krenn_epauliere
+-> quartiers_nuit
 
 === ateliers_fierte
 ~ trait_vaskar_fraternite += 0
@@ -69,13 +89,24 @@ DREMM: Même toi, tu le portes. Toi qui disais qu'il avait raison de refuser.
 > Vaskar passe la main sur l'œil peint de neuf, sur sa propre épaule.
 VASKAR: Sons of Horus.
 FRÈRE: Ça sonne bien, dans ta bouche.
--> krenn_epauliere
+-> quartiers_nuit
 
 // ================================================================ 4. Krenn : C5
-=== krenn_epauliere
+=== quartiers_nuit
 @decor vs_quartiers_27_nuit
+@ambiance ep02_vengeful_spirit 2
+@jeu
+-> FIN
+
+// Points de la petite zone (Game Designer) : la plaque du plancher, puis Krenn (obligatoire).
+=== poi_plaque_plancher
+> Une plaque du plancher, descellée. Dessous, un creux de la taille d'une épaulière.
+-> FIN
+
+=== krenn_epauliere
 @plan serre:krenn
-> La nuit. Krenn, seul, son épaulière sur les genoux. Elle est encore blanche. Le loup et la lune.
+// MONTRER : la nuit ; Krenn, seul, son épaulière sur les genoux, encore blanche, le loup et la lune (accessoire épaulière blanche).
+@geste krenn tete_baissee
 KRENN: Ils m'ont donné jusqu'à demain.
 KRENN: J'ai porté celle-ci sur Terra. Avant lui. Avant tout ça.
 KRENN: Aide-moi à la garder. Cachée. Juste une.
@@ -118,8 +149,10 @@ KRENN: C'est ton nom aussi. Ne l'oublie pas, le jour où il te coûtera.
 === detour
 // CANON : à la demande du chapelain des Word Bearers, la flotte fait un détour vers une lune du système Davin.
 @decor vs_galerie
+@ambiance ep02_vs_galerie 2
 @plan flotte_change_cap
-> La flotte change de cap. Toute ensemble, comme un seul animal.
+// MONTRER : la flotte change de cap, toute ensemble, comme un seul animal (état detour).
+@attendre 3
 DREMM: Le chapelain a demandé un détour. Une lune, dans le système Davin.
 VASKAR: Pourquoi ?
 DREMM: Il dit qu'on y attend Horus.
@@ -128,6 +161,7 @@ DREMM: Il dit qu'on y attend Horus.
 // ================================================================ 6. L'archive : fin de l'épisode 2
 === archive_ep02_fin
 @decor archive
+@ambiance archive 2
 @plan archive_epaulieres
 -> archive_fin_cachee [si choix_ep02_epauliere == 1]
 @carton 4 Il a gardé l'ancien nom jusqu'au bout.
