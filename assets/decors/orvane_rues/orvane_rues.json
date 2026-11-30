@@ -93,10 +93,9 @@
       "parallaxe": 1.0,
       "anim": "vent : ondulation verticale lente, amplitude 6 px, déphasée par fil",
       "modulate_par_etat": {
-        "nuit": 1.0,
-        "aube_naissante": 0.55,
-        "aube": 0.28,
-        "matin": 0.75
+        "aube_naissante": 0.9,
+        "aube": 1.0,
+        "matin": 1.0
       },
       "note": "fanions en silhouette à contre-jour à l'aube",
       "etat": [
@@ -104,7 +103,13 @@
         "aube",
         "matin"
       ],
-      "methode_a": "TP4 (méthode A) ; variante nuit : 32_linge_nuit.png"
+      "methode_a": "TP4 (méthode A) ; variante nuit : 32_linge_nuit.png",
+      "modulate_par_etat_avant_methode_a": {
+        "nuit": 1.0,
+        "aube_naissante": 0.55,
+        "aube": 0.28,
+        "matin": 0.75
+      }
     },
     {
       "fichier": "calques/32_linge_nuit.png",
