@@ -1,0 +1,216 @@
+// Épisode 2, chapitre 6 « Le nom » : répliques, v0.1 (Narrative Designer, 27/11).
+// Structure : ep02-sequenciers.md v0.2. Clés : ep02-game-design.md v0.1. Traits : spec v1.2 (trait_vaskar_<nom>).
+// Le conseil de Sanguinius (canon) est montré SANS réplique inventée : c'est un moment privé du canon.
+// L'Œil d'Horus apparaît sur les bannières, sans date affirmée. Ce n'est pas un symbole du Chaos.
+// MAJ 30/11 (Narrative Designer, pré-production) : @ambiance après chaque @decor, @geste, et les narrations que
+// la mise en scène montrera deviennent des commentaires « // MONTRER : » (voir mise-en-scene/01-gestes-regards-coupes.md).
+// Ambiances e2_hangar_legion et e2_ateliers : à créer par le Sound Designer.
+
+// ================================================================ 0. L'archive
+=== archive_ep02_ch6
+@decor archive
+@ambiance archive 1.5
+@plan archive_epaulieres
+// MONTRER : deux épaulières côte à côte, l'une repeinte, l'autre non (plan archive_epaulieres).
+@attendre 2
+-> conseil
+
+// ================================================================ 1. Le conseil de Sanguinius (scène dirigée, muette)
+=== conseil
+@decor vs_galerie_privee
+@ambiance ep02_vs_galerie 2
+@plan conseil_loin
+// MONTRER : très loin, au bout d'une galerie, deux silhouettes devant une baie ; l'une a des ailes (gabarit_40_conseil).
+// MONTRER : elles parlent longtemps ; on n'entend rien.
+// MONTRER : la silhouette blanche finit par hocher la tête.
+@attendre 3
+-> decret_nom
+
+// ================================================================ 2. Le décret du nom
+=== decret_nom
+// CANON : Horus décrète que la Légion s'appellera les Sons of Horus.
+@decor vs_grand_hangar
+@ambiance e2_hangar_legion 2
+@plan horus_legion
+// MONTRER : toute la Légion, rangée dans le plus grand hangar du vaisseau (gabarit_25_legion, Horus en contre-jour).
+HORUS: Mon père m'a offert un nom pour vous. Je l'ai refusé.
+HORUS: Je voulais être sûr que vous le méritiez. Je le suis.
+HORUS: À partir d'aujourd'hui, vous êtes mes fils. Et l'Imperium le saura.
+@carton 3 SONS OF HORUS
+> La clameur. Plus forte qu'à Ullanor.
+@plan bannieres_oeil
+// MONTRER : sur les bannières, un œil ouvert, nouveau, brodé d'or et de noir (35_bannieres).
+@attendre 3
+-> ateliers
+
+// ================================================================ 3. Les ateliers
+=== ateliers
+@decor vs_ateliers
+@ambiance e2_ateliers 2
+@jeu
+// MONTRER : les serfs repeignent les armures ; le blanc d'os devient vert d'eau (état repeinte, cabines, brume de peinture).
+> L'odeur de peinture, partout.
+-> FIN
+
+// Points de la zone (Game Designer) : les cuves, Dremm, puis le frère blessé (obligatoire, ateliers_choix).
+=== poi_cuves
+> Des cuves de vert d'eau, grandes comme des citernes. Le blanc d'os s'en va par une rigole.
+-> FIN
+
+=== poi_dremm
+-> ateliers_nom_accepte [si choix_ep01_nom == 1]
+-> ateliers_nom_raison [si choix_ep01_nom == 2]
+DREMM: Vert d'eau. La couleur ne va à personne. Le nom, si.
+-> FIN
+
+// Facultatif (densité, décision du GD du 30/11) : points sans clé, zone à poser par le Game Designer.
+
+=== poi_serf_peintre
+> Un serf peint des yeux au pochoir, l'un après l'autre. Il en a fait quatre cents depuis le matin.
+SERF: Il faut qu'ils soient tous pareils, seigneur. C'est ce qu'on m'a dit.
+-> FIN
+
+=== poi_derniere_armure
+> Au fond du râtelier, une armure encore blanche. Son frère est mort à Murder.
+> Personne ne la repeindra.
+-> FIN
+
+=== poi_frere_gantelet
+> Un frère gratte le blanc d'os de son gantelet avec une lame, avant la peinture. Les éclats tombent comme de la neige.
+FRÈRE: Quarante mondes, là-dessous, Hol.
+-> FIN
+
+=== poi_vox_ateliers
+VOX DE BORD: Compagnies quatorze à dix-neuf, aux cabines. Sans délai.
+FRÈRE: Sans délai. Comme si le blanc allait s'enfuir.
+-> FIN
+
+// Réagit à connait_sefa_voix (ch. 2). Défaut : la date.
+=== poi_sefa_ateliers
+-> sefa_ateliers_voix [si connait_sefa_voix == true]
+SEFA: Ils changent de couleur. Vous changez de nom. Moi, j'écris la date.
+-> FIN
+
+=== sefa_ateliers_voix
+SEFA: Vous m'avez parlé de la voix, dans les montagnes. Je ne l'ai pas écrite. Pas encore.
+-> FIN
+
+=== ateliers_nom_accepte
+DREMM: Tu l'avais dit, Hol. Sur le mur d'Orvane. Il l'a pris.
+-> FIN
+
+=== ateliers_nom_raison
+DREMM: Même toi, tu le portes. Toi qui disais qu'il avait raison de refuser.
+-> FIN
+
+// Petit choix (Game Designer) : les ateliers. Point obligatoire de la zone.
+=== ateliers_choix
+> Un frère de l'escouade, le bras en écharpe, regarde son épaulière qu'il ne peut pas repeindre seul.
+* Repeindre l'épaulière du frère blessé -> ateliers_frere
+* Porter le nom avec fierté -> ateliers_fierte
+
+=== ateliers_frere
+~ trait_vaskar_fraternite += 1
+~ trait_vaskar_orgueil += 0
+> Vaskar prend le pinceau. Le frère ne dit rien. Il n'a pas besoin.
+-> quartiers_nuit
+
+=== ateliers_fierte
+~ trait_vaskar_fraternite += 0
+~ trait_vaskar_orgueil += 1
+> Vaskar passe la main sur l'œil peint de neuf, sur sa propre épaule.
+VASKAR: Sons of Horus.
+FRÈRE: Ça sonne bien, dans ta bouche.
+-> quartiers_nuit
+
+// ================================================================ 4. Krenn : C5
+=== quartiers_nuit
+@decor vs_quartiers_27_nuit
+@ambiance ep02_vengeful_spirit 2
+@jeu
+-> FIN
+
+// Points de la petite zone (Game Designer) : la plaque du plancher, puis Krenn (obligatoire).
+=== poi_plaque_plancher
+> Une plaque du plancher, descellée. Dessous, un creux de la taille d'une épaulière.
+-> FIN
+
+// Facultatif (densité, décision du GD du 30/11) : points sans clé, zone à poser par le Game Designer.
+
+=== poi_trophees_nuit
+> Les trophées de la 27e, dans le noir. La bannière brûlée a été repliée et rangée.
+> À sa place, une bannière neuve. Un œil ouvert.
+-> FIN
+
+=== krenn_epauliere
+@plan serre:krenn
+// MONTRER : la nuit ; Krenn, seul, son épaulière sur les genoux, encore blanche, le loup et la lune (accessoire épaulière blanche).
+@geste krenn tete_baissee
+KRENN: Ils m'ont donné jusqu'à demain.
+KRENN: J'ai porté celle-ci sur Terra. Avant lui. Avant tout ça.
+KRENN: Aide-moi à la garder. Cachée. Juste une.
+* L'aider -> epauliere_aider
+* Le dire à Dremm -> epauliere_denoncer
+* Refuser -> epauliere_refuser
+
+=== epauliere_aider
+~ choix_ep02_epauliere = 1
+~ relation_krenn += 2
+~ relation_dremm += 0
+~ trait_vaskar_doute += 1
+> Vaskar soulève une plaque du plancher. L'épaulière disparaît dessous.
+KRENN: Tu viens de garder quelque chose que personne ne pourra repeindre.
+@carton 3 Krenn s'en souviendra.
+-> detour
+
+=== epauliere_refuser
+~ choix_ep02_epauliere = 2
+~ relation_krenn += 0
+~ relation_dremm += 0
+~ trait_vaskar_obeissance += 1
+VASKAR: Je ne peux pas, sergent. C'est son nom, maintenant.
+KRENN: C'est ton nom aussi. Ne l'oublie pas, le jour où il te coûtera.
+@carton 3 Krenn s'en souviendra.
+-> detour
+
+=== epauliere_denoncer
+~ choix_ep02_epauliere = 3
+~ relation_krenn -= 3
+~ relation_dremm += 1
+~ trait_vaskar_orgueil += 1
+> Le lendemain, Dremm entre dans les quartiers. Il ne dit rien. Il tend la main.
+@plan serre:krenn
+> Krenn lui donne l'épaulière blanche. Il ne regarde pas Vaskar. Plus jamais tout à fait.
+@carton 3 Krenn s'en souviendra.
+-> detour
+
+// ================================================================ 5. Le détour
+=== detour
+// CANON : à la demande du chapelain des Word Bearers, la flotte fait un détour vers une lune du système Davin.
+@decor vs_galerie
+@ambiance ep02_vs_galerie 2
+@plan flotte_change_cap
+// MONTRER : la flotte change de cap, toute ensemble, comme un seul animal (état detour).
+@attendre 3
+DREMM: Le chapelain a demandé un détour. Une lune, dans le système Davin.
+VASKAR: Pourquoi ?
+DREMM: Il dit qu'on y attend Horus.
+-> archive_ep02_fin
+
+// ================================================================ 6. L'archive : fin de l'épisode 2
+=== archive_ep02_fin
+@decor archive
+@ambiance archive 2
+@plan archive_epaulieres
+-> archive_fin_cachee [si choix_ep02_epauliere == 1]
+@carton 4 Il a gardé l'ancien nom jusqu'au bout.
+-> archive_fin_sauver
+
+=== archive_fin_cachee
+@carton 5.5 Il a gardé l'ancien nom jusqu'au bout. Quelqu'un l'y a aidé.
+-> archive_fin_sauver
+
+=== archive_fin_sauver
+@sauver_episode ep02
+@titre 4 Fin de l'épisode 2. Le nom.
+-> FIN
