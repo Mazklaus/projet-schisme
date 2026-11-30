@@ -122,14 +122,15 @@
         ],
         "aube_naissante": [
           "#C8B0B8",
-          0.4
+          0.0
         ],
         "aube": [
           "#E8B48A",
           0.0
         ]
       },
-      "note": "nuit 0,1 (liseré de lune déjà peint) ; aube coupé : le soleil vient de l'autre côté"
+      "note": "nuit 0,1 (liseré de lune déjà peint) ; aube coupé : le soleil vient de l'autre côté",
+      "note_lead": "aube_naissante coupé le 30/11 (DA via Gameplay) : trait rectiligne qui ne suit pas la margelle, lu comme un trait de debug ; ancienne valeur 0,4"
     },
     {
       "fichier": "calques/90_particules.png",
@@ -157,6 +158,54 @@
       "couleur": "#FFE6B0",
       "energie": 0.8,
       "note": "synchronisées avec 46_tirs"
+    },
+    {
+      "nom": "fenetre_1011_690",
+      "type": "PointLight2D",
+      "position_px": [
+        1011,
+        690
+      ],
+      "couleur": "#FFB070",
+      "rayon_px": 300,
+      "energie_par_etat": {
+        "nuit": 0.35,
+        "aube_naissante": 0.0,
+        "aube": 0.0
+      },
+      "note": "fenêtre émissive de TP3 près de Dremm : liseré chaud des rigs (GD 30/11), allumée de nuit seulement"
+    },
+    {
+      "nom": "fenetre_1136_534",
+      "type": "PointLight2D",
+      "position_px": [
+        1136,
+        534
+      ],
+      "couleur": "#FFB070",
+      "rayon_px": 300,
+      "energie_par_etat": {
+        "nuit": 0.3,
+        "aube_naissante": 0.0,
+        "aube": 0.0
+      },
+      "note": "idem, nuit seulement"
+    },
+    {
+      "nom": "fenetre_720_495",
+      "type": "PointLight2D",
+      "position_px": [
+        720,
+        495
+      ],
+      "couleur": "#FFB070",
+      "rayon_px": 340,
+      "energie_par_etat": {
+        "nuit": 0.25,
+        "aube_naissante": 0.3,
+        "aube": 0.2
+      },
+      "note": "fenêtre allumée dans les trois états, au-dessus de Vaskar (740, 960)"
     }
   ],
   "etats": {
