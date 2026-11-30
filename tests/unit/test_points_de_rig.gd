@@ -1,0 +1,39 @@
+extends GutTest
+## Règle GD (30/11) : les « figures » d'une mise en scène sont des points de rig. Un personnage
+## sans rig ni sprite peint n'est pas posé (jamais de silhouette provisoire) ; il apparaîtra seul
+## à la livraison de son rig.
+
+
+func _chapitre() -> ChapitreJouable:
+	var c05: Dictionary = Catalogue.chapitre("ep01", "c05").duplicate(true)
+	c05.erase("dialogue")
+	Catalogue.episodes["test_points_rig"] = {"id": "test_points_rig", "numero": 99, "chapitres": [c05]}
+	Jeu.etat.episode = "test_points_rig"
+	Jeu.etat.chapitre = c05.id
+	var ch: ChapitreJouable = load("res://scenes/chapitres/chapitre_jouable.tscn").instantiate()
+	add_child_autofree(ch)
+	await wait_frames(2)
+	if ch.zones.is_empty():
+		ch.zones = JSON.parse_string(FileAccess.get_file_as_string(c05.jeu))
+	await ch._commencer_jeu("graver")
+	return ch
+
+
+func test_point_sans_rig_reste_vide_et_sprite_peint_pose() -> void:
+	var sauve: Array = [Jeu.etat.duplicate(true), Catalogue.episodes.duplicate(true)]
+	var ch := await _chapitre()
+	var d := ch.decor_par_id(ch.decor_courant)
+	var n := ch.poser_figures_de_plan([
+		{"id": "inconnu_test", "perso": "perso_sans_rig_test", "de": [500, 900]},
+		{"id": "empereur_test", "perso": "empereur", "de": [700, 900], "echelle": 0.9},
+		{"id": "geste_seul", "geste": "vox"},
+	], d)
+	assert_eq(n, 1, "seul le personnage peint est posé")
+	assert_false(ch.props.has("inconnu_test"), "pas de silhouette provisoire")
+	assert_true(ch.props.has("empereur_test"))
+	assert_eq(ch.props.empereur_test.position, Vector2(700, 900))
+	assert_true(ch.props.empereur_test.is_in_group("props_de_plan"), "retiré au changement de décor")
+	assert_eq(ch.poser_figures_de_plan([{"id": "empereur_test", "perso": "empereur", "de": [1, 1]}], d), 0,
+		"un point déjà en scène n'est pas doublé")
+	Jeu.etat = sauve[0]
+	Catalogue.episodes = sauve[1]

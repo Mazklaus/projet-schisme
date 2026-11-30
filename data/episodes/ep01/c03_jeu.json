@@ -55,6 +55,54 @@
         "peintre",
         "frere_1"
       ]
+    },
+    "embarquement": {
+      "figures": [
+        {
+          "id": "vaskar",
+          "perso": "vaskar",
+          "de": [
+            760,
+            940
+          ],
+          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+        },
+        {
+          "id": "sefa",
+          "perso": "sefa",
+          "de": [
+            1160,
+            940
+          ],
+          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+        }
+      ]
+    },
+    "quartiers_civils": {
+      "figures": [
+        {
+          "id": "dremm",
+          "perso": "dremm",
+          "de": [
+            760,
+            960
+          ],
+          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+        }
+      ]
+    },
+    "accroche_orvane": {
+      "figures": [
+        {
+          "id": "dremm",
+          "perso": "dremm",
+          "de": [
+            760,
+            940
+          ],
+          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+        }
+      ]
     }
   }
 }

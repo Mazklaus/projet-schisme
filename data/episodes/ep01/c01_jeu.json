@@ -112,7 +112,18 @@
       ],
       "lampe_suit_joueur": {
         "distance_px": 500
-      }
+      },
+      "figures": [
+        {
+          "id": "dremm",
+          "perso": "dremm",
+          "de": [
+            760,
+            930
+          ],
+          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+        }
+      ]
     },
     "cthonia_proche": {
       "plan": "cthonia_main_tendue",
@@ -406,7 +417,45 @@
             "duree": 3.0
           }
         }
-      }
+      },
+      "figures": [
+        {
+          "id": "vaskar",
+          "perso": "vaskar",
+          "de": [
+            760,
+            940
+          ],
+          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+        },
+        {
+          "id": "krenn",
+          "perso": "krenn",
+          "de": [
+            1160,
+            940
+          ],
+          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+        },
+        {
+          "id": "ilse",
+          "perso": "ilse",
+          "de": [
+            560,
+            940
+          ],
+          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+        },
+        {
+          "id": "dremm",
+          "perso": "dremm",
+          "de": [
+            1360,
+            940
+          ],
+          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+        }
+      ]
     },
     "triomphe": {
       "plein_ecran": {
@@ -430,6 +479,39 @@
           "depuis": "avant_aube",
           "etat": "aube",
           "duree_s": 25
+        }
+      ],
+      "figures": [
+        {
+          "id": "vaskar",
+          "perso": "vaskar",
+          "de": [
+            760,
+            940
+          ],
+          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+        }
+      ]
+    },
+    "nuit": {
+      "figures": [
+        {
+          "id": "dremm",
+          "perso": "dremm",
+          "de": [
+            760,
+            940
+          ],
+          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+        },
+        {
+          "id": "vaskar",
+          "perso": "vaskar",
+          "de": [
+            1160,
+            940
+          ],
+          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
         }
       ]
     }
