@@ -23,6 +23,7 @@
 > L'hololithe s'allume. Horus, plus grand que nature, même en lumière bleue.
 HORUS: Capitaines. Asaro. Approche.
 > Dremm s'avance, surpris.
+@geste dremm saluer
 HORUS: La 27e a perdu onze frères à Ullanor. Je connais leurs noms.
 HORUS: Je les ai lus hier soir. Tous les onze.
 > Le silence. Puis Horus sourit.
@@ -44,6 +45,7 @@ DREMM: Il savait mon nom, Hol.
 @plan stormbirds
 > Les Stormbirds descendent dans la nuit.
 > En bas, des fenêtres allumées. Du linge tendu entre les tours. Des drapeaux.
+@geste vaskar montrer
 VASKAR: Ils ont des enfants, en bas.
 FRÈRE: Tout le monde a des enfants.
 -> emissaire
@@ -55,8 +57,10 @@ FRÈRE: Tout le monde a des enfants.
 @ambiance ep04_orvane_nuit 2
 > Un homme en manteau de cérémonie, seul, les mains vides, devant la barricade.
 ÉMISSAIRE: Le gouverneur demande des conditions. Garder nos lois. Nos fêtes. Nos noms.
+@geste dremm croiser_bras
 DREMM: La conformité ne se négocie pas.
 ÉMISSAIRE: Alors qu'est-ce qu'elle laisse ?
+@geste dremm repos
 > Dremm se tourne vers Vaskar.
 * Soutenir Dremm -> emissaire_dremm
 * « Qu'est-ce que vous voulez vraiment ? » -> emissaire_demander
@@ -92,7 +96,9 @@ DREMM (vox): La 27e avance. Personne ne traîne.
 -> FIN
 
 === assaut_ilse_scene
+@geste ilse accroupi
 > Une ligne de l'Armée, accroupie derrière un mur. Le 4e de Kalthar.
+@geste ilse tete_levee
 > Une soldate lève la tête. Un poinçon à la ceinture.
 -> assaut_ilse_plaque [si choix_ep01_plaque == 1]
 ILSE: Encore vous. Les géants passent toujours devant.
@@ -164,6 +170,7 @@ DREMM (vox): Hol. Il n'y a pas de minute.
 ~ relation_ilse += 1
 ~ trait_vaskar_obeissance += 0
 ~ trait_vaskar_compassion += 1
+@geste vaskar degainer
 VASKAR: Varga. Par l'arrière. Je couvre la façade.
 ILSE (vox de l'Armée): On y va.
 > Des familles sortent des caves en file, sous le bras d'un géant.
@@ -221,7 +228,7 @@ FRÈRE: La citadelle est à nous. Avant l'aube.
 -> FIN
 
 === retombee_ilse_morts
-@geste ilse agenouiller
+@geste ilse graver
 > Ilse s'agenouille devant les draps. Elle sort son poinçon. Elle ne regarde pas Vaskar.
 ILSE: Il va me falloir une autre plaque.
 -> FIN

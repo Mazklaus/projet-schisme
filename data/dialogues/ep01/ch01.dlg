@@ -128,15 +128,18 @@ TECHNAUGURE: De la bataille. Toujours la même.
 -> FIN
 
 === poi_sergent
+@geste krenn tete_levee
 > Un vieux frère de la 27e, assis à l'écart, nettoie un bolter d'un modèle ancien.
 KRENN: Hol. Tu regardes la citadelle comme un orphelin.
 VASKAR: Il part, sergent.
 KRENN: Je l'ai vu arriver, moi. Sur Terra. Avant que tu sois né.
+@geste krenn hocher
 KRENN: Il ne part jamais vraiment. Tu verras.
 ~ ep01_poi_sergent = true
 -> FIN
 
 === poi_ilse
+@geste ilse graver
 > Une soldate grave des noms au poinçon sur une plaque de blindage.
 > Elle lève les yeux vers lui, puis les baisse.
 VASKAR: Combien ?
@@ -174,6 +177,7 @@ ILSE: Pas pour eux.
 
 === poi_dremm
 > Dremm, casque sous le bras, au milieu de la 27e qui se défait.
+@geste dremm casque_sous_bras
 DREMM: Le voilà. Tu as vu ? Tu as VU ?
 VASKAR: J'ai vu.
 // Le motif d'Horus, sous le nom qu'on vient de lui donner.

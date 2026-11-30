@@ -29,10 +29,12 @@
 ~ trait_vaskar_compassion += 1
 ~ trait_vaskar_obeissance += 0
 ~ ep01_plaques_ramassees = true
+@geste vaskar agenouiller
 > Vaskar sort du rang et s'accroupit. Les plaques tiennent dans sa main comme des cartes.
 SEFA: Merci. Je pensais que vous ne bougiez pas.
 VASKAR: Pas souvent.
 DREMM (vox): Hol. Le rang.
+@geste vaskar repos
 -> quartiers_civils
 
 === plaques_rang
@@ -40,8 +42,10 @@ DREMM (vox): Hol. Le rang.
 ~ trait_vaskar_compassion += 0
 ~ trait_vaskar_obeissance += 1
 ~ ep01_plaques_ramassees = false
+@geste sefa agenouiller
 > Elle ramasse seule, à genoux entre deux géants immobiles.
 @plan serre:vaskar
+@geste sefa repos
 > En se relevant, elle regarde Vaskar. Lui seul a baissé les yeux.
 -> quartiers_civils
 
@@ -85,6 +89,7 @@ SEFA: Vous êtes celui qui a bougé.
 
 // ================================================================ 3. L'entretien
 === entretien
+@geste sefa tete_levee
 SEFA: Ullanor. Vous y étiez. Racontez-moi.
 VASKAR: Il a été nommé. Tout le monde l'a vu.
 SEFA (ecoute): Je ne veux pas ce que tout le monde a vu. Je veux ce que vous avez vu.
@@ -157,6 +162,7 @@ VASKAR: Alors c'est vrai.
 ~ trait_vaskar_obeissance += 0
 ~ trait_vaskar_doute += 1
 > Vaskar se lève. La table lui arrive aux genoux.
+@geste sefa hocher
 SEFA: Le silence aussi, ça s'écrit.
 @carton 3.5 Elle écrira votre silence.
 -> dremm_sefa
@@ -191,6 +197,7 @@ DREMM: Quelle soldate ?
 
 === plaque_sefa_scene
 > Sefa s'arrête devant Vaskar. Elle regarde le bord de métal sous son plastron.
+@geste sefa montrer
 SEFA: Ce n'est pas une pièce d'armure, ça.
 * La lui montrer -> plaque_montrer
 * Refuser -> plaque_refuser
