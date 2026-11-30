@@ -94,11 +94,11 @@
       "auteur": "CA1 / kit Blender",
       "distance_m": 13.5,
       "contenu": "autour du brasero, PAS alignés : Krenn assis penché vers le feu (profil), un frère assis de face adossé, un frère assis de profil, Dremm debout ; Vaskar debout en retrait. Gabarit : calques/gabarit_40_personnages.png (pas un asset)",
-      "normal": "calques/40_personnages_normal.png",
       "ombre": "calques/40_personnages_ombre.png",
       "generateur": "cA1/vs_quartiers_27/rendu_q27.py (kit Astartes + poses Tools, -- 1920|3840) puis post_q27.py",
       "statut": "v1 base kit (CA1, 27/11) : à valider DA puis retouche TP2",
-      "note": "distance : 11 à 16 m (valeur représentative ci-dessus)"
+      "note": "distance : 11 à 16 m (valeur représentative ci-dessus)",
+      "normal_avant_5b": "calques/40_personnages_normal.png"
     },
     {
       "fichier": "calques/45_braises.png",
@@ -149,6 +149,8 @@
       "zone": "fond et ogive seulement (masque ou Light2D texturée), ambiant ailleurs 0.08"
     }
   ],
+  "pret_jeu": true,
+  "pret_jeu_accord": "Validé DA sur capture en jeu, accord GD et autorisation de l'utilisateur, 2026-11-30 ; fini en attente des figures 5b",
   "reglage_moteur_avant_methode_a": {
     "portee": 0.36,
     "energie": 2.0,
