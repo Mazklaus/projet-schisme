@@ -104,8 +104,9 @@ static func charger(dossier: String, choix: Dictionary = {}) -> RigPersonnage:
 
 
 ## Figurant tiré d'un kit (data/anim/freres.json). null s'il n'est pas inscrit ou si son kit
-## n'est pas encore livré : l'appelant garde alors la silhouette actuelle.
-static func charger_frere(nom: String) -> RigPersonnage:
+## n'est pas encore livré : l'appelant garde alors la silhouette actuelle. vue : "face" ou
+## "dos" (dossier pied_face / pied_dos du kit, mêmes options).
+static func charger_frere(nom: String, vue := "") -> RigPersonnage:
 	if not FileAccess.file_exists(FRERES):
 		return null
 	var registre = JSON.parse_string(FileAccess.get_file_as_string(FRERES))
@@ -116,7 +117,7 @@ static func charger_frere(nom: String) -> RigPersonnage:
 		return null
 	var choix: Dictionary = entree.duplicate()
 	choix["perso"] = nom
-	return charger(DOSSIER_KITS % String(entree.kit), choix)
+	return charger((DOSSIER_KITS % String(entree.kit)) + ("_" + vue if not vue.is_empty() else ""), choix)
 
 
 ## Variantes d'un kit générique (rig.json « options ») : des jeux (tete, arme, decalcomanie…),

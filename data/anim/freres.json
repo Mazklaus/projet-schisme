@@ -1,11 +1,12 @@
 {
-  "_doc": "Figurants tirés d'un kit générique (RigPersonnage.charger_frere). Clé = nom du figurant dans les chapitres (figurants, @geste). kit = dossier assets/personnages/<kit>/pied ; les autres clés choisissent une option par jeu du rig.json du kit (« options ») ; « teinte » (#rrggbb) force la teinte, sinon elle varie un peu selon le nom (« teinte_variation » du kit). Tant que le kit n'est pas livré, le figurant garde sa silhouette actuelle.",
+  "_doc": "Figurants tirés d'un kit générique (RigPersonnage.charger_frere). Clé = nom du figurant dans les chapitres (figurants, @geste). kit = dossier assets/personnages/<kit>/pied ; les autres clés choisissent une option par jeu du rig.json du kit (« options ») ; « teinte » (#rrggbb) force la teinte, sinon elle varie un peu selon le nom (« teinte_variation » du kit). Tant que le kit n'est pas livré, le figurant garde sa silhouette actuelle. « grade »: \"sergent\" ajoute le liseré de genouillère (un sergent par compagnie). Vue de face ou de dos d'un plan fixe : clé « vue » du figurant dans le chapitre ({\"nom\": \"frere_3\", \"vue\": \"dos\"}).",
   "freres": {
     "frere_1": {
       "kit": "astartes_lw",
       "tete": "casque",
       "arme": "bolter",
-      "decalcomanie": "cie_1"
+      "decalcomanie": "cie_1",
+      "grade": "sergent"
     },
     "frere_2": {
       "kit": "astartes_lw",
@@ -29,7 +30,8 @@
       "kit": "astartes_lw",
       "tete": "casque",
       "arme": "bolter",
-      "decalcomanie": "cie_2"
+      "decalcomanie": "cie_2",
+      "grade": "sergent"
     },
     "frere_6": {
       "kit": "astartes_lw",
@@ -53,7 +55,8 @@
       "kit": "astartes_lw",
       "tete": "nue_4",
       "arme": "bolter",
-      "decalcomanie": "cie_3"
+      "decalcomanie": "cie_3",
+      "grade": "sergent"
     },
     "frere_10": {
       "kit": "astartes_lw",

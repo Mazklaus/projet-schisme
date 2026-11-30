@@ -53,3 +53,9 @@ func test_gabarit_ne_compte_pas_comme_peint() -> void:
 	c.set_meta("gabarit", false)
 	assert_true(CJ.personnages_peints(d))
 	d.free()
+
+
+func test_spec_figure_vue() -> void:
+	assert_eq(CJ.spec_figure("frere_3").vue, "", "trois quarts par défaut")
+	assert_eq(CJ.spec_figure({"nom": "frere_3", "vue": "dos"}).vue, "dos")
+	assert_null(RigPersonnage.charger_frere("frere_3", "dos"), "vue de dos pas encore livrée")
