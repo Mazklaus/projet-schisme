@@ -106,6 +106,22 @@ uniform float balancement = 0.0;
 uniform vec2 taille_px = vec2(1.0);
 uniform float graine = 0.0;
 uniform float vitesse = 1.0;
+// Blanc os (décision GD 30/11, en attendant l'armure 5b) : les blancs peu saturés des figurines
+// de kit virent à l'ivoire chaud, désaturés, et se salissent vers les pieds (ligne « pieds »).
+uniform float os_force = 0.0;
+uniform vec4 os_teinte : source_color = vec4(0.902, 0.863, 0.769, 1.0);
+uniform float os_desat = 0.25;
+uniform float crasse_px = 70.0;
+uniform float crasse_force = 0.55;
+uniform vec4 crasse : source_color = vec4(0.62, 0.56, 0.46, 1.0);
+// Accord à la scène (comme les bustes) : teinte d'ambiance du décor, plafond de luminance sous
+// ses hautes lumières, liseré côté source (position en px de l'image).
+uniform vec4 accord : source_color = vec4(1.0);
+uniform float accord_force = 0.0;
+uniform float plafond = 1.0;
+uniform vec2 source_px = vec2(0.0);
+uniform vec4 source_couleur : source_color = vec4(1.0);
+uniform float lisere = 0.0;
 varying vec4 modulation;
 void vertex() {
 	modulation = COLOR;
@@ -127,6 +143,23 @@ void fragment() {
 	}
 	vec4 c = texture(TEXTURE, uv);
 	NORMAL_MAP = texture(NORMAL_TEXTURE, uv).rgb;
+	if (os_force > 0.0) {
+		float l = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
+		float mx = max(c.r, max(c.g, c.b));
+		float sat = (mx - min(c.r, min(c.g, c.b))) / max(mx, 0.001);
+		float blanc = smoothstep(0.30, 0.65, l) * (1.0 - smoothstep(0.10, 0.28, sat));
+		vec3 t = mix(c.rgb, vec3(l), os_desat) * os_teinte.rgb;
+		float sale = h > 0.0 ? (1.0 - smoothstep(0.0, crasse_px, h * taille_px.y)) * crasse_force : 0.0;
+		t = mix(t, t * crasse.rgb, sale);
+		t = mix(t, t * accord.rgb, accord_force);
+		{ float lt = max(dot(t, vec3(0.2126, 0.7152, 0.0722)), 0.001); float g = plafond * 0.7; float lp = lt < g ? lt : g + (plafond - g) * (1.0 - exp(-(lt - g) / (plafond - g))); t *= lp / lt; }
+		c.rgb = mix(c.rgb, t, blanc * os_force);
+		if (lisere > 0.0 && c.a > 0.5) {
+			vec2 dir = normalize(source_px - UV * taille_px + vec2(0.001));
+			float voisin = texture(TEXTURE, uv + dir * 3.0 / taille_px).a;
+			c.rgb += source_couleur.rgb * lisere * (1.0 - voisin) * os_force;
+		}
+	}
 	COLOR = vec4(mix(c.rgb, voile.rgb, force), c.a) * modulation;
 }
 """
@@ -770,6 +803,7 @@ func construire() -> void:
 	_poser_lumieres(d.get("lumieres", []))
 	_poser_particules(d.get("particules", []))
 	set_meta("cle", d.get("cle", {}))
+	_accorder_blanc_os(d)
 	set_meta("rebond", d.get("rebond", {}))
 	peint_sans_ambiance = bool(d.get("peint_sans_ambiance", false))
 	for i in mini(calques.size(), d.calques.size()):
@@ -1272,9 +1306,11 @@ func _creer_calque(dossier: String, k: Dictionary, index: int) -> Parallax2D:
 			m.set_shader_parameter("voile", Color(k.voile[0]))
 			m.set_shader_parameter("force", float(k.voile[1]))
 		sprite.material = m
-	elif est_foule(k):
-		var m := materiau_foule(tex.diffuse_texture, String(couche.name),
-			k.foule if typeof(k.get("foule")) == TYPE_DICTIONARY else {})
+	elif est_foule(k) or (est_astartes_peint(k) and not k.has("tete") and k.get("melange", "") != "addition"):
+		var reglages: Dictionary = k.foule if typeof(k.get("foule")) == TYPE_DICTIONARY else {}
+		if not est_foule(k):
+			reglages = {"respiration": 0.0, "balancement": 0.0}
+		var m := materiau_foule(tex.diffuse_texture, String(couche.name), reglages)
 		if k.has("voile"):
 			m.set_shader_parameter("voile", Color(k.voile[0]))
 			m.set_shader_parameter("force", float(k.voile[1]))
@@ -1441,7 +1477,189 @@ static func materiau_foule(image: Texture2D, graine := "", reglages: Dictionary 
 	if image:
 		m.set_shader_parameter("taille_px", Vector2(image.get_size()))
 		m.set_shader_parameter("pieds", ImageTexture.create_from_image(lignes_de_pieds(image.get_image())))
+	appliquer_blanc_os(m)
 	return m
+
+
+## Réglages du blanc os (data/blanc_os.json) ; {} quand il est coupé.
+const BLANC_OS := "res://data/blanc_os.json"
+static var _blanc_os = null
+static func blanc_os() -> Dictionary:
+	if _blanc_os == null:
+		var d = JSON.parse_string(FileAccess.get_file_as_string(BLANC_OS)) if FileAccess.file_exists(BLANC_OS) else null
+		_blanc_os = d if typeof(d) == TYPE_DICTIONARY and d.get("actif", false) else {}
+	return _blanc_os
+
+
+static func appliquer_blanc_os(m: ShaderMaterial) -> void:
+	var b := blanc_os()
+	if b.is_empty():
+		return
+	m.set_shader_parameter("os_force", float(b.get("force", 1.0)))
+	m.set_shader_parameter("os_teinte", Color(String(b.get("teinte", "#E6DCC4"))))
+	m.set_shader_parameter("os_desat", float(b.get("desaturation", 0.25)))
+	m.set_shader_parameter("crasse_px", float(b.get("crasse_px", 70.0)))
+	m.set_shader_parameter("crasse_force", float(b.get("crasse_force", 0.55)))
+	m.set_shader_parameter("crasse", Color(String(b.get("crasse", "#9E8F75"))))
+
+
+## Figurant d'Astartes en sprite (frere_1, vaskar… : data/blanc_os.json « figurants ») : même
+## blanc os, la crasse monte depuis le bas de l'image.
+const SHADER_OS_SPRITE := """
+shader_type canvas_item;
+uniform vec4 os_teinte : source_color = vec4(0.902, 0.863, 0.769, 1.0);
+uniform float os_force = 1.0;
+uniform float os_desat = 0.25;
+uniform float crasse_frac = 0.3;
+uniform float crasse_force = 0.55;
+uniform vec4 crasse : source_color = vec4(0.62, 0.56, 0.46, 1.0);
+uniform vec4 accord : source_color = vec4(1.0);
+uniform float accord_force = 0.0;
+uniform float plafond = 1.0;
+uniform vec2 source_dir = vec2(0.0);
+uniform vec4 source_couleur : source_color = vec4(1.0);
+uniform float lisere = 0.0;
+void fragment() {
+	vec4 c = texture(TEXTURE, UV);
+	float l = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
+	float mx = max(c.r, max(c.g, c.b));
+	float sat = (mx - min(c.r, min(c.g, c.b))) / max(mx, 0.001);
+	float blanc = smoothstep(0.30, 0.65, l) * (1.0 - smoothstep(0.10, 0.28, sat));
+	vec3 t = mix(c.rgb, vec3(l), os_desat) * os_teinte.rgb;
+	t = mix(t, t * crasse.rgb, (1.0 - smoothstep(0.0, crasse_frac, 1.0 - UV.y)) * crasse_force);
+	t = mix(t, t * accord.rgb, accord_force);
+	{ float lt = max(dot(t, vec3(0.2126, 0.7152, 0.0722)), 0.001); float g = plafond * 0.7; float lp = lt < g ? lt : g + (plafond - g) * (1.0 - exp(-(lt - g) / (plafond - g))); t *= lp / lt; }
+	c.rgb = mix(c.rgb, t, blanc * os_force);
+	if (lisere > 0.0 && c.a > 0.5 && length(source_dir) > 0.0) {
+		float voisin = texture(TEXTURE, UV + normalize(source_dir) * 3.0 * TEXTURE_PIXEL_SIZE).a;
+		c.rgb += source_couleur.rgb * lisere * (1.0 - voisin) * os_force;
+	}
+	COLOR = c * COLOR;
+}
+"""
+static var _shader_os_sprite: Shader
+
+
+static func materiau_os_sprite(nom: String) -> ShaderMaterial:
+	var b := blanc_os()
+	if b.is_empty() or not nom in b.get("figurants", []):
+		return null
+	if _shader_os_sprite == null:
+		_shader_os_sprite = Shader.new()
+		_shader_os_sprite.code = SHADER_OS_SPRITE
+	var m := ShaderMaterial.new()
+	m.shader = _shader_os_sprite
+	m.set_shader_parameter("os_force", float(b.get("force", 1.0)))
+	m.set_shader_parameter("os_teinte", Color(String(b.get("teinte", "#E6DCC4"))))
+	m.set_shader_parameter("os_desat", float(b.get("desaturation", 0.25)))
+	m.set_shader_parameter("crasse_frac", float(b.get("crasse_frac", 0.3)))
+	m.set_shader_parameter("crasse_force", float(b.get("crasse_force", 0.55)))
+	m.set_shader_parameter("crasse", Color(String(b.get("crasse", "#9E8F75"))))
+	return m
+
+
+## Accord des Astartes en blanc os à la scène (retour DA 30/11) : teinte moyenne du décor
+## (calque peint le plus couvrant, hors personnages et additifs), plafond de luminance au
+## centile « plafond_centile » de ce calque, liseré venant de la clé (position_px, couleur).
+## Le résultat reste en méta « accord_os » pour les figurants posés ensuite (accorder_sprite).
+func _accorder_blanc_os(d: Dictionary) -> void:
+	var b := blanc_os()
+	if b.is_empty():
+		return
+	var ref: Image = null
+	var couverture := -1.0
+	for i in mini(calques.size(), d.calques.size()):
+		var k: Dictionary = d.calques[i]
+		if est_foule(k) or est_astartes_peint(k) or k.get("melange", "") != "" or k.has("etat"):
+			continue
+		var spr := calques[i].get_node_or_null("Image") as Sprite2D
+		if spr == null or spr.texture == null:
+			continue
+		var tex: Texture2D = spr.texture.diffuse_texture if spr.texture is CanvasTexture else spr.texture
+		var img := tex.get_image()
+		if img == null:
+			continue
+		img = img.duplicate()
+		if img.is_compressed():
+			img.decompress()
+		img.resize(96, 54, Image.INTERPOLATE_BILINEAR)
+		var n := 0.0
+		for y in 54:
+			for x in 96:
+				n += img.get_pixel(x, y).a
+		if n > couverture:
+			couverture = n
+			ref = img
+	var acc := {"accord": Color.WHITE, "plafond": 1.0}
+	if ref:
+		var somme := Vector3.ZERO
+		var poids := 0.0
+		var lums: Array[float] = []
+		for y in 54:
+			for x in 96:
+				var c := ref.get_pixel(x, y)
+				if c.a > 0.5:
+					somme += Vector3(c.r, c.g, c.b)
+					poids += 1.0
+					lums.append(c.get_luminance())
+		if poids > 0.0:
+			var m := somme / poids
+			var mx := maxf(m.x, maxf(m.y, m.z))
+			acc.accord = Color(m.x / mx, m.y / mx, m.z / mx) if mx > 0.0 else Color.WHITE
+			lums.sort()
+			acc.plafond = lums[int(clampf(float(b.get("plafond_centile", 0.97)), 0.0, 1.0) * (lums.size() - 1))]
+	var cle: Dictionary = d.get("cle", {}) if typeof(d.get("cle")) == TYPE_DICTIONARY else {}
+	acc.source_px = Vector2(cle.position_px[0], cle.position_px[1]) if typeof(cle.get("position_px")) == TYPE_ARRAY else Vector2(-1, -1)
+	var coul = cle.get("couleur", "#FFFFFF")
+	if typeof(coul) == TYPE_DICTIONARY and not coul.is_empty():
+		coul = coul.values()[0]
+	acc.source_couleur = couleur_guide(coul) if typeof(coul) in [TYPE_STRING, TYPE_COLOR] else Color.WHITE
+	set_meta("accord_os", acc)
+	for c in calques:
+		var spr := c.get_node_or_null("Image") as Sprite2D
+		if spr and spr.material is ShaderMaterial and spr.material.shader == _shader_foule:
+			_regler_accord(spr.material, acc, b)
+			spr.material.set_shader_parameter("source_px", acc.source_px)
+
+
+static func _regler_accord(m: ShaderMaterial, acc: Dictionary, b: Dictionary) -> void:
+	m.set_shader_parameter("accord", acc.accord)
+	m.set_shader_parameter("accord_force", float(b.get("accord_force", 0.5)))
+	m.set_shader_parameter("plafond", float(acc.plafond) * float(b.get("plafond_marge", 1.0)))
+	m.set_shader_parameter("source_couleur", acc.get("source_couleur", Color.WHITE))
+	m.set_shader_parameter("lisere", float(b.get("lisere", 0.25)) if acc.get("source_px", Vector2(-1, -1)).x >= 0.0 else 0.0)
+
+
+## Figurant d'Astartes en sprite posé dans un décor : même accord, liseré vers la clé.
+static func accorder_sprite(s: Sprite2D) -> void:
+	if s == null or not (s.material is ShaderMaterial) or s.material.shader != _shader_os_sprite:
+		return
+	var n: Node = s.get_parent()
+	while n and not n is Decor25D:
+		n = n.get_parent()
+	var decor := n as Decor25D
+	if decor == null:
+		# Le monde des figurants est frère du décor dans certains chapitres : on cherche à côté.
+		for frere in (s.get_parent().get_parent().get_children() if s.get_parent() and s.get_parent().get_parent() else []):
+			if frere is Decor25D:
+				decor = frere
+				break
+	if decor == null or not decor.has_meta("accord_os"):
+		return
+	var acc: Dictionary = decor.get_meta("accord_os")
+	_regler_accord(s.material, acc, blanc_os())
+	if acc.source_px.x >= 0.0:
+		s.material.set_shader_parameter("source_dir", acc.source_px - s.global_position)
+
+
+## Calque d'Astartes peint hors des « personnages » (47_vaskar du briefing) : blanc os sans vie.
+static func est_astartes_peint(k: Dictionary) -> bool:
+	var b := blanc_os()
+	var nom := String(k.get("nom", String(k.get("fichier", "")).get_file().get_basename()))
+	for motif in b.get("calques", []):
+		if nom.contains(String(motif)) and not nom.contains("lisere"):
+			return true
+	return false
 
 
 ## Matériau d'un calque qui vit (bloc « vie ») :

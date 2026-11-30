@@ -1074,6 +1074,7 @@ func _sprite(nom: String, normales := true) -> Sprite2D:
 	if normales and ResourceLoader.exists(PROPS + nom + "_normal.png"):
 		tex.normal_texture = load(PROPS + nom + "_normal.png")
 	s.texture = tex
+	s.material = Decor25D.materiau_os_sprite(nom)
 	# Origine aux pieds : le tri en profondeur (y_sort) se fait sur la ligne du sol.
 	s.offset = Vector2(0, -tex.diffuse_texture.get_height() / 2.0)
 	s.scale = Vector2.ONE * echelle_prop(nom)
@@ -1175,6 +1176,7 @@ func _figurant(parent: Node, nom: String, pos: Vector2, vue := "") -> Node2D:
 	parent.add_child(f)
 	props[nom] = f
 	if f is Sprite2D:
+		Decor25D.accorder_sprite(f)
 		VieFigure.animer(f)
 	return f
 
