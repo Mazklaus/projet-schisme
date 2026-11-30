@@ -1261,8 +1261,9 @@ static func etiquettes_de_debogage() -> bool:
 ## « @geste <perso> <geste> [attendre] » : geste d'un personnage découpé (data/anim/gestes.json).
 ## Le personnage est un figurant posé ou le joueur. Sans « attendre », le dialogue continue
 ## pendant le geste ; avec, il reprend une fois le geste posé (ou fini s'il ne se tient pas).
-## Un personnage encore en sprite d'un bloc ignore le geste (pas d'erreur : les .dlg peuvent
-## être écrits avant la livraison des pièces).
+## Un personnage encore en sprite d'un bloc ignore le geste sans bloquer (les .dlg peuvent être
+## écrits avant la livraison des pièces), mais le signale par un avertissement, comme une cible
+## absente de la scène.
 func jouer_geste(args: Array) -> void:
 	if args.size() < 2:
 		push_warning("@geste : il faut un personnage et un geste (%s)" % [args])
@@ -1271,7 +1272,11 @@ func jouer_geste(args: Array) -> void:
 	var f = props.get(qui)
 	if not is_instance_valid(f) and joueur and joueur.sprite and String(joueur.sprite.name) == qui:
 		f = joueur.sprite
+	if not is_instance_valid(f):
+		push_warning("@geste : « %s » n'est pas en scène, geste « %s » ignoré" % [qui, args[1]])
+		return
 	if not (f is RigPersonnage):
+		push_warning("@geste : « %s » n'est pas découpé (sprite), geste « %s » ignoré" % [qui, args[1]])
 		return
 	var rig := f as RigPersonnage
 	if not rig.jouer_geste(String(args[1])):
