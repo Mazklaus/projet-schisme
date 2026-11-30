@@ -308,14 +308,14 @@
    "calques/40_personnages_normal.png": "49293955665ecffb759c09062e1d4f87",
    "calques/40_personnages_ombre.png": "b8c99d5fd9212f3c6c68e015995edacd",
    "calques/45_fenetres_allumees.png": "bfbd63198de4f8e0fbd1ceb3f181eaae",
-   "calques/46_tirs.png": "31d4bef4516cdba7623983e27ca7282f",
+   "calques/46_tirs.png": "384eafa85e5bb75a55fa35cc48809713",
    "calques/50_avant_plan.png": "9a7fbbfc18d401404743716447947475",
    "calques/50_avant_plan_normal.png": "3b1e39032cb3e79f82deeeec3dfe60d2",
    "calques/51_lisere.png": "83f18291c6f345cf05a927c2cd7f3ab6",
    "calques/90_particules.png": "94154281b69e13b290dd421a9b3d3510",
    "calques/gabarit_36_fenetres.png": "6afef37745f8531606fa8185632d3f7a",
    "calques/gabarit_40_personnages.png": "8155744a136169389b1965a21e1dfff1",
-   "orvane_bloc.json": "81e11cdbf7bae0d0a4fc368044e463fe"
+   "orvane_bloc.json": "0405c374a61e8369295be56209ae2709"
   },
   "source": "episode-01/orvane_bloc"
  },

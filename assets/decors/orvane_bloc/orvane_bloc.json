@@ -46,9 +46,9 @@
       "fichier": "calques/30_facade.png",
       "ordre": 30,
       "normal": "calques/30_facade_normal.png",
-      "ombre": "calques/30_facade_ombre.png",
+      "ombre": false,
       "eclaire": true,
-      "note": "façade de nuit ; l'ombre des balcons (30_facade_ombre) ne s'applique qu'ici, les aubes l'ont peinte",
+      "note": "façade de nuit v2 (31e millénaire) ; ombre CA2 coupée : elle dessinait les balcons de l'ancienne façade",
       "etat": "nuit"
     },
     {
