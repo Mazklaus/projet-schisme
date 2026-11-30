@@ -23,6 +23,6 @@
  ],
  "accord_force": 0.5,
  "plafond_centile": 0.97,
- "plafond_marge": 1.0,
+ "plafond_marge": 1.15,
  "lisere": 0.25
 }

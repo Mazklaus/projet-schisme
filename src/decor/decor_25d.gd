@@ -152,7 +152,7 @@ void fragment() {
 		float sale = h > 0.0 ? (1.0 - smoothstep(0.0, crasse_px, h * taille_px.y)) * crasse_force : 0.0;
 		t = mix(t, t * crasse.rgb, sale);
 		t = mix(t, t * accord.rgb, accord_force);
-		t *= min(1.0, plafond / max(dot(t, vec3(0.2126, 0.7152, 0.0722)), 0.001));
+		{ float lt = max(dot(t, vec3(0.2126, 0.7152, 0.0722)), 0.001); float g = plafond * 0.7; float lp = lt < g ? lt : g + (plafond - g) * (1.0 - exp(-(lt - g) / (plafond - g))); t *= lp / lt; }
 		c.rgb = mix(c.rgb, t, blanc * os_force);
 		if (lisere > 0.0 && c.a > 0.5) {
 			vec2 dir = normalize(source_px - UV * taille_px + vec2(0.001));
@@ -1523,7 +1523,7 @@ void fragment() {
 	vec3 t = mix(c.rgb, vec3(l), os_desat) * os_teinte.rgb;
 	t = mix(t, t * crasse.rgb, (1.0 - smoothstep(0.0, crasse_frac, 1.0 - UV.y)) * crasse_force);
 	t = mix(t, t * accord.rgb, accord_force);
-	t *= min(1.0, plafond / max(dot(t, vec3(0.2126, 0.7152, 0.0722)), 0.001));
+	{ float lt = max(dot(t, vec3(0.2126, 0.7152, 0.0722)), 0.001); float g = plafond * 0.7; float lp = lt < g ? lt : g + (plafond - g) * (1.0 - exp(-(lt - g) / (plafond - g))); t *= lp / lt; }
 	c.rgb = mix(c.rgb, t, blanc * os_force);
 	if (lisere > 0.0 && c.a > 0.5 && length(source_dir) > 0.0) {
 		float voisin = texture(TEXTURE, UV + normalize(source_dir) * 3.0 * TEXTURE_PIXEL_SIZE).a;
