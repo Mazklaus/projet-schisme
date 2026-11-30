@@ -76,6 +76,15 @@
       "statut": "essai (méthode A, fini_sans_peindre_plan)"
     },
     {
+      "fichier": "calques/30_mobilier.png",
+      "normal": "calques/30_mobilier_normal.png",
+      "auteur": "CA2 / TP2 (v1, graine 82)",
+      "contenu": "couchettes, tables, établi et râteliers découpé de la même 20_nef retouchée (alpha de la découpe éclairée CA2) : à poser devant les personnages qui passent derrière",
+      "retouche": "calques/30_mobilier.retouche.json",
+      "distance_m": 6.0,
+      "note_lead": "distance de 20_nef ; SOUS 40_personnages : la découpe contient aussi le mobilier lointain (râteliers, couchettes du fond) qui masquait Dremm et le frère assis. À scinder par profondeur (proche / lointain) pour poser la partie proche devant."
+    },
+    {
       "fichier": "calques/40_personnages.png",
       "auteur": "CA1 / kit Blender",
       "distance_m": 15.0,
@@ -85,6 +94,24 @@
       "ombre": "calques/40_personnages_ombre.png (multiply, noir + alpha, sous 40)",
       "generateur": "cA1/barge_quartiers_27/rendu_b27.py + post_b27.py (-- 1920|3840)",
       "statut": "v1b CA1, validé DA, retouche TP2"
+    },
+    {
+      "fichier": "calques/45_lampe.png",
+      "normal": "calques/45_lampe_normal.png",
+      "auteur": "CA2 / TP2 (v1, graine 82)",
+      "contenu": "servo-lampe (bras, tête à cage, globe lumen) découpé de la même 20_nef retouchée (alpha de la découpe éclairée CA2) : à poser devant les personnages qui passent derrière",
+      "retouche": "calques/45_lampe.retouche.json",
+      "distance_m": 6.0,
+      "note_lead": "distance de 20_nef (même image, même parallaxe) ; posé après 40_personnages"
+    },
+    {
+      "fichier": "calques/50_avant_plan.png",
+      "normal": "calques/50_avant_plan_normal.png",
+      "auteur": "CA2 / TP2 (v1, graine 82)",
+      "contenu": "premier plan découpé de la même 20_nef retouchée (alpha de la découpe éclairée CA2) : à poser devant les personnages qui passent derrière",
+      "retouche": "calques/50_avant_plan.retouche.json",
+      "distance_m": 6.0,
+      "note_lead": "distance de 20_nef (même image, même parallaxe) ; posé après 40_personnages"
     },
     {
       "fichier": "calques/90_particules.png",
