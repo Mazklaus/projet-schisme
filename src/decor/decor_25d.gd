@@ -106,6 +106,14 @@ uniform float balancement = 0.0;
 uniform vec2 taille_px = vec2(1.0);
 uniform float graine = 0.0;
 uniform float vitesse = 1.0;
+// Blanc os (décision GD 30/11, en attendant l'armure 5b) : les blancs peu saturés des figurines
+// de kit virent à l'ivoire chaud, désaturés, et se salissent vers les pieds (ligne « pieds »).
+uniform float os_force = 0.0;
+uniform vec4 os_teinte : source_color = vec4(0.902, 0.863, 0.769, 1.0);
+uniform float os_desat = 0.25;
+uniform float crasse_px = 70.0;
+uniform float crasse_force = 0.55;
+uniform vec4 crasse : source_color = vec4(0.62, 0.56, 0.46, 1.0);
 varying vec4 modulation;
 void vertex() {
 	modulation = COLOR;
@@ -127,6 +135,16 @@ void fragment() {
 	}
 	vec4 c = texture(TEXTURE, uv);
 	NORMAL_MAP = texture(NORMAL_TEXTURE, uv).rgb;
+	if (os_force > 0.0) {
+		float l = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
+		float mx = max(c.r, max(c.g, c.b));
+		float sat = (mx - min(c.r, min(c.g, c.b))) / max(mx, 0.001);
+		float blanc = smoothstep(0.30, 0.65, l) * (1.0 - smoothstep(0.10, 0.28, sat));
+		vec3 t = mix(c.rgb, vec3(l), os_desat) * os_teinte.rgb;
+		float sale = h > 0.0 ? (1.0 - smoothstep(0.0, crasse_px, h * taille_px.y)) * crasse_force : 0.0;
+		t = mix(t, t * crasse.rgb, sale);
+		c.rgb = mix(c.rgb, t, blanc * os_force);
+	}
 	COLOR = vec4(mix(c.rgb, voile.rgb, force), c.a) * modulation;
 }
 """
@@ -1272,9 +1290,11 @@ func _creer_calque(dossier: String, k: Dictionary, index: int) -> Parallax2D:
 			m.set_shader_parameter("voile", Color(k.voile[0]))
 			m.set_shader_parameter("force", float(k.voile[1]))
 		sprite.material = m
-	elif est_foule(k):
-		var m := materiau_foule(tex.diffuse_texture, String(couche.name),
-			k.foule if typeof(k.get("foule")) == TYPE_DICTIONARY else {})
+	elif est_foule(k) or (est_astartes_peint(k) and not k.has("tete") and k.get("melange", "") != "addition"):
+		var reglages: Dictionary = k.foule if typeof(k.get("foule")) == TYPE_DICTIONARY else {}
+		if not est_foule(k):
+			reglages = {"respiration": 0.0, "balancement": 0.0}
+		var m := materiau_foule(tex.diffuse_texture, String(couche.name), reglages)
 		if k.has("voile"):
 			m.set_shader_parameter("voile", Color(k.voile[0]))
 			m.set_shader_parameter("force", float(k.voile[1]))
@@ -1436,7 +1456,83 @@ static func materiau_foule(image: Texture2D, graine := "", reglages: Dictionary 
 	if image:
 		m.set_shader_parameter("taille_px", Vector2(image.get_size()))
 		m.set_shader_parameter("pieds", ImageTexture.create_from_image(lignes_de_pieds(image.get_image())))
+	appliquer_blanc_os(m)
 	return m
+
+
+## Réglages du blanc os (data/blanc_os.json) ; {} quand il est coupé.
+const BLANC_OS := "res://data/blanc_os.json"
+static var _blanc_os = null
+static func blanc_os() -> Dictionary:
+	if _blanc_os == null:
+		var d = JSON.parse_string(FileAccess.get_file_as_string(BLANC_OS)) if FileAccess.file_exists(BLANC_OS) else null
+		_blanc_os = d if typeof(d) == TYPE_DICTIONARY and d.get("actif", false) else {}
+	return _blanc_os
+
+
+static func appliquer_blanc_os(m: ShaderMaterial) -> void:
+	var b := blanc_os()
+	if b.is_empty():
+		return
+	m.set_shader_parameter("os_force", float(b.get("force", 1.0)))
+	m.set_shader_parameter("os_teinte", Color(String(b.get("teinte", "#E6DCC4"))))
+	m.set_shader_parameter("os_desat", float(b.get("desaturation", 0.25)))
+	m.set_shader_parameter("crasse_px", float(b.get("crasse_px", 70.0)))
+	m.set_shader_parameter("crasse_force", float(b.get("crasse_force", 0.55)))
+	m.set_shader_parameter("crasse", Color(String(b.get("crasse", "#9E8F75"))))
+
+
+## Figurant d'Astartes en sprite (frere_1, vaskar… : data/blanc_os.json « figurants ») : même
+## blanc os, la crasse monte depuis le bas de l'image.
+const SHADER_OS_SPRITE := """
+shader_type canvas_item;
+uniform vec4 os_teinte : source_color = vec4(0.902, 0.863, 0.769, 1.0);
+uniform float os_force = 1.0;
+uniform float os_desat = 0.25;
+uniform float crasse_frac = 0.3;
+uniform float crasse_force = 0.55;
+uniform vec4 crasse : source_color = vec4(0.62, 0.56, 0.46, 1.0);
+void fragment() {
+	vec4 c = texture(TEXTURE, UV);
+	float l = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
+	float mx = max(c.r, max(c.g, c.b));
+	float sat = (mx - min(c.r, min(c.g, c.b))) / max(mx, 0.001);
+	float blanc = smoothstep(0.30, 0.65, l) * (1.0 - smoothstep(0.10, 0.28, sat));
+	vec3 t = mix(c.rgb, vec3(l), os_desat) * os_teinte.rgb;
+	t = mix(t, t * crasse.rgb, (1.0 - smoothstep(0.0, crasse_frac, 1.0 - UV.y)) * crasse_force);
+	c.rgb = mix(c.rgb, t, blanc * os_force);
+	COLOR = c * COLOR;
+}
+"""
+static var _shader_os_sprite: Shader
+
+
+static func materiau_os_sprite(nom: String) -> ShaderMaterial:
+	var b := blanc_os()
+	if b.is_empty() or not nom in b.get("figurants", []):
+		return null
+	if _shader_os_sprite == null:
+		_shader_os_sprite = Shader.new()
+		_shader_os_sprite.code = SHADER_OS_SPRITE
+	var m := ShaderMaterial.new()
+	m.shader = _shader_os_sprite
+	m.set_shader_parameter("os_force", float(b.get("force", 1.0)))
+	m.set_shader_parameter("os_teinte", Color(String(b.get("teinte", "#E6DCC4"))))
+	m.set_shader_parameter("os_desat", float(b.get("desaturation", 0.25)))
+	m.set_shader_parameter("crasse_frac", float(b.get("crasse_frac", 0.3)))
+	m.set_shader_parameter("crasse_force", float(b.get("crasse_force", 0.55)))
+	m.set_shader_parameter("crasse", Color(String(b.get("crasse", "#9E8F75"))))
+	return m
+
+
+## Calque d'Astartes peint hors des « personnages » (47_vaskar du briefing) : blanc os sans vie.
+static func est_astartes_peint(k: Dictionary) -> bool:
+	var b := blanc_os()
+	var nom := String(k.get("nom", String(k.get("fichier", "")).get_file().get_basename()))
+	for motif in b.get("calques", []):
+		if nom.contains(String(motif)) and not nom.contains("lisere"):
+			return true
+	return false
 
 
 ## Matériau d'un calque qui vit (bloc « vie ») :

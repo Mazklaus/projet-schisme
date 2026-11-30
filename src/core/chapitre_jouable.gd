@@ -1074,6 +1074,7 @@ func _sprite(nom: String, normales := true) -> Sprite2D:
 	if normales and ResourceLoader.exists(PROPS + nom + "_normal.png"):
 		tex.normal_texture = load(PROPS + nom + "_normal.png")
 	s.texture = tex
+	s.material = Decor25D.materiau_os_sprite(nom)
 	# Origine aux pieds : le tri en profondeur (y_sort) se fait sur la ligne du sol.
 	s.offset = Vector2(0, -tex.diffuse_texture.get_height() / 2.0)
 	s.scale = Vector2.ONE * echelle_prop(nom)
