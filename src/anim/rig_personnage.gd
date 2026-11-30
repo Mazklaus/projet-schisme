@@ -376,7 +376,7 @@ func jouer_geste(nom: String) -> bool:
 	# Un nouveau geste (ou « repos ») repart de la pose courante, même si un autre était posé.
 	_relancer = true
 	evenement_anim.emit(StringName("geste_" + nom), perso)
-	_son_geste(String(g.get("son", "")))
+	_son_geste(nom, String(g.get("son", "")))
 	return true
 
 
@@ -395,15 +395,28 @@ func geste_en_cours() -> String:
 	return _geste
 
 
-func _son_geste(ampleur: String) -> void:
+## Bruitage du geste, lancé au début (le contact tombe à la fin de l'entrée du profil) : le son
+## propre au geste (Sound Designer, 30/11 : sfx_geste_<nom>, ou sfx_geste_<nom>_civil pour un
+## humain) s'il existe ; sinon le repli par ampleur (céramite ample, servo fin).
+func _son_geste(nom: String, ampleur: String) -> void:
 	var son := get_node_or_null(^"/root/Son")
-	if son == null or ampleur.is_empty():
+	if son == null or nom == "repos":
 		return
-	# Bruitages de l'ép. 1 (Sound Designer) : céramite pour un geste ample, servo pour un fin.
+	var specifique := nom_son_geste(nom, type_rig)
+	if son.existe("sfx_" + specifique):
+		son.bruitage(specifique)
+		return
+	if ampleur.is_empty():
+		return
 	if type_rig == "astartes":
 		son.bruitage("geste_armure" if ampleur == "ample" else "servo")
 	elif ampleur == "ample":
 		son.bruitage("geste_armure")
+
+
+## Nom du bruitage propre à un geste pour ce type de rig (sans le préfixe sfx_).
+static func nom_son_geste(nom: String, type: String) -> String:
+	return "geste_%s%s" % [nom, "" if type == "astartes" else "_civil"]
 
 
 func _process(delta: float) -> void:

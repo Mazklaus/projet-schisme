@@ -69,14 +69,14 @@ python3 tools/son/encoder_ogg.py /tmp/wav_ch35 assets/audio
 | Fichier | Fonction du générateur | Graine | Où il sonne | Ce que c'est |
 |---|---|---|---|---|
 | `amb_ep03_barge_pont` | `amb_barge_pont` | 6001 | ch. 3, pont d'embarquement (`barge_pont_embarquement`) | Boucle de 50 s : hangar immense, turbines de navette qui retombent, hydraulique, métal chaud qui cliquette, grue, serfs au loin (voix sans mots) |
-| `amb_ep03_barge` | `amb_barge` | 6002 | ch. 3 à 5, intérieur de la barge (`barge_quartiers_27`, `barge_galerie`, `barge_briefing`) | Boucle de 50 s : moteurs proches, ventilation, relais toutes les 1,25 s, tuyaux qui travaillent, pas dans une coursive voisine |
+| `amb_ep03_barge` | `amb_barge` | 6002 | ch. 3 à 5, intérieur de la barge (`barge_quartiers_27`, `barge_briefing`) | Boucle de 50 s : moteurs proches, ventilation, relais toutes les 1,25 s, tuyaux qui travaillent, pas dans une coursive voisine |
 | `amb_ep03_quartiers_civils` | `amb_quartiers_civils` | 6003 | ch. 3, quartiers des remembrancers (`barge_quartiers_civils`) | Boucle de 45 s : conversations d'hommes et de femmes sans mots, plume, papier, tasses, rires, la barge assourdie |
 | `amb_ep03_cabine` | `amb_cabine` | 6004 | ch. 3 et 5, Sefa la nuit, quartiers du codicier (`barge_quartiers_codicier`) | Boucle de 40 s : cabine close, barge étouffée, aération ; rien d'étrange (le frisson du codicier passe par ses yeux) |
 | `amb_ep04_orvane_nuit` | `amb_orvane_nuit` | 6005 | ch. 4, approche et émissaire (`orvane_nuit`) | Boucle de 50 s : cité-ruche humaine la nuit, grondement de la ville, sirène lointaine, vent, générateur, coups sourds |
 | `amb_ep04_orvane_rues` | `amb_orvane_rues` | 6006 | ch. 4, assaut (`orvane_rues`, `or-rue`, `orvane_barricade`) | Boucle de 50 s : tirs laser et à projectiles à moyenne distance, ricochets, sirène, feu, gravats, foule qui fuit au loin (sans mots) |
-| `amb_ep04_orvane_bloc` | `amb_orvane_bloc` | 6007 | ch. 4, le bloc d'habitation à l'aube (`orvane_bloc`, crise C7) | Boucle de 45 s : tirs isolés entre les murs, voix étouffées de civils (sans mots), verre qui tombe, vent, premiers oiseaux |
+| `amb_ep04_orvane_bloc` | `amb_orvane_bloc` | 6007 | ch. 4, le bloc d'habitation de la nuit à l'aube (`orvane_bloc`, crise C7) | Refaite le 30/11 pour la méthode A : les tirs et le verre visibles portent leur son. Boucle de 45 s : siège au loin (artillerie qui roule, salves laser étouffées), voix étouffées de civils (sans mots), vent dans la rue, quelques oiseaux |
 | `amb_ep04_orvane_matin` | `amb_orvane_matin` | 6008 | ch. 4, retombée (`orvane_aube`) | Boucle de 45 s : feux qui finissent, conduite qui goutte, sirène qui s'éloigne, cendre dans le vent, quelques oiseaux ; identique pour toutes les branches |
-| `amb_ep05_orvane_soir` | `amb_orvane_soir` | 6009 | ch. 5, graver les morts (`orvane_soir`) | Boucle de 45 s : vent, brasero, générateur, insectes du soir, et loin deux ciseaux qui frappent la pierre (on grave des noms) |
+| `amb_ep05_orvane_soir` | `amb_orvane_soir` | 6009 | ch. 5, graver les morts (`orvane_soir`) | Refaite le 30/11 pour la méthode A : les braseros sont des lumières qui portent `sfx_brasero_boucle`. Boucle de 45 s : vent sur le rempart par rafales, qui siffle dans les créneaux, générateur, insectes du soir, et loin deux ciseaux qui frappent la pierre (on grave des noms) |
 
 ### Épisode 2 (`tools/son/generer_episode02.py`, préfixe `e2_`, mêmes outils)
 
@@ -125,3 +125,36 @@ python3 tools/son/encoder_ogg.py /tmp/wav_bruit assets/audio
 | `sfx_bougie_souffle` | `bougie_souffle` | 8072 | bougie éteinte | Souffle, flamme qui claque, filet de fumée |
 | `sfx_vitre_01`, `sfx_vitre_02` | `vitre` | 8080–8081 | vitre qui éclate | Choc, éclat, pluie d'éclats |
 | `sfx_vitre_fissure` | `vitre_fissure` | 8085 | vitre qui se fend | Craquement sec qui court sur la surface |
+
+### Finition de l'épisode 1 (`tools/son/generer_finition_ep01.py`, graines 9000 à 9313)
+
+Un bruitage par geste de `data/anim/gestes.json`, en armure (`sfx_geste_<nom>`) et en civil (`sfx_geste_<nom>_civil`) : le contact tombe à la fin de l'entrée du profil (0,85 s en armure, 0,6 s en civil). Les effets de scène qui n'avaient pas de son, et les ambiances des galeries en méthode A.
+
+```
+python3 tools/son/generer_finition_ep01.py /tmp/wav_fin
+python3 tools/son/encoder_ogg.py /tmp/wav_fin assets/audio
+```
+
+| Fichier | Fonction du générateur | Graine | Où il sonne | Ce que c'est |
+|---|---|---|---|---|
+| `sfx_geste_montrer`, `sfx_geste_montrer_civil` | `geste` | 9000, 9050 | @geste montrer (armure / civil) | servo, deux plaques / étoffe |
+| `sfx_geste_croiser_bras`, `sfx_geste_croiser_bras_civil` | `geste` | 9001, 9051 | @geste croiser_bras (armure / civil) | servo, plaques, avant-bras qui se rencontrent / étoffe |
+| `sfx_geste_main_epaule`, `sfx_geste_main_epaule_civil` | `geste` | 9002, 9052 | @geste main_epaule (armure / civil) | gantelet sur l'épaulière / main sur l'étoffe |
+| `sfx_geste_saluer`, `sfx_geste_saluer_civil` | `geste` | 9003, 9053 | @geste saluer (armure / civil) | poing sur la cuirasse / poing sur la poitrine |
+| `sfx_geste_degainer`, `sfx_geste_degainer_civil` | `geste` | 9004, 9054 | @geste degainer (armure / civil) | cuir, lame qui sort du fourreau et tinte |
+| `sfx_geste_agenouiller`, `sfx_geste_agenouiller_civil` | `geste` | 9005, 9055 | @geste agenouiller (armure / civil) | deux servos qui descendent, genou de céramite au sol / genou au sol |
+| `sfx_geste_graver`, `sfx_geste_graver_civil` | `geste` | 9006, 9056 | @geste graver (armure / civil) | pointe qui raye la pierre |
+| `sfx_geste_accroupi`, `sfx_geste_accroupi_civil` | `geste` | 9007, 9057 | @geste accroupi (armure / civil) | servo qui descend, plaque, cuir / étoffe, cuir |
+| `sfx_geste_hocher`, `sfx_geste_hocher_civil` | `geste` | 9008, 9058 | @geste hocher (armure / civil) | servo du cou, bas puis haut / col |
+| `sfx_geste_tete_baissee`, `sfx_geste_tete_baissee_civil` | `geste` | 9009, 9059 | @geste tete_baissee (armure / civil) | servo du cou qui descend / col |
+| `sfx_geste_tete_levee`, `sfx_geste_tete_levee_civil` | `geste` | 9010, 9060 | @geste tete_levee (armure / civil) | servo du cou qui monte / col |
+| `sfx_geste_tete_face`, `sfx_geste_tete_face_civil` | `geste` | 9011, 9061 | @geste tete_face (armure / civil) | servo du cou qui tourne / col |
+| `sfx_geste_casque_sous_bras` | `geste` | 9012 | @geste casque_sous_bras (armure / civil) | joint du casque qui se libère, servo, casque contre la hanche (armure seulement) |
+| `sfx_geste_main_pommeau`, `sfx_geste_main_pommeau_civil` | `geste` | 9013, 9062 | @geste main_pommeau (armure / civil) | cuir de la poignée, déclic du pommeau |
+| `sfx_explosion_01`, `sfx_explosion_02`, `sfx_explosion_03` | `explosion` | 9200–9202 | obus et grenades (MiseEnScene) | Claquement, masse grave qui roule entre les murs, gravats qui retombent |
+| `sfx_ricochet_01`, `sfx_ricochet_02`, `sfx_ricochet_03` | `ricochet` | 9220–9222 | impact d'un tir (étincelles) | Claquement sec, éclats ; la 02 siffle |
+| `sfx_gravats_01`, `sfx_gravats_02` | `gravats` | 9240–9241 | gerbe de gravats | Poussière et pierres qui retombent |
+| `sfx_brasero_boucle` | `brasero_boucle` | 9260 | brasero ou feu visible | Boucle de 6 s : flamme qui vacille, charbon qui craque, braise qui éclate |
+| `sfx_lampe_sodium_boucle` | `lampe_sodium_boucle` | 9270 | lampe au sodium visible | Boucle de 4 s : ballast à 100 Hz, grésillement qui va et vient |
+| `amb_ep02_vs_galerie` | `amb_vs_galerie` | 9300 | ch. 2, la galerie du Vengeful Spirit (`vs_galerie`) | Boucle de 60 s : verrière qui ronronne, cœur du vaisseau lointain, air qui glisse, coque qui travaille très loin ; ni escouade ni sas |
+| `amb_ep05_barge_galerie` | `amb_barge_galerie` | 9310 | ch. 5, la galerie de la barge (`barge_galerie`) | Boucle de 50 s : baie d'acier qui vibre avec les moteurs, rivets qui travaillent, ventilation basse, navettes de la flotte qui passent loin |

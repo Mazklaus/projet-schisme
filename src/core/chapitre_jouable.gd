@@ -21,6 +21,7 @@ extends Chapitre
 ##     "declencheurs": [{"x": 2400, "noeud": "cthonia_proche", "apres": ["poi_lampe"],
 ##                       "max_s": 300}],     passer x (ou attendre max_s secondes après avoir vu
 ##                                           les points « apres ») lance le nœud
+##                                           ; « x_max » : franchir vers la gauche
 ##     "relance": {"s": 30, "noeud": "vox_relance"}   réplique au vox après s d'inactivité
 ##   }
 ## Un déclencheur termine l'exploration : son dialogue mène la suite (un autre @jeu, ou la fin
@@ -987,10 +988,14 @@ func _preparer_plan(p: Dictionary) -> void:
 	if p.has("etat") and d is Decor25D and d.etat != String(p.etat):
 		d.appliquer_etat(String(p.etat), float(p.get("fondu_etat", 0.0)))
 	# « props » : {nom: [x, y]} posés sur le décor le temps du plan (la plaque à l'aube).
-	# Forme objet : {nom: {"position": [x, y], "miroir": true, "decalage": [0, 0], "echelle": 1.0}}.
+	# Forme objet : {nom: {"position": [x, y], "miroir": true, "decalage": [0, 0], "echelle": 1.0, "si": "…"}}.
+	# « si » (forme objet) : condition du .dlg, comme pour les figures (« choix_ep01_plaque == 2 »).
 	for nom in p.get("props", {}):
 		if not is_instance_valid(props.get(nom)):
 			var v = p.props[nom]
+			if typeof(v) == TYPE_DICTIONARY and typeof(v.get("si")) == TYPE_STRING \
+					and not MiseEnScene.condition_vraie(String(v.si), Jeu.etat.drapeaux):
+				continue
 			var spec := spec_figure(v if typeof(v) == TYPE_DICTIONARY else {"position": v})
 			var pos: Array = spec.position
 			# Dans le « Monde » du décor (z 10) : posé à la racine, il passait sous tous les calques.
@@ -1800,7 +1805,7 @@ func declencheur_pret() -> int:
 	# max_s, jamais par la règle « tout vu » (assaut du ch. 4 : la suite est au bout de la rue).
 	var par_position := false
 	for d in config.get("declencheurs", []):
-		par_position = par_position or (d as Dictionary).has("x")
+		par_position = par_position or (d as Dictionary).has("x") or (d as Dictionary).has("x_max")
 	if not par_position and _tout_vu_depuis < 0.0 and tous_pois_vus():
 		_tout_vu_depuis = temps_jeu
 	var tout_vu := _tout_vu_depuis >= 0.0 and temps_jeu - _tout_vu_depuis >= TOUT_VU_S
@@ -1823,7 +1828,10 @@ func declencheur_pret() -> int:
 		if not _vus_depuis.has(i):
 			_vus_depuis[i] = temps_jeu
 		var par_temps: bool = d.has("max_s") and temps_jeu - _vus_depuis[i] >= float(d.max_s)
-		if joueur.position.x >= float(d.get("x", INF)) or par_temps or i == suite:
+		# « x » : franchi vers la droite ; « x_max » : franchi vers la gauche (marche d'une porte
+		# à droite vers le fond de la pièce, loge et codicier).
+		if joueur.position.x >= float(d.get("x", INF)) or joueur.position.x <= float(d.get("x_max", -INF)) \
+				or par_temps or i == suite:
 			return i
 	return -1
 
@@ -1936,8 +1944,24 @@ func titre_fin() -> String:
 	return Catalogue.episode(Jeu.etat.episode).get("titre", "")
 
 
+## Rappel de l'écran de fin : une ligne par choix majeur (cartons.json de la Narrative, section
+## ecran_fin.rappel : ordre, lignes par valeur de clé, defauts).
 func rappel_fin() -> String:
-	return ""
+	return ChapitreJouable.rappel_depuis(Chapitre.cartons(Jeu.etat.episode), Jeu.etat.drapeaux)
+
+
+static func rappel_depuis(c: Dictionary, drapeaux: Dictionary) -> String:
+	var r: Dictionary = c.get("ecran_fin", {}).get("rappel", {})
+	var lignes: PackedStringArray = []
+	for cle in r.get("ordre", []):
+		var v = drapeaux.get(cle, r.get("defauts", {}).get(cle, null))
+		if v == null:
+			continue
+		var k := str(int(v)) if typeof(v) in [TYPE_INT, TYPE_FLOAT] else str(v)
+		var t: String = r.get("lignes", {}).get(cle, {}).get(k, "")
+		if not t.is_empty():
+			lignes.append(BoiteDialogue.typographie(t))
+	return "\n".join(lignes)
 
 
 ## Écran de fin (maquette UI v0.1, écran 8) : « FIN DE L'ÉPISODE N », titre, « Ce que l'archive
@@ -1951,13 +1975,14 @@ func _construire_ecran_fin(titre: String, rappel: String) -> Control:
 	vb.add_theme_constant_override("separation", 26)
 	centre.add_child(vb)
 	var ep := Catalogue.episode(Jeu.etat.episode)
-	vb.add_child(StyleSchisme.surtitre("FIN DE L'ÉPISODE %d" % int(ep.get("numero", 1))))
+	var fin: Dictionary = Chapitre.cartons(Jeu.etat.episode).get("ecran_fin", {})
+	vb.add_child(StyleSchisme.surtitre(String(fin.get("surtitre", "FIN DE L'ÉPISODE %d" % int(ep.get("numero", 1))))))
 	var l_titre := StyleSchisme.label(titre, StyleSchisme.titre(500), 90, StyleSchisme.MARBRE, 0.06)
 	l_titre.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(l_titre)
 	vb.add_child(StyleSchisme.regle_fleur())
 	if not rappel.is_empty():
-		var tete := StyleSchisme.label("CE QUE L'ARCHIVE A GARDÉ", StyleSchisme.titre(600), 18, StyleSchisme.OR_TERNI, 0.36)
+		var tete := StyleSchisme.label(String(fin.get("tete_rappel", "CE QUE L'ARCHIVE A GARDÉ")), StyleSchisme.titre(600), 18, StyleSchisme.OR_TERNI, 0.36)
 		tete.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		vb.add_child(tete)
 	var ligne := StyleSchisme.label(rappel, StyleSchisme.italique(), 30, Color("#D8CFBB"))

@@ -50,7 +50,11 @@ A: fin""")
 				if c is CanvasLayer and c.layer >= 50:
 					c.queue_free()
 			_jeu().etat.episode = "ep01"
-			var e: Control = load("res://src/core/chapitre_jouable.gd").new()._construire_ecran_fin("Le Maître de Guerre", "Il ne m'a rien dit. Je l'ai gardé aussi.")
+			# Rappel le plus long de l'ép. 1 (cartons.json de la Narrative) : vérifie qu'aucune ligne ne déborde.
+			var cj = load("res://src/core/chapitre_jouable.gd")
+			var rappel: String = cj.rappel_depuis(load("res://src/core/chapitre.gd").cartons("ep01"), {"choix_ep01_ullanor": 2,
+				"choix_ep01_loge": 1, "choix_ep01_recit": 2, "choix_ep01_orvane": 3, "choix_ep01_nom": 2})
+			var e: Control = cj.new()._construire_ecran_fin("Le Maître de Guerre", rappel)
 			var voile := ColorRect.new()
 			voile.color = Color(0.043, 0.039, 0.035, 0.9)
 			voile.set_anchors_preset(Control.PRESET_FULL_RECT)

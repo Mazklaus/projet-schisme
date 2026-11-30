@@ -504,8 +504,8 @@
           "id": "dremm",
           "perso": "dremm",
           "de": [
-            330,
-            930
+            760,
+            905
           ],
           "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; près du feu de gauche ; décor sans bloc camera : échelle à régler (Lead)",
           "regard": "d"
@@ -514,13 +514,44 @@
           "id": "vaskar",
           "perso": "vaskar",
           "de": [
-            540,
-            965
+            640,
+            935
           ],
           "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; un pas devant Dremm, il regarde vers la voie (« Vers la poutre ») ; décor sans bloc camera",
           "regard": "d"
         }
       ]
+    }
+  },
+  "nuit": {
+    "_note": "Marche dirigée (revue Game Designer validée GD, 30/11) ; LD : Vaskar vient s'asseoir à côté de Dremm, qui regarde la voie (vers la droite, règle GD : pas de miroir). Sans point.",
+    "decor": "ullanor_nuit",
+    "depart": [
+      250,
+      940
+    ],
+    "limites": [
+      200,
+      880,
+      900,
+      120
+    ],
+    "echelle": 0.55,
+    "declencheurs": [
+      {
+        "x": 620,
+        "noeud": "nuit_feu"
+      },
+      {
+        "apres": [],
+        "max_s": 20,
+        "noeud": "nuit_feu"
+      }
+    ]
+  },
+  "decors": {
+    "archive": {
+      "etat": "ch1"
     }
   }
 }

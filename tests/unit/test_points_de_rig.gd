@@ -53,3 +53,18 @@ func test_personnage_deja_peint_pas_double() -> void:
 	assert_true(ch.props.has("empereur_libre"))
 	Jeu.etat = sauve[0]
 	Catalogue.episodes = sauve[1]
+
+
+func test_prop_de_plan_conditionnel() -> void:
+	# Règle GD (30/11) : « si » sur un prop de plan, même syntaxe que les figures.
+	var sauve: Array = [Jeu.etat.duplicate(true), Catalogue.episodes.duplicate(true)]
+	var ch := await _chapitre()
+	Jeu.etat.drapeaux["choix_ep01_plaque"] = 2
+	await ch._preparer_plan({"props": {
+		"empereur": {"position": [600, 900], "si": "choix_ep01_plaque == 1"},
+		"ilse_plaque": {"position": [800, 900], "si": "choix_ep01_plaque == 2"},
+	}})
+	assert_false(ch.props.has("empereur"), "condition fausse : pas posé")
+	assert_true(ch.props.has("ilse_plaque"), "condition vraie : posé")
+	Jeu.etat = sauve[0]
+	Catalogue.episodes = sauve[1]
