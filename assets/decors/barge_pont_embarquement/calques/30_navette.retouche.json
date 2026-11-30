@@ -1,17 +1,17 @@
 {
  "entree": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_pont_embarquement/base3d/navette/rendu_interieur.png",
  "sortie": "30_navette.png",
- "date": "2026-11-30T01:49:49",
+ "date": "2026-11-30T02:47:20",
  "modeles": [
   "Lykon/dreamshaper-xl-lightning",
   "diffusers/controlnet-depth-sdxl-1.0-small",
   "madebyollin/sdxl-vae-fp16-fix"
  ],
- "invite": ", heavy armoured imperial shuttle landed in a hangar, dark blue-grey riveted hull with overlapping armour scales, cockpit canopy, stub wings and engine nacelles, hydraulic landing gear with brass pistons, boarding ramp with worn hazard stripes, battle-worn, grime, painterly concept art, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
- "invite_negative": "text, letters, writing, numbers, inscription, glyphs, chaos symbols, eye, glowing eyes, lit windows, flames, glowing lamps, new light sources, people, figures, faces, wood, toy, plastic, blurry, star, anchor, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+ "invite": ", heavy armoured imperial assault shuttle landed in a hangar, octagonal hull with flat back, armoured wedge prow over the boarding ramp, large smooth hull plates with horizontal seams, two round armoured portholes, ventilation grille, stub wings with armoured edges, engine nacelles with grilles, hydraulic landing gear with brass pistons, ramp with worn hazard stripes, battle-worn, grime, painterly concept art, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+ "invite_negative": "text, letters, writing, numbers, inscription, glyphs, windows, rows of windows, house, barn, roof, lit windows, chaos symbols, eye, glowing eyes, flames, glowing lamps, new light sources, people, figures, faces, wood, toy, plastic, blurry, star, anchor, scales, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
  "reglages": {
   "modele": "xl",
-  "preset": "heavy armoured imperial shuttle landed in a hangar, dark blue-grey riveted hull with overlapping armour scales, cockpit canopy, stub wings and engine nacelles, hydraulic landing gear with brass pistons, boarding ramp with worn hazard stripes, battle-worn, grime, painterly concept art",
+  "preset": "heavy armoured imperial assault shuttle landed in a hangar, octagonal hull with flat back, armoured wedge prow over the boarding ramp, large smooth hull plates with horizontal seams, two round armoured portholes, ventilation grille, stub wings with armoured edges, engine nacelles with grilles, hydraulic landing gear with brass pistons, ramp with worn hazard stripes, battle-worn, grime, painterly concept art",
   "invite": "",
   "force": 0.7,
   "pas": 8,
@@ -27,22 +27,22 @@
   "composantes": false,
   "masque": "masque.png",
   "proteger": "",
-  "negatif": "text, letters, writing, numbers, inscription, glyphs, chaos symbols, eye, glowing eyes, lit windows, flames, glowing lamps, new light sources, people, figures, faces, wood, toy, plastic, blurry, star, anchor",
+  "negatif": "text, letters, writing, numbers, inscription, glyphs, windows, rows of windows, house, barn, roof, lit windows, chaos symbols, eye, glowing eyes, flames, glowing lamps, new light sources, people, figures, faces, wood, toy, plastic, blurry, star, anchor, scales",
   "identite": "",
   "identite_force": 0.6,
-  "graines": "82"
+  "graines": "81"
  },
  "statut": "essai",
  "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
  "calque": "30_navette (alpha de base3d/rendu_interieur.png)",
  "base": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_pont_embarquement/base3d/navette/rendu.png",
- "finition": "méthode A : entrée rendu_interieur (RGBA, navette seule), force 0,7, ControlNet profondeur 0,5, 1280, graine 82 ; masque croissant recollé exact + vérins dorés et bandes de danger (~35 %) ; lumière du rendu remise (lumiere 10) ; finir_nav.py : point orange inventé effacé, bandes de danger reprises du rendu à 70 %, motif d'écailles du flanc repris du rendu à 45 % à valeur égale ; ombre = 29_navette_ombre.png de CA2 (multiply), inchangée ; passe sous 40_personnages ; pas de peindre_plan",
+ "finition": "navette v2 (CA2, étrave en coin) ; méthode A : entrée rendu_interieur (navette seule), force 0,7, ControlNet profondeur 0,5, 1280, graine 81 ; négatif fenêtres/maison ; masque croissant recollé exact + vérins et bandes de danger (~35 %) ; lumière du rendu remise ; finir_nav2.py : point orange inventé effacé, bandes de danger reprises du rendu à 70 %, grille de la nacelle reprise du rendu à 85 % ; ombre = 29_navette_ombre.png de CA2 inchangée ; sous 40_personnages ; pas de peindre_plan",
  "4k": "4k/30_navette.png : agrandissement Lanczos",
- "temps_s": 55,
+ "temps_s": 66,
  "methode": "A (base Blender éclairée de CA2 + img2img ControlNet profondeur, sans peindre_plan, GD 29/11)",
  "force": 0.7,
  "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_pont_embarquement/base3d/navette/profondeur.png",
  "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_pont_embarquement/base3d/navette/rendu.png",
- "distance_m": 11.0,
+ "distance_m": 10.2,
  "ordre": "sous 40_personnages"
 }

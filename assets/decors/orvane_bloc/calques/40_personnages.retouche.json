@@ -1,11 +1,20 @@
 {
- "calque": "40_personnages.png",
- "auteur": "CA1",
- "date": "2026-11-30",
  "statut": "essai",
- "methode": "rendu Blender (kit Astartes standard 5b, kit_civil) + post 2D (valeur de contre-jour 0,10-0,15, liseré 1 px, normale caméra), sans img2img",
- "force": 0,
- "profondeur": "sans objet",
- "base_blender": "cA1/orvane_bloc/rendu_orvane40.py -> cA1/orvane_bloc/rendu{,4k}/<figure>_{plat,normal}.png ; post : cA1/orvane_bloc/post_orvane40.py",
- "note": "Passe img2img (TP2) prévue après la méthode décor retenue pour la façade (DA 27/11). Dremm et Vaskar repasseront avec la chaîne 5b des héros."
+ "date": "2026-11-30",
+ "auteur": "CA1",
+ "methode": "kit Astartes 5b v4c (Blender, contre-jour) + img2img par figure (fige/v4c/peindre_5b.py) + valeur os et lune + usure, puis post contre-jour (post_orvane40.py, PEINT_DIR) ; civils inchangés (rendu Blender + post, force 0)",
+ "force": {
+  "dremm": 0.68,
+  "vaskar": 0.58
+ },
+ "graines": {
+  "dremm": 13,
+  "vaskar": 13
+ },
+ "controle": 0.6,
+ "profondeur": "passe View Z 5,5-8,5 m par figure (rendu_orvane40.py PEINT=1)",
+ "base_blender": "cA1/orvane_bloc/rendu_orvane40.py + chaine-images/kit-astartes/kit_astartes.py (5b v4c)",
+ "retouche_main": "Vaskar : deux encoches dorées au-dessus de la grille du réacteur (lues comme des yeux) comblées à la céramite voisine",
+ "valeur": "albédo peint ramené à la valeur de contre-jour du plan x1,25 (0,163), liseré d un pixel inchangé",
+ "avant": "avant_5b_2026-11-30/"
 }

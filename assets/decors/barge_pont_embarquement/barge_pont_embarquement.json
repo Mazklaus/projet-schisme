@@ -92,18 +92,20 @@
     },
     {
       "fichier": "calques/29_navette_ombre.png",
-      "auteur": "TP2",
+      "auteur": "CA2",
       "melange": "multiply",
-      "contenu": "ombre portée de la navette au sol par la clé de la baie (blanc = sans effet), sous 30_navette",
-      "note": "provisoire : sera reprojetée depuis l'alpha de la navette 30K de CA2 (ombre_navette.py)"
+      "contenu": "ombre portée de la navette 30K sur le pont (rapport rendu avec/sans navette, toutes lumières ; blanc = sans effet), sous 30_navette",
+      "note": "calculée depuis la 3D de la navette 30K, raccord exact avec son alpha",
+      "distance_m": 11.0
     },
     {
       "fichier": "calques/30_navette.png",
       "normal": "calques/30_navette_normal.png",
-      "auteur": "CA2",
-      "distance_m": 17.7,
-      "contenu": "navette de Légion de l'Hérésie, massive et en brique : coque blindée épaisse, glacis chanfreiné, cockpit à petites vitres rectangulaires renforcées, contreforts, ailes courtes en flèche inversée, bloc réacteurs dorsal, trains épais, liseré d'or terni ; RAMPE FRONTALE abaissée vers nous ; caisses de fret à gauche",
-      "note": "distance : 8,4 à 27 m (valeur représentative ci-dessus) ; rééclairée par TP2 (clé chaude de la baie droite), intermédiaire en attendant la navette 30K de CA2"
+      "auteur": "CA2 (navette 30K Blender) / TP2 (retouche méthode A, graine 82)",
+      "distance_m": 11.0,
+      "contenu": "navette 30K de Légion : coque épaisse à blindage en écailles, verrière en facettes, ailes courtes et nacelles, bloc réacteurs, quatre trains à vérins dorés, rampe abaissée à vérins et rivets avec bandes de danger, croissant os peint sur le flanc ; usure",
+      "note": "distance : 7,9 à 19,5 m (valeur représentative ci-dessus) ; essai TP2 en attente du choix DA",
+      "retouche": "calques/30_navette.retouche.json"
     },
     {
       "fichier": "calques/40_personnages.png",
