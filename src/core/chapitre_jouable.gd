@@ -955,7 +955,8 @@ func poser_figures_de_plan(liste, d: Node2D) -> int:
 			continue
 		var ech = e.get("echelle", 1.0)
 		var spec := spec_figure({"nom": perso, "geste": e.get("geste", ""), "miroir": e.get("miroir", false),
-			"regard": e.get("regard", ""), "vue": e.get("vue", ""),
+			"regard": e.get("regard", ""), "vue": e.get("vue", ""), "posture": e.get("posture", ""),
+			"boucle": e.get("boucle", []),
 			"echelle": float(ech[0]) if typeof(ech) == TYPE_ARRAY else (float(ech) if ech != null else 1.0)})
 		var f := _figure(perso, String(spec.vue))
 		if bool(f.get_meta("provisoire", false)):
@@ -1432,8 +1433,10 @@ static func personnages_peints(d: Node) -> bool:
 	return c != null and not bool(c.get_meta("gabarit", false))
 
 
-## Figurant ou prop : un nom seul, ou un objet {nom, geste, miroir, decalage, echelle, position, vue}.
-## vue : "face" ou "dos" pour un rig vu autrement qu'en trois quarts (plans fixes).
+## Figurant ou prop : un nom seul, ou un objet {nom, geste, miroir, decalage, echelle, position, vue,
+## posture, boucle}. vue : "face" ou "dos" pour un rig vu autrement qu'en trois quarts (plans fixes).
+## posture : geste tenu de fond (assis, nettoyer_arme) ; boucle : gestes passagers rejoués rarement
+## par-dessus (des_cthonia, parler, hocher), déphasés d'une figure à l'autre.
 static func spec_figure(v) -> Dictionary:
 	var o: Dictionary = v if typeof(v) == TYPE_DICTIONARY else {"nom": str(v)}
 	var dec = o.get("decalage", [0, 0])
@@ -1446,6 +1449,8 @@ static func spec_figure(v) -> Dictionary:
 		"decalage": dec if typeof(dec) == TYPE_ARRAY and dec.size() >= 2 else [0, 0],
 		"echelle": float(o.get("echelle", 1.0)),
 		"position": pos if typeof(pos) == TYPE_ARRAY and pos.size() >= 2 else [0, 0],
+		"posture": String(o.get("posture", "")),
+		"boucle": o.get("boucle", []) if typeof(o.get("boucle")) == TYPE_ARRAY else [],
 	}
 	return resoudre_regard(spec)
 
@@ -1481,9 +1486,15 @@ static func poser_figure(f: Node2D, spec: Dictionary) -> void:
 		f.scale *= e
 	if spec.miroir:
 		f.scale.x = -absf(f.scale.x)
-	if not String(spec.geste).is_empty() and f is RigPersonnage \
-			and (f as RigPersonnage).gestes_connus().has(spec.geste):
-		(f as RigPersonnage).jouer_geste(spec.geste)
+	if not (f is RigPersonnage):
+		return
+	var rig := f as RigPersonnage
+	if not String(spec.get("posture", "")).is_empty():
+		rig.prendre_posture(String(spec.posture))
+	if not (spec.get("boucle", []) as Array).is_empty():
+		rig.boucler(spec.boucle)
+	if not String(spec.geste).is_empty() and rig.gestes_connus().has(spec.geste):
+		rig.jouer_geste(spec.geste)
 
 
 func _prop(parent: Node, nom: String, pos: Vector2) -> Sprite2D:

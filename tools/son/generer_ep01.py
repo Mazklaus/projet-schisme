@@ -149,9 +149,10 @@ def amb_cthonia():
 
 
 def amb_archive():
-    """L'archive de l'Archiviste (le cadre, 017.M31) : une petite salle fermée, la nuit. Une lampe à huile
-    qui vacille, le bâtiment qui respire à peine, une page qu'on tourne, un meuble qui craque. Très
-    calme : on doit entendre le silence de quelqu'un qui écrit seul. 40 s."""
+    """L'archive de l'Archiviste (le cadre, 017.M31) : une petite salle fermée, la nuit. Le bâtiment qui
+    respire à peine, une page qu'on tourne, un meuble qui craque. Très calme : on doit entendre le
+    silence de quelqu'un qui écrit seul. Méthode A (GD, 30/11) : la lampe est le globe-lumen visible du
+    décor, qui porte sa propre boucle (sfx_lumen_boucle) ; elle n'est plus mixée ici."""
     r = nouveau_hasard(4004)
     L = mk(40.0)
     n = L + mk(3)
@@ -170,7 +171,7 @@ def amb_archive():
         f = 260 * (1 + 0.2 * np.sin(2 * np.pi * 7 * tt))
         c = filtre(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)), lo=200, hi=1800) * np.hanning(kk) * 0.03
         place(gestes, c, t0)
-    m = piece + lampe + gestes
+    m = piece + lampe * 0.0 + gestes
     st = reverb_st(m, 0.9, 0.3, 4104, sombre=3500)[:n]
     return boucler(st, L, 2.0)
 

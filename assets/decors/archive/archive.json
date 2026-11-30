@@ -91,5 +91,9 @@
     "apercu_archive.png"
   ],
   "chaine": "base procédurale CA1 -> retouche img2img TP2 (la main en priorité : elle est schématique) -> peindre_plan.py en dernier",
-  "statut": "essai"
+  "statut": "essai",
+  "boucles": [
+    "lumen_boucle"
+  ],
+  "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus"
 }
