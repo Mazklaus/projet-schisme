@@ -228,6 +228,11 @@ SEFA: Un jour, peut-être.
 @decor barge_quartiers_27
 @ambiance ep03_barge 2
 > Briefing général. Un monde humain, au bord de la carte, a dit non.
+@jeu accroche
+-> FIN
+
+// Dremm rejoint (zone accroche, LD).
+=== accroche_dremm
 DREMM: Orvane. Ils refusent la conformité.
 DREMM (assurance): La 27e part avec le détachement. Et le Maître de Guerre nous regarde.
 @plan serre:dremm

@@ -16,6 +16,11 @@
 === depart
 @decor vs_galerie
 @ambiance ep02_vs_galerie 2
+@jeu
+-> FIN
+
+// Marche dirigée jusqu'à la verrière (zone depart, LD).
+=== depart_verriere
 @plan galerie_flotte
 > La flotte blanche s'arrache à Ullanor.
 @geste dremm montrer
@@ -155,7 +160,7 @@ KRENN: N'oublie jamais lequel nous a faits.
 ~ choix_ep01_plaque = 3
 DREMM: Les mortels de l'Armée sont sur les transports. Loin derrière.
 DREMM: Ils nous suivent. Ils nous suivront toujours.
--> loge
+-> avant_loge
 
 === message_ilse_vivante
 // Si Vaskar l'a sortie, il a déjà la plaque depuis l'aube (ch01 aube_plaque_offerte) : le mot arrive seul.
@@ -176,17 +181,27 @@ DREMM: Ils nous suivent. Ils nous suivront toujours.
 === plaque_gardee
 ~ choix_ep01_plaque = 1
 > Il glisse la plaque sous son plastron.
--> loge
+-> avant_loge
 
 === plaque_rangee
 ~ choix_ep01_plaque = 2
 > Il la range avec les trophées. Entre un croc d'ork et une bannière brûlée.
--> loge
+-> avant_loge
 
 // ================================================================ 6. La loge (cales basses)
+// Retour libre aux quartiers avant la loge (zone avant_loge, LD) ; poi_trophees y est relisible.
+=== avant_loge
+@jeu
+-> FIN
+
 === loge
 @decor vs_cales_loge
 @ambiance ep02_loge 2
+@jeu loge_entree
+-> FIN
+
+// Marche dirigée jusqu'à la table (zone loge_entree, LD).
+=== loge_table
 DREMM: Personne ne commande ici. Ni capitaine, ni sergent.
 DREMM: Juste des frères qui se parlent sans casque.
 FRÈRE DE LA LOGE: Asaro dit que tu es le meilleur de sa compagnie.
@@ -238,9 +253,10 @@ DREMM: Personne n'en a besoin. C'est justement pour ça qu'on jure.
 === retombee
 @decor vs_galerie
 @ambiance ep02_vs_galerie 2
-@plan galerie_nuit
+@plan galerie_etoiles_tenue
 -> retombee_loge [si choix_ep01_loge == 1]
-// Défaut (2 ou 3) : le silence, puis la plaisanterie tendue.
+// Défaut (2 ou 3) : le silence (plan tenu sur les étoiles), puis la plaisanterie tendue.
+@attendre 5
 DREMM: Tu te perds encore dans les tunnels, Hol ?
 VASKAR: Je ne sais pas.
 DREMM: Moi non plus, ce soir.
@@ -257,12 +273,16 @@ DREMM (assurance): L'Empereur est parti, Hol. C'est nous qui restons.
 
 // ================================================================ 8. Accroche
 === annonce
+// L'annonce et l'échange restent dans la galerie ; l'archive vient après (plan de la plaque vierge).
 @musique stop 3
 VOX DE BORD: La 27e passe sur une barge de bataille, pour un détachement. Trois civils embarqueront avec elle.
 DREMM: Des remembrancers. Les premiers. Des gens qui vont écrire sur nous.
 VASKAR: Écrire quoi ?
 DREMM: Ce qu'on voudra bien leur dire.
+-> annonce_archive
+
+=== annonce_archive
 @decor archive_ch2_fin
 @ambiance archive 2
-@plan archive_table
+@plan archive_plaque_vierge
 -> FIN

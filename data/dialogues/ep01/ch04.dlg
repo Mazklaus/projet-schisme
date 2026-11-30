@@ -209,7 +209,7 @@ ILSE (vox de l'Armée): On y va.
 @plan hololithe_horus
 HORUS: En retard, capitaine.
 DREMM: Il ne l'oubliera pas, Hol.
--> retombee_rues
+-> respiration_aube
 
 === citadelle_a_l_heure
 @musique ep01_horus 1.5
@@ -217,6 +217,13 @@ DREMM: Il ne l'oubliera pas, Hol.
 @plan hololithe_horus
 HORUS: Avant l'aube. Asaro, la 27e boira dans ma propre coupe ce soir.
 DREMM: Tu l'as entendu ? SA coupe.
+-> respiration_aube
+
+// Respiration après l'assaut (lot C, LD) : plan muet sur les fumées, décor orvane_aube.
+=== respiration_aube
+@plan orvane_fumees
+@musique stop 2
+@attendre 9
 -> retombee_rues
 
 // ================================================================ 7. Retombée
