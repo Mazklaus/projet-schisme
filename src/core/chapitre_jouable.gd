@@ -1166,6 +1166,7 @@ func _figurant(parent: Node, nom: String, pos: Vector2) -> Node2D:
 	parent.add_child(f)
 	props[nom] = f
 	if f is Sprite2D:
+		Decor25D.accorder_sprite(f)
 		VieFigure.animer(f)
 	return f
 

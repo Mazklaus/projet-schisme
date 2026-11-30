@@ -1,13 +1,28 @@
 {
- "_doc": "Blanc os des Astartes en essai (décision GD 30/11, en attendant l'armure 5b de CA1) : les blancs peu saturés des figurines de kit sont multipliés vers l'ivoire chaud, légèrement désaturés, et salis vers les pieds. S'applique aux calques « personnages » (shader de foule), aux calques dont le nom contient un motif de « calques » (sans vie), et aux figurants en sprite listés. « actif »: false le coupe partout. Voir src/decor/decor_25d.gd (SHADER_FOULE, SHADER_OS_SPRITE).",
+ "_doc": "Blanc os des Astartes en essai (décision GD 30/11, en attendant l'armure 5b de CA1) : les blancs peu saturés des figurines de kit sont multipliés vers l'ivoire chaud, légèrement désaturés, et salis vers les pieds. S'applique aux calques « personnages » (shader de foule), aux calques dont le nom contient un motif de « calques » (sans vie), et aux figurants en sprite listés. « actif »: false le coupe partout. Voir src/decor/decor_25d.gd (SHADER_FOULE, SHADER_OS_SPRITE). Accord à la scène (retour DA 30/11) : teinte moyenne du décor à « accord_force », luminance plafonnée au centile « plafond_centile » du calque peint principal, liseré « lisere » venant de la clé (cle.position_px, cle.couleur).",
  "actif": true,
- "teinte": "#E6DCC4",
+ "teinte": "#DCD5C6",
  "force": 1.0,
- "desaturation": 0.25,
- "crasse": "#9E8F75",
- "crasse_px": 70,
- "crasse_frac": 0.3,
- "crasse_force": 0.55,
- "calques": ["vaskar", "dremm", "astartes", "freres"],
- "figurants": ["frere_1", "frere_2", "vaskar", "dremm", "krenn"]
+ "desaturation": 0.35,
+ "crasse": "#8C8270",
+ "crasse_px": 60,
+ "crasse_frac": 0.22,
+ "crasse_force": 0.45,
+ "calques": [
+  "vaskar",
+  "dremm",
+  "astartes",
+  "freres"
+ ],
+ "figurants": [
+  "frere_1",
+  "frere_2",
+  "vaskar",
+  "dremm",
+  "krenn"
+ ],
+ "accord_force": 0.5,
+ "plafond_centile": 0.97,
+ "plafond_marge": 1.0,
+ "lisere": 0.25
 }
