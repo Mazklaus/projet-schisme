@@ -20,11 +20,11 @@
     },
     "flotte_ivoire": {
       "force": 0.0,
-      "note": "vaisseaux trop petits (60-110 px en 4k) : la diffusion à 0,4 les détruisait ; base recollée à 100 %, teinte légèrement tirée vers l'os"
+      "note": "vaisseaux trop petits (60-110 px en 4k) : la diffusion à 0,4 les détruisait ; base recollée à 100 %, teinte légèrement tirée vers l'os ; v2 (CA2 30/11 19h) : brume légère sur les ivoire seuls (brume_ivoire.py : arêtes adoucies 30 %, contraste local -15 %, 15 % vers #141A24), vaisseau d'or inchangé"
     }
   },
   "invite_negative": "spires, church, cathedral, cross, eagle, aquila, text, letters, skull, yellow, new light sources, glowing windows, neon, planet, 3d render, cgi, plastic, toy",
-  "post": "silhouettes et transparence = alpha de la base (inchangé) ; --proteger non utilisé (le masque de CA2 couvre toute la silhouette)",
+  "post": "silhouettes et transparence = alpha de la base (inchangé) ; --proteger non utilisé (le masque de CA2 couvre toute la silhouette) ; v2 : brume_ivoire.py sur les ivoire (masque = alpha ivoire de la base, or exclu)",
   "fichiers": {
     "1080": "10_flotte.png",
     "4k": "4k/10_flotte.png"
