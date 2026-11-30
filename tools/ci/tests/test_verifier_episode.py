@@ -139,6 +139,21 @@ class TestFinition(Base):
         err = self.analyser()["erreurs"]
         self.assertTrue(any("10_salle.png incomplète (manque profondeur, base_blender)" in e for e in err))
 
+    def test_methodes_retouche_et_main(self):
+        ret = f"{self.r}/assets/decors/salle_reelle/calques/10_salle.retouche.json"
+        ecrire(ret, {"sortie": "x.png", "date": "2020-01-01T00:00:00", "methode": "main"})
+        self.assertTrue(self.analyser()["scenes"][0]["f"]["maquette"])          # main sans auteur
+        ecrire(ret, {"sortie": "x.png", "date": "2020-01-01T00:00:00", "methode": "main", "auteur": "CA2"})
+        self.assertFalse(self.analyser()["scenes"][0]["f"]["maquette"])
+        ecrire(ret, {"sortie": "x.png", "date": "2020-01-01T00:00:00", "methode": "retouche", "force": 0.7})
+        p = f"{self.r}/assets/decors/salle_reelle/salle_reelle.json"
+        with open(p, encoding="utf-8") as f:
+            d = json.load(f)
+        d["pret_jeu"] = True; ecrire(p, d)
+        ecrire(ret, {"sortie": "x.png", "date": "2020-01-01T00:00:00", "methode": "retouche"})
+        self.assertTrue(any("méthode retouche de calques/10_salle.png incomplète (manque force)" in e
+                            for e in self.analyser()["erreurs"]))
+
     def test_style_verifie_sur_la_capture(self):
         cap = f"{self.r}/qa/captures/build"
         ecrire(f"{self.r}/assets/decors/salle_reelle/calques/20_table.retouche.json",

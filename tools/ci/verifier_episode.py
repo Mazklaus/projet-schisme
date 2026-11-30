@@ -337,14 +337,29 @@ CHAMPS_METHODE_A = ("force", "profondeur", "base_blender")
 SANS_FICHE = ("noir", "poussiere", "poussière", "feux", "tirs", "fenetres_allumees", "bougies")
 
 
+# Champs exigés par méthode (GD 30/11) : A = base 3D + img2img ; retouche = ancienne chaîne ; main = peint à la main
+CHAMPS_PAR_METHODE = {"a": CHAMPS_METHODE_A, "retouche": ("force",), "main": ("auteur",)}
+
+
+def methode_de(retouche):
+    m = str(retouche.get("methode", "")).strip().lower() if isinstance(retouche, dict) else ""
+    if m.startswith("a"):
+        return "a"
+    return next((k for k in ("retouche", "main") if m.startswith(k)), m or None)
+
+
 def methode_a(retouche):
-    return isinstance(retouche, dict) and str(retouche.get("methode", "")).strip().upper().startswith("A")
+    return methode_de(retouche) == "a"
 
 
-def manques_methode_a(retouche):
-    """Champs absents d'une fiche méthode A (GD 30/11) : force, carte de profondeur, base Blender d'origine."""
+def manques_methode(retouche):
+    """Champs absents de la fiche pour sa méthode déclarée ([] si complète ou sans méthode déclarée)."""
     reg = retouche.get("reglages") or {}
-    return [c for c in CHAMPS_METHODE_A if retouche.get(c) in (None, "") and reg.get(c) in (None, "")]
+    return [c for c in CHAMPS_PAR_METHODE.get(methode_de(retouche), ())
+            if retouche.get(c) in (None, "") and reg.get(c) in (None, "")]
+
+
+manques_methode_a = manques_methode
 
 
 def retouche_suffisante(retouche, nom_decor, peint_json):
@@ -353,7 +368,9 @@ def retouche_suffisante(retouche, nom_decor, peint_json):
     if not isinstance(retouche, dict) or not retouche.get("sortie"):
         return False
     if methode_a(retouche):                          # méthode A : comptée peinte si la fiche est complète
-        return not manques_methode_a(retouche)
+        return not manques_methode(retouche)
+    if methode_de(retouche) == "main":               # peint à la main : compté s'il est signé
+        return not manques_methode(retouche)
     try:
         return float((retouche.get("reglages") or {}).get("force", 0)) >= FORCE_MIN - 1e-6
     except (TypeError, ValueError):
@@ -429,9 +446,10 @@ def finition_decor(dossier, racine):
             ret = charger_json(fiche)[0] if os.path.isfile(fiche) else None
             if not isinstance(ret, dict):
                 r["erreurs"].append(f"{etat} : calques/{b} sans fiche {b[:-4]}.retouche.json (méthode, force, profondeur, base)")
-            elif methode_a(ret) and manques_methode_a(ret):
-                r["erreurs"].append(f"{etat} : fiche méthode A de calques/{b} incomplète (manque "
-                                    f"{', '.join(manques_methode_a(ret))})")
+            elif manques_methode(ret):
+                nom_m = {"a": "méthode A", "retouche": "méthode retouche", "main": "méthode main"}[methode_de(ret)]
+                r["erreurs"].append(f"{etat} : fiche {nom_m} de calques/{b} incomplète (manque "
+                                    f"{', '.join(manques_methode(ret))})")
     if "fini" in str(r["statut"]).lower():
         captures = [c for motif in (os.path.join(racine, "qa", "captures", nom + "*"),
                                     os.path.join(racine, "qa", "captures", "*", nom + "*"),
