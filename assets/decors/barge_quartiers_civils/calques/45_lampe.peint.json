@@ -1,0 +1,14 @@
+{
+ "outil": "peindre_plan.py",
+ "source": "/mnt/project-files/etude-heresie/chaine-images/retouche/barge_quartiers_civils/fond_blender/45_lampe_g72.png",
+ "sortie": "calques/45_lampe.png",
+ "date": "2026-11-30T00:17:54",
+ "reglages": {
+  "paliers": 7,
+  "sp": 9,
+  "sr": 20,
+  "grosse": 16,
+  "fine": 6,
+  "ouverture": 0
+ }
+}

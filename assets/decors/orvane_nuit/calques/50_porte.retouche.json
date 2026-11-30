@@ -1,0 +1,12 @@
+{
+  "calque": "50_porte",
+  "methode": "A (rendu Blender éclairé, sans diffusion)",
+  "force": 0.0,
+  "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/orvane_nuit/base3d_v3/50_porte_profondeur.png",
+  "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/orvane_nuit/base3d_v3/50_porte_eclaire.png",
+  "auteur": "TP4",
+  "statut": "fini_sans_peindre_plan",
+  "choix": "DA 30/11",
+  "post": "aucun",
+  "note": "montant d'acier riveté à 1,5 m de l'objectif, flou de premier plan voulu ; pas de passe img2img"
+}

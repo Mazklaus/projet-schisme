@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdnqdnl0oi6h1"
-path="res://.godot/imported/30_facades_ombre.png-73b16b63154ed8d74c03176622836a04.ctex"
+uid="uid://bmx3do6emga15"
+path="res://.godot/imported/20_baie_nuit.png-cd0aa9c476398b16a4d11fa434b2a7fd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/decors/orvane_rues/calques/30_facades_ombre.png"
-dest_files=["res://.godot/imported/30_facades_ombre.png-73b16b63154ed8d74c03176622836a04.ctex"]
+source_file="res://assets/decors/barge_galerie/calques/20_baie_nuit.png"
+dest_files=["res://.godot/imported/20_baie_nuit.png-cd0aa9c476398b16a4d11fa434b2a7fd.ctex"]
 
 [params]
 

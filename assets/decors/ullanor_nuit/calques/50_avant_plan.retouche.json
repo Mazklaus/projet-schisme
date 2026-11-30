@@ -1,0 +1,7 @@
+{
+  "methode": "main",
+  "auteur": "DA (tranche verticale du 18/11, fige_essai18 ; assembler.py)",
+  "sortie": "../../tranche-verticale/calques/50_avant_plan.png",
+  "date": "2026-11-18T00:58",
+  "note": "calque d'avant-plan de la tranche verticale, peint par script et validé avant la méthode A ; aucune passe img2img"
+}

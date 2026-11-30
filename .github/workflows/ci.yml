@@ -37,7 +37,8 @@ jobs:
       # Spec du système de choix (Game Designer) : nommage, canon, défauts minutés, règle 3.1.
       - run: python3 tools/ci/verif_choix.py data/dialogues/ep01 --registre data/personnages.json
       # Suivi de production (GD) : rapport par épisode dans le résumé de la CI et en artefact.
-      # Liste de travail, non bloquante, sauf deux erreurs : calque 4k d'avant la retouche, décor « fini » sans capture.
+      # Liste de travail, non bloquante, sauf trois erreurs : calque 4k d'avant la retouche, décor « fini » sans capture,
+      # décor « fini » ou pret_jeu dont un calque n'a pas de fiche .retouche.json (méthode A : force, profondeur, base_blender).
       - name: Suivi de production des épisodes
         run: |
           pip install --quiet numpy

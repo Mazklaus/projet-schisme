@@ -1,0 +1,65 @@
+extends GutTest
+## IntegrationFigure : un rig tient dans l'image d'un décor peint (échelle, lumière, ombres).
+
+const DOSSIER := "res://tests/fixtures/rigs/ilse/pied"
+
+
+func _rig() -> RigPersonnage:
+	var r := RigPersonnage.charger(DOSSIER)
+	add_child_autofree(r)
+	return r
+
+
+func test_hauteur_en_perspective() -> void:
+	var cam := {"hauteur_m": 1.7, "horizon": 600.0}
+	assert_almost_eq(IntegrationFigure.hauteur_px(cam, 980.0, 1.7), 380.0, 0.01, "à hauteur d'œil : tête sur l'horizon")
+	assert_almost_eq(IntegrationFigure.hauteur_px(cam, 980.0, 2.3), 380.0 * 2.3 / 1.7, 0.01)
+	assert_almost_eq(IntegrationFigure.hauteur_px(cam, 790.0, 1.7), 190.0, 0.01, "deux fois plus loin, deux fois plus petit")
+	assert_eq(IntegrationFigure.hauteur_px({}, 980.0, 1.7), 0.0, "sans caméra : pas de perspective")
+
+
+func test_camera_du_decor_peint() -> void:
+	var d := Decor25D.new()
+	d.id_decor = "orvane_rues"
+	add_child_autofree(d)
+	var cam := IntegrationFigure.camera_du_decor(d)
+	assert_almost_eq(float(cam.hauteur_m), 1.7, 0.001)
+	assert_almost_eq(float(cam.horizon), 600.0 * d.taille.y / 1080.0, 0.5)
+
+
+func test_echelle_ombres_et_materiau() -> void:
+	var r := _rig()
+	r.position = Vector2(950, 980)
+	var i := IntegrationFigure.integrer(r, null)
+	i._camera = {"hauteur_m": 1.7, "horizon": 600.0}
+	r.scale = Vector2(-0.5, 0.5)
+	i.actualiser()
+	assert_almost_eq(absf(r.scale.y), 380.0 / r.hauteur(), 0.001, "1,70 m à 980 px")
+	assert_lt(r.scale.x, 0.0, "le miroir est gardé")
+	assert_not_null(r.ombre, "tache de contact de secours sans ombre dans rig.json")
+	assert_eq(r.ombre.light_mask, 0)
+	assert_eq(r.pieces.torse.material, i.materiau, "pièces éclairées par le matériau d'intégration")
+	assert_ne(r.pieces.torse.light_mask & Decor25D.MASQUE_PERSONNAGES, 0, "reçoit la clé des personnages")
+	i.facteur = 0.8
+	i.actualiser()
+	assert_almost_eq(absf(r.scale.y), 0.8 * 380.0 / r.hauteur(), 0.001, "« echelle » du LD en facteur")
+	assert_eq(IntegrationFigure.de(r), i)
+
+
+func test_ombre_portee_source_derriere() -> void:
+	var r := _rig()
+	r.position = Vector2(950, 980)
+	var i := IntegrationFigure.integrer(r, null)
+	var l := PointLight2D.new()
+	l.texture = IntegrationFigure.tache()
+	l.texture_scale = 8.0
+	l.energy = 1.0
+	l.position = Vector2(700, 640)
+	add_child_autofree(l)
+	i._lumieres = [l]
+	i.actualiser()
+	assert_true(i.ombre_portee.visible, "source derrière et à portée")
+	assert_gt(i.ombre_portee.position.y, 0.0, "allongée vers la caméra")
+	l.position = Vector2(950, 1060)
+	i.actualiser()
+	assert_false(i.ombre_portee.visible, "source devant : pas d'ombre portée vers la caméra")

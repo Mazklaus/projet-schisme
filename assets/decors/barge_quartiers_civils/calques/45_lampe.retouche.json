@@ -1,0 +1,39 @@
+{
+  "entree": "/mnt/project-files/etude-heresie/chaine-images/retouche/barge_quartiers_civils/blender_v1/45_lampe.png",
+  "sortie": "calques/45_lampe.png",
+  "date": "2026-11-30T00:17:54",
+  "modeles": [
+    "Lykon/dreamshaper-xl-lightning",
+    "diffusers/controlnet-depth-sdxl-1.0-small",
+    "madebyollin/sdxl-vae-fp16-fix"
+  ],
+  "invite": ", small brass caged lantern with a warm glowing lumen globe, soft glow, grimdark oil painting, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+  "invite_negative": "people, figures, text, letters, writing, words, wires, thin lines, flat yellow, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+  "reglages": {
+    "modele": "xl",
+    "preset": "small brass caged lantern with a warm glowing lumen globe, soft glow, grimdark oil painting",
+    "invite": "",
+    "force": 0.5,
+    "pas": 8,
+    "cfg": 2.0,
+    "controle": 0.6,
+    "largeur": 1536,
+    "profondeur": "/mnt/project-files/etude-heresie/chaine-images/retouche/barge_quartiers_civils/blender_v1/45_lampe_profondeur.png",
+    "fond": "2A2C30",
+    "marge": 0.08,
+    "alpha_nouveau": false,
+    "lumiere": 10.0,
+    "couleur": 0.7,
+    "composantes": false,
+    "masque": "",
+    "proteger": "/home/user/essais/civ/prot_45_lampe.png",
+    "negatif": "people, figures, text, letters, writing, words, wires, thin lines, flat yellow",
+    "identite": "",
+    "identite_force": 0.6,
+    "graines": "72"
+  },
+  "statut": "essai",
+  "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
+  "finir_decor": true,
+  "reprise_de": "/mnt/project-files/etude-heresie/chaine-images/retouche/barge_quartiers_civils/fond_blender/45_lampe_g72.png"
+}
