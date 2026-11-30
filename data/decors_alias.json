@@ -28,5 +28,9 @@
   "vs_cales_loge_vaskar": {
     "decor": "vs_cales_loge",
     "etat": "vaskar"
+  },
+  "xenobia_sommet_alarme": {
+    "decor": "xenobia_sommet",
+    "etat": "alarme"
   }
 }

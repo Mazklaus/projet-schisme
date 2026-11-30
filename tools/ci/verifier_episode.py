@@ -153,6 +153,31 @@ def calques_declares(d):
     return sortie
 
 
+def chemins_couches(d):
+    """{calques/<f>.png: (valeur « normal », valeur « ombre »)} des calques décrits par un objet."""
+    brut = d.get("calques") or []
+    if isinstance(brut, dict):
+        brut = [dict(v, fichier=v.get("fichier", k)) if isinstance(v, dict) else v for k, v in brut.items()]
+        brut = [x for v in brut for x in (v if isinstance(v, list) else [v])]
+    sortie = {}
+    for k in brut:
+        if isinstance(k, dict):
+            f = k.get("fichier") or k.get("nom") or ""
+            if f and not f.startswith("calques/"):
+                f = "calques/" + f
+            if f and not f.endswith(".png"):
+                f += ".png"
+            sortie[f] = (k.get("normal") or k.get("normales"), k.get("ombre"))
+    return sortie
+
+
+def chemin_couche(dossier, valeur, calque, suffixe):
+    """Fichier d'une couche _normal/_ombre : chemin donné dans le JSON, sinon <calque><suffixe>."""
+    if isinstance(valeur, str) and valeur.strip().endswith(".png"):
+        return os.path.join(dossier, valeur.strip())
+    return calque[:-4] + suffixe
+
+
 def verifier_decor(dossier):
     """Points ouverts d'un dossier de décor au contrat §6 (liste de chaînes, vide si complet)."""
     pts = []
@@ -167,6 +192,7 @@ def verifier_decor(dossier):
     gros_plan = os.path.basename(dossier.rstrip("/")).endswith("_gros_plan")
     if "decor.json" not in chemin and not (d.get("cadre_px") or d.get("resolution") or d.get("taille")):
         pts.append("cadre_px absent du JSON")
+    chemins = chemins_couches(d)
     presents = 0
     for f, normal, ombre in calques:
         p = os.path.join(dossier, f)
@@ -182,9 +208,11 @@ def verifier_decor(dossier):
                 pts.append(f"{base} : introuvable")
             continue
         presents += 1
-        if normal and not os.path.isfile(p[:-4] + "_normal.png"):
+        # Format planche : « normal » / « ombre » donnent le chemin de la couche (une variante d'état
+        # partage la normale du calque de base) ; le moteur charge ce chemin tel quel.
+        if normal and not os.path.isfile(chemin_couche(dossier, chemins.get(f, (None, None))[0], p, "_normal.png")):
             pts.append(f"{base} : _normal annoncé mais absent")
-        if ombre and not os.path.isfile(p[:-4] + "_ombre.png"):
+        if ombre and not os.path.isfile(chemin_couche(dossier, chemins.get(f, (None, None))[1], p, "_ombre.png")):
             pts.append(f"{base} : _ombre annoncée mais absente")
     dossier_calques = os.path.join(dossier, "calques")
     pngs = glob.glob(os.path.join(dossier_calques, "*.png"))

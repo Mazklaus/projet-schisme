@@ -503,11 +503,11 @@
    "calques/32_vie.retouche.json": "71e3aa69e138ec287dfd28e2b5ff1b75",
    "calques/32_vie_crepuscule.png": "2140deb5fe6e7482a9a12698357c8f2e",
    "calques/32_vie_crepuscule.retouche.json": "c85dc20cb66d24339315dfe4b408a3ed",
-   "calques/34_gravures.png": "8e94bfcfbb7f3a3b8599edc170870e53",
-   "calques/34_gravures.retouche.json": "98ac57493677be17a66cb35444f0beac",
-   "calques/34_gravures_crepuscule.png": "e8db92b2cd35cc2a7caf9467ff7d52f3",
-   "calques/34_gravures_crepuscule.retouche.json": "55cb45c972c12e0513e92b79d48f2115",
-   "calques/34_gravures_normal.png": "848b1d52e00b08a88659083b0f9d3e2d",
+   "calques/34_gravures.png": "a54d58a2d021e29763985ed3b2aa2402",
+   "calques/34_gravures.retouche.json": "aee5c1218d58da4e5ff0c93463f3e5c2",
+   "calques/34_gravures_crepuscule.png": "51303544caf9dad62003f51f0de54162",
+   "calques/34_gravures_crepuscule.retouche.json": "c0c0c1c8409a9e7218a5e8a99d044322",
+   "calques/34_gravures_normal.png": "3246a769b219f5e3ab11ae08c1217f9a",
    "calques/38_braseros.png": "244b61ddfd44fb57bd448813b2ec9d57",
    "calques/38_braseros.retouche.json": "d387c7b709de396edf15c3c337296e20",
    "calques/38_braseros_crepuscule.png": "eeb4f76caf9fe3ba4fba74f68e3b8e60",
@@ -530,7 +530,7 @@
    "calques/51_lisere.png": "915f8168cdeadda0c4f0bc2244d5ff3a",
    "calques/90_particules.png": "21d6c3bb49365de47e39f1dcc8eaec2d",
    "calques/gabarit_40_personnages.png": "c1e6231be826d268ca1b4fe157d72685",
-   "orvane_soir.json": "f6ad65a2b5fd9793801bef9f72a0b78c"
+   "orvane_soir.json": "286c0a11d024e628ffbd022c50408196"
   },
   "source": "episode-01/orvane_soir"
  },
