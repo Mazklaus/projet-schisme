@@ -14,6 +14,11 @@ const TAILLE_M := {"humain": 1.70, "astartes": 2.30}
 ## Luminance de référence d'une pièce peinte en albédo (éclairage plat) : à cette luminance de
 ## décor, la figure garde ses couleurs.
 const LUMA_REFERENCE := 0.30
+## Accord de valeur (retour DA 30/11) : sans lumière directe, la figure tombe à la luminance du
+## décor autour d'elle, à ce facteur près (un peu au-dessus, pour qu'elle se lise) ; une armure
+## blanche n'y brille donc pas plus qu'une façade dans l'ombre. Seuls le liseré et les Light2D
+## l'éclaircissent.
+const ACCORD_VALEUR := 1.25
 ## Bornes de l'ambiance appliquée à la figure (jamais noire, jamais surexposée).
 const AMBIANCE_MIN := 0.18
 const AMBIANCE_MAX := 1.0
@@ -21,10 +26,10 @@ const CARTE := Vector2i(192, 108)
 ## Liseré de contre-jour (réglage du Lead sur la galerie, retour DA 30/11) : force et dureté.
 const LISERE_FORCE := 1.8
 const LISERE_DURETE := 2.2
-## Luminance du décor autour de la figure : sous la première, elle est dans l'ombre peinte et ne
-## reçoit pas le soleil (DirectionalLight2D) ; au-dessus de la seconde, elle le reçoit en plein.
 ## Part de la teinte de scène prise par un humain (l'Astartes suit data/blanc_os.json).
 const ACCORD_HUMAIN := 0.75
+## Luminance du décor autour de la figure : sous la première, elle est dans l'ombre peinte et ne
+## reçoit pas le soleil (DirectionalLight2D) ; au-dessus de la seconde, elle le reçoit en plein.
 const SOLEIL_SEUILS := Vector2(0.28, 0.55)
 
 const SHADER_FIGURE := """
@@ -38,8 +43,33 @@ uniform float gain_lumiere = 2.0;
 // Part du soleil (DirectionalLight2D) qui atteint la figure : 0 dans l'ombre peinte du décor.
 uniform float soleil = 1.0;
 const float LISERE_OMBRE = 0.45;
+// Blanc os des Astartes (data/blanc_os.json) : ivoire chaud un peu désaturé sur les blancs, et
+// crasse qui monte depuis les pieds (pieds_y, hauteur : figure en coordonnées du canvas).
+uniform float os_force = 0.0;
+uniform vec4 os_teinte : source_color = vec4(0.863, 0.835, 0.776, 1.0);
+uniform float os_desat = 0.35;
+uniform vec4 crasse : source_color = vec4(0.549, 0.510, 0.439, 1.0);
+uniform float crasse_frac = 0.22;
+uniform float crasse_force = 0.45;
+uniform float pieds_y = 0.0;
+uniform float hauteur = 1.0;
+varying float monde_y;
+void vertex() {
+	monde_y = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).y;
+}
 void fragment() {
 	COLOR = texture(TEXTURE, UV) * COLOR;
+	if (os_force > 0.0) {
+		vec3 c = COLOR.rgb;
+		float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
+		float mx = max(c.r, max(c.g, c.b));
+		float sat = (mx - min(c.r, min(c.g, c.b))) / max(mx, 0.001);
+		float blanc = smoothstep(0.30, 0.65, l) * (1.0 - smoothstep(0.10, 0.28, sat));
+		vec3 t = mix(c, vec3(l), os_desat) * os_teinte.rgb;
+		float haut = clamp((pieds_y - monde_y) / max(hauteur, 1.0), 0.0, 1.0);
+		t = mix(t, t * crasse.rgb, (1.0 - smoothstep(0.0, crasse_frac, haut)) * crasse_force);
+		COLOR.rgb = mix(c, t, blanc * os_force);
+	}
 	COLOR.rgb *= ambiance;
 }
 void light() {
@@ -70,6 +100,8 @@ var _lumieres: Array = []
 var _dernier_echantillon := Vector2(INF, INF)
 var _ambiance_locale := Color.WHITE
 var _soleil := 1.0
+## Luminance moyenne des pièces peintes (albédo) : référence de l'accord de valeur.
+var _albedo := LUMA_REFERENCE
 
 
 ## Intègre le rig au décor ; sans décor (ou décor sans caméra), seule la lumière s'applique.
@@ -137,6 +169,18 @@ func _preparer() -> void:
 	materiau.shader = _shader
 	materiau.set_shader_parameter("lisere", LISERE_FORCE)
 	materiau.set_shader_parameter("durete", LISERE_DURETE)
+	var os_luma := 1.0
+	var b := Decor25D.blanc_os()
+	if rig.type_rig == "astartes" and not b.is_empty():
+		var t := Color(String(b.get("teinte", "#DCD5C6")))
+		materiau.set_shader_parameter("os_force", float(b.get("force", 1.0)))
+		materiau.set_shader_parameter("os_teinte", t)
+		materiau.set_shader_parameter("os_desat", float(b.get("desaturation", 0.35)))
+		materiau.set_shader_parameter("crasse", Color(String(b.get("crasse", "#8C8270"))))
+		materiau.set_shader_parameter("crasse_frac", float(b.get("crasse_frac", 0.22)))
+		materiau.set_shader_parameter("crasse_force", float(b.get("crasse_force", 0.45)))
+		os_luma = t.get_luminance()
+	_albedo = albedo_moyen(rig) * os_luma
 	for n in rig.pieces:
 		var s: Sprite2D = rig.pieces[n]
 		s.material = materiau
@@ -201,6 +245,33 @@ func _process(_delta: float) -> void:
 	actualiser()
 
 
+## Luminance moyenne des pièces visibles du rig (pondérée par l'alpha), sur des vignettes.
+static func albedo_moyen(r: RigPersonnage) -> float:
+	var somme := 0.0
+	var poids := 0.0
+	for n in r.pieces:
+		var sp: Sprite2D = r.pieces[n]
+		if not sp.visible or sp.texture == null:
+			continue
+		var tex: Texture2D = sp.texture
+		if tex is CanvasTexture:
+			tex = (tex as CanvasTexture).diffuse_texture
+		if tex == null:
+			continue
+		var img := tex.get_image()
+		if img == null:
+			continue
+		if img.is_compressed():
+			img.decompress()
+		img.resize(16, 16, Image.INTERPOLATE_BILINEAR)
+		for y in 16:
+			for x in 16:
+				var c := img.get_pixel(x, y)
+				somme += c.get_luminance() * c.a
+				poids += c.a
+	return somme / poids if poids > 0.0 else LUMA_REFERENCE
+
+
 ## Position des pieds dans les coordonnées du décor.
 func pieds() -> Vector2:
 	if decor:
@@ -228,6 +299,8 @@ func actualiser() -> void:
 		amb = Color(amb.r / maxf(c.r, 0.05), amb.g / maxf(c.g, 0.05), amb.b / maxf(c.b, 0.05))
 	materiau.set_shader_parameter("ambiance", Vector3(amb.r, amb.g, amb.b))
 	materiau.set_shader_parameter("soleil", _soleil)
+	materiau.set_shader_parameter("pieds_y", rig.global_position.y)
+	materiau.set_shader_parameter("hauteur", rig.hauteur() * absf(rig.global_scale.y))
 	_ombre_portee(p)
 
 
@@ -264,7 +337,7 @@ func ambiance_locale(p: Vector2) -> Color:
 	var l := maxf(0.2126 * m.x + 0.7152 * m.y + 0.0722 * m.z, 0.001)
 	# Le soleil n'est reçu que là où le décor est peint au soleil (luminance haute).
 	_soleil = smoothstep(SOLEIL_SEUILS.x, SOLEIL_SEUILS.y, l)
-	var force := clampf(l / LUMA_REFERENCE, AMBIANCE_MIN, AMBIANCE_MAX)
+	var force := clampf(l * ACCORD_VALEUR / maxf(_albedo, 0.05), AMBIANCE_MIN, AMBIANCE_MAX)
 	var teinte := teinte_accordee(m / maxf(m.x, maxf(m.y, m.z)), rig.type_rig == "astartes")
 	return Color(teinte.x * force, teinte.y * force, teinte.z * force)
 

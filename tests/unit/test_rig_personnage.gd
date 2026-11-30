@@ -428,3 +428,22 @@ func test_degainer_sort_l_arme_du_fourreau() -> void:
 	_avancer(r, 3.0)
 	assert_true(r.pieces.arme_fourreau.visible)
 	assert_false(r.pieces.arme_main.visible)
+
+
+func test_heros_tete_nue_frere_casque() -> void:
+	# Règle GD/DA (30/11) : un héros nommé ne porte jamais le casque ; un frère de kit, si.
+	var d = JSON.parse_string(FileAccess.get_file_as_string(DOSSIER + "/rig.json"))
+	d.type = "astartes"
+	d.pieces["tete_casque"] = {"fichier": "tete.png", "pose": [30, 0], "pivot": [20, 50], "parent": "torse"}
+	var h := RigPersonnage.new()
+	h.construire(d, DOSSIER)
+	add_child_autofree(h)
+	h.avancer(0.1)
+	assert_false(h.pieces.tete_casque.visible, "héros : casque jamais porté")
+	assert_true(h.pieces.tete.visible, "héros : tête nue")
+	d["casque_porte"] = true
+	var f := RigPersonnage.new()
+	f.construire(d, DOSSIER)
+	add_child_autofree(f)
+	f.avancer(0.1)
+	assert_true(f.pieces.tete_casque.visible, "frère : casque porté")
