@@ -299,18 +299,6 @@
    ],
    "parent": "torse"
   },
-  "yeux_fermes": {
-   "fichier": "yeux_fermes.png",
-   "pose": [
-    116,
-    34
-   ],
-   "pivot": [
-    35,
-    16
-   ],
-   "parent": "tete"
-  },
   "yeux_fermes_face": {
    "fichier": "yeux_fermes_face.png",
    "pose": [
@@ -318,8 +306,8 @@
     34
    ],
    "pivot": [
-    28,
-    14
+    37,
+    15
    ],
    "parent": "tete_face"
   },
@@ -350,7 +338,7 @@
    "provisoire": true
   }
  },
- "_doc": "Généré par cA1/pied/decouper_pied.py (contrat v1). Coordonnées en px source (x2). Pièces marquées provisoire à remplacer. Normales rendues par Blender et ombre de contact : tools/sprites/preparer_sprite.py.",
+ "_doc": "Généré par cA1/pied/decouper_pied.py (contrat v1). Coordonnées en px source (x2). Pièces marquées provisoire à remplacer.",
  "ombre": {
   "fichier": "ombre_contact.png",
   "pose": [
@@ -362,7 +350,7 @@
   "outil": "tools/sprites/preparer_sprite.py",
   "script": "astartes_pied_5b.py",
   "date": "2026-11-30",
-  "couleur": "peinte (/mnt/project-files/etude-heresie/cA1/astartes_5b/dremm_pied_5b_rot28/peint)",
+  "couleur": "peinte v2 (TP2, figure complète 5b v4c redécoupée : cA1/astartes_5b/dremm_pied_5b_v2)",
   "normales": "Blender (espace caméra, OpenGL Y+)",
   "graine_retouche": 13
  }

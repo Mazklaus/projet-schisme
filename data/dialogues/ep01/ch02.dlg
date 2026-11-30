@@ -158,12 +158,14 @@ DREMM: Ils nous suivent. Ils nous suivront toujours.
 -> loge
 
 === message_ilse_vivante
-> Un serviteur apporte une plaque de blindage et un mot plié.
+// Si Vaskar l'a sortie, il a déjà la plaque depuis l'aube (ch01 aube_plaque_offerte) : le mot arrive seul.
 -> mot_connu [si connait_ilse_sauveur == true]
+> Un serviteur apporte une plaque de blindage et un mot plié.
 > « Pour celui qui a appelé. Je ne sais pas qui. Le 4e de Kalthar suit la flotte. — I.V. »
 -> plaque_choix
 
 === mot_connu
+> Un serviteur lui apporte un mot plié. La plaque de l'aube, Vaskar l'a encore.
 > « Vous avez oublié de graver votre nom. Je l'ai fait. Le 4e de Kalthar suit la flotte. — I.V. »
 -> plaque_choix
 
