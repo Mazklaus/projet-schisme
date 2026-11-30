@@ -58,7 +58,7 @@
   ],
   "variantes": {
     "arrivee": "00_exterieur_arrivee + 90_particules visibles (rais et poussière cuits dans le pont), clé 0,5 (scène d'arrivée)",
-    "orbite": "05_exterieur_orbite (Orvane), poussière masquée, clé 0,3"
+    "orbite": "00_exterieur_orbite (Orvane), poussière masquée, clé 0,3"
   },
   "calques": [
     {
@@ -71,11 +71,14 @@
       ]
     },
     {
-      "fichier": "calques/05_exterieur_orbite.png",
+      "fichier": "calques/00_exterieur_orbite.png",
       "auteur": "CA2",
       "distance_m": 10000.0,
-      "contenu": "le noir, étoiles, Orvane (variante orbite)",
-      "note": "distance : infini m (valeur représentative ci-dessus)"
+      "contenu": "le noir, étoiles, limbe d'Orvane avec atmosphère : plein cadre, recadré pour la nouvelle baie (derrière le verre sale du 20_pont)",
+      "note": "distance : infini m (valeur représentative ci-dessus)",
+      "etats": [
+        "orbite"
+      ]
     },
     {
       "fichier": "calques/20_pont.png",
@@ -88,12 +91,19 @@
       "statut": "validé DA (v3 TP2)"
     },
     {
+      "fichier": "calques/29_navette_ombre.png",
+      "auteur": "TP2",
+      "melange": "multiply",
+      "contenu": "ombre portée de la navette au sol par la clé de la baie (blanc = sans effet), sous 30_navette",
+      "note": "provisoire : sera reprojetée depuis l'alpha de la navette 30K de CA2 (ombre_navette.py)"
+    },
+    {
       "fichier": "calques/30_navette.png",
       "normal": "calques/30_navette_normal.png",
       "auteur": "CA2",
       "distance_m": 17.7,
       "contenu": "navette de Légion de l'Hérésie, massive et en brique : coque blindée épaisse, glacis chanfreiné, cockpit à petites vitres rectangulaires renforcées, contreforts, ailes courtes en flèche inversée, bloc réacteurs dorsal, trains épais, liseré d'or terni ; RAMPE FRONTALE abaissée vers nous ; caisses de fret à gauche",
-      "note": "distance : 8,4 à 27 m (valeur représentative ci-dessus)"
+      "note": "distance : 8,4 à 27 m (valeur représentative ci-dessus) ; rééclairée par TP2 (clé chaude de la baie droite), intermédiaire en attendant la navette 30K de CA2"
     },
     {
       "fichier": "calques/40_personnages.png",

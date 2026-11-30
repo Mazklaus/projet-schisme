@@ -80,12 +80,14 @@
  },
  "barge_pont_embarquement": {
   "fichiers": {
-   "barge_pont_embarquement.json": "692d9afab6ef693ea096854c800bc1e6",
+   "barge_pont_embarquement.json": "30a4e65aa2fbca06f7facd139ed5ccfc",
    "calques/00_exterieur_arrivee.png": "ab750a8fce5306955a223aaea017fcbf",
+   "calques/00_exterieur_orbite.png": "f57269d75fdbf6bd6a435e2c3ae4fa6b",
    "calques/05_exterieur_orbite.png": "23fab0263b7e169d63a9f2cbee172335",
    "calques/20_pont.png": "98688a8a45d94dc4ed6419875c319bf0",
    "calques/20_pont_normal.png": "fbdd13396dd49c81292e2b45de2955fd",
-   "calques/30_navette.png": "030fae20e547757c18414963d42cfa71",
+   "calques/29_navette_ombre.png": "6bcc60d1624378b7099c70d3144e36d6",
+   "calques/30_navette.png": "70cffc466580de6c777f51e4c661385a",
    "calques/30_navette_normal.png": "462197c3d5ca94d4c726a4568a489e82",
    "calques/40_personnages.png": "520cf22fb9f5ba414e3c08456dab6e5b",
    "calques/40_personnages_normal.png": "a646e616201cbf170319eef25a352076",
