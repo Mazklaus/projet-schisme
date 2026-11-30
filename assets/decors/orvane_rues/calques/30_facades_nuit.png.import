@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdnqdnl0oi6h1"
-path="res://.godot/imported/30_facades_ombre.png-73b16b63154ed8d74c03176622836a04.ctex"
+uid="uid://bh80f0rjx061d"
+path="res://.godot/imported/30_facades_nuit.png-1525efcf055e4f23bf7ef8bac258e52e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/decors/orvane_rues/calques/30_facades_ombre.png"
-dest_files=["res://.godot/imported/30_facades_ombre.png-73b16b63154ed8d74c03176622836a04.ctex"]
+source_file="res://assets/decors/orvane_rues/calques/30_facades_nuit.png"
+dest_files=["res://.godot/imported/30_facades_nuit.png-1525efcf055e4f23bf7ef8bac258e52e.ctex"]
 
 [params]
 
