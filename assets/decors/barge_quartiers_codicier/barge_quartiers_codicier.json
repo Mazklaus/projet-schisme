@@ -78,21 +78,14 @@
   ],
   "calques": [
     {
-      "fichier": "calques/10_voute.png",
-      "normal": "calques/10_voute_normal.png",
-      "auteur": "CA2",
-      "distance_m": 5.5,
-      "contenu": "voûte basse d'acier, nervures d'or terni assourdi, sans rosaces",
-      "note": "distance : 0 à 11 m (valeur représentative ci-dessus)"
-    },
-    {
       "fichier": "calques/20_salle.png",
       "normal": "calques/20_salle_normal.png",
-      "ombre": "calques/20_salle_ombre.png",
-      "auteur": "CA2",
+      "auteur": "CA2 (base3d Blender) / TP2 (retouche v2)",
       "distance_m": 5.6,
-      "contenu": "sol, murs, tapis sombre, embrasure du couloir au mur droit ; ombres radiales de la lumen",
-      "note": "distance : 0,2 à 11 m (valeur représentative ci-dessus)"
+      "contenu": "salle entière plein cadre : voûte basse à doubleaux d'or terni et crânes-consoles, bibliothèque et rayonnages, pupitre, tapis, chandelier éteint, embrasure froide, premier plan ; lumen chaude et couloir froid cuits.",
+      "note": "distance : 0,2 à 11 m (valeur représentative ci-dessus)",
+      "retouche": "calques/20_salle.retouche.json",
+      "statut": "validé DA (v2 TP2, fini_sans_peindre_plan)"
     },
     {
       "fichier": "calques/25_personnages_fond.png",
@@ -104,19 +97,17 @@
     },
     {
       "fichier": "calques/30_bibliotheque.png",
-      "normal": "calques/30_bibliotheque_normal.png",
-      "auteur": "CA2",
-      "distance_m": 6.8,
-      "contenu": "rayonnages d'acier pleins sur le mur du fond et le mur gauche, livres, rouleaux couchés ; piles de livres au sol (aucun titre lisible)",
-      "note": "distance : 2,6 à 11 m (valeur représentative ci-dessus)"
+      "auteur": "CA2 / TP2 (v2)",
+      "contenu": "bibliothèque et rayonnages (mur du fond et mur gauche) découpé de la même 20_salle retouchée (alpha de la découpe éclairée CA2) : à poser devant les personnages qui passent derrière",
+      "retouche": "calques/30_bibliotheque.retouche.json",
+      "distance_m": 5.6
     },
     {
       "fichier": "calques/35_pupitre.png",
-      "normal": "calques/35_pupitre_normal.png",
-      "auteur": "CA2",
-      "distance_m": 6.05,
-      "contenu": "pupitre de bois sombre à liseré, livre ouvert (lignes illisibles), encrier, plaques de données, socle de la lumen",
-      "note": "distance : 5,6 à 6,5 m (valeur représentative ci-dessus)"
+      "auteur": "CA2 / TP2 (v2)",
+      "contenu": "pupitre, livre ouvert, encrier, socle de la lumen découpé de la même 20_salle retouchée (alpha de la découpe éclairée CA2) : à poser devant les personnages qui passent derrière",
+      "retouche": "calques/35_pupitre.retouche.json",
+      "distance_m": 5.6
     },
     {
       "fichier": "calques/40_personnages.png",
@@ -133,16 +124,17 @@
     },
     {
       "fichier": "calques/45_lampe.png",
-      "auteur": "CA2",
-      "distance_m": 6.0,
-      "contenu": "globe lumen dans sa cage de laiton (émissif)"
+      "auteur": "CA2 / TP2 (v2)",
+      "contenu": "lumen du pupitre (globe et cage) découpé de la même 20_salle retouchée (alpha de la découpe éclairée CA2) : à poser devant les personnages qui passent derrière",
+      "retouche": "calques/45_lampe.retouche.json",
+      "distance_m": 5.6
     },
     {
       "fichier": "calques/50_avant_plan.png",
-      "normal": "calques/50_avant_plan_normal.png",
-      "auteur": "CA2",
-      "distance_m": 2.3,
-      "contenu": "coin de rayonnage et pile de livres presque noirs en bas à gauche, liseré chaud"
+      "auteur": "CA2 / TP2 (v2)",
+      "contenu": "coin de rayonnage et pile de livres du premier plan découpé de la même 20_salle retouchée (alpha de la découpe éclairée CA2) : à poser devant les personnages qui passent derrière",
+      "retouche": "calques/50_avant_plan.retouche.json",
+      "distance_m": 5.6
     },
     {
       "fichier": "calques/90_particules.png",
@@ -158,5 +150,6 @@
     "apercu.png"
   ],
   "statut": "essai",
-  "ambiance": "#24202A"
+  "ambiance": "#24202A",
+  "sauvegarde_avant_base3d": "avant_base3d_2026-11-30/"
 }
