@@ -42,7 +42,8 @@
       "fichier": "calques/10_fond.png",
       "auteur": "CA2",
       "distance_m": 7000,
-      "contenu": "montagne et citadelle (x 560-1240, sommet ~y 350), plaine"
+      "contenu": "montagne et citadelle (x 560-1240, sommet ~y 350), plaine",
+      "voile_max": 0.6
     },
     {
       "fichier": "calques/20_titans.png",
