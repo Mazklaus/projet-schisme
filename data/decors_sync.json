@@ -267,8 +267,8 @@
  "orvane_barricade": {
   "fichiers": {
    "calques/00_ciel_nuit.png": "bc5617221715b39888f990b50b87d652",
-   "calques/10_fond.png": "c2fde22bdaf0458349b20cfa333e3ff9",
-   "calques/12_fenetres_fond.png": "3c2d7e2748478614cf5b28906c3c5717",
+   "calques/10_fond.png": "f6d83dcb57701241599e6cb147720a27",
+   "calques/12_fenetres_fond.png": "a4d1a11b49cd420e027a91355a4d720d",
    "calques/30_facades.png": "520eff97e49a317035257299b11b65ac",
    "calques/30_facades_normal.png": "8f41267282afbbfe83cef613eb179fc1",
    "calques/31_fumee.png": "88c4f19ed2daf90fd36f0d5b37463408",
