@@ -1175,6 +1175,8 @@ func _figurant(parent: Node, nom: String, pos: Vector2, vue := "") -> Node2D:
 	f.position = pos
 	parent.add_child(f)
 	props[nom] = f
+	if f is RigPersonnage:
+		IntegrationFigure.integrer(f, parent.get_parent() as Decor25D)
 	if f is Sprite2D:
 		Decor25D.accorder_sprite(f)
 		VieFigure.animer(f)
@@ -1224,7 +1226,12 @@ static func poser_figure(f: Node2D, spec: Dictionary) -> void:
 		return
 	f.position += Vector2(float(spec.decalage[0]), float(spec.decalage[1]))
 	var e := float(spec.echelle)
-	if e != 1.0:
+	var integ := IntegrationFigure.de(f)
+	if integ:
+		# Rig intégré : l'échelle suit la perspective du décor, « echelle » la module.
+		integ.facteur = e
+		integ.actualiser()
+	elif e != 1.0:
 		f.scale *= e
 	if spec.miroir:
 		f.scale.x = -absf(f.scale.x)
@@ -1575,6 +1582,8 @@ func _placer_joueur(d: Node2D) -> void:
 		joueur.sprite = _figure(perso)
 		joueur.add_child(joueur.sprite)
 	joueur.sprite.scale = Vector2.ONE * float(config.get("echelle", 1.0)) * _echelle_figure(joueur.sprite)
+	if joueur.sprite is RigPersonnage:
+		IntegrationFigure.integrer(joueur.sprite, d as Decor25D)
 	# Respiration au repos (sprite d'un bloc) : l'échelle du chapitre devient l'échelle de repos.
 	# Un rig respire et marche de lui-même.
 	if joueur.sprite is Sprite2D:

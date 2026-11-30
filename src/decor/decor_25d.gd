@@ -1426,7 +1426,7 @@ func _poser_tete(couche: Node, corps: Sprite2D, dossier: String, t: Dictionary) 
 
 
 ## Ombre portée en multiplication, dosée par son alpha comme dans assembler.py :
-## img × (1 − a·(1 − rvb)). Le mélange MUL de Godot ignore l'alpha : une ombre livrée en RVB noir
+## img × (1 − a·(1 − rvb)), a dosé en plus par l'alpha du modulate. Le mélange MUL de Godot ignore l'alpha : une ombre livrée en RVB noir
 ## sous un alpha partiel (Astartes des quartiers) noircissait tout le décor.
 const SHADER_OMBRE := """
 shader_type canvas_item;
@@ -1437,7 +1437,7 @@ void vertex() {
 }
 void fragment() {
 	vec4 t = texture(TEXTURE, UV);
-	COLOR = vec4(mix(vec3(1.0), t.rgb, t.a) * modulation.rgb, 1.0);
+	COLOR = vec4(mix(vec3(1.0), t.rgb, t.a * modulation.a) * modulation.rgb, 1.0);
 }
 """
 static var _shader_ombre: Shader

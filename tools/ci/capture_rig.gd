@@ -7,7 +7,8 @@ extends SceneTree
 ##   "gestes": [[0.8, "ilse", "graver"], [4.0, "ilse", "repos"]],
 ##   "duree": 6.0, "ips": 12, "camera": {"position": [x, y], "zoom": z} | null}
 ## Sortie : <sortie>/image_0000.png… (une image tous les 1/ips s de temps de jeu simulé).
-## Comme ChapitreJouable : ambiance du décor, rebond, PostSoleil, Monde y-trié, échelle des rigs.
+## Comme ChapitreJouable : ambiance du décor, rebond, PostSoleil, Monde y-trié, IntegrationFigure
+## (échelle par la perspective du décor, ambiance locale, ombres).
 
 const AMBIANCE_CHAPITRE := Color(0.8, 0.76, 0.74, 1)
 const IMAGES_ATTENTE := 12
@@ -70,6 +71,7 @@ func _preparer() -> void:
 		rig.position = Vector2(f.position[0], f.position[1])
 		rig.process_mode = Node.PROCESS_MODE_DISABLED  # avancé à pas fixe ci-dessous
 		monde.add_child(rig)
+		IntegrationFigure.integrer(rig, decor)
 		_figures[nom] = rig
 	decor.appliquer_rebond(amb.color)
 	var soleil := PostSoleil.new()
@@ -100,6 +102,12 @@ func _process(_d: float) -> bool:
 		root.get_texture().get_image().save_png("%s/image_%04d.png" % [_t.sortie, _n])
 		_n += 1
 		if _temps >= float(_t.get("duree", 4.0)):
+			for nom in _figures:
+				var i := IntegrationFigure.de(_figures[nom])
+				if i:
+					print("INTEGRATION %s : échelle %.3f, ambiance %s, ombre portée %s" % [nom,
+						absf(_figures[nom].scale.y), i.materiau.get_shader_parameter("ambiance"),
+						i.ombre_portee.visible])
 			print("CAPTURE %d images dans %s" % [_n, _t.sortie])
 			quit()
 			return true
@@ -111,5 +119,8 @@ func _process(_d: float) -> bool:
 	for r in _figures.values():
 		(r as RigPersonnage).avancer(_pas)
 		(r as RigPersonnage).compenser_ambiance()
+		var integ := IntegrationFigure.de(r)
+		if integ:
+			integ.actualiser()
 	_temps += _pas
 	return false
