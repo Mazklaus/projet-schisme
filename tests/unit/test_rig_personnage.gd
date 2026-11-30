@@ -342,3 +342,89 @@ func test_accroupi_baisse_le_bassin() -> void:
 	_avancer(r, 2.0)
 	assert_gt(r._bassin_y, 60.0)
 	assert_eq(r.geste_en_cours(), "accroupi", "tenu derrière le muret")
+
+
+func _kit() -> Dictionary:
+	# Kit générique fabriqué depuis la fixture : deux têtes, deux armes, une décalcomanie.
+	var d = JSON.parse_string(FileAccess.get_file_as_string(DOSSIER + "/rig.json"))
+	d["sans_teinte"] = ["tete", "tete_face", "yeux_fermes"]
+	d["teinte_variation"] = 0.04
+	d["options"] = {
+		"tete": {"_defaut": "casque",
+			"casque": {"pieces": {"tete_casque": {"fichier": "tete.png", "pose": [30, 0], "pivot": [20, 50], "parent": "torse"}}},
+			"nue_1": {"pieces": {"tete": {"fichier": "tete_face.png"}}}},
+		"arme": {"_defaut": "bolter",
+			"bolter": {"pieces": {"arme_dos": {"fichier": "bassin.png", "pose": [40, 60], "pivot": [10, 10], "parent": "torse"}}},
+			"epee": {"pieces": {"arme_fourreau": {"fichier": "bassin.png", "pose": [40, 160], "pivot": [10, 10], "parent": "bassin"}}}},
+		"decalcomanie": {"cie_2": {"calques": {"torse": "yeux_fermes.png"}}},
+	}
+	return d
+
+
+func test_kit_options_par_defaut() -> void:
+	var d := RigPersonnage.appliquer_choix(_kit(), {"perso": "frere_7"})
+	assert_eq(d.perso, "frere_7")
+	assert_true(d.pieces.has("tete_casque"), "casque par défaut")
+	assert_true(d.pieces.has("arme_dos"), "bolter par défaut")
+	assert_false(d.pieces.has("arme_fourreau"))
+	assert_eq(d.calques, {}, "pas de décalcomanie sans choix ni défaut")
+	assert_true(d.has("teinte"), "variation tirée du nom")
+	var autre := RigPersonnage.appliquer_choix(_kit(), {"perso": "frere_8"})
+	assert_ne(d.teinte, autre.teinte, "deux frères, deux ivoires")
+	assert_eq(RigPersonnage.appliquer_choix(_kit(), {"perso": "frere_7"}).teinte, d.teinte, "stable")
+
+
+func test_kit_tete_nue_epee_decalcomanie() -> void:
+	var r := RigPersonnage.new()
+	r.construire(RigPersonnage.appliquer_choix(_kit(), {"perso": "frere_3", "tete": "nue_1",
+		"arme": "epee", "decalcomanie": "cie_2", "teinte": "#e0d8c8"}), DOSSIER)
+	add_child_autofree(r)
+	r.avancer(0.016)
+	assert_false(r.pieces.has("tete_casque"), "tête nue : pas de casque")
+	assert_true(r.pieces.tete.visible)
+	assert_true(r.pieces.has("arme_fourreau"))
+	assert_false(r.pieces.has("arme_dos"))
+	assert_eq(r.pieces.torse.self_modulate, Color("#e0d8c8"), "teinte de l'armure")
+	assert_eq(r.pieces.tete.self_modulate, Color.WHITE, "la peau n'est pas teintée")
+	var c := r.pieces.torse.get_node("Calque_yeux_fermes") as Sprite2D
+	assert_not_null(c, "décalcomanie posée sur sa pièce")
+	assert_eq(c.offset, r.pieces.torse.offset, "même cadrage que la pièce")
+	assert_eq(c.self_modulate, Color.WHITE, "la décalcomanie garde ses couleurs")
+
+
+func test_kit_option_inconnue_garde_le_defaut_du_kit() -> void:
+	var d := RigPersonnage.appliquer_choix(_kit(), {"tete": "inconnue"})
+	assert_false(d.pieces.has("tete_casque"), "option ignorée, aucune pièce ajoutée")
+	assert_true(d.pieces.has("arme_dos"))
+
+
+func test_frere_sans_kit_livre() -> void:
+	assert_null(RigPersonnage.charger_frere("frere_1"), "kit astartes_lw pas encore livré : silhouette")
+	assert_null(RigPersonnage.charger_frere("personne"))
+
+
+func test_registre_des_freres() -> void:
+	var d = JSON.parse_string(FileAccess.get_file_as_string(RigPersonnage.FRERES))
+	assert_eq(d.freres.size(), 12, "douze frères Luna Wolves")
+	for nom in d.freres:
+		assert_eq(d.freres[nom].kit, "astartes_lw")
+
+
+func test_degainer_sort_l_arme_du_fourreau() -> void:
+	var d = JSON.parse_string(FileAccess.get_file_as_string(DOSSIER + "/rig.json"))
+	d.pieces["arme_fourreau"] = {"fichier": "bassin.png", "pose": [40, 160], "pivot": [10, 10], "parent": "bassin"}
+	d.pieces["arme_main"] = {"fichier": "bassin.png", "pose": [30, 200], "pivot": [10, 10], "parent": "main_avant_poing"}
+	var r := RigPersonnage.new()
+	r.construire(d, DOSSIER)
+	add_child_autofree(r)
+	r.avancer(0.016)
+	assert_true(r.pieces.arme_fourreau.visible)
+	assert_false(r.pieces.arme_main.visible, "arme rangée au repos")
+	r.jouer_geste("degainer")
+	_avancer(r, 1.5)
+	assert_true(r.pieces.arme_main.visible, "en main")
+	assert_false(r.pieces.arme_fourreau.visible, "fourreau vide")
+	r.jouer_geste("repos")
+	_avancer(r, 3.0)
+	assert_true(r.pieces.arme_fourreau.visible)
+	assert_false(r.pieces.arme_main.visible)

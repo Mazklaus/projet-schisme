@@ -1146,6 +1146,8 @@ const DOSSIER_RIGS := "res://assets/personnages/%s/pied"
 ## Figure d'un personnage : son rig s'il est livré, sinon son sprite d'un bloc (ou la silhouette).
 func _figure(nom: String) -> Node2D:
 	var rig := RigPersonnage.charger(DOSSIER_RIGS % nom)
+	if rig == null:
+		rig = RigPersonnage.charger_frere(nom)
 	if rig:
 		rig.scale = Vector2.ONE * _echelle_figure(rig)
 		return rig

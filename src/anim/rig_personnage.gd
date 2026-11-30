@@ -83,8 +83,14 @@ var _prochain_clignement := 2.0
 var _fin_clignement := -1.0
 
 
+## Registre des figurants tirés d'un kit générique (les douze frères Luna Wolves) :
+## { "<perso>": {"kit": "<dossier du kit>", "tete": "nue_2", "arme": "epee", …} }.
+const FRERES := "res://data/anim/freres.json"
+const DOSSIER_KITS := "res://assets/personnages/%s/pied"
+
 ## Construit le rig depuis un dossier « pied » (rig.json + pièces). null si rig.json manque.
-static func charger(dossier: String) -> RigPersonnage:
+## choix : variantes d'un kit (voir appliquer_choix), plus « perso » et « teinte ».
+static func charger(dossier: String, choix: Dictionary = {}) -> RigPersonnage:
 	var chemin := dossier.path_join("rig.json")
 	if not FileAccess.file_exists(chemin):
 		return null
@@ -93,7 +99,72 @@ static func charger(dossier: String) -> RigPersonnage:
 		push_error("Rig : %s illisible" % chemin)
 		return null
 	var r := RigPersonnage.new()
-	r.construire(donnees, dossier)
+	r.construire(appliquer_choix(donnees, choix), dossier)
+	return r
+
+
+## Figurant tiré d'un kit (data/anim/freres.json). null s'il n'est pas inscrit ou si son kit
+## n'est pas encore livré : l'appelant garde alors la silhouette actuelle.
+static func charger_frere(nom: String) -> RigPersonnage:
+	if not FileAccess.file_exists(FRERES):
+		return null
+	var registre = JSON.parse_string(FileAccess.get_file_as_string(FRERES))
+	if typeof(registre) != TYPE_DICTIONARY or typeof(registre.get("freres")) != TYPE_DICTIONARY:
+		return null
+	var entree = registre.freres.get(nom)
+	if typeof(entree) != TYPE_DICTIONARY or not entree.has("kit"):
+		return null
+	var choix: Dictionary = entree.duplicate()
+	choix["perso"] = nom
+	return charger(DOSSIER_KITS % String(entree.kit), choix)
+
+
+## Variantes d'un kit générique (rig.json « options ») : des jeux (tete, arme, decalcomanie…),
+## chacun avec ses options. Une option remplace ou ajoute des pièces (« pieces » : nom ->
+## définition complète, ou seulement les champs à changer ; null retire la pièce) et pose des
+## calques (« calques » : pièce -> image de même taille, dessinée par-dessus, sans teinte).
+## Le jeu prend choix[jeu], sinon son « _defaut ». « teinte » : modulation de la couleur des
+## pièces (sauf rig.json « sans_teinte »), sinon une variation tirée du nom (« teinte_variation »).
+static func appliquer_choix(d: Dictionary, choix: Dictionary) -> Dictionary:
+	var r: Dictionary = d.duplicate(true)
+	if choix.has("perso"):
+		r["perso"] = String(choix.perso)
+	var calques: Dictionary = {}
+	var options: Dictionary = r.get("options", {})
+	for jeu in options:
+		if String(jeu).begins_with("_"):
+			continue
+		var jeu_options: Dictionary = options[jeu]
+		var nom := String(choix.get(jeu, jeu_options.get("_defaut", "")))
+		if nom.is_empty():
+			continue
+		if not jeu_options.has(nom):
+			push_warning("Rig %s : option %s inconnue pour %s" % [r.get("perso", ""), nom, jeu])
+			continue
+		var opt: Dictionary = jeu_options[nom]
+		var remplacees: Dictionary = opt.get("pieces", {})
+		for p in remplacees:
+			if remplacees[p] == null:
+				r.pieces.erase(p)
+			else:
+				var piece: Dictionary = r.pieces.get(p, {}).duplicate()
+				piece.merge(remplacees[p], true)
+				r.pieces[p] = piece
+		var poses: Dictionary = opt.get("calques", {})
+		for p in poses:
+			var liste: Array = calques.get(p, [])
+			liste.append(String(poses[p]))
+			calques[p] = liste
+	r["calques"] = calques
+	if choix.has("teinte"):
+		r["teinte"] = String(choix.teinte)
+	elif r.has("teinte_variation"):
+		var rng := RandomNumberGenerator.new()
+		rng.seed = hash(String(r.get("perso", "")) + "#teinte")
+		var v := float(r.teinte_variation)
+		var k := 1.0 + rng.randf_range(-v, v)
+		var chaud := rng.randf_range(-v, v) * 0.5
+		r["teinte"] = Color(clampf(k + chaud, 0.0, 1.0), clampf(k, 0.0, 1.0), clampf(k - chaud, 0.0, 1.0)).to_html(false)
 	return r
 
 
@@ -174,6 +245,30 @@ func construire(d: Dictionary, dossier: String) -> void:
 		os[n].add_child(rt)
 		s.set_meta("suivi", rt)
 		pieces[n] = s
+	# Variantes de kit : teinte par instance (self_modulate : les calques n'en héritent pas),
+	# décalcomanies en calques enfants de leur pièce (même transformation, même visibilité).
+	var teinte := Color(String(d.get("teinte", "#FFFFFF")))
+	var sans_teinte: Array = d.get("sans_teinte", [])
+	for n in pieces:
+		if not n in sans_teinte:
+			pieces[n].self_modulate = teinte
+	var calques: Dictionary = d.get("calques", {})
+	for n in calques:
+		if not pieces.has(n):
+			continue
+		for fichier in calques[n]:
+			var c := Sprite2D.new()
+			c.name = "Calque_" + String(fichier).get_basename().get_file()
+			c.centered = false
+			c.offset = pieces[n].offset
+			var tc := CanvasTexture.new()
+			var fc := dossier.path_join(String(fichier))
+			tc.diffuse_texture = _texture(fc)
+			var fcn := fc.get_basename() + "_normal.png"
+			if ResourceLoader.exists(fcn) or FileAccess.file_exists(fcn):
+				tc.normal_texture = _texture(fcn)
+			c.texture = tc
+			pieces[n].add_child(c)
 	_gestes = _lire_gestes()
 	profil = PROFIL_HUMAIN.duplicate()
 	profil.merge(_gestes.get("profils", {}).get(type_rig, {}), true)
