@@ -37,5 +37,13 @@
   "pretraitement": "pretexture amp 0.12-0.15 graine 1",
   "choix": "DA 27/11 19:49 (30_voie_g61)",
   "installe": "2026-11-27T19:52:26",
-  "note_4k": "4k = agrandissement provisoire du 1080 peint, à refaire au lot 4k de fin"
+  "note_4k": "4k = agrandissement provisoire du 1080 peint, à refaire au lot 4k de fin",
+  "retouches_locales": [
+    {
+      "date": "2026-11-29T23:02:14",
+      "zone": "bande y 766-829 hors voie et piques",
+      "operation": "figurines de foule effacées (remplissage par couleur médiane de ligne + grain 6 %) ; la foule passe dans 31_foule (CA1, retouchée à 0,5)",
+      "validation": "DA 27/11"
+    }
+  ]
 }

@@ -1,0 +1,7 @@
+{
+  "methode": "main",
+  "auteur": "CA2 (décalé de 33 px par CA1 le 27/11)",
+  "sortie": "calques/45_lampe.png",
+  "date": "2026-11-27T03:55",
+  "note": "verre et flamme émissifs peints par le générateur cthonia_tunnel_calques.py ; aucune passe img2img (émissif protégé)"
+}
