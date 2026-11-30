@@ -133,5 +133,9 @@
     "apercu_orbite.png"
   ],
   "statut": "essai v2",
-  "sauvegarde_avant_base3d": "avant_base3d_2026-11-30/"
+  "sauvegarde_avant_base3d": "avant_base3d_2026-11-30/",
+  "pret_jeu": true,
+  "reserves_da": [
+    "figures : kit brut non peint, en attente du 5b peint"
+  ]
 }
