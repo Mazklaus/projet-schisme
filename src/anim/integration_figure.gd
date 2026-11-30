@@ -225,6 +225,18 @@ func _preparer() -> void:
 		rig.add_child(o)
 		rig.move_child(o, 1)
 		rig.ombre = o
+	# Noyau de contact (retours DA/GD 30/11 : ombre trop discrète) : ovale sombre et doux, plus
+	# étroit, sous les pieds, par-dessus l'ombre du rig.json.
+	if rig.get_node_or_null(^"OmbreNoyau") == null:
+		var k := Sprite2D.new()
+		k.name = "OmbreNoyau"
+		k.texture = tache_noyau()
+		k.material = Decor25D.materiau_ombre()
+		k.light_mask = 0
+		var wk := rig.hauteur() * (0.36 if rig.type_rig == "astartes" else 0.30)
+		k.scale = Vector2(wk, wk * 0.24) / 256.0
+		rig.add_child(k)
+		rig.move_child(k, mini(2, rig.get_child_count() - 1))
 	if ombre_portee == null:
 		ombre_portee = Sprite2D.new()
 		ombre_portee.name = "OmbrePortee"
@@ -473,6 +485,26 @@ func _ombre_portee(p: Vector2) -> void:
 	ombre_portee.modulate = Color(1, 1, 1, clampf(force * 0.7, 0.15, 0.6))
 	ombre_portee.self_modulate = rig.ombre.self_modulate if rig.ombre else Color.WHITE
 	ombre_portee.visible = true
+
+
+static var _noyau: Texture2D
+
+
+## Noyau de l'ombre de contact : plus sombre au centre, bord doux.
+static func tache_noyau() -> Texture2D:
+	if _noyau == null:
+		var g := Gradient.new()
+		g.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+		g.colors = PackedColorArray([Color(0.09, 0.08, 0.09, 0.85), Color(0.09, 0.08, 0.09, 0.5), Color(0.09, 0.08, 0.09, 0.0)])
+		var t := GradientTexture2D.new()
+		t.gradient = g
+		t.fill = GradientTexture2D.FILL_RADIAL
+		t.fill_from = Vector2(0.5, 0.5)
+		t.fill_to = Vector2(1.0, 0.5)
+		t.width = 256
+		t.height = 256
+		_noyau = t
+	return _noyau
 
 
 ## Tache ronde dégradée (256 px) : ombre de contact de secours et ombre portée, en multiplication
