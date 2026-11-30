@@ -54,7 +54,9 @@ for s in scenes:
     for n in s['noeuds']:
         for fg in (mes.get(n) or {}).get('figures', []) or []:
             if fg.get('de') is not None: present.add(fg.get('perso'))
-    manquent = [p for p in s['noms'] if p not in present and p != joueur]
+    # Un personnage montré en hololithe dans la scène (horus_holo) n'est pas un rig.
+    holos = {str(h.get('image', '')).split('_')[0] for n in s['noeuds'] for h in (mes.get(n) or {}).get('hologramme', []) or [] if h.get('image')}
+    manquent = [p for p in s['noms'] if p not in present and p != joueur and p not in holos]
     if not manquent: continue
     slots = SLOTS.get(dec, [])
     pris = [tuple(fg['de']) for n in s['noeuds'] for fg in (mes.get(n) or {}).get('figures', []) if fg.get('de')]

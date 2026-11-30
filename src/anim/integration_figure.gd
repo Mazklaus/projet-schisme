@@ -134,6 +134,10 @@ static func hauteur_px(camera: Dictionary, y_sol: float, hauteur_m: float) -> fl
 	return maxf(dy, 1.0) * hauteur_m / float(camera.hauteur_m)
 
 
+## Hauteur de caméra supposée d'un décor qui ne donne que son horizon (horizon_y).
+const HAUTEUR_CAMERA_DEFAUT_M := 1.7
+
+
 ## Caméra du JSON brut d'un décor (bloc « camera » : hauteur_m, point_de_fuite_px), à l'échelle
 ## des coordonnées du décor (le point de fuite est donné en 1080p). {} si absente.
 static func camera_du_decor(d: Decor25D) -> Dictionary:
@@ -155,6 +159,11 @@ static func camera_du_decor(d: Decor25D) -> Dictionary:
 				# quand elle regarde vers le haut (tangage positif).
 				var h := 540.0 + float(c.focale_px_1080p) * tan(deg_to_rad(float(c.tangage_deg)))
 				cam = {"hauteur_m": float(c.hauteur_m), "horizon": h * k}
+		elif typeof(j) == TYPE_DICTIONARY and typeof(j.get("horizon_y")) in [TYPE_FLOAT, TYPE_INT]:
+			# Décor sans bloc « camera » (ullanor_aube, ullanor_nuit : horizon_y seul) : caméra à
+			# hauteur d'homme, faute de mieux, pour que les figures suivent la perspective.
+			var k2 := (d.taille.y / 1080.0) if d.taille.y > 0.0 else 1.0
+			cam = {"hauteur_m": HAUTEUR_CAMERA_DEFAUT_M, "horizon": float(j.horizon_y) * k2}
 	d.set_meta("camera_sol", cam)
 	return cam
 

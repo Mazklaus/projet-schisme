@@ -228,16 +228,6 @@
           "id": "dremm",
           "regard": "haut",
           "apres_ligne": 12
-        },
-        {
-          "id": "horus",
-          "perso": "horus",
-          "de": [
-            910,
-            585
-          ],
-          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Horus est l'hololithe peint ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
-          "peint": "45_hololith"
         }
       ],
       "hologramme": [
@@ -1194,15 +1184,6 @@
           ],
           "duree": 20,
           "boucle": true
-        },
-        {
-          "id": "horus",
-          "perso": "horus",
-          "de": [
-            1240,
-            660
-          ],
-          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; hololithe du toit (A8, plan hololithe_horus) : à rendre par le shader hololithe, pas en rig opaque (Lead)"
         },
         {
           "id": "dremm",
