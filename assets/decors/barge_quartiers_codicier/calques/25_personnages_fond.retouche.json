@@ -44,5 +44,6 @@
     "/home/user/essais/fig_codi3/rendu/varo_prof.png"
   ],
   "base_blender": "cA1/scenes_5b/barge_quartiers_codicier/ (caméra du base3d de CA2)",
-  "version": "v5 (TP2, 30/11)"
+  "version": "v5 (TP2, 30/11)",
+  "post_lead": "30/11 retour DA : valeur baissée d'environ 20 % (×0,88 côté lanterne du bureau → ×0,72 côté opposé)"
 }

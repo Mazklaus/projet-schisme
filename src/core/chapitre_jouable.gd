@@ -338,8 +338,9 @@ func _accorder_visage(tete_x: float, cle: String) -> void:
 	var img := _vue_buste.get_texture().get_image()
 	if img == null:
 		return
+	var expo := exposition_mesuree(img, _racine_gp.get_meta("accord", {}) if _racine_gp else {})
+	mat.set_shader_parameter("exposition", expo)
 	img.resize(320, 180, Image.INTERPOLATE_BILINEAR)
-	var expo := float(mat.get_shader_parameter("exposition"))
 	var face := _mediane_zone(img, Rect2((tete_x / w - demi_w * 0.6) * 320, (cy - demi_h * 0.5) * 180, demi_w * 1.2 * 320, demi_h * 180))
 	var armure := _mediane_zone(img, Rect2((tete_x / w - demi_w * 2.5) * 320, (MENTON_CIBLE + 0.12) * 180, demi_w * 5.0 * 320, 0.25 * 180))
 	if OS.has_environment("DEBUG_VISAGE"):
@@ -746,6 +747,35 @@ static func exposition_du_fond(cle: String) -> float:
 const BUSTES_ASTARTES := ["dremm", "vaskar", "krenn", "varo", "horus"]
 ## Part de la teinte du fond prise par un buste d'Astartes devant une source chaude (DA 30/11).
 const ACCORD_BUSTE_CHAUD := 0.5
+## Plus faible canal de la teinte d'un humain, en part du plus fort (chroma plafonnée sur la peau).
+const SATURATION_PEAU_MIN := 0.9
+## Exposition du buste mesurée sur son rendu (DA 30/11) : « mediane_cible » du fond (valeur des
+## rigs : 0,10 à l'aube, 0,13 la nuit) fixe la médiane ; et le 95e centile ne dépasse pas le
+## plafond, pour que la compression des hautes lumières ne mange pas le contraste (au moins 70 %).
+const CENTILE_PLAFOND := 0.95
+
+
+## Exposition corrigée d'après le buste rendu (image du SubViewport, alpha prémultiplié).
+static func exposition_mesuree(img: Image, accord: Dictionary) -> float:
+	var expo := float(accord.get("exposition", 1.0))
+	if img == null:
+		return expo
+	var petit := img.duplicate() as Image
+	petit.resize(320, 180, Image.INTERPOLATE_BILINEAR)
+	var v := PackedFloat32Array()
+	for y in petit.get_height():
+		for x in petit.get_width():
+			var c := petit.get_pixel(x, y)
+			if c.a > 0.6:
+				v.append(Color(c.r / c.a, c.g / c.a, c.b / c.a).get_luminance())
+	if v.size() < 50:
+		return expo
+	v.sort()
+	var mediane := maxf(v[v.size() / 2], 0.001)
+	if accord.has("mediane_cible"):
+		expo = float(accord.mediane_cible) / mediane
+	var haut := maxf(v[int(v.size() * CENTILE_PLAFOND)], 0.001)
+	return minf(expo, float(accord.get("plafond", 10.0)) / haut)
 
 
 static func buste_astartes(perso: String) -> bool:
@@ -774,6 +804,11 @@ static func teinte_buste(accord: Dictionary, perso: String) -> Color:
 		accord_part = ACCORD_BUSTE_CHAUD if ch.r >= ch.b else IntegrationFigure.ACCORD_ASTARTES_FROID
 	var t := Vector3.ONE.lerp(v, accord_part)
 	t.y = minf(t.y, maxf(t.x, t.z))  # pas de dominante verte (kaki)
+	if not buste_astartes(perso):
+		# Peau (DA 30/11 : Sefa orange saturé) : la chroma de l'accord humain est plafonnée.
+		var mx := maxf(t.x, maxf(t.y, t.z))
+		var plancher := mx * SATURATION_PEAU_MIN
+		t = Vector3(maxf(t.x, plancher), maxf(t.y, plancher), maxf(t.z, plancher))
 	var c := Color(t.x, t.y, t.z)
 	var l := maxf(c.get_luminance(), 0.01)
 	return Color(c.r / l, c.g / l, c.b / l)
@@ -840,6 +875,8 @@ static func accord_du_fond(racine: Node2D, cle: String) -> Dictionary:
 	var r := {"teinte": Color(t.r / lt, t.g / lt, t.b / lt), "plafond": maxf(lums[int(lums.size() * 0.995)], 0.12),
 		"exposition": float(reg.get("exposition", 1.0)), "lisere": reg.get("lisere", {}),
 		"chroma": chroma, "force_teinte_reglee": reg.has("force_teinte")}
+	if reg.has("mediane_cible"):
+		r.mediane_cible = float(reg.mediane_cible)
 	_accords[cle] = r
 	return r
 

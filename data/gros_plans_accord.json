@@ -1,5 +1,5 @@
 {
-  "_doc": "Accord buste / fond des gros plans (DA 27/11) : « exposition » multiplie le buste rendu, avant la teinte et le plafond calculés depuis le fond (chapitre_jouable.accord_du_fond). Clé « fond|etat » prioritaire sur « fond ». Cibles DA : armure crème vers 0,5-0,6 dans les fonds chauds, vers 0,3 la nuit. « force_teinte » : part de la teinte du fond reprise (0,6 par défaut, 0,4 dans les fonds très saturés). « lisere » : arête de contre-jour {couleur, direction écran vers la source, force, px}.",
+  "_doc": "Accord buste / fond des gros plans (DA 27/11) : « exposition » multiplie le buste rendu, avant la teinte et le plafond calculés depuis le fond (chapitre_jouable.accord_du_fond). Clé « fond|etat » prioritaire sur « fond ». Cibles DA : armure crème vers 0,5-0,6 dans les fonds chauds, vers 0,3 la nuit. « force_teinte » : part de la teinte du fond reprise (0,6 par défaut, 0,4 dans les fonds très saturés). « lisere » : arête de contre-jour {couleur, direction écran vers la source, force, px}. « mediane_cible » (Lead 30/11, retour DA) : médiane du buste rendu visée, comme les rigs (0,10 à l'aube, 0,13 la nuit) ; l'exposition est alors mesurée, et toujours bornée pour que le 95e centile reste sous le plafond (contraste gardé).",
   "fonds": {
     "vs_quartiers_27_gros_plan": {
       "exposition": 2.0
@@ -43,6 +43,21 @@
     },
     "vs_galerie_gros_plan|nuit": {
       "exposition": 1.1
+    },
+    "orvane_bloc_gros_plan|aube": {
+      "mediane_cible": 0.1
+    },
+    "orvane_bloc_gros_plan|nuit": {
+      "mediane_cible": 0.13,
+      "lisere": {
+        "couleur": "#FFB060",
+        "direction": [
+          -1.0,
+          -0.1
+        ],
+        "force": 0.6,
+        "px": 3
+      }
     }
   }
 }
