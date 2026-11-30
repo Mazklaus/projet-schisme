@@ -866,7 +866,11 @@ func poser_figures_de_plan(liste, d: Node2D) -> int:
 		if is_instance_valid(props.get(id)) or is_instance_valid(props.get(perso)) \
 				or (joueur and joueur.visible and joueur.sprite and String(joueur.sprite.name) == perso):
 			continue
-		var f := _figure(perso, String(e.get("vue", "")))
+		var ech = e.get("echelle", 1.0)
+		var spec := spec_figure({"nom": perso, "geste": e.get("geste", ""), "miroir": e.get("miroir", false),
+			"regard": e.get("regard", ""), "vue": e.get("vue", ""),
+			"echelle": float(ech[0]) if typeof(ech) == TYPE_ARRAY else (float(ech) if ech != null else 1.0)})
+		var f := _figure(perso, String(spec.vue))
 		if bool(f.get_meta("provisoire", false)):
 			f.free()
 			continue
@@ -881,9 +885,7 @@ func poser_figures_de_plan(liste, d: Node2D) -> int:
 		elif f is Sprite2D:
 			Decor25D.accorder_sprite(f)
 			VieFigure.animer(f)
-		var ech = e.get("echelle", 1.0)
-		poser_figure(f, spec_figure({"geste": e.get("geste", ""), "miroir": e.get("miroir", false),
-			"echelle": float(ech[0]) if typeof(ech) == TYPE_ARRAY else (float(ech) if ech != null else 1.0)}))
+		poser_figure(f, spec)
 		n += 1
 	return n
 
@@ -1192,12 +1194,58 @@ func jouer_geste(args: Array) -> void:
 		await get_tree().create_timer(rig.duree_visible(String(args[1]))).timeout
 
 
+## @regard <perso> gauche|droite : tourne une figure en scène. Avec une vue pied_gauche livrée, le
+## rig est remplacé par celui de cette vue à la même place (même parent, intégration, geste au
+## repos) ; sinon le trois-quarts est retourné (miroir du corps, marques héraldiques à l'endroit).
+func orienter(args: Array) -> void:
+	if args.size() < 2:
+		push_warning("@regard : il faut un personnage et gauche/droite (%s)" % [args])
+		return
+	var qui := String(args[0]).to_lower()
+	var gauche := String(args[1]).to_lower() == "gauche"
+	var f = props.get(qui)
+	if not (f is RigPersonnage):
+		return
+	var ancien := f as RigPersonnage
+	var a_gauche := a_vue(qui, "gauche")
+	var vue_actuelle := String(ancien.get_meta("vue", ""))
+	if not a_gauche:
+		ancien.scale.x = -absf(ancien.scale.x) if gauche else absf(ancien.scale.x)
+		return
+	var voulue := "gauche" if gauche else ""
+	if vue_actuelle == voulue:
+		return
+	var nouveau := _figure(qui, voulue)
+	if not (nouveau is RigPersonnage):
+		nouveau.free()
+		return
+	nouveau.set_meta("vue", voulue)
+	nouveau.name = ancien.name
+	nouveau.position = ancien.position
+	var parent := ancien.get_parent()
+	var integ := IntegrationFigure.de(ancien)
+	var facteur := integ.facteur if integ else 1.0
+	var d := integ.decor if integ else null
+	parent.add_child(nouveau)
+	parent.move_child(nouveau, ancien.get_index())
+	for g in ancien.get_groups():
+		nouveau.add_to_group(g)
+	if d:
+		var ni := IntegrationFigure.integrer(nouveau, d)
+		ni.facteur = facteur
+		ni.actualiser()
+	for k in props.keys():
+		if props[k] == ancien:
+			props[k] = nouveau
+	ancien.queue_free()
+
+
 ## Dossier du personnage découpé (rig.json + pièces, contrat de découpe v1).
 const DOSSIER_RIGS := "res://assets/personnages/%s/pied"
 
 
 ## Figure d'un personnage : son rig s'il est livré, sinon son sprite d'un bloc (ou la silhouette).
-## vue : "" (trois quarts), "face" ou "dos" : dossier pied_face / pied_dos, pour un plan fixe ;
+## vue : "" (trois quarts), "face", "dos" ou "gauche" (trois-quarts gauche) : dossier pied_<vue> ;
 ## sans cette vue livrée, le trois-quarts.
 func _figure(nom: String, vue := "") -> Node2D:
 	var rig: RigPersonnage = null
@@ -1211,6 +1259,8 @@ func _figure(nom: String, vue := "") -> Node2D:
 		rig = RigPersonnage.charger_frere(nom)
 	if rig:
 		rig.scale = Vector2.ONE * _echelle_figure(rig)
+		if not vue.is_empty() and FileAccess.file_exists(((DOSSIER_RIGS % nom) + "_" + vue).path_join("rig.json")):
+			rig.set_meta("vue", vue)
 		return rig
 	return _sprite(nom)
 
@@ -1269,15 +1319,32 @@ static func spec_figure(v) -> Dictionary:
 	var o: Dictionary = v if typeof(v) == TYPE_DICTIONARY else {"nom": str(v)}
 	var dec = o.get("decalage", [0, 0])
 	var pos = o.get("position", [0, 0])
-	return {
+	var spec := {
 		"nom": String(o.get("nom", "")),
 		"geste": String(o.get("geste", "")),
-		"miroir": bool(o.get("miroir", false)),
+		"miroir": bool(o.get("miroir", false)) or String(o.get("regard", "")) == "gauche",
 		"vue": String(o.get("vue", "")),
 		"decalage": dec if typeof(dec) == TYPE_ARRAY and dec.size() >= 2 else [0, 0],
 		"echelle": float(o.get("echelle", 1.0)),
 		"position": pos if typeof(pos) == TYPE_ARRAY and pos.size() >= 2 else [0, 0],
 	}
+	return resoudre_regard(spec)
+
+
+## Regard à gauche (« regard »: "gauche" ou « miroir ») : la vue trois-quarts gauche peinte
+## (pied_gauche) si le personnage l'a, sans miroir (règle GD 30/11 : un personnage nommé n'est
+## jamais retourné) ; sinon le miroir du trois-quarts (déplacements, frères génériques).
+static func resoudre_regard(spec: Dictionary) -> Dictionary:
+	if bool(spec.get("miroir", false)) and String(spec.get("vue", "")).is_empty() \
+			and a_vue(String(spec.get("nom", "")), "gauche"):
+		spec.vue = "gauche"
+		spec.miroir = false
+	return spec
+
+
+## Le personnage a cette vue livrée (pied_<vue>/rig.json).
+static func a_vue(nom: String, vue: String) -> bool:
+	return not nom.is_empty() and FileAccess.file_exists(((DOSSIER_RIGS % nom) + "_" + vue).path_join("rig.json"))
 
 
 ## Applique décalage, échelle, miroir et geste. Un geste inconnu du rig (ou un sprite) : repos.
@@ -1546,6 +1613,8 @@ func _commande_specifique(nom: String, args: Array) -> void:
 			pass
 		"geste":
 			await jouer_geste(args)
+		"regard":
+			orienter(args)
 		_:
 			await super._commande_specifique(nom, args)
 

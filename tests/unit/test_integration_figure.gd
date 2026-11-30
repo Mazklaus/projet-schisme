@@ -48,6 +48,7 @@ func test_echelle_ombres_et_materiau() -> void:
 	assert_lt(r.scale.x, 0.0, "le miroir est gardé")
 	assert_not_null(r.ombre, "tache de contact de secours sans ombre dans rig.json")
 	assert_eq(r.ombre.light_mask, 0)
+	assert_not_null(r.get_node_or_null(^"OmbreNoyau"), "noyau de contact sous les pieds")
 	assert_eq(r.pieces.torse.material, i.materiau, "pièces éclairées par le matériau d'intégration")
 	assert_ne(r.pieces.torse.light_mask & Decor25D.MASQUE_PERSONNAGES, 0, "reçoit la clé des personnages")
 	i.facteur = 0.8
@@ -83,7 +84,7 @@ func test_teinte_astartes_jamais_kaki() -> void:
 	var t := IntegrationFigure.teinte_accordee(olive, true)
 	assert_true(t.y <= maxf(t.x, t.z) + 0.0001, "pas de vert dominant : %s" % t)
 	var bleu := IntegrationFigure.teinte_accordee(Vector3(0.6, 0.75, 1.0), true)
-	assert_true(bleu.z >= bleu.x and bleu.x > 0.75, "ombre bleue = gris bleuté clair : %s" % bleu)
+	assert_true(absf(bleu.x - bleu.z) < 0.1 and bleu.y <= maxf(bleu.x, bleu.z) + 0.0001, "ombre bleue = gris neutre, ni bleu franc ni kaki : %s" % bleu)
 
 
 func test_camera_inclinee() -> void:
