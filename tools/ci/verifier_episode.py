@@ -456,7 +456,10 @@ def finition_decor(dossier, racine):
             p = os.path.join(dossier, f)
             b = os.path.basename(f)
             if not os.path.isfile(p) or b.startswith("gabarit_") or any(x in b for x in AUTO_LISSE + SANS_FICHE) \
-                    or b.endswith("_feu.png"):           # boucle de flamme (46_feu + _fNN)
+                    or b.endswith("_feu.png") \
+                    or b.endswith("_ombre.png") or b.startswith("00_"):
+                # boucle de flamme (46_feu + _fNN), couche d'ombre en multiplication, ciel ou
+                # extérieur de fond 00_ (convention du format guide)
                 continue
             ret = fiche_retouche(p)
             if not isinstance(ret, dict):
