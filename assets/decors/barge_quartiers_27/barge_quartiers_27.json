@@ -100,5 +100,9 @@
     "apercu.png"
   ],
   "statut": "essai (méthode A)",
-  "sauvegarde_avant_base3d": "avant_base3d_2026-11-30/"
+  "sauvegarde_avant_base3d": "avant_base3d_2026-11-30/",
+  "pret_jeu": true,
+  "reserves_da": [
+    "figures : kit brut non peint, passent devant le mobilier peint ; en attente des découpes TP2 (mobilier, avant-plan) et du 5b peint"
+  ]
 }
