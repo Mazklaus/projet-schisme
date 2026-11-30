@@ -205,5 +205,7 @@
   "ambiance": "#D8DEE8",
   "sauvegarde_avant_base3d": "avant_base3d_2026-11-29/ (ancien JSON, 20_baie, 20_baie_ombre, extérieurs, 50_avant_plan)",
   "reserves_da": [],
-  "sauvegarde_avant_v3": "avant_v3_lumens_2026-11-30/"
+  "sauvegarde_avant_v3": "avant_v3_lumens_2026-11-30/",
+  "pret_jeu": true,
+  "pret_jeu_accord": "Validé DA sur capture en jeu, accord GD et autorisation de l'utilisateur, 2026-11-30 ; fini en attente des figures 5b"
 }
