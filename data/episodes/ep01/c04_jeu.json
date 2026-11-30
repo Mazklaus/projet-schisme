@@ -30,9 +30,17 @@
       110
     ],
     "pois": {
+      "poi_fenetre": [
+        700,
+        990
+      ],
       "assaut_ilse": [
         950,
         990
+      ],
+      "poi_milicien": [
+        1380,
+        1000
       ]
     },
     "figurants": {
@@ -71,7 +79,8 @@
         "x": 1120,
         "rayon_px": 80
       }
-    }
+    },
+    "_points": "Game Designer 30/11 : fenêtre (700) et milicien (1380) sans condition, pour que la rue garde deux arrêts quand Ilse est morte ; écarts 250 à 430 px entre les abris (fiche 14)."
   },
   "retombee_rues": {
     "decor": "orvane_matin",
@@ -95,7 +104,14 @@
         "max_s": 90,
         "noeud": "FIN"
       }
-    ]
+    ],
+    "pois": {
+      "poi_retombee": [
+        980,
+        1000
+      ]
+    },
+    "_points": "Game Designer 30/11 : les répliques de la retombée passent au point de la place (civils ou draps, fiche 16) ; la sortie reste au bord droit (x 1600), qui ignore « tout vu » (§9)."
   },
   "mises_en_scene": {
     "bloc_choix": {
