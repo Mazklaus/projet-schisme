@@ -211,5 +211,9 @@
     "ch5_courte": "comme ch4, plus la liste courte",
     "fin_longue": "comme ch5_longue",
     "fin_courte": "comme ch5_courte"
-  }
+  },
+  "boucles": [
+    "lumen_boucle"
+  ],
+  "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus"
 }

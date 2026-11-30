@@ -56,12 +56,9 @@ const TIRS_ARMES := ["laser", "bolter", "projectile"]
 const VOLUME_BOUCLE_DB := -8.0
 const VOLUME_TIR_DB := -4.0
 
-## Hologramme (hololithe) : image source cherchée dans ces dossiers ; à défaut, Horus 5b
-## recadré (provisoire, en attendant horus_holo de CA2).
+## Hologramme (hololithe) : image source cherchée dans ces dossiers ; sans image, rien ne
+## s'affiche (pas de secours, DA 30/11).
 const DOSSIERS_HOLO := ["res://assets/hologrammes/", "res://assets/props/"]
-## [chemin, recadrage, échelle propre] : le provisoire est ramené à la taille prévue pour
-## horus_holo (environ 120 px de haut en source, A8).
-const HOLO_PROVISOIRE := {"horus_holo": ["res://assets/personnages/horus_5b/horus_5b_neutre_large.png", Rect2(720, 216, 480, 620), 0.3]}
 var _holo_sur_plan: Array = []
 var _hologramme: Node2D = null
 static var _shader_holo: Shader
@@ -132,11 +129,11 @@ func jouer(m: Dictionary, decor_courant: Node2D, parent_effets: Node2D = null) -
 			f.visible = false
 			_masques.append(f)
 	for e in _liste(m.get("particules")):
-		_programmer(e, _particules.bind(e))
+		_programmer(e, _particules.bind(e), false)
 	for e in _liste(m.get("eclairs")):
 		_programmer(e, _eclair.bind(e))
 	for e in _liste(m.get("tirs")) + _liste(m.get("tirs_allies")):
-		_programmer(e, _emetteur_tirs.bind(e))
+		_programmer(e, _emetteur_tirs.bind(e), false)
 	for e in _liste(m.get("obus")) + _liste(m.get("grenades")):
 		_programmer(e, _explosions.bind(e))
 	for e in _liste(m.get("tremblement")):
@@ -269,13 +266,15 @@ static func point(p) -> Vector2:
 	return Vector2(valeur(p[0]), valeur(p[1]))
 
 
-func _programmer(e: Dictionary, action: Callable) -> void:
+## son_propre : faux pour les particules et les tirs, qui jouent eux-mêmes leur « son » (boucle
+## ou coup par tir) ; sinon le son partirait deux fois.
+func _programmer(e: Dictionary, action: Callable, son_propre := true) -> void:
 	if typeof(e) != TYPE_DICTIONARY or not condition_vraie(String(e.get("si", "")), drapeaux):
 		return
 	var lancer := func():
 		if _coupe:
 			return
-		if e.has("son"):
+		if son_propre and e.has("son"):
 			Son.bruitage(String(e.son))
 		action.call()
 	if e.has("apres_ligne"):
@@ -402,8 +401,16 @@ func _son_particules(e: Dictionary, p: Node) -> void:
 	if s.has("coup"):
 		son.bruitage(s.coup)
 		return
-	# Une seule boucle par son dans le décor (trois fumées : une boucle), comptée par émetteur.
-	var nom := String(s.boucle)
+	accrocher_boucle(p, String(s.boucle))
+
+
+## Boucle sonore portée par un nœud (émetteur de particules, figure en trajet) : une seule
+## boucle par son dans le décor (trois fumées : une boucle), comptée par porteur, éteinte en
+## fondu quand le dernier porteur quitte l'arbre.
+func accrocher_boucle(p: Node, nom: String) -> void:
+	var son := _son()
+	if nom.is_empty() or son == null or _coupe or p.has_meta("son_boucle"):
+		return
 	if not _boucles.has(nom) or not is_instance_valid(_boucles[nom][0]):
 		var lecteur: AudioStreamPlayer = son.boucle_bruitage(nom)
 		if lecteur == null:
@@ -822,8 +829,51 @@ func _animer_calque(e: Dictionary) -> void:
 			m.set_shader_parameter("cadence", float(e.get("cadence", 3.0)))
 			m.set_shader_parameter("part", float(e.get("part", 0.12)))
 			img.material = m
+		"hololithe":
+			# Calque d'hololithe peint (additif) animé sans nouvel asset (DA 30/11) : scintillement,
+			# balayage vertical des lignes, glitch horizontal bref toutes les 3 à 6 s, alpha ±10 %.
+			t.kill()
+			if not img.has_meta("materiau_mes"):
+				img.set_meta("materiau_mes", img.material)
+			var m := ShaderMaterial.new()
+			m.shader = shader_hololithe_calque()
+			m.set_shader_parameter("pulsation", float(e.get("pulsation", 0.1)))
+			img.material = m
 		_:
 			t.kill()
+
+
+static var _shader_holo_calque: Shader
+
+
+static func shader_hololithe_calque() -> Shader:
+	if _shader_holo_calque == null:
+		_shader_holo_calque = Shader.new()
+		_shader_holo_calque.code = """
+shader_type canvas_item;
+render_mode blend_add, unshaded;
+uniform float pulsation = 0.1;
+uniform float periode_glitch = 4.5;
+float h(float x) { return fract(sin(x * 127.1) * 43758.5453); }
+void fragment() {
+	float t = TIME;
+	// Glitch : une fenêtre de 0,15 s par cycle de 4,5 s, placée au hasard dans [0,75 ; 2,25] :
+	// deux glitchs sont séparés de 3 à 6 s.
+	float cycle = floor(t / periode_glitch);
+	float local = t - cycle * periode_glitch;
+	float debut = 0.75 + h(cycle) * 1.5;
+	float actif = step(debut, local) * step(local, debut + 0.15);
+	float bande = floor(UV.y * 30.0);
+	float decale = actif * step(0.6, h(bande + cycle * 7.3)) * (h(bande * 1.7 + cycle) - 0.5) * 0.05;
+	vec4 c = texture(TEXTURE, UV + vec2(decale, 0.0));
+	float lignes = 0.88 + 0.12 * sin(FRAGCOORD.y * 3.14159 / 3.0 + t * 4.0);
+	float balayage = smoothstep(0.04, 0.0, abs(fract(UV.y - t * 0.18) - 0.5)) * 0.45;
+	float scintille = 0.94 + 0.06 * h(floor(t * 20.0));
+	float pulse = 1.0 + pulsation * sin(t * 2.2);
+	COLOR = vec4(c.rgb * (1.0 + balayage), c.a * lignes * scintille * pulse * (1.0 - actif * 0.15));
+}
+"""
+	return _shader_holo_calque
 
 
 # ------------------------------------------------------------------------------ plein écran
@@ -903,13 +953,13 @@ func _texture_plein_ecran(tex: Texture2D) -> TextureRect:
 
 ## Texture et recadrage d'une image d'hologramme, ou [null, Rect2()].
 static func texture_hologramme(nom: String) -> Array:
+	if nom.begins_with("res://") and ResourceLoader.exists(nom):
+		return [load(nom), Rect2(), 1.0]
 	for d in DOSSIERS_HOLO:
 		var c: String = d + nom + ".png"
 		if ResourceLoader.exists(c):
 			return [load(c), Rect2(), 1.0]
-	if HOLO_PROVISOIRE.has(nom) and ResourceLoader.exists(HOLO_PROVISOIRE[nom][0]):
-		var p: Array = HOLO_PROVISOIRE[nom]
-		return [load(p[0]), p[1], p[2]]
+	# Pas de secours : le buste d'Horus recadré ne sort jamais à l'écran (DA 30/11).
 	return [null, Rect2(), 1.0]
 
 

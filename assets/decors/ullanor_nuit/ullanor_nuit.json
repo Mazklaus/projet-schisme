@@ -233,5 +233,9 @@
       "note": "braises qui montent des feux"
     }
   ],
-  "pret_jeu": true
+  "pret_jeu": true,
+  "boucles": [
+    "brasero_boucle"
+  ],
+  "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus"
 }

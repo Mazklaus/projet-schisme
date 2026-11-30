@@ -13,6 +13,8 @@ signal evenement_anim(nom: StringName, perso: StringName)
 signal geste_termine(nom: StringName)
 
 const GESTES := "res://data/anim/gestes.json"
+## Balancement de foule par défaut d'un frère de kit (degrés du torse).
+const BALANCEMENT_FRERE := 0.8
 ## Ordre z du contrat, du fond vers l'avant (les variantes suivent leur pièce de base).
 const ORDRE := [
 	"bras_tendu_arriere", "bras_arriere", "avant_bras_arriere", "main_arriere", "epauliere_arriere", "cuisse_arriere",
@@ -46,6 +48,21 @@ var squelette: Skeleton2D
 var os: Dictionary = {}       # nom -> Bone2D
 var pieces: Dictionary = {}   # nom -> Sprite2D
 var repos: Dictionary = {}    # nom -> position de repos de l'os
+## Posture de fond (geste « tenir » : assis, croiser_bras…) : un geste passager se pose par-dessus
+## (ses os remplacent ceux de la posture, les autres la gardent) et la figure y revient ensuite au
+## lieu du repos debout. "" : pas de posture. Voir prendre_posture().
+var posture := ""
+## Gestes passagers rejoués en boucle, rarement et lentement (figurants : dés, hocher…), tirés au
+## hasard toutes les boucle_s[0] à boucle_s[1] secondes. Vide : aucun.
+var boucle: Array = []
+var boucle_s := Vector2(9.0, 18.0)
+## Balancement de foule (degrés du torse, période en s) : faible, déphasé par figure, pour qu'un
+## groupe de frères immobiles ne respire pas d'un bloc (GD 30/11). 0 : aucun.
+var balancement := 0.0
+var balancement_s := 6.5
+var _phase_balancement := 0.0
+var _prochaine_boucle := 0.0
+var _rng_boucle := RandomNumberGenerator.new()
 ## Vitesse de marche normalisée (0 : arrêt, 1 : pas normal). Posée par le joueur ou un script.
 var marche := 0.0
 ## Tête : rotation supplémentaire (degrés) et vue de face.
@@ -65,7 +82,8 @@ var _depart_bassin := 0.0
 var _cible_bassin := 0.0
 var _depart_poids := 0.0
 var _t_transition := 1.0
-var _transition_vers_geste := false
+## Cible de la transition en cours : "geste", "posture" (retour dans la posture) ou "repos".
+var _cible_etat := "repos"
 var _relancer := false
 ## Pièces dédiées à un geste (« montre » dans gestes.json) : cachées hors de leur geste.
 var _pieces_de_geste: Array = []
@@ -128,8 +146,11 @@ static func charger_frere(nom: String, vue := "") -> RigPersonnage:
 	choix["perso"] = nom
 	var r := charger((DOSSIER_KITS % String(entree.kit)) + ("_" + vue if not vue.is_empty() else ""), choix)
 	if r:
-		r.casque_porte = bool(entree.get("casque", true))
+		# Casque : « casque » explicite, sinon déduit de l'option de tête (nue_* : tête nue).
+		r.casque_porte = bool(entree.get("casque", not String(entree.get("tete", "casque")).begins_with("nue")))
 		r.actualiser_casque()
+		# Foule de frères : léger balancement déphasé (freres.json « balancement », degrés).
+		r.balancement = float(entree.get("balancement", BALANCEMENT_FRERE))
 	return r
 
 
@@ -312,6 +333,8 @@ func construire(d: Dictionary, dossier: String) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(String(perso))
 	_souffle_phase = rng.randf() * TAU
+	_phase_balancement = rng.randf() * TAU
+	_rng_boucle.seed = rng.randi()
 	_prochain_clignement = rng.randf_range(1.5, 4.0)
 	_variantes("", "", false)
 	_pieces_geste({})
@@ -384,6 +407,27 @@ func jouer_geste(nom: String) -> bool:
 	return true
 
 
+## Pose une posture de fond (nom d'un geste, de préférence « tenir ») et la prend tout de suite.
+## "" ou « repos » : la figure se relève (revient au repos debout).
+func prendre_posture(nom: String) -> bool:
+	if nom.is_empty() or nom == "repos":
+		posture = ""
+		return jouer_geste("repos")
+	if not _gestes.get("gestes", {}).has(nom):
+		push_warning("Rig %s : posture inconnue « %s »" % [perso, nom])
+		return false
+	posture = nom
+	return jouer_geste(nom)
+
+
+## Gestes passagers en boucle (voir « boucle »), le premier après un délai tiré au hasard (déphasé
+## d'une figure à l'autre).
+func boucler(gestes: Array, intervalle := Vector2(9.0, 18.0)) -> void:
+	boucle = gestes.filter(func(n): return _gestes.get("gestes", {}).has(String(n)))
+	boucle_s = intervalle
+	_prochaine_boucle = _temps + _rng_boucle.randf_range(0.3, 1.0) * boucle_s.y
+
+
 ## Temps avant que le geste soit lisible (posé) : l'entrée, plus la durée s'il ne se tient pas.
 func duree_visible(nom: String) -> float:
 	var g: Dictionary = _gestes.get("gestes", {}).get(nom, {})
@@ -447,6 +491,15 @@ func avancer(delta: float) -> void:
 	s = s * s * (3.0 - 2.0 * s)
 	if os.has("torse"):
 		os.torse.scale = Vector2(1.0, 1.0 + float(profil.souffle) * s)
+	if balancement > 0.0:
+		var b := sin(TAU * _temps / maxf(balancement_s, 0.5) + _phase_balancement)
+		angles["torse"] = float(angles.get("torse", 0.0)) + balancement * b
+		angles["tete"] = float(angles.get("tete", 0.0)) - 0.5 * balancement * b
+	# Gestes passagers en boucle, seulement au repos ou dans la posture (jamais par-dessus un autre).
+	if not boucle.is_empty() and _temps >= _prochaine_boucle and marche <= 0.05:
+		_prochaine_boucle = _temps + _rng_boucle.randf_range(boucle_s.x, boucle_s.y)
+		if _geste == "" or _geste == posture:
+			jouer_geste(String(boucle[_rng_boucle.randi() % boucle.size()]))
 	# Marche : cycle des jambes et des bras, appui à chaque extrême.
 	_poids_marche = move_toward(_poids_marche, 1.0 if marche > 0.05 else 0.0, delta * 5.0)
 	var bob := 0.0
@@ -467,19 +520,39 @@ func avancer(delta: float) -> void:
 	_temps_geste += delta
 	var actif: bool = not g.is_empty() and _geste != "repos" \
 		and (g.get("tenir", false) or _temps_geste < _entree_du_geste(g) + _duree_du_geste(g))
-	if actif != _transition_vers_geste or _relancer:
+	# Posture de fond : sous un geste passager, et cible du retour une fois le geste fini.
+	var gp: Dictionary = _gestes.get("gestes", {}).get(posture, {}) if not posture.is_empty() else {}
+	var sur_posture: bool = not gp.is_empty() and _geste != posture and _geste != "repos"
+	var etat := "geste" if actif else ("posture" if sur_posture else "repos")
+	if etat != _cible_etat or _relancer:
 		_relancer = false
-		_lancer_transition(os_du_geste(g) if actif else {}, bassin_du_geste(g) if actif else 0.0, actif)
+		var cible: Dictionary = os_du_geste(g) if actif else {}
+		var bassin := bassin_du_geste(g) if actif else 0.0
+		if sur_posture:
+			var fond := os_du_geste(gp)
+			fond.merge(cible, true)
+			cible = fond
+			if not (actif and (g.has("bassin_y") or g.get(type_rig, {}).has("bassin_y"))):
+				bassin = bassin_du_geste(gp)
+		_lancer_transition(cible, bassin, etat)
 	_t_transition = minf(1.0, _t_transition + delta / (_entree_du_geste(g) if actif else _sortie))
 	var f := courbe_geste(_t_transition)
 	for n in _cible_geste:
 		_pose_geste[n] = lerpf(float(_depart_geste.get(n, 0.0)), float(_cible_geste[n]), f)
 	_bassin_y = lerpf(_depart_bassin, _cible_bassin, f)
-	_poids = clampf(lerpf(_depart_poids, 1.0 if actif else 0.0, f), 0.0, 1.0)
+	_poids = clampf(lerpf(_depart_poids, 1.0 if actif or sur_posture else 0.0, f), 0.0, 1.0)
 	if not actif and _geste != "" and _t_transition >= 1.0:
 		var fini := _geste
-		_geste = ""
-		_pose_geste.clear()
+		if sur_posture:
+			# Retour posé dans la posture : elle redevient le geste courant, sans nouvelle transition.
+			_geste = posture
+			_temps_geste = 0.0
+			_cible_etat = "geste"
+			g = gp
+			actif = true
+		else:
+			_geste = ""
+			_pose_geste.clear()
 		geste_termine.emit(StringName(fini))
 	for n in _pose_geste:
 		angles[n] = float(angles.get(n, 0.0)) * (1.0 - _poids) + _pose_geste[n]
@@ -492,10 +565,12 @@ func avancer(delta: float) -> void:
 		os[n].position = repos[n]
 	for racine in squelette.get_children():
 		racine.position = repos[String(racine.name)] + Vector2(0, bob + _bassin_y)
-	var montre: bool = actif and _poids > 0.5
-	_variantes(String(g.get("main", "")) if montre else "", String(g.get("tete", "")) if montre else "",
-		montre and g.get("casque", "") == "main")
-	_pieces_geste(_geste_du_type(g) if montre else {})
+	# Pièces et variantes : celles du geste, ou de la posture pendant le retour vers elle.
+	var gv: Dictionary = g if actif else (gp if sur_posture else {})
+	var montre: bool = not gv.is_empty() and _poids > 0.5
+	_variantes(String(gv.get("main", "")) if montre else "", String(gv.get("tete", "")) if montre else "",
+		montre and gv.get("casque", "") == "main")
+	_pieces_geste(_geste_du_type(gv) if montre else {})
 	# Clignement : 0,12 s toutes les 2 à 6 s.
 	if _temps >= _prochain_clignement and _fin_clignement < 0.0:
 		_fin_clignement = _temps + 0.12
@@ -507,7 +582,7 @@ func avancer(delta: float) -> void:
 
 
 ## Fige la pose courante comme départ d'une transition vers « cible » (os -> degrés).
-func _lancer_transition(cible: Dictionary, bassin_y: float, vers_geste: bool) -> void:
+func _lancer_transition(cible: Dictionary, bassin_y: float, etat: String) -> void:
 	_depart_geste = _pose_geste.duplicate()
 	_cible_geste = {}
 	for n in _pose_geste:
@@ -520,7 +595,7 @@ func _lancer_transition(cible: Dictionary, bassin_y: float, vers_geste: bool) ->
 	_cible_bassin = bassin_y
 	_depart_poids = _poids
 	_t_transition = 0.0
-	_transition_vers_geste = vers_geste
+	_cible_etat = etat
 
 
 ## Courbe des gestes (« back » ease-in-out adouci) : part en arrière d'environ 4 %, dépasse

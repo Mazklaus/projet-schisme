@@ -87,3 +87,39 @@ func test_point_du_personnage_joue_en_cine() -> void:
 	assert_false(ch.props.has("joue_test"), "rendu au retour en jeu")
 	Jeu.etat = sauve[0]
 	Catalogue.episodes = sauve[1]
+
+
+func test_figure_en_trajet_entree_differee_et_boucle_sonore() -> void:
+	# Demande LD (30/11) : civils qui sortent un à un (debut_s, son), Stormbirds en trajet bouclé
+	# qui portent leur boucle sonore tant qu'ils sont là.
+	var sauve: Array = [Jeu.etat.duplicate(true), Catalogue.episodes.duplicate(true)]
+	var ch := await _chapitre()
+	var d := ch.decor_par_id(ch.decor_courant)
+	var son := get_tree().root.get_node_or_null("Son")
+	var actif_avant: bool = son.actif
+	son.actif = true
+	if ch.mise_en_scene == null:
+		ch.mise_en_scene = MiseEnScene.new()
+		ch.add_child(ch.mise_en_scene)
+	ch.mise_en_scene.jouer({}, d)
+	var n := ch.poser_figures_de_plan([
+		{"id": "sortant", "perso": "empereur", "chemin": [[600, 900], [300, 950], [100, 950]], "duree": 0.4, "debut_s": 0.2},
+		{"id": "volant", "perso": "empereur", "trajet": [[500, 300], [900, 300]], "duree": 0.3, "boucle": true,
+			"son_boucle": "fumee_boucle"},
+		{"id": "marcheur", "perso": "empereur", "de": [700, 900], "vers": [800, 900], "duree": 0.2, "echelle": [0.5, 1.0]},
+	], d)
+	assert_eq(n, 3, "les figures sans « de » mais avec un chemin sont posées")
+	assert_eq(ch.props.sortant.position, Vector2(600, 900), "posée au premier point")
+	assert_false(ch.props.sortant.visible, "cachée jusqu'à son debut_s")
+	assert_eq(ch.mise_en_scene.boucles_actives().get("fumee_boucle", 0), 1, "boucle portée par la figure")
+	await wait_seconds(0.3)
+	assert_true(ch.props.sortant.visible, "entrée à son debut_s")
+	assert_eq(ch.props.marcheur.position, Vector2(800, 900), "arrivée au bout de « vers »")
+	await wait_seconds(0.5)
+	assert_almost_eq(ch.props.sortant.position.x, 100.0, 1.0, "au bout du chemin")
+	assert_true(ch.props.volant.position.x >= 500.0 and ch.props.volant.position.x <= 900.0, "trajet bouclé")
+	ch.props.volant.free()
+	assert_eq(ch.mise_en_scene.boucles_actives().get("fumee_boucle", 0), 0, "boucle éteinte avec la figure")
+	son.actif = actif_avant
+	Jeu.etat = sauve[0]
+	Catalogue.episodes = sauve[1]
