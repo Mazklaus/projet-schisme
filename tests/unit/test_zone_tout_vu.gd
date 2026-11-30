@@ -79,3 +79,16 @@ func test_aucun_point_disponible_n_est_pas_tout_vu() -> void:
 	assert_false(ch.tous_pois_vus(), "rien vu : %s" % ("point disponible" if dispo else "aucun point disponible"))
 	Jeu.etat = sauve[0]
 	Catalogue.episodes = sauve[1]
+
+
+func test_x_max_franchi_vers_la_gauche() -> void:
+	var sauve: Array = [Jeu.etat.duplicate(true), Catalogue.episodes.duplicate(true)]
+	var ch := await _zone_c05(false)
+	ch.config = {"declencheurs": [{"x_max": 1400, "noeud": "suite"}]}
+	ch.boite.hide()
+	ch.joueur.position.x = 1600
+	assert_eq(ch.declencheur_pret(), -1, "pas encore franchi")
+	ch.joueur.position.x = 1390
+	assert_eq(ch.declencheur_pret(), 0, "franchi vers la gauche")
+	Jeu.etat = sauve[0]
+	Catalogue.episodes = sauve[1]
