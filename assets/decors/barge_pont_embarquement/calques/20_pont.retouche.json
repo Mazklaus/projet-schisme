@@ -39,5 +39,9 @@
  "finition": "force 0,65 ; masque emblèmes/or/crânes/trappe (mélange) ; bande du mur du fond (taches de soleil) reprise du rendu ; lumière basse fréquence du rendu remise (lumiere_reprise.py r=8) ; pas de peindre_plan ; étalonnage DA 30/11 (etalon_pont.py) : tache de soleil et faisceau ~+22 % réchauffés sous masque rendu/plat, baie en dégradé chaud bas-gauche + salissure (alpha du verre monté localement 34→190, autorisé DA), pré-texture légère sur la bande recollée",
  "4k": "4k/20_pont.png : agrandissement Lanczos",
  "temps_s": 76,
- "validation": "DA 30/11, après étalonnage"
+ "validation": "DA 30/11, après étalonnage",
+ "methode": "A (base Blender éclairée de CA2 + img2img ControlNet profondeur, sans peindre_plan, GD 29/11)",
+ "force": 0.65,
+ "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_pont_embarquement/base3d/profondeur.png",
+ "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_pont_embarquement/base3d/rendu.png"
 }

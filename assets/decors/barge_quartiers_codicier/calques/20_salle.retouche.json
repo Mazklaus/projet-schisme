@@ -39,5 +39,9 @@
  "finition": "force 0,7 ; masque or/croissant/plaques/livre/lumen (mélange) ; lumière du rendu remise (r=8) ; étalonnage radial chaud centré sur la lumen (etalon_lampe.py, DA 30/11) ; lumen recollée ; pas de peindre_plan",
  "4k": "4k/20_salle.png : agrandissement Lanczos",
  "temps_s": 75,
- "validation": "DA 30/11 après étalonnage lampe"
+ "validation": "DA 30/11 après étalonnage lampe",
+ "methode": "A (base Blender éclairée de CA2 + img2img ControlNet profondeur, sans peindre_plan, GD 29/11)",
+ "force": 0.7,
+ "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_quartiers_codicier/base3d/profondeur.png",
+ "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_quartiers_codicier/base3d/rendu.png"
 }

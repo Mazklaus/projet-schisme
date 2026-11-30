@@ -1,0 +1,13 @@
+{
+ "calque": "00_exterieur_nuit",
+ "sortie": "00_exterieur_nuit.png",
+ "auteur": "CA2",
+ "methode": "hors A : fond spatial à l'infini peint et composé par CA2 (pas d'img2img), posé derrière la baie dont l'intérieur 20_baie est en méthode A",
+ "force": "0 (aucune passe img2img)",
+ "profondeur": "sans objet : plan à l'infini (distance_m 10000) ; profondeur de la scène : /mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_galerie/base3d/profondeur.png",
+ "base_blender": "sans objet pour ce fond ; base Blender de la scène : /mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_galerie/base3d/rendu.png (baie vue au travers)",
+ "contenu": "étoiles, Orvane (terminateur), flotte du détachement en silhouettes",
+ "statut": "pret_jeu",
+ "note": "recadré 29/11 (+120 px, haut complété en miroir) pour le cadrage v2 ; source /mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_galerie/base3d/exterieurs_recadres/00_exterieur_nuit.png ; 4k dans calques/4k/",
+ "date": "2026-11-30"
+}
