@@ -49,11 +49,11 @@
   "bassin": {
    "fichier": "bassin.png",
    "pose": [
-    64,
+    70,
     230
    ],
    "pivot": [
-    87,
+    81,
     48
    ],
    "parent": null
@@ -97,12 +97,12 @@
   "cuisse_avant": {
    "fichier": "cuisse_avant.png",
    "pose": [
-    59,
-    254
+    58,
+    253
    ],
    "pivot": [
-    60,
-    24
+    61,
+    25
    ],
    "parent": "bassin"
   },
@@ -110,11 +110,11 @@
    "fichier": "cuisse_arriere.png",
    "pose": [
     156,
-    254
+    253
    ],
    "pivot": [
     26,
-    24
+    25
    ],
    "parent": "bassin"
   },
@@ -299,18 +299,6 @@
    ],
    "parent": "torse"
   },
-  "yeux_fermes": {
-   "fichier": "yeux_fermes.png",
-   "pose": [
-    116,
-    34
-   ],
-   "pivot": [
-    35,
-    16
-   ],
-   "parent": "tete"
-  },
   "yeux_fermes_face": {
    "fichier": "yeux_fermes_face.png",
    "pose": [
@@ -318,7 +306,7 @@
     34
    ],
    "pivot": [
-    28,
+    31,
     14
    ],
    "parent": "tete_face"
@@ -362,7 +350,7 @@
   "outil": "tools/sprites/preparer_sprite.py",
   "script": "astartes_pied_5b.py",
   "date": "2026-11-30",
-  "couleur": "peinte (/mnt/project-files/etude-heresie/cA1/astartes_5b/dremm_pied_5b_rot28/peint)",
+  "couleur": "albédo × occlusion",
   "normales": "Blender (espace caméra, OpenGL Y+)",
   "graine_retouche": 13
  }

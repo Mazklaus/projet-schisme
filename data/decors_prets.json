@@ -78,7 +78,30 @@
         },
         {
           "type": "CanvasModulate",
-          "couleur": "#24202A"
+          "couleur": "#8A93A6",
+          "couleur_avant_methode_a": "#24202A",
+          "note": "remplissage froid et faible (DA 30/11) : #24202A rendait la moitié du cadre noire"
+        },
+        {
+          "type": "lanterne suspendue du fond, gauche (PointLight2D)",
+          "position_px": [
+            1168,
+            215
+          ],
+          "couleur": "#FFB868",
+          "energie": 0.25,
+          "portee_px": 260,
+          "note": "halo chaud faible qui détache le haut des rayonnages (DA 30/11)"
+        },
+        {
+          "type": "lanterne suspendue du fond, droite (PointLight2D)",
+          "position_px": [
+            1250,
+            215
+          ],
+          "couleur": "#FFB868",
+          "energie": 0.25,
+          "portee_px": 260
         }
       ]
     },
@@ -137,6 +160,12 @@
         }
       ],
       "_note_methode_a": "Lead 30/11 : état veille en méthode A (lumière peinte) : ambiant froid #CDD5E2 (contraste chaud-froid, DA), lampe 0,5, hublot 0,3. États nuit inchangés."
+    },
+    "orvane_bloc": {
+      "boucles": [
+        "lampe_sodium_boucle"
+      ],
+      "_note_boucles": "Lead 30/11 (Sound Designer) : une boucle de lampe sodium pour les fenêtres, très bas"
     }
   }
 }

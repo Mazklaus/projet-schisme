@@ -21,6 +21,7 @@ extends Chapitre
 ##     "declencheurs": [{"x": 2400, "noeud": "cthonia_proche", "apres": ["poi_lampe"],
 ##                       "max_s": 300}],     passer x (ou attendre max_s secondes après avoir vu
 ##                                           les points « apres ») lance le nœud
+##                                           ; « x_max » : franchir vers la gauche
 ##     "relance": {"s": 30, "noeud": "vox_relance"}   réplique au vox après s d'inactivité
 ##   }
 ## Un déclencheur termine l'exploration : son dialogue mène la suite (un autre @jeu, ou la fin
@@ -866,7 +867,11 @@ func poser_figures_de_plan(liste, d: Node2D) -> int:
 		if is_instance_valid(props.get(id)) or is_instance_valid(props.get(perso)) \
 				or (joueur and joueur.visible and joueur.sprite and String(joueur.sprite.name) == perso):
 			continue
-		var f := _figure(perso, String(e.get("vue", "")))
+		var ech = e.get("echelle", 1.0)
+		var spec := spec_figure({"nom": perso, "geste": e.get("geste", ""), "miroir": e.get("miroir", false),
+			"regard": e.get("regard", ""), "vue": e.get("vue", ""),
+			"echelle": float(ech[0]) if typeof(ech) == TYPE_ARRAY else (float(ech) if ech != null else 1.0)})
+		var f := _figure(perso, String(spec.vue))
 		if bool(f.get_meta("provisoire", false)):
 			f.free()
 			continue
@@ -881,9 +886,7 @@ func poser_figures_de_plan(liste, d: Node2D) -> int:
 		elif f is Sprite2D:
 			Decor25D.accorder_sprite(f)
 			VieFigure.animer(f)
-		var ech = e.get("echelle", 1.0)
-		poser_figure(f, spec_figure({"geste": e.get("geste", ""), "miroir": e.get("miroir", false),
-			"echelle": float(ech[0]) if typeof(ech) == TYPE_ARRAY else (float(ech) if ech != null else 1.0)}))
+		poser_figure(f, spec)
 		n += 1
 	return n
 
@@ -985,10 +988,14 @@ func _preparer_plan(p: Dictionary) -> void:
 	if p.has("etat") and d is Decor25D and d.etat != String(p.etat):
 		d.appliquer_etat(String(p.etat), float(p.get("fondu_etat", 0.0)))
 	# « props » : {nom: [x, y]} posés sur le décor le temps du plan (la plaque à l'aube).
-	# Forme objet : {nom: {"position": [x, y], "miroir": true, "decalage": [0, 0], "echelle": 1.0}}.
+	# Forme objet : {nom: {"position": [x, y], "miroir": true, "decalage": [0, 0], "echelle": 1.0, "si": "…"}}.
+	# « si » (forme objet) : condition du .dlg, comme pour les figures (« choix_ep01_plaque == 2 »).
 	for nom in p.get("props", {}):
 		if not is_instance_valid(props.get(nom)):
 			var v = p.props[nom]
+			if typeof(v) == TYPE_DICTIONARY and typeof(v.get("si")) == TYPE_STRING \
+					and not MiseEnScene.condition_vraie(String(v.si), Jeu.etat.drapeaux):
+				continue
 			var spec := spec_figure(v if typeof(v) == TYPE_DICTIONARY else {"position": v})
 			var pos: Array = spec.position
 			# Dans le « Monde » du décor (z 10) : posé à la racine, il passait sous tous les calques.
@@ -1192,12 +1199,58 @@ func jouer_geste(args: Array) -> void:
 		await get_tree().create_timer(rig.duree_visible(String(args[1]))).timeout
 
 
+## @regard <perso> gauche|droite : tourne une figure en scène. Avec une vue pied_gauche livrée, le
+## rig est remplacé par celui de cette vue à la même place (même parent, intégration, geste au
+## repos) ; sinon le trois-quarts est retourné (miroir du corps, marques héraldiques à l'endroit).
+func orienter(args: Array) -> void:
+	if args.size() < 2:
+		push_warning("@regard : il faut un personnage et gauche/droite (%s)" % [args])
+		return
+	var qui := String(args[0]).to_lower()
+	var gauche := String(args[1]).to_lower() == "gauche"
+	var f = props.get(qui)
+	if not (f is RigPersonnage):
+		return
+	var ancien := f as RigPersonnage
+	var a_gauche := a_vue(qui, "gauche")
+	var vue_actuelle := String(ancien.get_meta("vue", ""))
+	if not a_gauche:
+		ancien.scale.x = -absf(ancien.scale.x) if gauche else absf(ancien.scale.x)
+		return
+	var voulue := "gauche" if gauche else ""
+	if vue_actuelle == voulue:
+		return
+	var nouveau := _figure(qui, voulue)
+	if not (nouveau is RigPersonnage):
+		nouveau.free()
+		return
+	nouveau.set_meta("vue", voulue)
+	nouveau.name = ancien.name
+	nouveau.position = ancien.position
+	var parent := ancien.get_parent()
+	var integ := IntegrationFigure.de(ancien)
+	var facteur := integ.facteur if integ else 1.0
+	var d := integ.decor if integ else null
+	parent.add_child(nouveau)
+	parent.move_child(nouveau, ancien.get_index())
+	for g in ancien.get_groups():
+		nouveau.add_to_group(g)
+	if d:
+		var ni := IntegrationFigure.integrer(nouveau, d)
+		ni.facteur = facteur
+		ni.actualiser()
+	for k in props.keys():
+		if props[k] == ancien:
+			props[k] = nouveau
+	ancien.queue_free()
+
+
 ## Dossier du personnage découpé (rig.json + pièces, contrat de découpe v1).
 const DOSSIER_RIGS := "res://assets/personnages/%s/pied"
 
 
 ## Figure d'un personnage : son rig s'il est livré, sinon son sprite d'un bloc (ou la silhouette).
-## vue : "" (trois quarts), "face" ou "dos" : dossier pied_face / pied_dos, pour un plan fixe ;
+## vue : "" (trois quarts), "face", "dos" ou "gauche" (trois-quarts gauche) : dossier pied_<vue> ;
 ## sans cette vue livrée, le trois-quarts.
 func _figure(nom: String, vue := "") -> Node2D:
 	var rig: RigPersonnage = null
@@ -1211,6 +1264,8 @@ func _figure(nom: String, vue := "") -> Node2D:
 		rig = RigPersonnage.charger_frere(nom)
 	if rig:
 		rig.scale = Vector2.ONE * _echelle_figure(rig)
+		if not vue.is_empty() and FileAccess.file_exists(((DOSSIER_RIGS % nom) + "_" + vue).path_join("rig.json")):
+			rig.set_meta("vue", vue)
 		return rig
 	return _sprite(nom)
 
@@ -1269,15 +1324,32 @@ static func spec_figure(v) -> Dictionary:
 	var o: Dictionary = v if typeof(v) == TYPE_DICTIONARY else {"nom": str(v)}
 	var dec = o.get("decalage", [0, 0])
 	var pos = o.get("position", [0, 0])
-	return {
+	var spec := {
 		"nom": String(o.get("nom", "")),
 		"geste": String(o.get("geste", "")),
-		"miroir": bool(o.get("miroir", false)),
+		"miroir": bool(o.get("miroir", false)) or String(o.get("regard", "")) == "gauche",
 		"vue": String(o.get("vue", "")),
 		"decalage": dec if typeof(dec) == TYPE_ARRAY and dec.size() >= 2 else [0, 0],
 		"echelle": float(o.get("echelle", 1.0)),
 		"position": pos if typeof(pos) == TYPE_ARRAY and pos.size() >= 2 else [0, 0],
 	}
+	return resoudre_regard(spec)
+
+
+## Regard à gauche (« regard »: "gauche" ou « miroir ») : la vue trois-quarts gauche peinte
+## (pied_gauche) si le personnage l'a, sans miroir (règle GD 30/11 : un personnage nommé n'est
+## jamais retourné) ; sinon le miroir du trois-quarts (déplacements, frères génériques).
+static func resoudre_regard(spec: Dictionary) -> Dictionary:
+	if bool(spec.get("miroir", false)) and String(spec.get("vue", "")).is_empty() \
+			and a_vue(String(spec.get("nom", "")), "gauche"):
+		spec.vue = "gauche"
+		spec.miroir = false
+	return spec
+
+
+## Le personnage a cette vue livrée (pied_<vue>/rig.json).
+static func a_vue(nom: String, vue: String) -> bool:
+	return not nom.is_empty() and FileAccess.file_exists(((DOSSIER_RIGS % nom) + "_" + vue).path_join("rig.json"))
 
 
 ## Applique décalage, échelle, miroir et geste. Un geste inconnu du rig (ou un sprite) : repos.
@@ -1546,6 +1618,8 @@ func _commande_specifique(nom: String, args: Array) -> void:
 			pass
 		"geste":
 			await jouer_geste(args)
+		"regard":
+			orienter(args)
 		_:
 			await super._commande_specifique(nom, args)
 
@@ -1731,7 +1805,7 @@ func declencheur_pret() -> int:
 	# max_s, jamais par la règle « tout vu » (assaut du ch. 4 : la suite est au bout de la rue).
 	var par_position := false
 	for d in config.get("declencheurs", []):
-		par_position = par_position or (d as Dictionary).has("x")
+		par_position = par_position or (d as Dictionary).has("x") or (d as Dictionary).has("x_max")
 	if not par_position and _tout_vu_depuis < 0.0 and tous_pois_vus():
 		_tout_vu_depuis = temps_jeu
 	var tout_vu := _tout_vu_depuis >= 0.0 and temps_jeu - _tout_vu_depuis >= TOUT_VU_S
@@ -1754,7 +1828,10 @@ func declencheur_pret() -> int:
 		if not _vus_depuis.has(i):
 			_vus_depuis[i] = temps_jeu
 		var par_temps: bool = d.has("max_s") and temps_jeu - _vus_depuis[i] >= float(d.max_s)
-		if joueur.position.x >= float(d.get("x", INF)) or par_temps or i == suite:
+		# « x » : franchi vers la droite ; « x_max » : franchi vers la gauche (marche d'une porte
+		# à droite vers le fond de la pièce, loge et codicier).
+		if joueur.position.x >= float(d.get("x", INF)) or joueur.position.x <= float(d.get("x_max", -INF)) \
+				or par_temps or i == suite:
 			return i
 	return -1
 
@@ -1867,8 +1944,24 @@ func titre_fin() -> String:
 	return Catalogue.episode(Jeu.etat.episode).get("titre", "")
 
 
+## Rappel de l'écran de fin : une ligne par choix majeur (cartons.json de la Narrative, section
+## ecran_fin.rappel : ordre, lignes par valeur de clé, defauts).
 func rappel_fin() -> String:
-	return ""
+	return ChapitreJouable.rappel_depuis(Chapitre.cartons(Jeu.etat.episode), Jeu.etat.drapeaux)
+
+
+static func rappel_depuis(c: Dictionary, drapeaux: Dictionary) -> String:
+	var r: Dictionary = c.get("ecran_fin", {}).get("rappel", {})
+	var lignes: PackedStringArray = []
+	for cle in r.get("ordre", []):
+		var v = drapeaux.get(cle, r.get("defauts", {}).get(cle, null))
+		if v == null:
+			continue
+		var k := str(int(v)) if typeof(v) in [TYPE_INT, TYPE_FLOAT] else str(v)
+		var t: String = r.get("lignes", {}).get(cle, {}).get(k, "")
+		if not t.is_empty():
+			lignes.append(BoiteDialogue.typographie(t))
+	return "\n".join(lignes)
 
 
 ## Écran de fin (maquette UI v0.1, écran 8) : « FIN DE L'ÉPISODE N », titre, « Ce que l'archive
@@ -1882,13 +1975,14 @@ func _construire_ecran_fin(titre: String, rappel: String) -> Control:
 	vb.add_theme_constant_override("separation", 26)
 	centre.add_child(vb)
 	var ep := Catalogue.episode(Jeu.etat.episode)
-	vb.add_child(StyleSchisme.surtitre("FIN DE L'ÉPISODE %d" % int(ep.get("numero", 1))))
+	var fin: Dictionary = Chapitre.cartons(Jeu.etat.episode).get("ecran_fin", {})
+	vb.add_child(StyleSchisme.surtitre(String(fin.get("surtitre", "FIN DE L'ÉPISODE %d" % int(ep.get("numero", 1))))))
 	var l_titre := StyleSchisme.label(titre, StyleSchisme.titre(500), 90, StyleSchisme.MARBRE, 0.06)
 	l_titre.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(l_titre)
 	vb.add_child(StyleSchisme.regle_fleur())
 	if not rappel.is_empty():
-		var tete := StyleSchisme.label("CE QUE L'ARCHIVE A GARDÉ", StyleSchisme.titre(600), 18, StyleSchisme.OR_TERNI, 0.36)
+		var tete := StyleSchisme.label(String(fin.get("tete_rappel", "CE QUE L'ARCHIVE A GARDÉ")), StyleSchisme.titre(600), 18, StyleSchisme.OR_TERNI, 0.36)
 		tete.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		vb.add_child(tete)
 	var ligne := StyleSchisme.label(rappel, StyleSchisme.italique(), 30, Color("#D8CFBB"))

@@ -59,3 +59,14 @@ func test_spec_figure_vue() -> void:
 	assert_eq(CJ.spec_figure("frere_3").vue, "", "trois quarts par défaut")
 	assert_eq(CJ.spec_figure({"nom": "frere_3", "vue": "dos"}).vue, "dos")
 	assert_null(RigPersonnage.charger_frere("frere_3", "dos"), "vue de dos pas encore livrée")
+
+
+func test_regard_gauche() -> void:
+	# Sans vue pied_gauche livrée : miroir du trois-quarts. Avec : la vue gauche, sans miroir.
+	var s := CJ.spec_figure({"nom": "dremm", "regard": "gauche"})
+	assert_true(s.miroir, "pas de pied_gauche : miroir")
+	assert_eq(s.vue, "")
+	assert_false(CJ.spec_figure({"nom": "dremm"}).miroir, "regard droite par défaut")
+	assert_false(CJ.a_vue("dremm", "gauche"))
+	var spec := CJ.resoudre_regard({"nom": "ilse", "miroir": true, "vue": ""})
+	assert_eq(spec.vue, "gauche" if CJ.a_vue("ilse", "gauche") else "")

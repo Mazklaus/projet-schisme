@@ -447,3 +447,32 @@ func test_heros_tete_nue_frere_casque() -> void:
 	add_child_autofree(f)
 	f.avancer(0.1)
 	assert_true(f.pieces.tete_casque.visible, "frère : casque porté")
+
+
+func test_heraldique_jamais_en_miroir() -> void:
+	# Règle GD 30/11 : au flip, la marque se contre-retourne et passe sur l'épaulière opposée.
+	var d := _kit()
+	d.pieces["epauliere_avant"] = {"fichier": "bras_avant.png", "pose": [6, 61], "pivot": [17, 18], "parent": "torse"}
+	d.pieces["epauliere_arriere"] = {"fichier": "bras_avant.png", "pose": [60, 61], "pivot": [17, 18], "parent": "torse"}
+	d.options["decalcomanie"] = {"cie_2": {"calques": {"epauliere_avant": "yeux_fermes.png"}}}
+	d["heraldique"] = ["yeux_fermes.png"]
+	var r := RigPersonnage.new()
+	r.construire(RigPersonnage.appliquer_choix(d, {"decalcomanie": "cie_2"}), DOSSIER)
+	add_child_autofree(r)
+	r.avancer(0.016)
+	var h := r.pieces.epauliere_avant.get_node_or_null("Heraldique_yeux_fermes") as Node2D
+	assert_not_null(h, "marque dans son porteur, sur sa pièce")
+	assert_eq(h.scale.x, 1.0)
+	r.scale = Vector2(-0.5, 0.5)
+	r.avancer(0.016)
+	assert_eq(h.get_parent(), r.pieces.epauliere_arriere, "flip : passe sur l'épaulière opposée")
+	assert_eq(h.scale.x, -1.0, "flip : contre-retournée, donc lue à l'endroit")
+	r.scale = Vector2(0.5, 0.5)
+	r.avancer(0.016)
+	assert_eq(h.get_parent(), r.pieces.epauliere_avant, "retour à sa place")
+	assert_eq(h.scale.x, 1.0)
+
+
+func test_nom_son_geste() -> void:
+	assert_eq(RigPersonnage.nom_son_geste("saluer", "astartes"), "geste_saluer")
+	assert_eq(RigPersonnage.nom_son_geste("saluer", "humain"), "geste_saluer_civil")

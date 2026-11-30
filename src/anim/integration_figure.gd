@@ -18,7 +18,7 @@ const LUMA_REFERENCE := 0.30
 ## décor autour d'elle, à ce facteur près (un peu au-dessus, pour qu'elle se lise) ; une armure
 ## blanche n'y brille donc pas plus qu'une façade dans l'ombre. Seuls le liseré et les Light2D
 ## l'éclaircissent.
-const ACCORD_VALEUR := 1.25
+const ACCORD_VALEUR := 1.1
 ## Bornes de l'ambiance appliquée à la figure (jamais noire, jamais surexposée).
 const AMBIANCE_MIN := 0.18
 const AMBIANCE_MAX := 1.0
@@ -26,6 +26,11 @@ const CARTE := Vector2i(192, 108)
 ## Liseré de contre-jour (réglage du Lead sur la galerie, retour DA 30/11) : force et dureté.
 const LISERE_FORCE := 1.8
 const LISERE_DURETE := 2.2
+## Astartes des rigs (GD 30/11) : ivoire chaud #D8CDB4 (au lieu du blanc os des sprites), part de
+## la teinte de scène réduite de moitié, et biais chaud sur l'ambiance (ombres brun-gris).
+const OS_TEINTE_RIG := Color("#D8CDB4")
+const ACCORD_ASTARTES_RIG := 0.6
+const CHAUD_ASTARTES := Vector3(1.0, 0.985, 0.95)
 ## Part de la teinte de scène prise par un humain (l'Astartes suit data/blanc_os.json).
 const ACCORD_HUMAIN := 0.75
 ## Luminance du décor autour de la figure : sous la première, elle est dans l'ombre peinte et ne
@@ -54,6 +59,9 @@ uniform float crasse_force = 0.45;
 uniform float pieds_y = 0.0;
 uniform float hauteur = 1.0;
 varying float monde_y;
+uniform float peau_force = 1.0;
+const float PEAU_ACCORD = 0.3;
+const float PEAU_VALEUR = 1.5;
 void vertex() {
 	monde_y = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).y;
 }
@@ -70,7 +78,15 @@ void fragment() {
 		t = mix(t, t * crasse.rgb, (1.0 - smoothstep(0.0, crasse_frac, haut)) * crasse_force);
 		COLOR.rgb = mix(c, t, blanc * os_force);
 	}
-	COLOR.rgb *= ambiance;
+	// Peau (retour DA) : l'accord de scène n'y prend que ~30 % de la teinte, et la valeur est
+	// relevée pour que le visage reste lisible.
+	vec3 c2 = COLOR.rgb;
+	float mx2 = max(c2.r, max(c2.g, c2.b));
+	float sat2 = (mx2 - min(c2.r, min(c2.g, c2.b))) / max(mx2, 0.001);
+	float peau = step(c2.b, c2.g) * step(c2.g, c2.r) * smoothstep(0.18, 0.30, sat2) * (1.0 - smoothstep(0.65, 0.8, sat2)) * smoothstep(0.36, 0.48, mx2);
+	float la = dot(ambiance, vec3(0.2126, 0.7152, 0.0722));
+	vec3 amb_peau = min(mix(vec3(la), ambiance, PEAU_ACCORD) * PEAU_VALEUR, vec3(1.0));
+	COLOR.rgb *= mix(ambiance, amb_peau, peau * peau_force);
 }
 void light() {
 	vec3 albedo = COLOR.rgb / max(ambiance, vec3(0.02));
@@ -181,7 +197,7 @@ func _preparer() -> void:
 	var os_luma := 1.0
 	var b := Decor25D.blanc_os()
 	if rig.type_rig == "astartes" and not b.is_empty():
-		var t := Color(String(b.get("teinte", "#DCD5C6")))
+		var t := OS_TEINTE_RIG
 		materiau.set_shader_parameter("os_force", float(b.get("force", 1.0)))
 		materiau.set_shader_parameter("os_teinte", t)
 		materiau.set_shader_parameter("os_desat", float(b.get("desaturation", 0.35)))
@@ -209,6 +225,18 @@ func _preparer() -> void:
 		rig.add_child(o)
 		rig.move_child(o, 1)
 		rig.ombre = o
+	# Noyau de contact (retours DA/GD 30/11 : ombre trop discrète) : ovale sombre et doux, plus
+	# étroit, sous les pieds, par-dessus l'ombre du rig.json.
+	if rig.get_node_or_null(^"OmbreNoyau") == null:
+		var k := Sprite2D.new()
+		k.name = "OmbreNoyau"
+		k.texture = tache_noyau()
+		k.material = Decor25D.materiau_ombre()
+		k.light_mask = 0
+		var wk := rig.hauteur() * (0.36 if rig.type_rig == "astartes" else 0.30)
+		k.scale = Vector2(wk, wk * 0.24) / 256.0
+		rig.add_child(k)
+		rig.move_child(k, mini(2, rig.get_child_count() - 1))
 	if ombre_portee == null:
 		ombre_portee = Sprite2D.new()
 		ombre_portee.name = "OmbrePortee"
@@ -254,10 +282,11 @@ func _process(_delta: float) -> void:
 	actualiser()
 
 
-## Luminance moyenne des pièces visibles du rig (pondérée par l'alpha), sur des vignettes.
+## Luminance de référence des pièces visibles du rig : le 70e centile (pondéré par l'alpha) sur
+## des vignettes, soit la matière claire dominante (l'ivoire d'une armure), que l'accord de valeur
+## ramène à la luminance du décor ; une moyenne laisserait les blancs trop clairs.
 static func albedo_moyen(r: RigPersonnage) -> float:
-	var somme := 0.0
-	var poids := 0.0
+	var valeurs: Array[float] = []
 	for n in r.pieces:
 		var sp: Sprite2D = r.pieces[n]
 		if not sp.visible or sp.texture == null:
@@ -276,9 +305,12 @@ static func albedo_moyen(r: RigPersonnage) -> float:
 		for y in 16:
 			for x in 16:
 				var c := img.get_pixel(x, y)
-				somme += c.get_luminance() * c.a
-				poids += c.a
-	return somme / poids if poids > 0.0 else LUMA_REFERENCE
+				if c.a > 0.5:
+					valeurs.append(c.get_luminance())
+	if valeurs.is_empty():
+		return LUMA_REFERENCE
+	valeurs.sort()
+	return valeurs[int(valeurs.size() * 0.7)]
 
 
 ## Position des pieds dans les coordonnées du décor.
@@ -353,16 +385,17 @@ func ambiance_locale(p: Vector2) -> Color:
 
 ## Teinte du décor appliquée à la figure. Astartes (retour DA 30/11) : l'ivoire « os et lune » ne
 ## prend la teinte de scène qu'à « accord_force » (data/blanc_os.json, 50 %) et ne vire jamais au
-## kaki : le vert ne dépasse pas le plus fort du rouge et du bleu (une ombre bleue donne un gris
-## bleuté clair).
+## kaki : le vert ne dépasse pas le rouge. Rig (GD 30/11) : l'ivoire reste
+## chaud, ombres brun-gris et non gris bleu : la teinte de scène est réduite (ACCORD_ASTARTES_RIG
+## × accord_force) et réchauffée (CHAUD_ASTARTES).
 static func teinte_accordee(teinte: Vector3, astartes: bool) -> Vector3:
 	if not astartes:
 		# Humain : une teinte de scène saturée (aube bleue) éteindrait les bruns ; 75 %.
 		var th := Vector3.ONE.lerp(teinte, ACCORD_HUMAIN)
 		return th / maxf(th.x, maxf(th.y, th.z))
-	var accord := float(Decor25D.blanc_os().get("accord_force", 0.5))
-	var t := Vector3.ONE.lerp(teinte, accord)
-	t.y = minf(t.y, maxf(t.x, t.z))
+	var accord := float(Decor25D.blanc_os().get("accord_force", 0.5)) * ACCORD_ASTARTES_RIG
+	var t := Vector3.ONE.lerp(teinte, accord) * CHAUD_ASTARTES
+	t.y = minf(t.y, t.x)  # jamais plus vert que rouge : sur l'ivoire, ça vire au kaki
 	return t / maxf(t.x, maxf(t.y, t.z))
 
 
@@ -452,6 +485,26 @@ func _ombre_portee(p: Vector2) -> void:
 	ombre_portee.modulate = Color(1, 1, 1, clampf(force * 0.7, 0.15, 0.6))
 	ombre_portee.self_modulate = rig.ombre.self_modulate if rig.ombre else Color.WHITE
 	ombre_portee.visible = true
+
+
+static var _noyau: Texture2D
+
+
+## Noyau de l'ombre de contact : plus sombre au centre, bord doux.
+static func tache_noyau() -> Texture2D:
+	if _noyau == null:
+		var g := Gradient.new()
+		g.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+		g.colors = PackedColorArray([Color(0.09, 0.08, 0.09, 0.85), Color(0.09, 0.08, 0.09, 0.5), Color(0.09, 0.08, 0.09, 0.0)])
+		var t := GradientTexture2D.new()
+		t.gradient = g
+		t.fill = GradientTexture2D.FILL_RADIAL
+		t.fill_from = Vector2(0.5, 0.5)
+		t.fill_to = Vector2(1.0, 0.5)
+		t.width = 256
+		t.height = 256
+		_noyau = t
+	return _noyau
 
 
 ## Tache ronde dégradée (256 px) : ombre de contact de secours et ombre portée, en multiplication

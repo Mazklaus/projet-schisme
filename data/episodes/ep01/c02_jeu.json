@@ -342,8 +342,7 @@
             1010,
             820
           ],
-          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
-          "peint": "40_personnages"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là"
         },
         {
           "id": "vaskar",
@@ -376,8 +375,7 @@
             1084,
             724
           ],
-          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Dremm debout près du brasero ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
-          "peint": "40_personnages"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Dremm debout près du brasero ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là"
         }
       ]
     },
@@ -390,8 +388,7 @@
             1180,
             690
           ],
-          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Dremm debout, gobelet levé, côté lointain de la table ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
-          "peint": "25_personnages_fond"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Dremm debout, gobelet levé, côté lointain de la table ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là"
         },
         {
           "id": "vaskar",
@@ -428,8 +425,7 @@
             1010,
             820
           ],
-          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
-          "peint": "40_personnages"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là"
         },
         {
           "id": "vaskar",
@@ -442,6 +438,105 @@
           "peint": "40_personnages"
         }
       ]
+    },
+    "annonce_archive": {
+      "particules": [
+        {
+          "type": "poussiere",
+          "zone_px": [
+            900,
+            640,
+            320,
+            200
+          ],
+          "densite": 0.15,
+          "_note": "poussière dans la lumière de la lampe, la seule vie du plan pendant le vox",
+          "son": "vox_crepite"
+        }
+      ]
     }
+  },
+  "depart": {
+    "_note": "Marche dirigée (revue Game Designer validée GD, 30/11) ; LD : de la gauche jusqu'à Dremm, à la verrière. Demande que la DA retire Vaskar de 40_personnages (règle du rig).",
+    "decor": "vs_galerie",
+    "depart": [
+      200,
+      815
+    ],
+    "limites": [
+      140,
+      790,
+      1000,
+      60
+    ],
+    "echelle": 0.62,
+    "declencheurs": [
+      {
+        "x": 780,
+        "noeud": "depart_verriere"
+      },
+      {
+        "apres": [],
+        "max_s": 30,
+        "noeud": "depart_verriere"
+      }
+    ]
+  },
+  "avant_loge": {
+    "_note": "Marche dirigée (revue Game Designer validée GD, 30/11) ; LD : après le retour de Krenn, le point des trophées reste ouvert ; la sortie à droite mène à la loge.",
+    "decor": "vs_quartiers_27",
+    "depart": [
+      1300,
+      960
+    ],
+    "limites": [
+      120,
+      880,
+      1680,
+      140
+    ],
+    "relisibles": true,
+    "pois": {
+      "poi_trophees": [
+        380,
+        930
+      ]
+    },
+    "declencheurs": [
+      {
+        "x": 1650,
+        "noeud": "loge"
+      },
+      {
+        "apres": [],
+        "max_s": 90,
+        "noeud": "loge"
+      }
+    ]
+  },
+  "loge_entree": {
+    "_note": "Marche dirigée (revue Game Designer validée GD, 30/11) ; LD : Vaskar entre par la porte de droite et avance dans la pénombre jusqu'à la table. Demande que la DA retire Vaskar de 40_personnages.",
+    "decor": "vs_cales_loge",
+    "depart": [
+      1800,
+      860
+    ],
+    "limites": [
+      1300,
+      820,
+      560,
+      100
+    ],
+    "declencheurs": [
+      {
+        "x_max": 1400,
+        "noeud": "loge_table"
+      },
+      {
+        "apres": [],
+        "max_s": 20,
+        "noeud": "loge_table"
+      }
+    ]
   }
 }

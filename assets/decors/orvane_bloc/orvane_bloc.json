@@ -265,5 +265,9 @@
       "retire": "2026-11-30",
       "raison": "ancien émissif en rectangles pleins, remplacé par 36_fenetres_allumees_<état> (TP3, arbitrage GD)"
     }
-  ]
+  ],
+  "boucles": [
+    "lampe_sodium_boucle"
+  ],
+  "_note_boucles": "Lead 30/11 (Sound Designer) : une boucle de lampe sodium pour les fenêtres, très bas"
 }

@@ -74,6 +74,13 @@ var _pieces_cachees: Array = []
 var ombre: Sprite2D
 var _ambiance: CanvasModulate
 var _hauteur := 0.0
+## Marques héraldiques (rig.json « heraldique » : fichiers de calques) : jamais en miroir (règle GD
+## 30/11). Chacune vit dans un nœud à part qui se contre-retourne quand le rig est retourné, et qui
+## passe sur l'épaulière opposée : le croissant reste sur l'épaulière gauche anatomique, le chevron
+## à l'endroit. [{noeud: Node2D, piece: String, centre_uv: Vector2}]
+var _heraldiques: Array = []
+var _miroir_heraldique := false
+const PAIRES_HERALDIQUE := {"epauliere_avant": "epauliere_arriere", "epauliere_arriere": "epauliere_avant"}
 ## Hauteur de hanche rapportée à celle d'Ilse (165 px source) : la descente du bassin d'un
 ## geste (agenouiller) suit la taille du personnage.
 var echelle_hanche := 1.0
@@ -261,6 +268,8 @@ func construire(d: Dictionary, dossier: String) -> void:
 		if not n in sans_teinte:
 			pieces[n].self_modulate = teinte
 	var calques: Dictionary = d.get("calques", {})
+	var heraldiques: Array = d.get("heraldique", [])
+	_heraldiques.clear()
 	for n in calques:
 		if not pieces.has(n):
 			continue
@@ -276,7 +285,10 @@ func construire(d: Dictionary, dossier: String) -> void:
 			if ResourceLoader.exists(fcn) or FileAccess.file_exists(fcn):
 				tc.normal_texture = _texture(fcn)
 			c.texture = tc
-			pieces[n].add_child(c)
+			if String(fichier) in heraldiques or String(fichier).get_file() in heraldiques:
+				_poser_heraldique(c, n)
+			else:
+				pieces[n].add_child(c)
 	_gestes = _lire_gestes()
 	profil = PROFIL_HUMAIN.duplicate()
 	profil.merge(_gestes.get("profils", {}).get(type_rig, {}), true)
@@ -364,7 +376,7 @@ func jouer_geste(nom: String) -> bool:
 	# Un nouveau geste (ou « repos ») repart de la pose courante, même si un autre était posé.
 	_relancer = true
 	evenement_anim.emit(StringName("geste_" + nom), perso)
-	_son_geste(String(g.get("son", "")))
+	_son_geste(nom, String(g.get("son", "")))
 	return true
 
 
@@ -383,15 +395,28 @@ func geste_en_cours() -> String:
 	return _geste
 
 
-func _son_geste(ampleur: String) -> void:
+## Bruitage du geste, lancé au début (le contact tombe à la fin de l'entrée du profil) : le son
+## propre au geste (Sound Designer, 30/11 : sfx_geste_<nom>, ou sfx_geste_<nom>_civil pour un
+## humain) s'il existe ; sinon le repli par ampleur (céramite ample, servo fin).
+func _son_geste(nom: String, ampleur: String) -> void:
 	var son := get_node_or_null(^"/root/Son")
-	if son == null or ampleur.is_empty():
+	if son == null or nom == "repos":
 		return
-	# Bruitages de l'ép. 1 (Sound Designer) : céramite pour un geste ample, servo pour un fin.
+	var specifique := nom_son_geste(nom, type_rig)
+	if son.existe("sfx_" + specifique):
+		son.bruitage(specifique)
+		return
+	if ampleur.is_empty():
+		return
 	if type_rig == "astartes":
 		son.bruitage("geste_armure" if ampleur == "ample" else "servo")
 	elif ampleur == "ample":
 		son.bruitage("geste_armure")
+
+
+## Nom du bruitage propre à un geste pour ce type de rig (sans le préfixe sfx_).
+static func nom_son_geste(nom: String, type: String) -> String:
+	return "geste_%s%s" % [nom, "" if type == "astartes" else "_civil"]
 
 
 func _process(delta: float) -> void:
@@ -402,6 +427,8 @@ func _process(delta: float) -> void:
 ## Avance l'animation de delta secondes (appelée chaque image, et par les tests).
 func avancer(delta: float) -> void:
 	_temps += delta
+	if not _heraldiques.is_empty():
+		actualiser_heraldique()
 	var angles := {}
 	# Respiration : le torse s'étire un peu (bras et tête suivent, portés par lui).
 	var s := 0.5 + 0.5 * sin(TAU * _temps / float(profil.souffle_s) + _souffle_phase)
@@ -559,6 +586,57 @@ func bassin_du_geste(g: Dictionary) -> float:
 	if propre.has("bassin_y"):
 		return float(propre.bassin_y)
 	return float(g.get("bassin_y", 0.0)) * echelle_hanche
+
+
+## Calque héraldique : un nœud porteur centré sur la marque (centre de ses pixels opaques), qui se
+## retourne seul ; la position de la marque est gardée en coordonnées relatives à sa pièce.
+func _poser_heraldique(c: Sprite2D, piece: String) -> void:
+	var img: Image = null
+	var diffuse: Texture2D = c.texture
+	if c.texture is CanvasTexture:
+		diffuse = (c.texture as CanvasTexture).diffuse_texture
+	if diffuse:
+		img = diffuse.get_image()
+	var zone := img.get_used_rect() if img else Rect2i()
+	var taille := Vector2(img.get_size()) if img else Vector2.ONE
+	var centre := Vector2(zone.position) + Vector2(zone.size) / 2.0
+	var porteur := Node2D.new()
+	porteur.name = "Heraldique_" + c.name.trim_prefix("Calque_")
+	c.offset = Vector2.ZERO
+	c.position = -centre
+	porteur.add_child(c)
+	var h := {"noeud": porteur, "piece": piece, "centre_uv": centre / taille, "taille": taille}
+	_heraldiques.append(h)
+	_placer_heraldique(h, piece, false)
+
+
+func _placer_heraldique(h: Dictionary, piece: String, miroir: bool) -> void:
+	var hote: Sprite2D = pieces.get(piece)
+	if hote == null:
+		return
+	var porteur: Node2D = h.noeud
+	if porteur.get_parent() != hote:
+		if porteur.get_parent():
+			porteur.get_parent().remove_child(porteur)
+		hote.add_child(porteur)
+	var t_hote := hote.texture.get_size() if hote.texture else Vector2(h.taille)
+	var uv: Vector2 = h.centre_uv
+	# Sur l'épaulière opposée, la marque prend la place symétrique (le corps est retourné).
+	if piece != h.piece:
+		uv.x = 1.0 - uv.x
+	porteur.position = hote.offset + uv * t_hote
+	porteur.scale = Vector2(-1.0 if miroir else 1.0, 1.0)
+
+
+## Contre-retourne les marques quand le rig est vu en miroir (échelle globale négative en x).
+func actualiser_heraldique() -> void:
+	var miroir := get_global_transform().determinant() < 0.0
+	if miroir == _miroir_heraldique:
+		return
+	_miroir_heraldique = miroir
+	for h in _heraldiques:
+		var cible: String = PAIRES_HERALDIQUE.get(h.piece, h.piece) if miroir else String(h.piece)
+		_placer_heraldique(h, cible, miroir)
 
 
 ## Réaffiche la tête selon casque_porte (au repos).
