@@ -1144,8 +1144,18 @@ const DOSSIER_RIGS := "res://assets/personnages/%s/pied"
 
 
 ## Figure d'un personnage : son rig s'il est livré, sinon son sprite d'un bloc (ou la silhouette).
-func _figure(nom: String) -> Node2D:
-	var rig := RigPersonnage.charger(DOSSIER_RIGS % nom)
+## vue : "" (trois quarts), "face" ou "dos" : dossier pied_face / pied_dos, pour un plan fixe ;
+## sans cette vue livrée, le trois-quarts.
+func _figure(nom: String, vue := "") -> Node2D:
+	var rig: RigPersonnage = null
+	if not vue.is_empty():
+		rig = RigPersonnage.charger((DOSSIER_RIGS % nom) + "_" + vue)
+		if rig == null:
+			rig = RigPersonnage.charger_frere(nom, vue)
+	if rig == null:
+		rig = RigPersonnage.charger(DOSSIER_RIGS % nom)
+	if rig == null:
+		rig = RigPersonnage.charger_frere(nom)
 	if rig:
 		rig.scale = Vector2.ONE * _echelle_figure(rig)
 		return rig
@@ -1159,8 +1169,8 @@ static func _echelle_figure(f: Node2D) -> float:
 
 ## Figurant posé sur un point : rig ou sprite ; un sprite reçoit respiration et balancement,
 ## désynchronisés (phase tirée du nom).
-func _figurant(parent: Node, nom: String, pos: Vector2) -> Node2D:
-	var f := _figure(nom)
+func _figurant(parent: Node, nom: String, pos: Vector2, vue := "") -> Node2D:
+	var f := _figure(nom, vue)
 	f.position = pos
 	parent.add_child(f)
 	props[nom] = f
@@ -1189,7 +1199,8 @@ static func personnages_peints(d: Node) -> bool:
 	return c != null and not bool(c.get_meta("gabarit", false))
 
 
-## Figurant ou prop : un nom seul, ou un objet {nom, geste, miroir, decalage, echelle, position}.
+## Figurant ou prop : un nom seul, ou un objet {nom, geste, miroir, decalage, echelle, position, vue}.
+## vue : "face" ou "dos" pour un rig vu autrement qu'en trois quarts (plans fixes).
 static func spec_figure(v) -> Dictionary:
 	var o: Dictionary = v if typeof(v) == TYPE_DICTIONARY else {"nom": str(v)}
 	var dec = o.get("decalage", [0, 0])
@@ -1198,6 +1209,7 @@ static func spec_figure(v) -> Dictionary:
 		"nom": String(o.get("nom", "")),
 		"geste": String(o.get("geste", "")),
 		"miroir": bool(o.get("miroir", false)),
+		"vue": String(o.get("vue", "")),
 		"decalage": dec if typeof(dec) == TYPE_ARRAY and dec.size() >= 2 else [0, 0],
 		"echelle": float(o.get("echelle", 1.0)),
 		"position": pos if typeof(pos) == TYPE_ARRAY and pos.size() >= 2 else [0, 0],
@@ -1509,7 +1521,7 @@ func _commencer_jeu(nom: String) -> void:
 	for k in config.get("figurants", {}):
 		var spec := spec_figure(config.figurants[k])
 		if not peints and pois.has(k) and not spec.nom.is_empty() and not props.has(spec.nom):
-			poser_figure(_figurant(monde_de(d), spec.nom, pois[k] + Vector2(0, -10)), spec)
+			poser_figure(_figurant(monde_de(d), spec.nom, pois[k] + Vector2(0, -10), spec.vue), spec)
 			poses += 1
 	# « props » de zone : {cle: {nom, position, geste, miroir, decalage, echelle}}, chacun sous sa
 	# condition (« conditions »[cle]). Posés même sur un décor peint : la mise en scène les veut.
@@ -1522,7 +1534,7 @@ func _commencer_jeu(nom: String) -> void:
 			spec.nom = String(k)
 		if is_instance_valid(props.get(spec.nom)):
 			continue
-		var f := _figurant(monde_de(d), spec.nom, Vector2(float(spec.position[0]), float(spec.position[1])))
+		var f := _figurant(monde_de(d), spec.nom, Vector2(float(spec.position[0]), float(spec.position[1])), spec.vue)
 		poser_figure(f, spec)
 		props[String(k)] = f
 		poses += 1

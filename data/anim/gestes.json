@@ -98,7 +98,13 @@
         "avant_bras_avant": -55,
         "torse": -6,
         "tete": -3
-      }
+      },
+      "montre": [
+        "arme_main"
+      ],
+      "cache": [
+        "arme_fourreau"
+      ]
     },
     "agenouiller": {
       "duree": 2.0,
