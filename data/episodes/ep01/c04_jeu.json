@@ -1470,7 +1470,7 @@
             980,
             990
           ],
-          "geste": "s_agenouiller",
+          "geste": "agenouiller",
           "si": "vivant_ilse == true and choix_ep01_orvane == 1"
         },
         {
@@ -1525,6 +1525,52 @@
             900
           ],
           "geste": "assis",
+          "si": "choix_ep01_orvane != 1"
+        },
+        {
+          "id": "frere_r0",
+          "perso": "frere",
+          "de": [
+            400,
+            880
+          ],
+          "geste": "casque_sous_bras",
+          "regard": "d",
+          "si": "choix_ep01_orvane == 1",
+          "_point": "LD 30/11, fiche 16 : debout contre la façade gauche, casque sous le bras, il regarde la citadelle"
+        },
+        {
+          "id": "frere_r1",
+          "perso": "frere",
+          "de": [
+            1450,
+            880
+          ],
+          "geste": "casque_sous_bras",
+          "regard": "d",
+          "si": "choix_ep01_orvane == 1"
+        },
+        {
+          "id": "frere_r0",
+          "perso": "frere",
+          "de": [
+            400,
+            880
+          ],
+          "geste": "assis",
+          "regard": "d",
+          "si": "choix_ep01_orvane != 1",
+          "_point": "LD 30/11, fiche 16 : assis contre la façade, il ne regarde pas les civils"
+        },
+        {
+          "id": "frere_r1",
+          "perso": "frere",
+          "de": [
+            1450,
+            880
+          ],
+          "geste": "assis",
+          "regard": "d",
           "si": "choix_ep01_orvane != 1"
         }
       ],
