@@ -13,6 +13,26 @@
 @carton 4 Orvane. Un monde qui avait dit non.
 -> briefing
 
+// ================================================================ 1a. Entrée jouable du briefing (zone : Game Designer, c04_jeu.json)
+// Nœuds sans clé. Le chaînage archive_ch4 -> briefing_entree est posé avec la zone.
+=== briefing_entree
+@decor barge_salle_briefing
+@ambiance ep03_barge 2
+> Les capitaines attendent que l'hololithe s'allume.
+@jeu
+-> FIN
+
+=== poi_capitaine
+CAPITAINE (bas): Orvane a renvoyé notre émissaire avec une chanson.
+CAPITAINE (bas): Il paraît qu'elle était belle.
+-> FIN
+
+// Obligatoire : lance le briefing.
+=== poi_dremm_gantelet
+> Dremm resserre son gantelet. Deux fois.
+DREMM: Il va nous regarder, Hol. Vraiment nous regarder.
+-> briefing
+
 // ================================================================ 1. Le briefing d'Horus (scène dirigée)
 === briefing
 @decor barge_salle_briefing
