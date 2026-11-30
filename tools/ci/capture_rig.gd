@@ -115,7 +115,12 @@ func _process(_d: float) -> bool:
 		var g: Array = _gestes.pop_front()
 		var r: RigPersonnage = _figures.get(String(g[1]))
 		if r:
-			r.jouer_geste(String(g[2]))
+			# « posture:assis » : posture de fond (gardée sous les gestes passagers suivants).
+			var nom_geste := String(g[2])
+			if nom_geste.begins_with("posture:"):
+				r.prendre_posture(nom_geste.trim_prefix("posture:"))
+			else:
+				r.jouer_geste(nom_geste)
 	for r in _figures.values():
 		(r as RigPersonnage).avancer(_pas)
 		(r as RigPersonnage).compenser_ambiance()
