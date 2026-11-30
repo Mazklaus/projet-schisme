@@ -42,5 +42,6 @@
   "choix": "DA 30/11 (pret_jeu GD ; bords des statues repris) (30_mobilier)",
   "installe": "2026-11-30T16:32:38",
   "methode": "A (GD 29/11) : base 3D éclairée + img2img 0,7 / ControlNet 0,5 ; émissifs restitués ; détails recollés par ids",
-  "note_4k": "4k = agrandissement provisoire, à refaire au lot 4k de fin"
+  "note_4k": "4k = agrandissement provisoire, à refaire au lot 4k de fin",
+  "statues_escalier_lames": "30/11 (TP3, GD/DA) : escalier peint retiré des statues (bords de 30_mobilier adoucis, alpha lissé ; liserés en marches et plaques des plastrons repeints) et lames sans blocs crénelés (pommeaux ronds v2d gardés), img2img masqué force 0,5 contrôle 0,45 (graine 62, plastrons 63), recollé dans le calque visible, normales lissées, 1080 + 4k. Sauvegarde calques/avant_statues_2026-11-30/. Outils : travail vs27/statues (copie dans chaine-images/retouche/vs_quartiers_27/methode_A/statues/)"
 }
