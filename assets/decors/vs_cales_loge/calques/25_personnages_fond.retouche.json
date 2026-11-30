@@ -1,0 +1,37 @@
+{
+ "entree": "/mnt/project-files/etude-heresie/episode-01/vs_cales_loge/calques/4k/25_personnages_fond.png",
+ "sortie": "r25_g91.png",
+ "date": "2026-11-27T20:17:33",
+ "modeles": [
+  "Lykon/dreamshaper-xl-lightning",
+  "diffusers/controlnet-depth-sdxl-1.0-small",
+  "madebyollin/sdxl-vae-fp16-fix"
+ ],
+ "invite": ", oil painting, bareheaded space marines in mark II power armour, worn patinated cream ceramite plates, plate seams, rivets, scratched edges, relaxed natural posture, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+ "invite_negative": "text, letters, eye emblem, glowing eyes, glowing lenses, red eye, helmet, faceplate, chaos symbols, plastic toy, blue, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+ "reglages": {
+  "modele": "xl",
+  "preset": "oil painting, bareheaded space marines in mark II power armour, worn patinated cream ceramite plates, plate seams, rivets, scratched edges, relaxed natural posture",
+  "invite": "",
+  "force": 0.5,
+  "pas": 8,
+  "cfg": 2.0,
+  "controle": 0.6,
+  "largeur": 1024,
+  "profondeur": "",
+  "fond": "3A3530",
+  "marge": 0.08,
+  "alpha_nouveau": false,
+  "lumiere": 10.0,
+  "couleur": 0.7,
+  "composantes": true,
+  "masque": "",
+  "proteger": "prot_25.png",
+  "negatif": "text, letters, eye emblem, glowing eyes, glowing lenses, red eye, helmet, faceplate, chaos symbols, plastic toy, blue",
+  "identite": "",
+  "identite_force": 0.6,
+  "graines": "91"
+ },
+ "statut": "essai",
+ "note": "DA 29/11 : non validés (figurines de kit), installés pour la capture seulement ; passeront par la chaîne 5b de CA1"
+}

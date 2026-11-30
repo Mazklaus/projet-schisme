@@ -1,0 +1,37 @@
+{
+  "entree": "/mnt/project-files/etude-heresie/episode-01/vs_galerie/calques/20_verriere.png",
+  "sortie": "essais/galerie/v2_20_verriere_g61.png",
+  "date": "2026-11-27T02:41:04",
+  "modeles": [
+    "Lykon/dreamshaper-xl-lightning",
+    "diffusers/controlnet-depth-sdxl-1.0-small",
+    "madebyollin/sdxl-vae-fp16-fix"
+  ],
+  "invite": ", monumental gothic cathedral window tracery, pointed arches, carved gilded bronze mullions with mouldings, rose oculus with tracery, cold starlight rim, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+  "invite_negative": "stained glass figures, text, letters, people, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+  "reglages": {
+    "modele": "xl",
+    "preset": "monumental gothic cathedral window tracery, pointed arches, carved gilded bronze mullions with mouldings, rose oculus with tracery, cold starlight rim",
+    "invite": "",
+    "force": 0.65,
+    "pas": 8,
+    "cfg": 2.0,
+    "controle": 0.75,
+    "largeur": 1536,
+    "profondeur": "",
+    "fond": "141A2A",
+    "marge": 0.08,
+    "alpha_nouveau": false,
+    "lumiere": 10.0,
+    "couleur": 0.7,
+    "composantes": false,
+    "proteger": "",
+    "negatif": "stained glass figures, text, letters, people",
+    "identite": "",
+    "identite_force": 0.6,
+    "graines": "61"
+  },
+  "statut": "fige",
+  "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
+  "choix": "DA 27/11"
+}

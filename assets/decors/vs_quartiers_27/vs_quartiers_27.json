@@ -25,7 +25,7 @@
     "astartes_m": 2.3,
     "px_par_m_au_brasero": 75
   },
-  "eclairage": "calques en ALBÉDO (matière + occlusion), aucune lumière cuite ; éclairage en Light2D",
+  "eclairage": "méthode A : lumière peinte (base 3D + retouche TP3, brasero en clé) ; brasero moteur réduit à l'appoint ; 20_nef_ombre désactivé",
   "cle": {
     "type": "brasero (Light2D point)",
     "position_px": [
@@ -38,7 +38,7 @@
       14
     ],
     "couleur": "#FFB868",
-    "energie": 1.3,
+    "energie": 0.4,
     "portee_px": 560,
     "scintillement": {
       "amplitude": 0.1,
@@ -47,16 +47,14 @@
         5
       ]
     },
-    "note": "flaque chaude d'environ 6 m (frères, couchettes proches) ; la voûte se perd vers le haut ; premier plan presque au noir, 15 à 25 % de l'image sous #1A1612 (aperçu : 26 %)"
+    "note": "flaque chaude d'environ 6 m (frères, couchettes proches) ; la voûte se perd vers le haut ; premier plan presque au noir, 15 à 25 % de l'image sous #1A1612 (aperçu : 26 %)",
+    "energie_avant_methode_a": 1.3
   },
   "appoints": [
     {
-      "type": "veille de bord (DirectionalLight2D ou CanvasModulate)",
-      "couleur": "#C8D2DC",
-      "niveau": 0.36,
-      "direction": "d'en haut (fenêtres hautes)",
-      "note": "froide et faible : le foyer doit rester l'îlot chaud",
-      "zone": "fond et ogive seulement (masque ou Light2D texturée), ambiant ailleurs 0.08"
+      "type": "CanvasModulate",
+      "couleur": "#D4D8DE",
+      "note": "méthode A (règle DA 29/11) : lumière peinte (brasero en clé), ambiant proche du neutre légèrement froid"
     }
   ],
   "calques": [
@@ -77,7 +75,7 @@
     {
       "fichier": "calques/20_nef.png",
       "normal": "calques/20_nef_normal.png",
-      "ombre": "calques/20_nef_ombre.png",
+      "ombre": false,
       "auteur": "CA2",
       "distance_m": 24.0,
       "contenu": "sol de marbre (joints dorés, chemin d'or étroit au centre), murs, colonnes engagées cannelées à bagues d'or, statues de 5 m sur socles dans les travées ; ombres des colonnes projetées depuis le brasero",
@@ -106,7 +104,21 @@
       "fichier": "calques/45_braises.png",
       "auteur": "CA2",
       "distance_m": 14,
-      "contenu": "braises et flammes (émissif) ; la lumière est la Light2D"
+      "contenu": "braises et flammes (émissif) ; la lumière est la Light2D",
+      "melange": "addition",
+      "boucle": {
+        "images": [
+          "calques/45_braises.png",
+          "calques/45_braises_f01.png",
+          "calques/45_braises_f02.png",
+          "calques/45_braises_f03.png",
+          "calques/45_braises_f04.png",
+          "calques/45_braises_f05.png",
+          "calques/45_braises_f06.png",
+          "calques/45_braises_f07.png"
+        ],
+        "ips": 9
+      }
     },
     {
       "fichier": "calques/50_avant_plan.png",
@@ -127,7 +139,17 @@
     "apercu.png (état éclairé simulé du JSON)"
   ],
   "statut": "essai v2",
-  "reglage_moteur": {
+  "appoints_avant_methode_a": [
+    {
+      "type": "veille de bord (DirectionalLight2D ou CanvasModulate)",
+      "couleur": "#C8D2DC",
+      "niveau": 0.36,
+      "direction": "d'en haut (fenêtres hautes)",
+      "note": "froide et faible : le foyer doit rester l'îlot chaud",
+      "zone": "fond et ogive seulement (masque ou Light2D texturée), ambiant ailleurs 0.08"
+    }
+  ],
+  "reglage_moteur_avant_methode_a": {
     "portee": 0.36,
     "energie": 2.0,
     "veille": 0.25,

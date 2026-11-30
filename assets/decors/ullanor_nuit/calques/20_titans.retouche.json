@@ -1,0 +1,10 @@
+{
+  "methode": "retouche",
+  "force": 0.7,
+  "sortie": "../../tranche-verticale/calques/20_titans.png",
+  "statut": "fige",
+  "source": "chaine-images/retouche/warlord-kit/20_titans_kit_v2c_retouche.png (md5 identique au calque installé)",
+  "fiche_origine": "chaine-images/retouche/warlord-kit/20_titans_kit_v2c_retouche.retouche.json",
+  "date": "2026-11-27T02:57",
+  "note": "ancienne chaîne img2img (kit Warlord, TP2), force 0,7 = peinte ; validé avant la méthode A"
+}
