@@ -342,19 +342,19 @@
           "id": "dremm",
           "perso": "dremm",
           "de": [
-            1290,
-            830
+            1010,
+            820
           ],
-          "_point": "point de rig (GD 30/11) ; Lead 30/11 : figurines remplacées par les quatre frères 5b au brasero, Vaskar n'est plus peint, points écartés du groupe en provisoire (à recaler par le LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD ; Lead 30/11 : Vaskar retiré de la peinture de vs_galerie (aval DA), le rig est posé"
         },
         {
           "id": "vaskar",
           "perso": "vaskar",
           "de": [
-            600,
-            830
+            816,
+            820
           ],
-          "_point": "point de rig (GD 30/11) ; Lead 30/11 : figurines remplacées par les quatre frères 5b au brasero, Vaskar n'est plus peint, points écartés du groupe en provisoire (à recaler par le LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD ; Lead 30/11 : Vaskar retiré de la peinture de vs_galerie (aval DA), le rig est posé"
         }
       ]
     },
@@ -364,20 +364,19 @@
           "id": "vaskar",
           "perso": "vaskar",
           "de": [
-            888,
-            684
+            600,
+            700
           ],
-          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Vaskar debout en retrait ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
-          "peint": "40_personnages"
+          "_point": "point de rig (GD 30/11) ; recalé par le LD le 30/11 après les quatre frères 5b au brasero : Vaskar et Dremm à gauche, face au brasero"
         },
         {
           "id": "dremm",
           "perso": "dremm",
           "de": [
-            1084,
-            724
+            470,
+            760
           ],
-          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Dremm debout près du brasero ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là"
+          "_point": "point de rig (GD 30/11) ; recalé par le LD le 30/11 après les quatre frères 5b au brasero : Vaskar et Dremm à gauche, face au brasero"
         }
       ]
     },
@@ -399,8 +398,7 @@
             1438,
             724
           ],
-          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Vaskar debout à la porte ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
-          "peint": "40_personnages"
+          "_point": "point de rig (GD 30/11) ; Lead 30/11 : variante peinte « Vaskar à la porte » retirée de vs_cales_loge (aval DA), le rig est posé"
         }
       ]
     },
@@ -413,8 +411,7 @@
             1438,
             724
           ],
-          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Vaskar à la porte ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
-          "peint": "40_personnages"
+          "_point": "point de rig (GD 30/11) ; Lead 30/11 : variante peinte « Vaskar à la porte » retirée de vs_cales_loge (aval DA), le rig est posé"
         }
       ]
     },
@@ -424,19 +421,19 @@
           "id": "dremm",
           "perso": "dremm",
           "de": [
-            1290,
-            830
+            1010,
+            820
           ],
-          "_point": "point de rig (GD 30/11) ; Lead 30/11 : figurines remplacées par les quatre frères 5b au brasero, Vaskar n'est plus peint, points écartés du groupe en provisoire (à recaler par le LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD ; Lead 30/11 : Vaskar retiré de la peinture de vs_galerie (aval DA), le rig est posé"
         },
         {
           "id": "vaskar",
           "perso": "vaskar",
           "de": [
-            600,
-            830
+            816,
+            820
           ],
-          "_point": "point de rig (GD 30/11) ; Lead 30/11 : figurines remplacées par les quatre frères 5b au brasero, Vaskar n'est plus peint, points écartés du groupe en provisoire (à recaler par le LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD ; Lead 30/11 : Vaskar retiré de la peinture de vs_galerie (aval DA), le rig est posé"
         }
       ]
     },

@@ -567,8 +567,10 @@
   "fichiers": {
    "calques/00_ciel.png": "bbd651ef971fea42b541e46b9eab5340",
    "calques/10_fond.peint.json": "b5a300733d54092d0391416a056f5ef9",
-   "calques/10_fond.png": "1efc5172a115d9d70ba7e714cb6f0618",
+   "calques/10_fond.png": "592eb2961d4de8d5737b3a1055ec2d93",
    "calques/10_fond.retouche.json": "a931660561c1e06a2e68d6455605a657",
+   "calques/15_flottes.png": "dc2125c14e902b40a127dc19c4e143ee",
+   "calques/15_flottes.retouche.json": "f40d40794d89a813fcba8be5ba4a3196",
    "calques/20_titans.png": "f2327bd390c11e0c0eaec8d639aa04fd",
    "calques/20_titans.retouche.json": "46796d46295d1399d3c2c3a2dd13e3e3",
    "calques/25_poussiere.png": "3cc27c67d3b946aae0fdfc7d7cd8f8d0",
@@ -585,7 +587,7 @@
    "calques/50_avant_plan.png": "953650d41a235f3220282d4a993116ca",
    "calques/50_avant_plan.retouche.json": "7451d5aa34e419e3ca85c6ba454b29c9",
    "calques/90_particules.png": "cbc341ab9f9dab12c383a6a660d2fa1d",
-   "ullanor_aube.json": "6e1eccae17c1d9ddd3cfe67b84732951"
+   "ullanor_aube.json": "7369c9b7a197a840774c2adff27be867"
   },
   "source": "episode-01/ullanor_aube"
  },
@@ -691,7 +693,7 @@
    "calques/90_particules.png": "96efbaa220d160f8cc2d65d9d1595388",
    "calques/gabarit_25_personnages_fond.png": "7cee6ed9312dcadd76a5f137488754a4",
    "calques/gabarit_40_personnages.png": "c102b78237d3cd5a8ba2000930950b6c",
-   "vs_cales_loge.json": "86775e693f2bb3eb3cf4bcfb527c4c95"
+   "vs_cales_loge.json": "eef35b8a8a618c4433bf8970c82d9865"
   },
   "source": "episode-01/vs_cales_loge"
  },
@@ -705,10 +707,12 @@
  },
  "vs_galerie": {
   "fichiers": {
-   "calques/00_exterieur_croisade.png": "1f3a3decaadc546cb545c646a9395501",
+   "calques/00_exterieur_croisade.png": "d0fd88a14dfbfcd9122d19bee6589457",
+   "calques/00_exterieur_croisade.retouche.json": "6af406a2f784d5941899f6fd8d63e25c",
    "calques/00_exterieur_orvane.png": "7bfa231c109e55793e5c5497781a01d5",
    "calques/00_exterieur_warp.png": "4bf2c2b2df650de0a9b5c2512a536144",
-   "calques/10_flotte.png": "1c3e15a71d82821c2d4170da0a5778e9",
+   "calques/10_flotte.png": "7312c213515d024e0da6ab538802dfad",
+   "calques/10_flotte.retouche.json": "8b7e51952e177c7d5cb6390deb04b492",
    "calques/10_flotte_detour.png": "211dbcf4569bd5c61704d430d437dae9",
    "calques/20_verriere.png": "98b2117526cfecd868043575eef10ad7",
    "calques/20_verriere.retouche.json": "4a83fd049c371d5565b9fc4d5f826eb3",
@@ -717,15 +721,15 @@
    "calques/30_galerie.retouche.json": "5fcb79b45c7abb54424ac51a9a75769a",
    "calques/30_galerie_normal.png": "ee5e9bfed4cf4d51913e515610fcabc9",
    "calques/30_galerie_ombre.png": "2dbae089f064005316f4c303e1361506",
-   "calques/40_personnages.png": "ea259524ea0250d5529f543023015961",
-   "calques/40_personnages_normal.png": "6ccbf8c42cb1ff58573a4612c7357a82",
-   "calques/40_personnages_ombre.png": "aa7c22f02795c1ac39d3d0aca0374788",
-   "calques/41_lisere_froid.png": "82539ffad98118f07df2f68de81ef1ef",
+   "calques/40_personnages.png": "d69a4162c315c61c4d95c2e364887073",
+   "calques/40_personnages_normal.png": "a65a03bd965fc7107229b831ba6621a0",
+   "calques/40_personnages_ombre.png": "04bc716e6db548d99214e26060045ab2",
+   "calques/41_lisere_froid.png": "4ecc0c231b392f0549534c3cf86db6d9",
    "calques/50_avant_plan.png": "7b58b1154fd7e223d8ae3294170c9dbe",
    "calques/50_avant_plan_normal.png": "8853b585ea92b355cc0935f98a81cfd7",
    "calques/90_particules.png": "84defdf46ac142a927d196bae2210bdb",
    "calques/gabarit_40_personnages.png": "f59288cd873cffcdea220e96d281fbfa",
-   "vs_galerie.json": "a5b0937a8ca957c62b4c76652aa40115"
+   "vs_galerie.json": "2a6d91029fc1cc38a83a9ffab162a6aa"
   },
   "source": "episode-01/vs_galerie"
  },
@@ -752,8 +756,8 @@
    "calques/30_mobilier.png": "72e7c4afb00e30158012257faa7b0c16",
    "calques/30_mobilier.retouche.json": "8616ba843819f59551186dbde242fb2a",
    "calques/30_mobilier_normal.png": "3a9ef79ffd0b58c30b18c1fe81945ee0",
-   "calques/40_personnages.png": "ffcfa3729213c6199958b52c4d2a1c5d",
-   "calques/40_personnages.retouche.json": "fe62a72e7bcd1c4364278bb29d474011",
+   "calques/40_personnages.png": "1e7440b00a3d8b09b81ff66eca4a0560",
+   "calques/40_personnages.retouche.json": "b9295e2a6053958dd744c95c0d4716db",
    "calques/40_personnages_normal.png": "44b4857befdedebd9924897bd2c96482",
    "calques/40_personnages_ombre.png": "4f2105febe122f1b51992737d740f0ab",
    "calques/45_braises.png": "05220119c83159e12a0d8392e04fcd1c",

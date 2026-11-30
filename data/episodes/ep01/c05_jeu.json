@@ -97,11 +97,10 @@
           "id": "vaskar",
           "perso": "vaskar",
           "de": [
-            1644,
-            716
+            960,
+            780
           ],
-          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Vaskar dans l'embrasure ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
-          "peint": "40_personnages"
+          "_point": "point de rig (GD 30/11) ; Lead 30/11 : l'Astartes de l'embrasure est un frère anonyme (DA), le rig est posé. Provisoire, à recaler par le LD"
         }
       ]
     },
@@ -111,11 +110,10 @@
           "id": "krenn",
           "perso": "krenn",
           "de": [
-            1624,
-            736
+            1000,
+            790
           ],
-          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; le frère assis qui nettoie son bolter, au bord de la couchette ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
-          "peint": "40_personnages"
+          "_point": "point de rig (GD 30/11) ; Lead 30/11 : l'Astartes de l'embrasure est un frère anonyme (DA), le rig est posé. Provisoire, à recaler par le LD"
         }
       ],
       "particules": [
