@@ -471,3 +471,8 @@ func test_heraldique_jamais_en_miroir() -> void:
 	r.avancer(0.016)
 	assert_eq(h.get_parent(), r.pieces.epauliere_avant, "retour à sa place")
 	assert_eq(h.scale.x, 1.0)
+
+
+func test_nom_son_geste() -> void:
+	assert_eq(RigPersonnage.nom_son_geste("saluer", "astartes"), "geste_saluer")
+	assert_eq(RigPersonnage.nom_son_geste("saluer", "humain"), "geste_saluer_civil")
