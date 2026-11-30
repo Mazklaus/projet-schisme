@@ -277,6 +277,9 @@ VOX DE BORD: La 27e passe sur une barge de bataille, pour un détachement. Trois
 DREMM: Des remembrancers. Les premiers. Des gens qui vont écrire sur nous.
 VASKAR: Écrire quoi ?
 DREMM: Ce qu'on voudra bien leur dire.
+-> annonce_archive
+
+=== annonce_archive
 @decor archive_ch2_fin
 @ambiance archive 2
 @plan archive_plaque_vierge
