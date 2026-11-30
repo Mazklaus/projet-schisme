@@ -58,6 +58,26 @@ func _ready() -> void:
 static var cartons_chapitre := true
 
 
+static var _cartons := {}
+
+
+## Textes de cartons d'un épisode (Narrative) : data/episodes/<id>/cartons.json, sinon {}.
+static func cartons(id_episode: String) -> Dictionary:
+	if _cartons.has(id_episode):
+		return _cartons[id_episode]
+	var d := {}
+	for id in [id_episode, id_episode.get_slice("_", 0)]:
+		var chemin := "res://data/episodes/%s/cartons.json" % id
+		if FileAccess.file_exists(chemin):
+			var brut = JSON.parse_string(FileAccess.get_file_as_string(chemin))
+			if typeof(brut) == TYPE_DICTIONARY:
+				d = brut
+				break
+			push_error("Cartons illisibles : " + chemin)
+	_cartons[id_episode] = d
+	return d
+
+
 func _lancer_apres_carton(depart: String) -> void:
 	var ep := Catalogue.episode(Jeu.etat.episode)
 	var numero := 1
@@ -66,7 +86,14 @@ func _lancer_apres_carton(depart: String) -> void:
 		if chapitres[i].get("id", "") == Jeu.etat.chapitre:
 			numero = i + 1
 	var ligne := "Épisode %d · %s" % [ep.get("numero", 1), ep.get("titre", "")] if not ep.is_empty() else ""
-	await afficher_carton_chapitre(numero, infos.get("titre", ""), ligne)
+	var titre: String = infos.get("titre", "")
+	# Textes de la Narrative (data/episodes/<id>/cartons.json), s'ils existent.
+	var c := Chapitre.cartons(Jeu.etat.episode)
+	ligne = String(c.get("episode", {}).get("ligne_chapitre", ligne))
+	for ch in c.get("chapitres", []):
+		if int(ch.get("numero", 0)) == numero:
+			titre = String(ch.get("titre", titre))
+	await afficher_carton_chapitre(numero, titre, ligne)
 	if is_inside_tree():
 		boite.lancer(lecteur, depart)
 

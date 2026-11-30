@@ -747,5 +747,86 @@
       "duree": 3,
       "courbe": "lineaire"
     }
-  ]
+  ],
+  "galerie_etoiles_tenue": {
+    "_note": "Ch. 2, retombée (lot B, revue Game Designer) : « ils regardent les étoiles », 5 s tenues sans texte, puis les répliques de Dremm. Poussée très lente vers la verrière (LD).",
+    "decor": "vs_galerie",
+    "textures": {
+      "Calque_00_exterieur_croisade": "calques/00_exterieur_croisade.png"
+    },
+    "sequence": [
+      {
+        "position": [
+          960,
+          560
+        ],
+        "zoom": 1.0,
+        "duree": 0
+      },
+      {
+        "position": [
+          920,
+          520
+        ],
+        "zoom": 1.12,
+        "duree": 9.0,
+        "courbe": "lineaire"
+      }
+    ]
+  },
+  "krenn_bolter": {
+    "_note": "Ch. 5, ordre de départ (lot B) : l'annonce au vox sur Krenn qui remonte son vieux bolter (le geste du ch. 2). Plan serré sur ses mains, puis on recule sur la nef (LD).",
+    "decor": "barge_quartiers_27",
+    "sequence": [
+      {
+        "position": [
+          1520,
+          690
+        ],
+        "zoom": 2.4,
+        "duree": 0
+      },
+      {
+        "position": [
+          1505,
+          685
+        ],
+        "zoom": 2.3,
+        "duree": 4.0,
+        "courbe": "lineaire"
+      },
+      {
+        "position": [
+          1250,
+          600
+        ],
+        "zoom": 1.5,
+        "duree": 6.0,
+        "courbe": "sortie"
+      }
+    ]
+  },
+  "archive_plaque_vierge": {
+    "_note": "Ch. 2, annonce (lot B) : le vox de bord sur la plaque de données vierge, à droite de la plaque d'Ilse (état ch2_fin). Poussée lente (LD).",
+    "decor": "archive",
+    "sequence": [
+      {
+        "position": [
+          1040,
+          780
+        ],
+        "zoom": 1.9,
+        "duree": 0
+      },
+      {
+        "position": [
+          1070,
+          790
+        ],
+        "zoom": 2.3,
+        "duree": 10.0,
+        "courbe": "lineaire"
+      }
+    ]
+  }
 }
