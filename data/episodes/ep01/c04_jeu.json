@@ -884,7 +884,8 @@
           "couleur": "#FFFFFF",
           "energie": 3.0,
           "rayon_px": 1200,
-          "debut_s": 1.8
+          "debut_s": 1.8,
+          "son": "explosion"
         }
       ],
       "tremblement": [
@@ -1312,7 +1313,8 @@
           ],
           "couleur": "#FFD8A0",
           "energie": 1.0,
-          "debut_s": 5.0
+          "debut_s": 5.0,
+          "son": "explosion"
         }
       ],
       "hologramme": [
@@ -1600,7 +1602,8 @@
             60
           ],
           "densite": 0.7,
-          "debut_s": 0.8
+          "debut_s": 0.8,
+          "son": ""
         },
         {
           "type": "fumee",
@@ -1611,7 +1614,8 @@
             60
           ],
           "densite": 0.6,
-          "debut_s": 1.6
+          "debut_s": 1.6,
+          "son": ""
         },
         {
           "type": "cendres",
