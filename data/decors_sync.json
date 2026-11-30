@@ -366,10 +366,6 @@
    "calques/30_facade_aube_naissante.retouche.json": "d65c6b5b9bdc1c014b40b672fa3461ee",
    "calques/30_facade_normal.png": "b13bf4330c9bdc65bddb4adbce77b1ca",
    "calques/30_facade_ombre.png": "434b1f283cff62ba985cd2b1705462b8",
-   "calques/40_personnages.png": "8f573fc15a920d936e3111f904feb4d3",
-   "calques/40_personnages.retouche.json": "4697683039abd567ebd8abad47dc9b92",
-   "calques/40_personnages_normal.png": "b231c6de53b91e9e559698d6b677e478",
-   "calques/40_personnages_ombre.png": "ba10bc853c0d6ad3a29495657df54c0d",
    "calques/45_fenetres_allumees.png": "bfbd63198de4f8e0fbd1ceb3f181eaae",
    "calques/46_tirs.png": "07e57b857429aa01bc95d96f4e8fa730",
    "calques/50_avant_plan.png": "9a7fbbfc18d401404743716447947475",
@@ -379,7 +375,7 @@
    "calques/90_particules.png": "94154281b69e13b290dd421a9b3d3510",
    "calques/gabarit_36_fenetres.png": "6afef37745f8531606fa8185632d3f7a",
    "calques/gabarit_40_personnages.png": "8155744a136169389b1965a21e1dfff1",
-   "orvane_bloc.json": "b07072060e37ed84ee216ca943c41d5b"
+   "orvane_bloc.json": "b51312ffd9de3ada325c6e3be9168e1a"
   },
   "source": "episode-01/orvane_bloc"
  },
