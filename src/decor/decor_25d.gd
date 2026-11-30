@@ -313,7 +313,7 @@ static func depuis_planche(g: Dictionary, dossier: String) -> Dictionary:
 			c.ombre = k.ombre
 		if String(k.get("fusion", "")).contains("additif"):
 			c.melange = "addition"
-		for cle in ["etat", "intensite_par_etat", "couleur_intensite_par_etat", "modulate_par_etat"]:
+		for cle in ["etat", "intensite_par_etat", "couleur_intensite_par_etat", "modulate_par_etat", "boucle"]:
 			if k.has(cle):
 				c[cle] = k[cle]
 		if k.has("couleur") or k.has("intensite"):
@@ -498,7 +498,7 @@ static func depuis_guide(g: Dictionary, dossier: String) -> Dictionary:
 		if typeof(k.get("position_px")) == TYPE_ARRAY and k.position_px.size() >= 2:
 			c.position = [float(k.position_px[0]), float(k.position_px[1])]
 		# Réglages par état (comme les planches) : le ciel qui pâlit d'un état à l'autre.
-		for cle_etat in ["intensite_par_etat", "couleur_intensite_par_etat", "modulate_par_etat"]:
+		for cle_etat in ["intensite_par_etat", "couleur_intensite_par_etat", "modulate_par_etat", "boucle"]:
 			if typeof(k.get(cle_etat)) == TYPE_DICTIONARY:
 				c[cle_etat] = k[cle_etat]
 		calques.append(c)
@@ -1296,6 +1296,8 @@ func _creer_calque(dossier: String, k: Dictionary, index: int) -> Parallax2D:
 		var add := CanvasItemMaterial.new()
 		add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 		sprite.material = add
+	if typeof(k.get("boucle")) == TYPE_DICTIONARY:
+		_boucler(sprite, dossier, k.boucle, String(couche.name))
 	if k.has("teinte"):
 		sprite.self_modulate = Color(k.teinte)
 	if k.has("exposition"):
@@ -1316,6 +1318,33 @@ func _creer_calque(dossier: String, k: Dictionary, index: int) -> Parallax2D:
 		couche.add_child(ombre)
 	add_child(couche)
 	return couche
+
+
+## Boucle d'images peintes (feux de la barricade : 33_feux + 33_feux_f01…f07) :
+##   "boucle": {"images": ["calques/33_feux.png", "calques/33_feux_f01.png", …], "ips": 9}
+## L'image du calque est la première ; un Timer fait tourner les suivantes à « ips » images/s,
+## avec un départ décalé par calque pour que deux boucles voisines ne battent pas ensemble.
+func _boucler(sprite: Sprite2D, dossier: String, b: Dictionary, graine: String) -> void:
+	var images: Array[Texture2D] = []
+	for f in b.get("images", []):
+		var chemin := dossier.path_join(String(f))
+		if ResourceLoader.exists(chemin):
+			images.append(load(chemin))
+		else:
+			push_warning("Décor %s : image de boucle introuvable %s" % [id_decor, chemin])
+	if images.size() < 2 or not sprite.texture is CanvasTexture:
+		return
+	var tex := sprite.texture as CanvasTexture
+	var i := [absi(hash(graine)) % images.size()]
+	tex.diffuse_texture = images[i[0]]
+	var t := Timer.new()
+	t.name = "Boucle"
+	t.wait_time = 1.0 / clampf(float(b.get("ips", 9.0)), 1.0, 30.0)
+	t.autostart = true
+	t.timeout.connect(func():
+		i[0] = (i[0] + 1) % images.size()
+		tex.diffuse_texture = images[i[0]])
+	sprite.add_child(t)
 
 
 ## Texture couleur + normales d'une partie ; préfère la version plate (_plat, _plat_normal).
