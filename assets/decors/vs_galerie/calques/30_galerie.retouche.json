@@ -1,40 +1,49 @@
 {
-  "entree": "/mnt/project-files/etude-heresie/episode-01/vs_galerie/calques/30_galerie.png",
-  "sortie": "essais/galerie/30_galerie_g61.png",
-  "date": "2026-11-27T02:20:13",
+  "entree": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/vs_galerie/base3d_v2/decoupes/30_galerie_eclaire.png",
+  "sortie": "30_galerie_r.png",
+  "date": "2026-11-30T17:30:14",
   "modeles": [
     "Lykon/dreamshaper-xl-lightning",
     "diffusers/controlnet-depth-sdxl-1.0-small",
     "madebyollin/sdxl-vae-fp16-fix"
   ],
-  "invite": ", interior of a gothic starship observation gallery, dark marble side walls with statues in niches, gilded railing, polished warm cream marble floor with inlaid gold diamonds and joints, crisp reflections, cold starlight from the windows, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
-  "invite_negative": "people, figures, text, letters, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+  "invite": ", gothic starship observation gallery, polished cream marble floor with dark gold inlays, cream marble walls, niches with ivory statues, dark gold trim, plain riveted plates, cold starlight through tall windows, painterly concept art, oil painting, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+  "invite_negative": "candles, candelabra, cross, crucifix, organ pipes, rose window, text, letters, glyphs, eagle, skull face, people, figures, new light sources, neon, 3d render, cgi, plastic, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
   "reglages": {
     "modele": "xl",
-    "preset": "interior of a gothic starship observation gallery, dark marble side walls with statues in niches, gilded railing, polished warm cream marble floor with inlaid gold diamonds and joints, crisp reflections, cold starlight from the windows",
+    "preset": "gothic starship observation gallery, polished cream marble floor with dark gold inlays, cream marble walls, niches with ivory statues, dark gold trim, plain riveted plates, cold starlight through tall windows, painterly concept art, oil painting",
     "invite": "",
-    "force": 0.55,
+    "force": 0.7,
     "pas": 8,
-    "cfg": 2.0,
-    "controle": 0.6,
+    "cfg": 1.0,
+    "controle": 0.55,
     "largeur": 1536,
-    "profondeur": "",
-    "fond": "141A2A",
+    "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/vs_galerie/base3d_v2/profondeur.png",
+    "fond": "1A1E28",
     "marge": 0.08,
     "alpha_nouveau": false,
     "lumiere": 10.0,
-    "couleur": 0.7,
+    "couleur": 0.5,
     "composantes": false,
+    "masque": "",
     "proteger": "",
-    "negatif": "people, figures, text, letters",
+    "negatif": "candles, candelabra, cross, crucifix, organ pipes, rose window, text, letters, glyphs, eagle, skull face, people, figures, new light sources, neon, 3d render, cgi, plastic",
     "identite": "",
     "identite_force": 0.6,
-    "graines": "61"
+    "graines": "81"
   },
-  "statut": "fige",
-  "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
-  "choix": "DA 27/11",
-  "derive": {
-    "30_galerie_g61_prot.png": "--proteger masque_proteger_30.png (losanges et filets d'or, ombres des meneaux, d'après la base)"
+  "statut": "fini_sans_peindre_plan",
+  "note": "intérieur seul ; vitres = trous du calque (extérieur 00/10 inchangé) ; 4k = 1080 agrandi Lanczos x2 (base fournie en 1080)",
+  "calque": "30_galerie",
+  "decor": "vs_galerie",
+  "auteur": "TP4",
+  "methode": "A (base Blender CA2 galerie_blender.py v2 + img2img ControlNet profondeur, sans peindre_plan)",
+  "force": 0.7,
+  "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/vs_galerie/base3d_v2/profondeur.png",
+  "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/vs_galerie/base3d_v2/decoupes/30_galerie_eclaire.png",
+  "post": "fin_galerie.py : statue de niche recollée à 90 % depuis la base (garde le guerrier en armure), incrustations d'or sombre du dallage recollées à 80 %, recalées sur la valeur locale",
+  "fichiers": {
+    "1080": "30_galerie.png",
+    "4k": "4k/30_galerie.png"
   }
 }
