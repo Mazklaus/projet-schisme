@@ -94,6 +94,14 @@
       "note": "distance : 1 à 5,6 m (valeur représentative ci-dessus)"
     },
     {
+      "fichier": "calques/15_hublot.png",
+      "normal": "calques/15_hublot_normal.png",
+      "auteur": "Tools (kit Blender)",
+      "distance_m": 4.5,
+      "contenu": "cerclage de laiton du hublot du sas, vitre et rivets, au-dessus de la coque",
+      "note": "pré-texture Blender + retouche TP2 g72"
+    },
+    {
       "fichier": "calques/20_sol.png",
       "normal": "calques/20_sol_normal.png",
       "ombre": "calques/20_sol_ombre.png",
@@ -125,7 +133,8 @@
       "fichier": "calques/45_lampe.png",
       "auteur": "CA2",
       "distance_m": 2.95,
-      "contenu": "globe lumen dans sa cage de laiton (émissif) ; la lumière est la Light2D"
+      "contenu": "globe lumen dans sa cage de laiton (émissif) ; la lumière est la Light2D",
+      "normal": "calques/45_lampe_normal.png"
     },
     {
       "fichier": "calques/50_avant_plan.png",
