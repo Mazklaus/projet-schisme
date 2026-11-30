@@ -29,7 +29,7 @@ const VARIANTES := {"main_avant_pointe": "main_avant", "main_avant_poing": "main
 const EPAULIERE_SUIT := 0.35
 const MAINS := ["main_avant", "main_avant_pointe", "main_avant_poing", "main_avant_pommeau"]
 ## Profil de mouvement par défaut (humain) ; gestes.json « profils » le précise par type de rig.
-## Un Astartes (2,30 m, armure énergétique) marche plus lentement, avec moins d'amplitude et plus
+## Un Astartes (2,45 m, armure énergétique) marche plus lentement, avec moins d'amplitude et plus
 ## de poids, et ses gestes sont plus économes.
 const PROFIL_HUMAIN := {"pas_rad_s": 9.0, "marche": 1.0, "poids_px": 8.0, "entree_s": 0.6,
 	"sortie_s": 0.65, "gestes": 1.0, "souffle_s": 4.2, "souffle": 0.012}
