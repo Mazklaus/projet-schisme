@@ -76,12 +76,14 @@
     {
       "fichier": "calques/35_drapeau_gouverneur.png",
       "ordre": 35,
-      "anim": "descend le long du mât au début du plan"
+      "anim": "descend le long du mât au début du plan",
+      "parallaxe": 0.03
     },
     {
       "fichier": "calques/36_etendard_croissant.png",
       "ordre": 36,
-      "anim": "monte ensuite : la citadelle est prise (croissant de la Légion, pas d'Œil)"
+      "anim": "monte ensuite : la citadelle est prise (croissant de la Légion, pas d'Œil)",
+      "parallaxe": 0.03
     },
     {
       "fichier": "calques/46_feux.png",
@@ -92,7 +94,8 @@
       "intensite_par_etat": {
         "a_l_heure": 1.0,
         "en_retard": 0.6
-      }
+      },
+      "parallaxe": 0.03
     },
     {
       "fichier": "calques/60_vaisseaux.png",
@@ -102,7 +105,8 @@
     {
       "fichier": "calques/70_fumees.png",
       "ordre": 70,
-      "anim": "colonnes qui montent et se couchent vers la droite"
+      "anim": "colonnes qui montent et se couchent vers la droite",
+      "parallaxe": 0.05
     },
     {
       "fichier": "calques/50_toit.png",
