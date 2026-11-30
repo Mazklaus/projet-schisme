@@ -186,6 +186,10 @@ func construire(d: Dictionary, dossier: String) -> void:
 	perso = StringName(d.get("perso", ""))
 	name = String(perso) if perso != &"" else "Rig"
 	type_rig = String(d.get("type", "humain"))
+	# Pièces peintes en x2 et réduites en jeu (une Astartes à 2,45 m fait environ 200 px) :
+	# sans mipmaps, le filtrage linéaire crénelait hanches et cuisses (DA 30/11). Les .import des
+	# pièces génèrent leurs mipmaps ; les enfants héritent du filtre.
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	casque_porte = bool(d.get("casque_porte", false))
 	var pieds := _vec(d.get("pieds", [0, 0]))
 	var P: Dictionary = d.pieces
@@ -383,7 +387,14 @@ func jouer_geste(nom: String) -> bool:
 ## Temps avant que le geste soit lisible (posé) : l'entrée, plus la durée s'il ne se tient pas.
 func duree_visible(nom: String) -> float:
 	var g: Dictionary = _gestes.get("gestes", {}).get(nom, {})
-	return _entree_du_geste(g) + (0.0 if g.get("tenir", false) else float(g.get("duree", 0.0)))
+	return _entree_du_geste(g) + (0.0 if g.get("tenir", false) else _duree_du_geste(g, 0.0))
+
+
+## Durée tenue d'un geste : celle de son bloc propre au type (« astartes »: {"duree": …}) si
+## elle existe (geste plus long à lire sur une armure), sinon celle du geste.
+func _duree_du_geste(g: Dictionary, defaut := 1.0) -> float:
+	var propre: Dictionary = g.get(type_rig, {})
+	return float(propre.get("duree", g.get("duree", defaut)))
 
 
 ## Durée d'entrée : celle du profil, sauf si le geste en fixe une (« entree_s », geste lent).
@@ -399,7 +410,8 @@ func geste_en_cours() -> String:
 ## propre au geste (Sound Designer, 30/11 : sfx_geste_<nom>, ou sfx_geste_<nom>_civil pour un
 ## humain) s'il existe ; sinon le repli par ampleur (céramite ample, servo fin).
 func _son_geste(nom: String, ampleur: String) -> void:
-	var son := get_node_or_null(^"/root/Son")
+	# Hors de l'arbre (joueur retiré pendant une ciné), pas de chemin absolu : pas de son.
+	var son: Node = get_node_or_null(^"/root/Son") if is_inside_tree() else null
 	if son == null or nom == "repos":
 		return
 	var specifique := nom_son_geste(nom, type_rig)
@@ -454,7 +466,7 @@ func avancer(delta: float) -> void:
 	var g: Dictionary = _gestes.get("gestes", {}).get(_geste, {})
 	_temps_geste += delta
 	var actif: bool = not g.is_empty() and _geste != "repos" \
-		and (g.get("tenir", false) or _temps_geste < _entree_du_geste(g) + float(g.get("duree", 1.0)))
+		and (g.get("tenir", false) or _temps_geste < _entree_du_geste(g) + _duree_du_geste(g))
 	if actif != _transition_vers_geste or _relancer:
 		_relancer = false
 		_lancer_transition(os_du_geste(g) if actif else {}, bassin_du_geste(g) if actif else 0.0, actif)
@@ -548,7 +560,8 @@ static func poids_marche(phi: float) -> float:
 
 func _appui() -> void:
 	evenement_anim.emit(&"pas", perso)
-	var son := get_node_or_null(^"/root/Son")
+	# Hors de l'arbre (joueur retiré pendant une ciné), pas de chemin absolu : pas de son.
+	var son: Node = get_node_or_null(^"/root/Son") if is_inside_tree() else null
 	if son:
 		son.bruitage("pas_armure" if type_rig == "astartes" else "pas_civil")
 

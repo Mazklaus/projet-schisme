@@ -21,11 +21,8 @@ func _process(delta: float) -> void:
 	if en_mouvement:
 		position += Vector2(v.x, v.y * 0.6) * vitesse * delta
 		position = position.clamp(limites.position, limites.end)
-		if v.x != 0.0 and sprite:
-			if sprite is Sprite2D:
-				sprite.flip_h = v.x < 0.0
-			else:
-				sprite.scale.x = absf(sprite.scale.x) * (-1.0 if v.x < 0.0 else 1.0)
+		if v.x != 0.0:
+			orienter(v.x < 0.0)
 		_temps += delta
 	elif sprite:
 		_temps = 0.0
@@ -49,3 +46,11 @@ func _process(delta: float) -> void:
 func distance_sol(p: Vector2) -> float:
 	var d := p - position
 	return Vector2(d.x, d.y * 1.6).length()
+
+
+## Tourne la figure vers la gauche (vrai) ou la droite, qu'elle soit un sprite d'un bloc ou un rig.
+func orienter(vers_gauche: bool) -> void:
+	if sprite is Sprite2D:
+		(sprite as Sprite2D).flip_h = vers_gauche
+	elif sprite:
+		sprite.scale.x = absf(sprite.scale.x) * (-1.0 if vers_gauche else 1.0)

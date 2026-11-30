@@ -70,3 +70,9 @@ func test_regard_gauche() -> void:
 	assert_false(CJ.a_vue("dremm", "gauche"))
 	var spec := CJ.resoudre_regard({"nom": "ilse", "miroir": true, "vue": ""})
 	assert_eq(spec.vue, "gauche" if CJ.a_vue("ilse", "gauche") else "")
+
+
+func test_doublure_provisoire() -> void:
+	# Sans entrée : pas de doublure (Vaskar a son pied depuis le 30/11).
+	assert_eq(CJ.doublure("sefa"), "")
+	assert_eq(CJ.doublure("vaskar"), "")
