@@ -1,0 +1,81 @@
+{
+ "entree": "essais/cthonia/40v2_4k.png",
+ "sortie": "essais/cthonia/haillons_v2_g41.png",
+ "date": "2026-11-27T04:01:41",
+ "modeles": [
+  "Lykon/dreamshaper-xl-lightning",
+  "diffusers/controlnet-depth-sdxl-1.0-small",
+  "madebyollin/sdxl-vae-fp16-fix"
+ ],
+ "invite": ", oil painting, flat even diffuse lighting, ragged hive-world child clothes, torn soot-stained coarse wool rags, frayed edges, tears, sewn-on patches, rough knitted wool, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+ "invite_negative": "rim light, dramatic lighting, strong shadows, specular highlights, glow, clean clothes, sweater, armour, text, letters, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+ "reglages": {
+  "modele": "xl",
+  "preset": "oil painting, flat even diffuse lighting, ragged hive-world child clothes, torn soot-stained coarse wool rags, frayed edges, tears, sewn-on patches, rough knitted wool",
+  "invite": "",
+  "force": 0.55,
+  "pas": 8,
+  "cfg": 2.0,
+  "controle": 0.6,
+  "largeur": 1024,
+  "profondeur": "",
+  "fond": "6A625A",
+  "marge": 0.08,
+  "alpha_nouveau": false,
+  "lumiere": 10.0,
+  "couleur": 0.7,
+  "composantes": true,
+  "masque": "essais/cthonia/masque_haillons_v2.png",
+  "proteger": "",
+  "negatif": "rim light, dramatic lighting, strong shadows, specular highlights, glow, clean clothes, sweater, armour, text, letters",
+  "identite": "",
+  "identite_force": 0.6,
+  "graines": "41"
+ },
+ "statut": "fige",
+ "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
+ "installe": "episode-01/cthonia_tunnel/calques/40_personnages.png (+4k) après cA1/cthonia_tunnel/finition_lambeaux.py (bords déchirés, DA 27/11)",
+ "retouches_locales": [
+  {
+   "entree": "episode-01/cthonia_tunnel/calques/4k/40_personnages.png, recadrage (1060,1300)-(1520,1600) en 4k",
+   "sortie": "4k_40_personnages_g63.png + 40_personnages_g63.png",
+   "date": "2026-11-27T20:07:34",
+   "modeles": [
+    "Lykon/dreamshaper-xl-lightning",
+    "diffusers/controlnet-depth-sdxl-1.0-small",
+    "madebyollin/sdxl-vae-fp16-fix"
+   ],
+   "invite": ", small bare dirty child's hand and wrist emerging from rubble, covered in grey rock dust and soot, scraped knuckles, in deep shadow, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+   "invite_negative": "clean, glowing, text, letters, glove, gauntlet, armour, extra fingers, deformed hand, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+   "reglages": {
+    "modele": "xl",
+    "preset": "small bare dirty child's hand and wrist emerging from rubble, covered in grey rock dust and soot, scraped knuckles, in deep shadow",
+    "invite": "",
+    "force": 0.5,
+    "pas": 8,
+    "cfg": 2.0,
+    "controle": 0.6,
+    "largeur": 1024,
+    "profondeur": "",
+    "fond": "5F4944",
+    "marge": 0.08,
+    "alpha_nouveau": false,
+    "lumiere": 10.0,
+    "couleur": 0.6,
+    "composantes": false,
+    "masque": "masque_main.png",
+    "proteger": "",
+    "negatif": "clean, glowing, text, letters, glove, gauntlet, armour, extra fingers, deformed hand",
+    "identite": "",
+    "identite_force": 0.6,
+    "graines": "63"
+   },
+   "statut": "fige",
+   "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
+   "pretraitement": "zone masquée (masque_main.png, ellipse fondue 12 px sur la main gauche de Vaskar) x0.78 et désaturée 20 %, puis retouche sous masque ; 1080 = recadrage réduit recollé sous le même masque ; alpha identique",
+   "auteur": "TP3 pour TP2",
+   "choix": "DA 27/11 20:08 (g63)",
+   "installe": "2026-11-27T20:08:53"
+  }
+ ]
+}

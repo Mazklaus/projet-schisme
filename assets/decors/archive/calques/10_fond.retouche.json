@@ -1,5 +1,5 @@
 {
-  "entree": "episode-01/archive/calques/10_fond.png",
+  "entree": "10_fond_clair.png",
   "sortie": "calques/10_fond.png",
   "date": "2026-11-27T15:46:24",
   "modeles": [
@@ -34,8 +34,8 @@
   },
   "statut": "fige",
   "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
-  "pretraitement": "gain.py x8 (calque très sombre), retouche, puis gain.py x0.1250",
-  "choix": "DA 27/11 15:56 (10_fond_g62)",
-  "installe": "2026-11-27T15:58:38",
+  "pretraitement": "repart de la retouche 10_fond_x_g62 avant gain (sans quantification) ; désaturation 25 %, teinte brun-ocre, chute radiale depuis la lampe (1160,450), hautes lumières compressées au-dessus de 0,14 ; médiane 0,093 après peindre_plan (DA 27/11 20:30)",
+  "choix": "DA 27/11 20:32 (10_fond_v4)",
+  "installe": "2026-11-27T20:33:19",
   "note_4k": "4k = agrandissement provisoire du 1080 peint, à refaire au lot 4k de fin"
 }

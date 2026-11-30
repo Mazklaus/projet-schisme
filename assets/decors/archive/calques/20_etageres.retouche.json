@@ -1,5 +1,5 @@
 {
-  "entree": "episode-01/archive/calques/20_etageres.png",
+  "entree": "20_tex.png",
   "sortie": "calques/20_etageres.png",
   "date": "2026-11-27T16:15:01",
   "modeles": [
@@ -34,8 +34,8 @@
   },
   "statut": "fige",
   "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
-  "pretraitement": "gain x8, pretexture amp 0.25 graine 2, retouche, gain x0.125",
-  "choix": "DA 27/11 19:49 (20_etageres_g61)",
-  "installe": "2026-11-27T19:50:20",
+  "pretraitement": "repart de la retouche 20_etageres_v2x_g61 avant gain (sans quantification) ; désaturation 25 %, teinte brun-ocre, chute radiale depuis la lampe (1160,450), hautes lumières compressées au-dessus de 0,14 ; médiane 0,093 après peindre_plan (DA 27/11 20:30)",
+  "choix": "DA 27/11 20:32 (20_etageres_v4)",
+  "installe": "2026-11-27T20:33:24",
   "note_4k": "4k = agrandissement provisoire du 1080 peint, à refaire au lot 4k de fin"
 }

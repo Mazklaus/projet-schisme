@@ -1,0 +1,8 @@
+{
+  "methode": "main",
+  "auteur": "TP3 (peint par script : chaine-images/retouche/orvane_barricade/methode_A/barricade_feu_fond.py)",
+  "sortie": "calques/12_fenetres_fond.png",
+  "contenu": "fenêtres et baies allumées de la ville lointaine (additif)",
+  "choix": "DA 30/11 (planche_base_final.jpg, version épi simple de 00:48)",
+  "note": "aucune passe img2img"
+}
