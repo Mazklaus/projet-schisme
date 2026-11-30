@@ -170,6 +170,7 @@ func _chercher_ambiance() -> void:
 func _sur_etat(_nom: String, _duree: float) -> void:
 	if decor:
 		decor.remove_meta("carte_ambiance")
+		_lumieres = decor.find_children("*", "PointLight2D", true, false)
 	_dernier_echantillon = Vector2(INF, INF)
 
 
@@ -294,8 +295,10 @@ func _ombre_portee(p: Vector2) -> void:
 	var meilleure: Node2D = null
 	var force := 0.0
 	for l in _lumieres:
+		if not is_instance_valid(l):
+			continue
 		var lum := l as PointLight2D
-		if not is_instance_valid(lum) or not lum.enabled or not lum.is_visible_in_tree() or lum.energy <= 0.01:
+		if lum == null or not lum.enabled or not lum.is_visible_in_tree() or lum.energy <= 0.01:
 			continue
 		var lp := decor.to_local(lum.global_position) if decor else lum.global_position
 		if lp.y >= p.y - 10.0:
