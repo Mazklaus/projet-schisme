@@ -1,0 +1,25 @@
+{
+ "statut": "essai",
+ "date": "2026-11-30",
+ "auteur": "CA1",
+ "methode": "kit Astartes 5b v4c (Blender, contre-jour) + img2img par figure (peindre_5b.py, chaîne figée DA) + passe de valeur os et lune + usure, puis post contre-jour (post_bg.py STANDARD=5b)",
+ "force": {
+  "dremm": 0.68,
+  "vaskar": 0.6
+ },
+ "graines": {
+  "dremm": 13,
+  "vaskar": 8
+ },
+ "controle": 0.6,
+ "profondeur": "passe View Z 5-12 m du rendu (bg_rendu_5b4_3840/prof.png), découpée par figure",
+ "base_blender": "cA1/barge_galerie/rendu_bg.py (STANDARD=5b) + chaine-images/kit-astartes/kit_astartes.py (5b v4c)",
+ "scripts": [
+  "cA1/barge_galerie/galerie_5b/decouper_5b.py",
+  "cA1/astartes_5b/v4/peindre_5b.py",
+  "cA1/barge_galerie/post_bg.py"
+ ],
+ "valeur": "peinture ramenée à la valeur de contre-jour validée (facteur 0,123 x 1,25), liserés 41_ additifs inchangés",
+ "marques": "Dremm cie_3 (chevron 120°), Vaskar cie_2 (deux arcs) ; lune ivoire sur écu, face extérieure de l épaulière gauche",
+ "avant": "avant_5b_2026-11-30/ (g91 TP2 du 27/11)"
+}

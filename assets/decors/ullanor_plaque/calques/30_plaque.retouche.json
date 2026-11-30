@@ -1,0 +1,37 @@
+{
+  "entree": "/mnt/project-files/etude-heresie/episode-01/ullanor_plaque/calques/4k/30_plaque.png",
+  "sortie": "plaque_g72.png",
+  "date": "2026-11-27T06:11:36",
+  "modeles": [
+    "Lykon/dreamshaper-xl-lightning",
+    "diffusers/controlnet-depth-sdxl-1.0-small",
+    "madebyollin/sdxl-vae-fp16-fix"
+  ],
+  "invite": ", oil painting, close-up of a hammered dented steel armour plate leaning on the ground, remnants of chipped imperial army olive paint, scratches, low raking warm dawn light from the left, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+  "invite_negative": "text, letters, writing, readable inscription, eye emblem, eye of horus, face, glow, chaos symbols, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+  "reglages": {
+    "modele": "xl",
+    "preset": "oil painting, close-up of a hammered dented steel armour plate leaning on the ground, remnants of chipped imperial army olive paint, scratches, low raking warm dawn light from the left",
+    "invite": "",
+    "force": 0.5,
+    "pas": 8,
+    "cfg": 2.0,
+    "controle": 0.6,
+    "largeur": 1024,
+    "profondeur": "",
+    "fond": "5A4030",
+    "marge": 0.08,
+    "alpha_nouveau": false,
+    "lumiere": 10.0,
+    "couleur": 0.6,
+    "composantes": false,
+    "masque": "",
+    "proteger": "proteger_plaque.png",
+    "negatif": "text, letters, writing, readable inscription, eye emblem, eye of horus, face, glow, chaos symbols",
+    "identite": "",
+    "identite_force": 0.6,
+    "graines": "72"
+  },
+  "statut": "essai",
+  "note": "passer statut a 'fige' quand la DA a choisi et le GD valide"
+}
