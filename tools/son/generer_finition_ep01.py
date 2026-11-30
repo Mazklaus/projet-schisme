@@ -283,6 +283,23 @@ def lampe_sodium_boucle():
     return boucler(mono(y + filtre(gres, hi=8000), 0.3, 0.1, 9271), L, 0.3)
 
 
+def lumen_boucle():
+    """Un globe-lumen (lampe de l'archive, du codicier, servo-lampe d'armurier) : un bourdonnement
+    électrique très doux, un filament qui grésille par moments. À peine audible : il ne s'entend que
+    dans une pièce silencieuse. Boucle de 5 s."""
+    r = nouveau_hasard(9280)
+    L = mk(5.0)
+    n = L + mk(0.4)
+    t = np.arange(n) / SR
+    y = sum(a * np.sin(2 * np.pi * 120 * h * t + r.uniform(0, 6)) for h, a in ((1, 1.0), (2, 0.4), (3, 0.2), (4, 0.08)))
+    y = filtre(y, lo=90, hi=1200) * 0.04
+    for _ in range(10):
+        k = mk(r.uniform(0.05, 0.2))
+        tt = np.arange(k) / SR
+        place(y, filtre(bruit(r, k), lo=3000, hi=9000) * np.sin(np.pi * tt / tt[-1]) * r.uniform(0.005, 0.015), r.uniform(0, 5.2))
+    return boucler(mono(y, 0.3, 0.1, 9281), L, 0.4)
+
+
 # ---------------------------------------------------------------------------------- ambiances
 
 def amb_vs_galerie():
@@ -351,5 +368,6 @@ if __name__ == "__main__":
         sauver(f"sfx_gravats_{i + 1:02d}", gravats(i), crete=0.6)
     sauver("sfx_brasero_boucle", brasero_boucle(), crete=0.7, finir=False)
     sauver("sfx_lampe_sodium_boucle", lampe_sodium_boucle(), crete=0.12, finir=False)
+    sauver("sfx_lumen_boucle", lumen_boucle(), crete=0.06, finir=False)
     sauver("amb_ep02_vs_galerie", amb_vs_galerie(), crete=0.5, rms_db=-29, finir=False)
     sauver("amb_ep05_barge_galerie", amb_barge_galerie(), crete=0.6, rms_db=-28, finir=False)

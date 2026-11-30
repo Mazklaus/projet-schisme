@@ -206,9 +206,10 @@ def amb_orvane_nuit():
 
 
 def amb_orvane_rues():
-    """L'assaut dans les rues et aux barricades (ch. 4) : des tirs à moyenne distance, fusils laser et
-    armes à projectiles des insurgés, des ricochets, une sirène plus proche, du feu, des gravats qui
-    tombent, et la rumeur paniquée d'une foule qui fuit loin derrière les immeubles. 50 s."""
+    """L'assaut dans les rues et aux barricades (ch. 4). Méthode A (GD, 30/11) : les tirs proches, les
+    impacts, les grenades et le feu de la barricade sont des effets visibles qui portent leur son.
+    L'ambiance garde le combat des rues voisines (tirs étouffés par les immeubles), une sirène, et la
+    rumeur paniquée d'une foule qui fuit loin derrière les immeubles. 50 s."""
     r = nouveau_hasard(6006)
     L = mk(50.0)
     n = L + mk(5)
@@ -240,18 +241,19 @@ def amb_orvane_rues():
     fuite = foule(r, 50.0 + 5.0, (150, 330), 10, "a")[:n] * 0.5 * (0.6 + 0.4 * np.sin(2 * np.pi * t / 12.5))
     alerte = sirene(r, n, 6.25, 500, 820, 0.05)
     loin = filtre(fuite, lo=200, hi=1200) + alerte
-    st = (st_de(feu, 1.2, 0.3, 6119, 4000, n) + st_de(filtre(tirs, hi=5000) + gravats, 2.5, 0.6, 6121, 3500, n)
-          + st_de(loin, 3.5, 0.8, 6123, 2500, n) * 0.6)
+    st = (st_de(feu, 1.2, 0.3, 6119, 4000, n) * 0.0 + st_de(filtre(tirs, hi=1800) * 0.45 + gravats * 0.0, 4.0, 0.85, 6121, 2200, n)
+          + st_de(loin, 3.5, 0.8, 6123, 2500, n) * 0.8)
     return boucler(st, L, 4.0)
 
 
-def amb_orvane_bloc():
+def amb_orvane_bloc(avec_siege=True):
     """Le bloc d'habitation, de la nuit à l'aube (ch. 4, la crise du choix C7), refait pour la méthode A
     (GD, 30/11) : les tirs depuis les fenêtres et le verre sont des effets visibles qui portent leur
     son ; l'ambiance ne garde que ce qu'on ne voit pas. Le siège au loin (artillerie qui roule entre
     les blocs, salves laser étouffées par la distance), des voix étouffées derrière les murs (des
     civils, sans un mot intelligible), le vent dans la rue, et à la fin de la boucle quelques
-    oiseaux, malgré tout. Tendu, jamais mélodramatique. 45 s."""
+    oiseaux, malgré tout. Tendu, jamais mélodramatique. 45 s. avec_siege=False : la trêve du nœud
+    « attendre » (même graine, même lit, le siège se tait ; le QA l'a mesuré inaudible sinon)."""
     r = nouveau_hasard(6007)
     L = mk(45.0)
     n = L + mk(5)
@@ -275,7 +277,7 @@ def amb_orvane_bloc():
             place(dedans, voix_parlee(r, d, f0, fermee=600.0) * r.uniform(0.4, 0.8), tc)
             tc += d + r.uniform(1.0, 4.0)
     st = (st_de(vent + oiseaux(r, n, 4, 44.0) * 0.6, 1.0, 0.2, 6125, 5000, n)
-          + st_de(filtre(siege, hi=2500), 5.0, 0.85, 6127, 2500, n) * 0.7 + st_de(dedans * 0.3, 0.8, 0.4, 6129, 2000, n))
+          + st_de(filtre(siege, hi=2500), 5.0, 0.85, 6127, 2500, n) * (0.7 if avec_siege else 0.0) + st_de(dedans * 0.3, 0.8, 0.4, 6129, 2000, n))
     return boucler(st, L, 4.0)
 
 
@@ -283,7 +285,8 @@ def amb_orvane_matin():
     """Orvane au matin (ch. 4, la retombée) : la ville après. Des feux qui finissent de brûler, de l'eau
     qui goutte d'une conduite crevée, une sirène qui s'éloigne, un véhicule loin, le vent qui porte
     la cendre, quelques oiseaux. Rien ne dit qui a eu raison : le son reste le même pour toutes les
-    branches. 45 s."""
+    branches. Méthode A (GD, 30/11) : les fumées et les braises visibles portent leur son ; les
+    feux ne sont plus ici que lointains. 45 s."""
     r = nouveau_hasard(6008)
     L = mk(45.0)
     n = L + mk(4)
@@ -299,7 +302,7 @@ def amb_orvane_matin():
         tt = np.arange(kk) / SR
         place(gouttes, np.sin(2 * np.pi * 1300 * tt * (1 + 0.5 * np.exp(-tt * 60))) * np.exp(-tt * 50) * 0.08, k * 1.8 + 0.3)
     loin = sirene(r, n, 15.0, 380, 560, 0.025)
-    st = st_de(vent + feu + gouttes + oiseaux(r, n, 10, 44.0), 1.2, 0.25, 6131, 4500, n) + st_de(loin, 4.0, 0.85, 6133, 2500, n)
+    st = st_de(vent + feu * 0.2 + gouttes + oiseaux(r, n, 10, 44.0), 1.2, 0.25, 6131, 4500, n) + st_de(loin, 4.0, 0.85, 6133, 2500, n)
     return boucler(st, L, 4.0)
 
 
@@ -313,9 +316,10 @@ def amb_orvane_soir():
     L = mk(45.0)
     n = L + mk(4)
     t = np.arange(n) / SR
-    rafale = 0.55 + 0.45 * np.clip(filtre(r.standard_normal(n), hi=0.25) * 40, -1, 1)
-    vent = filtre(bruit(r, n), lo=120, hi=1400) * rafale * 0.07 + bruit(r, n, lo=30, hi=150) * (0.5 + 0.5 * rafale) * 0.07
-    creneaux = formants(r.standard_normal(n), (720.0, 1130.0), (25.0, 35.0), (1.0, 0.6)) * np.clip(rafale - 0.55, 0, 1) ** 1.5 * 0.5
+    g = filtre(r.standard_normal(n), hi=0.25)
+    rafale = 0.5 + 0.5 * np.tanh(1.6 * g / (np.std(g) + 1e-12))                      # 0 entre deux rafales, 1 au plus fort
+    vent = filtre(bruit(r, n), lo=120, hi=1400) * (0.15 + rafale ** 1.5) * 0.08 + bruit(r, n, lo=30, hi=150) * (0.3 + 0.7 * rafale) * 0.07
+    creneaux = formants(r.standard_normal(n), (720.0, 1130.0), (25.0, 35.0), (1.0, 0.6)) * np.clip(rafale - 0.5, 0, 1) ** 1.5 * 0.8
     insectes = np.zeros(n)
     for f0, per in ((4300, 0.9), (5100, 1.3)):
         stri = (np.sin(2 * np.pi * t / per) > 0.3) * (0.5 + 0.5 * np.sin(2 * np.pi * 30 * t))
@@ -343,5 +347,6 @@ if __name__ == "__main__":
     sauver("amb_ep04_orvane_nuit", amb_orvane_nuit(), crete=0.6, rms_db=-27, finir=False)
     sauver("amb_ep04_orvane_rues", amb_orvane_rues(), crete=0.85, rms_db=-22, finir=False)
     sauver("amb_ep04_orvane_bloc", amb_orvane_bloc(), crete=0.8, rms_db=-26, finir=False)
+    sauver("amb_ep04_orvane_bloc_treve", amb_orvane_bloc(avec_siege=False), crete=0.8, rms_db=-29, finir=False)
     sauver("amb_ep04_orvane_matin", amb_orvane_matin(), crete=0.6, rms_db=-28, finir=False)
     sauver("amb_ep05_orvane_soir", amb_orvane_soir(), crete=0.6, rms_db=-29, finir=False)

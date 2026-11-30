@@ -385,5 +385,9 @@
       "retire": "2026-11-30",
       "raison": "règle GD : aucun gabarit dans une scène, personnages par les rigs (Lead)"
     }
-  ]
+  ],
+  "boucles": [
+    "brasero_boucle"
+  ],
+  "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus"
 }
