@@ -49,6 +49,34 @@ VASKAR: Ils ne savent pas qu'ils sont des monstres.
 FRÈRE: Ils le sauront quand on aura fini.
 -> FIN
 
+// Facultatif (densité, décision du GD du 30/11) : points sans clé, zone à poser par le Game Designer.
+
+=== poi_blood_angel
+> Un Blood Angel tombé, adossé à une épine. Deux de ses frères le veillent, à genoux, tête nue.
+> Ils ne lèvent pas les yeux quand la 27e passe.
+-> FIN
+
+=== poi_epine
+> Une épine plantée dans un plastron blanc, de part en part. Le frère qui le portait a été emporté.
+FRÈRE: Ces arbres tuent aussi bien que les bêtes.
+-> FIN
+
+=== poi_frere_blood_angels
+FRÈRE: On dit qu'ils boivent le sang de leurs ennemis.
+VASKAR: On dit aussi que nous hurlons à la lune.
+FRÈRE: Nous, c'est vrai.
+-> FIN
+
+=== poi_nid
+> Sous une racine, un nid. Des œufs gris, gros comme des casques. L'un d'eux bouge.
+FRÈRE: Brûle-le. Tout de suite.
+-> FIN
+
+=== poi_vox_blood_angels
+> Au vox, les Blood Angels appellent leurs secteurs. Des voix calmes, polies, même sous le feu.
+FRÈRE: Ils disent « merci » au vox. Au milieu de ça.
+-> FIN
+
 // ================================================================ 2. Sanguinius (scène dirigée)
 === sanguinius
 // CANON : Sanguinius arrive au secours de ses fils. Scène dirigée, sans réplique de lui.
@@ -92,6 +120,31 @@ CASSE: Si tu passes un jour près de Baal, cherche-moi.
 ~ trait_vaskar_fraternite += 0
 > Casse sourit et retourne à sa compagnie.
 -> ilse_reaffectee
+
+// Facultatif (densité, décision du GD) : le montage des six mois, en points le long de la tranchée.
+// À poser par le Game Designer dans la marche vers Casse (scène 3 du séquencier : « jeu et dialogue en montage »).
+=== poi_noms_tranchee
+> Sur une planche de la tranchée, des noms gravés. Des blancs et des rouges, mêlés.
+-> noms_tranchee_plaque [si choix_ep01_plaque == 1]
+-> FIN
+
+=== noms_tranchee_plaque
+> Vaskar pose la main sur son plastron, là où est la plaque.
+-> FIN
+
+=== poi_gourdes
+> Une gourde rouge et une gourde blanche, pendues au même clou. Personne ne sait plus à qui est laquelle.
+-> FIN
+
+=== poi_chant
+> Le soir, dans la tranchée voisine, les Blood Angels chantent tout bas, dans une langue de Baal.
+FRÈRE: Ils chantent pour leurs morts. Nous, on se contente de compter.
+-> FIN
+
+=== poi_krenn_tranchee
+KRENN: Six mois avec une autre Légion, et pas une dispute.
+KRENN: Dans la nôtre, on n'en fait pas autant en une semaine.
+-> FIN
 
 // ================================================================ 4. Ilse, réaffectée
 === ilse_reaffectee

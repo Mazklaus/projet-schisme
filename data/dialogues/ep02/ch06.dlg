@@ -63,6 +63,38 @@ HORUS: À partir d'aujourd'hui, vous êtes mes fils. Et l'Imperium le saura.
 DREMM: Vert d'eau. La couleur ne va à personne. Le nom, si.
 -> FIN
 
+// Facultatif (densité, décision du GD du 30/11) : points sans clé, zone à poser par le Game Designer.
+
+=== poi_serf_peintre
+> Un serf peint des yeux au pochoir, l'un après l'autre. Il en a fait quatre cents depuis le matin.
+SERF: Il faut qu'ils soient tous pareils, seigneur. C'est ce qu'on m'a dit.
+-> FIN
+
+=== poi_derniere_armure
+> Au fond du râtelier, une armure encore blanche. Son frère est mort à Murder.
+> Personne ne la repeindra.
+-> FIN
+
+=== poi_frere_gantelet
+> Un frère gratte le blanc d'os de son gantelet avec une lame, avant la peinture. Les éclats tombent comme de la neige.
+FRÈRE: Quarante mondes, là-dessous, Hol.
+-> FIN
+
+=== poi_vox_ateliers
+VOX DE BORD: Compagnies quatorze à dix-neuf, aux cabines. Sans délai.
+FRÈRE: Sans délai. Comme si le blanc allait s'enfuir.
+-> FIN
+
+// Réagit à connait_sefa_voix (ch. 2). Défaut : la date.
+=== poi_sefa_ateliers
+-> sefa_ateliers_voix [si connait_sefa_voix == true]
+SEFA: Ils changent de couleur. Vous changez de nom. Moi, j'écris la date.
+-> FIN
+
+=== sefa_ateliers_voix
+SEFA: Vous m'avez parlé de la voix, dans les montagnes. Je ne l'ai pas écrite. Pas encore.
+-> FIN
+
 === ateliers_nom_accepte
 DREMM: Tu l'avais dit, Hol. Sur le mur d'Orvane. Il l'a pris.
 -> FIN
@@ -101,6 +133,13 @@ FRÈRE: Ça sonne bien, dans ta bouche.
 // Points de la petite zone (Game Designer) : la plaque du plancher, puis Krenn (obligatoire).
 === poi_plaque_plancher
 > Une plaque du plancher, descellée. Dessous, un creux de la taille d'une épaulière.
+-> FIN
+
+// Facultatif (densité, décision du GD du 30/11) : points sans clé, zone à poser par le Game Designer.
+
+=== poi_trophees_nuit
+> Les trophées de la 27e, dans le noir. La bannière brûlée a été repliée et rangée.
+> À sa place, une bannière neuve. Un œil ouvert.
 -> FIN
 
 === krenn_epauliere

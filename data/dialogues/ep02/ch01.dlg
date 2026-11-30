@@ -53,6 +53,13 @@ FRÈRE: Sejanus est descendu seul. Sans arme. C'est comme ça qu'il aime parler.
 FRÈRE: Il a promis d'être rentré pour le repas.
 -> FIN
 
+// Facultatif (densité, décision du GD du 30/11) : points sans clé, zone à poser par le Game Designer.
+
+=== poi_krenn_briefing
+KRENN: Un monde qui se croit Terra. J'ai vu la vraie, Hol.
+KRENN: Elle ne se prenait pour personne.
+-> FIN
+
 === poi_dremm_briefing
 @geste dremm montrer
 DREMM: Ils disent qu'ils sont Terra. La vraie.
@@ -119,6 +126,34 @@ VASKAR: Ils ont tué Sejanus.
 VASKAR: Ils l'aimaient.
 -> FIN
 
+// Facultatif (densité, décision du GD du 30/11) : points sans clé, zone à poser par le Game Designer.
+
+=== poi_fontaine
+> Une fontaine d'or, au milieu de la cour. L'eau coule encore, entre les douilles.
+FRÈRE: Ils ont mis de l'or partout. Même là où on boit.
+-> FIN
+
+=== poi_bibliotheque
+> Une bibliothèque ouverte aux quatre vents. Des livres sur leur Empereur, par centaines.
+> Sur une page, il marche sur les mers de Terra. Il n'y a plus de mers sur Terra.
+VASKAR: Ils ont écrit tout ce qu'ils voulaient croire.
+-> FIN
+
+=== poi_vox_dixieme
+> Au vox, la Dixième annonce chaque étage pris, un par un.
+FRÈRE: Ils montent vite. Leur capitaine est toujours devant.
+-> FIN
+
+// Réagit à choix_ep01_orvane. Défaut (2 ou 3) : le retard.
+=== poi_frere_orvane
+-> frere_orvane_heure [si choix_ep01_orvane == 1]
+FRÈRE: Cette fois, on ne sera pas en retard, Hol. Personne ne nous le redira.
+-> FIN
+
+=== frere_orvane_heure
+FRÈRE: Avant l'aube, à Orvane. Ici, il regarde encore. Il faudra faire mieux.
+-> FIN
+
 // ================================================================ 5. Horus tue l'Empereur (vu de loin)
 === tour
 // CANON : Horus se téléporte au sommet de la tour et tue l'« Empereur » d'un seul tir.
@@ -143,6 +178,13 @@ VASKAR: Ils l'aimaient.
 // Points de la petite zone (Game Designer) : le trône, puis la couronne (obligatoire), d'où Dremm la ramasse.
 === poi_trone
 > Le trône est vide. Il est trop grand pour un homme.
+-> FIN
+
+// Facultatif (densité, décision du GD du 30/11) : points sans clé, zone à poser par le Game Designer.
+
+=== poi_fenetre_ville
+> Par les vitres brisées, la ville brûle doucement, jusqu'à l'horizon.
+> Quelque part en bas, une cloche sonne. Personne ne lui répond.
 -> FIN
 
 === poi_couronne

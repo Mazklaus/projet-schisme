@@ -37,6 +37,25 @@ VASKAR: Rien ne marche derrière nous.
 DIPLOMATE: Nous appelons ça le Kaos. Vous l'appelez peut-être autrement.
 -> FIN
 
+// Facultatif (densité, décision du GD du 30/11) : points sans clé, zone à poser par le Game Designer.
+
+=== poi_musicien
+> Un kinebrach joue d'un instrument à cordes, plus long que lui. La musique ne ressemble à rien de connu.
+FRÈRE: On devrait en ramener un. Pour la Légion.
+VASKAR: On ne ramène pas les gens.
+-> FIN
+
+=== poi_fresque_interex
+> Une fresque de l'Interex : des vaisseaux qui fuient une tempête, il y a très longtemps.
+> Ils se sont débrouillés seuls, pendant des siècles.
+VASKAR: Ils ont survécu sans nous.
+-> FIN
+
+=== poi_frere_garde
+FRÈRE: Pas une arme à la ceinture. Pas un seul d'entre eux.
+FRÈRE: Soit ils sont fous, soit ils savent quelque chose qu'on ignore.
+-> FIN
+
 // ================================================================ 2. La Salle des Objets
 === salle_objets
 @decor xenobia_salle_objets
@@ -50,6 +69,13 @@ CONSERVATEUR: Ici, nous gardons ce qui ne doit plus servir.
 // devant la lame : « il la regarde trop longtemps » devient du jeu.
 === poi_vitrines
 > Des armes, des instruments, des choses sans nom. Aucune n'a d'étiquette.
+-> FIN
+
+// Facultatif (densité, décision du GD du 30/11) : points sans clé, zone à poser par le Game Designer.
+
+=== poi_cage
+> Une cage d'argent, vide. La plaque dit qu'elle a contenu quelque chose. Elle ne dit pas quoi.
+CONSERVATEUR: Certaines choses, on les garde pour qu'il n'en reste que la place.
 -> FIN
 
 === poi_lame
@@ -125,6 +151,16 @@ VASKAR: Pas moi.
 === evac_ordre
 ~ trait_vaskar_compassion += 0
 > Vaskar passe. L'homme ne lève même pas la tête.
+-> FIN
+
+// Facultatif (densité, décision du GD du 30/11) : points sans clé, zone à poser par le Game Designer.
+
+=== poi_jardins
+> Les jardins suspendus brûlent. Une pergola glisse lentement dans le vide.
+-> FIN
+
+=== poi_jouet
+> Par terre, un jouet de bois, long et fin, en forme de kinebrach. L'enfant qui riait n'est plus là.
 -> FIN
 
 // ================================================================ 6. Ce qu'il a vu : C3

@@ -40,6 +40,34 @@ AKHENET: Dix-huit fils. Et pas une seule voix qui chante juste.
 AKHENET: Il écrit tout. Même ce que personne ne dit.
 -> FIN
 
+// Facultatif (densité, décision du GD du 30/11) : points sans clé, zone à poser par le Game Designer.
+
+=== poi_legions
+> Des rangs bleus, parfaits, immobiles. Plus loin, du vert, du noir, du blanc.
+> Chaque Légion se tient loin des autres.
+AKHENET: Ils ont tous amené leur père. Nous, on a amené nos livres.
+-> FIN
+
+=== poi_frere_librarius
+FRÈRE THOUSAND SONS: Nos Librarians ont fait leurs adieux à leurs compagnies. Au cas où.
+FRÈRE THOUSAND SONS: Ils disent que c'est de la prudence. Moi, je crois que c'est du deuil.
+-> FIN
+
+=== poi_camp_loups
+> Au loin, le camp des Space Wolves. Des feux, des rires, des os qu'on se lance.
+AKHENET: Ils rient la veille d'un procès. C'est peut-être une sagesse.
+-> FIN
+
+=== poi_portes_dorees
+> Aux portes de l'amphithéâtre, des gardes dorés, immobiles. Ils ne regardent personne.
+AKHENET: Eux, ils ne seront jugés par personne.
+-> FIN
+
+=== poi_frere_prospero
+FRÈRE THOUSAND SONS: Sur Prospero, on apprend à lire avant d'apprendre à tenir une arme.
+AKHENET: Et ici, on nous demande d'oublier comment on lit.
+-> FIN
+
 // ================================================================ 2. Le Concile (scène dirigée)
 === concile
 // CANON : le Concile de Nikaea. Malcador préside, l'Empereur arbitre. Montage sans dialogue de fond.
@@ -86,6 +114,11 @@ AKHENET: C'est plus que ce que font les autres.
 ~ trait_akhenet_fraternite += 0
 > Akhenet regarde le feu. Le Loup hausse les épaules et s'en va.
 -> decret
+
+// Facultatif (densité, décision du GD du 30/11) : points sans clé, zone à poser par le Game Designer.
+=== poi_pavillon_magnus
+> Sur le chemin du feu, le pavillon de son père, éclairé toute la nuit. Personne n'y entre.
+-> FIN
 
 // ================================================================ 4. Le décret
 === decret

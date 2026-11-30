@@ -50,6 +50,23 @@ FRÈRE: Tant qu'il clignote, la Dixième nous voit.
 > Le frère Tarl Venn, arrêté au milieu du sentier. Il écoute quelque chose.
 -> voix
 
+// Facultatif (densité, décision du GD du 30/11) : points sans clé, zone à poser par le Game Designer.
+
+=== poi_auspex
+> Un auspex posé sur une pierre. L'écran ne montre que du gris, qui bouge.
+FRÈRE: Il voit le brouillard. Il ne voit que ça.
+-> FIN
+
+=== poi_frere_venn
+FRÈRE: Venn n'a pas dormi depuis la descente. Il dit qu'il entend la pluie avant qu'elle tombe.
+FRÈRE: Les gars des tunnels et leurs histoires.
+-> FIN
+
+=== poi_cairn
+> Un cairn de pierres plates, au bord du sentier. Quelqu'un l'a monté ici avant la Croisade.
+> Avant tout le monde.
+-> FIN
+
 === poi_brouillard
 > Le brouillard bouge contre le vent.
 // MONTRER : les brumes 37-38 défilent vers l'ouest, contre la bruine qui part à l'est.
@@ -151,6 +168,29 @@ FRÈRE: Une maladie. Ça arrive.
 > Les trophées de la 27e. Il manque une chose. Elle est sous son plastron.
 -> FIN
 
+// Facultatif (densité, décision du GD du 30/11) : points sans clé, zone à poser par le Game Designer.
+
+// Réagit à choix_ep02_venn. Défaut (2, signalé) : la couchette vide.
+=== poi_couchette_venn
+-> couchette_venn_dort [si choix_ep02_venn == 1]
+-> couchette_venn_assis [si choix_ep02_venn == 3]
+> La couchette de Venn est vide. Quelqu'un d'autre a rangé ses affaires.
+FRÈRE: Les apothicaires l'ont gardé. Pour voir.
+-> FIN
+
+=== couchette_venn_dort
+> Venn dort, enfin. Il serre contre lui son vox de casque, éteint.
+-> FIN
+
+=== couchette_venn_assis
+> Venn est assis sur sa couchette, éveillé. Il fait un signe de tête à Vaskar. Rien de plus.
+-> FIN
+
+=== poi_frere_rumeur
+FRÈRE: Un sergent de la Dixième. On dit qu'il parlait une langue que personne ne connaît.
+FRÈRE: Une maladie, ça ne parle pas.
+-> FIN
+
 === poi_krenn
 @plan serre:krenn
 @geste krenn tete_face
@@ -178,6 +218,21 @@ KRENN: Il y avait deux foyers sur cette montagne, Hol. Ils n'en ont compté qu'u
 === sefa_voix
 @decor vs_quartiers_sefa
 @ambiance ep03_quartiers_civils 2
+@jeu
+-> FIN
+
+// Facultatif (densité, décision du GD du 30/11) : petite zone dans la cabine ; poi_sefa est obligatoire, zone à poser par le Game Designer.
+
+=== poi_plaques_sefa
+> Des plaques de données, rangées par mondes. Sur la dernière, un titre : « Les Whisperheads ».
+> Rien dessous.
+-> FIN
+
+=== poi_hublot_sefa
+> Par le hublot, la flotte. Au bord du cadre, Sefa a écrit à l'encre : « Ne pas les trouver beaux. »
+-> FIN
+
+=== poi_sefa
 -> sefa_recit_verite [si choix_ep01_recit == 1]
 -> sefa_recit_silence [si choix_ep01_recit == 3]
 -> sefa_question
