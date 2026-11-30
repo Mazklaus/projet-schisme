@@ -61,14 +61,24 @@
       "parallaxe": 0.95,
       "normal": "calques/55_vaisseau_normal.png",
       "eclaire": true,
-      "anim": "descend et glisse vers le bas du cadre ; silhouette originale"
+      "anim": "descend et glisse vers le bas du cadre ; silhouette originale",
+      "auteur": "TP4 (méthode A v3)"
+    },
+    {
+      "fichier": "calques/57_feux_vaisseau.png",
+      "ordre": 57,
+      "fusion": "additif",
+      "emissif": true,
+      "parallaxe": 0.95,
+      "auteur": "TP4 (méthode A v3)",
+      "note": "réacteurs rougeoyants et feux de navigation du vaisseau, suivent 55"
     },
     {
       "fichier": "calques/56_phares.png",
-      "ordre": 56,
+      "ordre": 54,
       "fusion": "additif",
       "emissif": true,
-      "note": "cônes d'atterrissage + feux de position, suivent 55"
+      "note": "cônes d'atterrissage, sous la coque de 55 (feux de l'ancien vaisseau retirés, TP4)"
     },
     {
       "fichier": "calques/90_particules.png",
@@ -123,7 +133,7 @@
   "statut_note": "méthode A v3 TP4, validée DA 30/11 (passe sans diffusion faite)",
   "pret_jeu": true,
   "reserves_da": [
-    "55_vaisseau : forme de kit plate, à refaire en méthode A (TP4)",
-    "gabarit_48_vaskar : attend le sprite 5b de Vaskar"
+    "gabarit_48_vaskar : attend le sprite 5b de Vaskar",
+    "55_vaisseau : refait en méthode A par TP4, à revalider en jeu"
   ]
 }
