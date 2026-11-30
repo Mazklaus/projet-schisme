@@ -798,19 +798,21 @@
           "id": "vaskar",
           "perso": "vaskar",
           "de": [
-            740,
-            960
+            700,
+            1010
           ],
-          "geste": "couvrir"
+          "geste": "couvrir",
+          "_point": "LD 30/11 : à couvert derrière le muret du premier plan, à gauche de la porte"
         },
         {
           "id": "dremm",
           "perso": "dremm",
           "de": [
-            1000,
-            930
+            1240,
+            1000
           ],
-          "geste": "vox"
+          "geste": "vox",
+          "_point": "LD 30/11 : à couvert derrière le muret, à droite de la porte, au vox ; plus dans l'axe des fenêtres tireuses"
         }
       ],
       "etat_decor": [
@@ -918,12 +920,12 @@
           "id": "vaskar",
           "perso": "vaskar",
           "de": [
-            740,
-            960
+            700,
+            1010
           ],
           "vers": [
-            900,
-            930
+            860,
+            990
           ],
           "duree": 1.0,
           "geste": "debout"
