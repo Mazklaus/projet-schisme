@@ -26,7 +26,7 @@
     "civils_m": 1.75,
     "porte_m": "sas d'Astartes 1,8 de large, plus haut que la cabine (coupé par le plafond à 2,7), hublot à 2,2, volant à 1,45"
   },
-  "eclairage": "calques en ALBÉDO + occlusion ; ombres de la lampe cuites dans 20_sol_ombre (multiply, blanc neutre)",
+  "eclairage": "méthode A : lumière peinte dans 00_coque et 20_sol (base 3D + retouche TP3) ; lampe et hublot moteur réduits à l'appoint ; 20_sol_ombre désactivé",
   "cle": {
     "type": "lampe-lumen à cage de laiton (PointLight2D)",
     "position_px": [
@@ -40,7 +40,7 @@
     ],
     "couleur": "#FFC27A",
     "energie": {
-      "veille": 1.8,
+      "veille": 0.5,
       "nuit_lampe": 2.0,
       "nuit_lampe_serre": 2.4
     },
@@ -53,7 +53,9 @@
       "amplitude": 0.03,
       "note": "quasi fixe : lampe électrique civile, pas une flamme"
     },
-    "calque": "45_lampe"
+    "energie_avant_methode_a": 1.8,
+    "calque": "45_lampe",
+    "energie_veille_avant_methode_a": 1.8
   },
   "appoints": [
     {
@@ -65,7 +67,7 @@
       "couleur": "#B8C4D0",
       "calque": "00_coque",
       "energie": {
-        "veille": 0.6,
+        "veille": 0.3,
         "nuit_lampe": 0.12,
         "nuit_lampe_serre": 0.12
       },
@@ -74,7 +76,7 @@
     },
     {
       "type": "CanvasModulate",
-      "couleur": "#17161A"
+      "couleur": "#CDD5E2"
     }
   ],
   "calques": [
@@ -94,13 +96,22 @@
       "note": "distance : 1 à 5,6 m (valeur représentative ci-dessus)"
     },
     {
+      "fichier": "calques/15_hublot.png",
+      "normal": "calques/15_hublot_normal.png",
+      "auteur": "Tools (kit Blender)",
+      "distance_m": 4.5,
+      "contenu": "cerclage de laiton du hublot du sas, vitre et rivets, au-dessus de la coque",
+      "note": "pré-texture Blender + retouche TP2 g72"
+    },
+    {
       "fichier": "calques/20_sol.png",
       "normal": "calques/20_sol_normal.png",
-      "ombre": "calques/20_sol_ombre.png",
       "auteur": "CA2",
       "distance_m": 2.9,
       "contenu": "tôles du sol, tapis usé apporté par les civils ; ombres radiales de la lampe",
-      "note": "distance : 0,2 à 5,6 m (valeur représentative ci-dessus)"
+      "note": "distance : 0,2 à 5,6 m (valeur représentative ci-dessus)",
+      "ombre": false,
+      "note_lead": "20_sol_ombre n'est plus appliqué : les ombres de la lampe sont peintes (méthode A)"
     },
     {
       "fichier": "calques/30_mobilier.png",
@@ -125,7 +136,8 @@
       "fichier": "calques/45_lampe.png",
       "auteur": "CA2",
       "distance_m": 2.95,
-      "contenu": "globe lumen dans sa cage de laiton (émissif) ; la lumière est la Light2D"
+      "contenu": "globe lumen dans sa cage de laiton (émissif) ; la lumière est la Light2D",
+      "normal": "calques/45_lampe_normal.png"
     },
     {
       "fichier": "calques/50_avant_plan.png",
@@ -148,11 +160,13 @@
     "apercu.png"
   ],
   "statut": "essai v2",
+  "pret_jeu": true,
   "_note": "Tools 27/11, retours DA : nuit « lampe seule » (Sefa écrit), plans serrés resserrés, lumières qui suivent la parallaxe de leur calque",
   "etats": {
     "veille": {
-      "canvas_modulate": "#17161A",
-      "note": "état de base : lampe-lumen, hublot et ambiance de la cabine"
+      "canvas_modulate": "#CDD5E2",
+      "note": "état de base : lampe-lumen, hublot et ambiance de la cabine",
+      "canvas_modulate_avant_methode_a": "#17161A"
     },
     "nuit_lampe": {
       "canvas_modulate": "#0B0C11",
@@ -163,5 +177,6 @@
       "note": "DA 27/11 20:07 : plans serrés sefa_ecrit et sefa_trait ; flaque resserrée autour de la lampe (bords et haut du mur −40 %)"
     }
   },
-  "etat_initial": "veille"
+  "etat_initial": "veille",
+  "_note_methode_a": "Lead 30/11 : état veille en méthode A (lumière peinte) : ambiant froid #CDD5E2 (contraste chaud-froid, DA), lampe 0,5, hublot 0,3. États nuit inchangés."
 }
