@@ -46,5 +46,6 @@
    "validation": "DA 27/11"
   }
  ],
- "post_tp4": "TP4 30/11 (GD, calques en aplats en jeu) : relief_jeu.py --k 2.0 --grain 0.05 (bande 1,5-12 px en luminance, teinte et alpha inchangés), 4k avec --ech 2 ; aplats en jeu 0.871 -> 0.717 (capture locale Godot 4.7.2, ullanor_aube__aube). Sauvegarde : avant_relief_2026-11-30/"
+ "post_tp4": "TP4 30/11 (GD, calques en aplats en jeu) : relief_jeu.py --k 2.0 --grain 0.05 (bande 1,5-12 px en luminance, teinte et alpha inchangés), 4k avec --ech 2 ; aplats en jeu 0.871 -> 0.717 (capture locale Godot 4.7.2, ullanor_aube__aube). Sauvegarde : avant_relief_2026-11-30/",
+ "post_tp4_croix": "TP4 30/11 (DA) : traverses des deux poteaux d'étendard retirées (mât simple, plaques gardées) et bras transversal de leurs ombres effacé dans 30_voie_ombre, pour qu'aucune croix ne se forme : sans_croix_ullanor.py (4k : k=2). Sauvegarde : avant_croix_2026-11-30/"
 }

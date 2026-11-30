@@ -412,8 +412,8 @@
  "orvane_nuit": {
   "fichiers": {
    "calques/00_ciel_nuit.png": "de43fcf292f1f911aebeafce99123466",
-   "calques/10_sol.png": "814671b00bf61eb92e7d46efa3eb9569",
-   "calques/10_sol.retouche.json": "340b94476cd721630f474708dc560717",
+   "calques/10_sol.png": "bb7c85cb4f3575e7188a763f31b89251",
+   "calques/10_sol.retouche.json": "e67536aaf2511cfabf724afd2f23697e",
    "calques/12_rues.png": "c901ccd88455aca75a735a198fc8d643",
    "calques/12_rues.retouche.json": "d43ef59fbb9c763aa4237460627e1d37",
    "calques/20_ville.png": "9473dca33504395ef7bfed79f1d1a67e",
@@ -425,7 +425,7 @@
    "calques/50_porte.png": "2fe3da7f9d9b99a56f0772357f5ac66d",
    "calques/50_porte.retouche.json": "1d1fc2462655eac066373fe69e662537",
    "calques/50_porte_normal.png": "a38128fbbaa8a0b2db52b5eb07e0939f",
-   "calques/51_lisere.png": "80fbae61672ddbe5a93c08bdfbc54c52",
+   "calques/51_lisere.png": "667e955386cf7b4d59a49cabaf9ca34b",
    "calques/55_vaisseau.png": "f61fd7102af08559fec6b410e2f36c0c",
    "calques/55_vaisseau.retouche.json": "b74dcf2f4cb51ab1c48706f1e81ffd88",
    "calques/55_vaisseau_normal.png": "094c63cf2229e6981ca81e9f81a061cf",
@@ -433,7 +433,7 @@
    "calques/57_feux_vaisseau.png": "4e9614ff2966a7ace6837b95720c6d35",
    "calques/90_particules.png": "534539b05e49d20ae457955f7c7cafe1",
    "calques/gabarit_48_vaskar.png": "aefefe5d94cc0a30efdab759997699cb",
-   "orvane_nuit.json": "64958cf1e3db54d18331396302619f7f"
+   "orvane_nuit.json": "826e93c2b5a074ea29c6cf33bb400d06"
   },
   "source": "episode-01/orvane_nuit"
  },
@@ -594,9 +594,9 @@
    "calques/20_titans.retouche.json": "46796d46295d1399d3c2c3a2dd13e3e3",
    "calques/25_poussiere.png": "3cc27c67d3b946aae0fdfc7d7cd8f8d0",
    "calques/30_voie.peint.json": "b89c348a0a2366a4a567fed59a6fcd99",
-   "calques/30_voie.png": "990b8f371fa1fa9a5904aa187493114c",
-   "calques/30_voie.retouche.json": "0c64a81fb35ae534e37a31f783f8e04f",
-   "calques/30_voie_ombre.png": "19313f9c3d2454be9724988ce5054efa",
+   "calques/30_voie.png": "15a8bd314b3922bb8514b0be0b7bb640",
+   "calques/30_voie.retouche.json": "9f0806f74d62f288973e98ee868c9ee5",
+   "calques/30_voie_ombre.png": "18f9032093d572b51b7b90bb8906bd13",
    "calques/31_foule.peint.json": "c8d546f741fb3f2dc159a6335d51ecaa",
    "calques/31_foule.png": "b4e9eee1c8adae401266938bf2878706",
    "calques/31_foule.retouche.json": "45ce30c6a7b9d22acb1ee20619202184",
