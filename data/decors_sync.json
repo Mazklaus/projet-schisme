@@ -25,11 +25,10 @@
  },
  "barge_briefing": {
   "fichiers": {
-   "barge_briefing.json": "f9e6f9e1e20ce21089710d2d2932cf22",
-   "calques/20_salle.png": "8b43f3ee611f2ca9f4e5ec9300e774f9",
+   "barge_briefing.json": "12a0258eb2db9d3861ab4421cfb9104a",
+   "calques/20_salle.png": "3c2c043b325370b4c2b22111a38c683f",
    "calques/20_salle_normal.png": "c925fef203b0ca6e3205b6c22fa38552",
-   "calques/21_mur_holo.png": "7c9c065a2b93a34ed8a18fa8ca4db273",
-   "calques/30_table.png": "631f307f6691f607b3c907a312dc173f",
+   "calques/30_table.png": "7a702918840dc80af54e9ea857f8d1b4",
    "calques/30_table_normal.png": "5c3c4a488b132b79e004401a7e3c8f13",
    "calques/40_personnages.png": "070259c944e082897645b34f30489804",
    "calques/40_personnages_normal.png": "fd0f1ebd14b10eea0453ebcc30e2f008",
@@ -39,7 +38,7 @@
    "calques/47_vaskar.png": "439cdd1bbb6ca2b3c8fbcb61e899466b",
    "calques/47_vaskar_normal.png": "15e689e80272565da6cc217d366cd987",
    "calques/48_vaskar_lisere.png": "a9232c89498eb63172f9e4de6da6b0e8",
-   "calques/50_avant_plan.png": "7a0c63c9530949da8157e6c4d3943dd5",
+   "calques/50_avant_plan.png": "7e4fa37da478f9ee328c002aeeacc399",
    "calques/50_avant_plan_normal.png": "ec8a69d8776b7448157aa83d81e34984",
    "calques/90_particules.png": "8e26fb9f15349b16de84602558424923",
    "calques/gabarit_40_personnages.png": "82bc5d76783a19ccadffffbb76c8ec80"
