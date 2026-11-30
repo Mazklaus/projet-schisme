@@ -246,23 +246,27 @@ def amb_orvane_rues():
 
 
 def amb_orvane_bloc():
-    """Le bloc d'habitation, à l'aube naissante (ch. 4, la crise du choix C7) : des tirs isolés depuis
-    les fenêtres, qui claquent et reviennent entre les murs, des voix étouffées à l'intérieur (des
-    civils, sans un mot intelligible), du verre qui tombe, le vent. Les premiers oiseaux, malgré tout.
-    Tendu, jamais mélodramatique. 45 s."""
+    """Le bloc d'habitation, de la nuit à l'aube (ch. 4, la crise du choix C7), refait pour la méthode A
+    (GD, 30/11) : les tirs depuis les fenêtres et le verre sont des effets visibles qui portent leur
+    son ; l'ambiance ne garde que ce qu'on ne voit pas. Le siège au loin (artillerie qui roule entre
+    les blocs, salves laser étouffées par la distance), des voix étouffées derrière les murs (des
+    civils, sans un mot intelligible), le vent dans la rue, et à la fin de la boucle quelques
+    oiseaux, malgré tout. Tendu, jamais mélodramatique. 45 s."""
     r = nouveau_hasard(6007)
     L = mk(45.0)
     n = L + mk(5)
     t = np.arange(n) / SR
-    vent = filtre(bruit(r, n), lo=150, hi=1500) * (0.7 + 0.3 * np.sin(2 * np.pi * t / 15.0)) * 0.06 + bruit(r, n, lo=30, hi=200) * 0.12
-    tirs = np.zeros(n)
-    for t0 in (2.0, 6.5, 7.1, 14.0, 21.5, 22.0, 22.4, 30.0, 37.5, 41.0):
-        place(tirs, coup_de_feu(r, r.uniform(0.6, 1.0)), t0)
-    for _ in range(5):                                                                 # du verre qui tombe
-        kk = mk(0.8)
-        tt = np.arange(kk) / SR
-        c = sum(np.sin(2 * np.pi * r.uniform(3000, 6500) * tt + r.uniform(0, 6)) * np.exp(-tt * r.uniform(15, 30)) for _ in range(6))
-        place(tirs, c * 0.02, r.uniform(0, 44.0))
+    vent = filtre(bruit(r, n), lo=150, hi=2500) * (0.7 + 0.3 * np.sin(2 * np.pi * t / 15.0)) * 0.09 + bruit(r, n, lo=30, hi=200) * 0.08
+    siege = np.zeros(n)
+    for t0 in (3.0, 11.5, 19.0, 24.5, 33.0, 40.5):                                    # artillerie lointaine
+        k = mk(4.0)
+        tt = np.arange(k) / SR
+        c = np.sin(2 * np.pi * r.uniform(32, 42) * tt * (1 + 0.3 * np.exp(-tt * 5))) * np.exp(-tt * 1.8)
+        c += filtre(bruit(r, k), lo=25, hi=220) * np.exp(-tt * 1.2) * 1.2
+        place(siege, c * r.uniform(0.25, 0.45), t0)
+    for t0 in (7.0, 27.5, 37.0):                                                       # une salve laser, loin
+        for _ in range(int(r.integers(5, 9))):
+            place(siege, filtre(coup_de_feu(r, r.uniform(0.3, 0.6), laser=True), hi=1800) * 0.3, t0 + r.uniform(0, 1.6))
     dedans = np.zeros(n)
     for f0 in (110, 130, 200, 220, 180, 120):
         tc = r.uniform(0, 4)
@@ -270,8 +274,8 @@ def amb_orvane_bloc():
             d = r.uniform(1.0, 2.5)
             place(dedans, voix_parlee(r, d, f0, fermee=600.0) * r.uniform(0.4, 0.8), tc)
             tc += d + r.uniform(1.0, 4.0)
-    st = (st_de(vent + oiseaux(r, n, 6, 44.0), 1.0, 0.2, 6125, 5000, n)
-          + st_de(tirs, 3.0, 0.7, 6127, 4000, n) * 0.8 + st_de(dedans * 0.3, 0.8, 0.4, 6129, 2000, n))
+    st = (st_de(vent + oiseaux(r, n, 4, 44.0) * 0.6, 1.0, 0.2, 6125, 5000, n)
+          + st_de(filtre(siege, hi=2500), 5.0, 0.85, 6127, 2500, n) * 0.7 + st_de(dedans * 0.3, 0.8, 0.4, 6129, 2000, n))
     return boucler(st, L, 4.0)
 
 
@@ -300,22 +304,22 @@ def amb_orvane_matin():
 
 
 def amb_orvane_soir():
-    """Orvane le soir (ch. 5, les Luna Wolves gravent leurs morts) : le calme après. Le vent, un
-    brasero, un générateur lointain, les insectes du soir, et, loin le long du mur, des ciseaux qui
-    frappent la pierre à intervalles réguliers : on grave des noms. 45 s."""
+    """Orvane le soir (ch. 5, les Luna Wolves gravent leurs morts), refait pour la méthode A (GD,
+    30/11) : les braseros sont des lumières du décor qui portent leur son (sfx_brasero_boucle).
+    Reste ce qu'on ne voit pas : le vent sur le rempart, qui monte par rafales et siffle dans les
+    créneaux, un générateur lointain, les insectes du soir, et, loin le long du mur, des ciseaux
+    qui frappent la pierre à intervalles réguliers : on grave des noms. 45 s."""
     r = nouveau_hasard(6009)
     L = mk(45.0)
     n = L + mk(4)
     t = np.arange(n) / SR
-    vent = filtre(bruit(r, n), lo=150, hi=1500) * (0.7 + 0.3 * np.sin(2 * np.pi * t / 15.0)) * 0.05 + bruit(r, n, lo=30, hi=150) * 0.06
-    brasero = filtre(bruit(r, n), lo=80, hi=600) * 0.05
-    for _ in range(120):
-        kk = mk(0.02)
-        place(brasero, filtre(bruit(r, kk), lo=900, hi=5000) * np.hanning(kk) * r.uniform(0.02, 0.05), r.uniform(0, 45.0))
+    rafale = 0.55 + 0.45 * np.clip(filtre(r.standard_normal(n), hi=0.25) * 40, -1, 1)
+    vent = filtre(bruit(r, n), lo=120, hi=1400) * rafale * 0.07 + bruit(r, n, lo=30, hi=150) * (0.5 + 0.5 * rafale) * 0.07
+    creneaux = formants(r.standard_normal(n), (720.0, 1130.0), (25.0, 35.0), (1.0, 0.6)) * np.clip(rafale - 0.55, 0, 1) ** 1.5 * 0.5
     insectes = np.zeros(n)
     for f0, per in ((4300, 0.9), (5100, 1.3)):
         stri = (np.sin(2 * np.pi * t / per) > 0.3) * (0.5 + 0.5 * np.sin(2 * np.pi * 30 * t))
-        insectes += np.sin(2 * np.pi * f0 * t) * stri * 0.006
+        insectes += np.sin(2 * np.pi * f0 * t) * stri * 0.005
     graver = np.zeros(n)
     for depart in (1.0, 2.7):                                                          # deux frères qui gravent, chacun son rythme
         tc = depart
@@ -326,7 +330,8 @@ def amb_orvane_soir():
             place(graver, c * 0.12, tc)
             tc += r.uniform(0.55, 0.75) if r.random() < 0.85 else r.uniform(2.0, 4.0)
     gen = filtre(np.sign(np.sin(2 * np.pi * 50 * t)), lo=80, hi=500) * 0.004
-    st = st_de(vent + brasero + insectes + gen, 1.0, 0.2, 6135, 5000, n) + st_de(filtre(graver, hi=4000), 2.5, 0.75, 6137, 3500, n)
+    st = (st_de(vent + insectes + gen, 1.0, 0.2, 6135, 5000, n) + st_de(creneaux, 1.5, 0.4, 6139, 4000, n)
+          + st_de(filtre(graver, hi=4000), 2.5, 0.75, 6137, 3500, n))
     return boucler(st, L, 4.0)
 
 

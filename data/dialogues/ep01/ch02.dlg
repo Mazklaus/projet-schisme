@@ -15,7 +15,7 @@
 // ================================================================ 1. Le départ (galerie d'observation)
 === depart
 @decor vs_galerie
-@ambiance ep02_vengeful_spirit 2
+@ambiance ep02_vs_galerie 2
 @plan galerie_flotte
 > La flotte blanche s'arrache à Ullanor.
 DREMM: Regarde. Là. Le vaisseau d'or.
@@ -233,7 +233,7 @@ DREMM: Personne n'en a besoin. C'est justement pour ça qu'on jure.
 // ================================================================ 7. Retombée (galerie d'observation, nuit de bord)
 === retombee
 @decor vs_galerie
-@ambiance ep02_vengeful_spirit 2
+@ambiance ep02_vs_galerie 2
 @plan galerie_nuit
 -> retombee_loge [si choix_ep01_loge == 1]
 // Défaut (2 ou 3) : le silence, puis la plaisanterie tendue.
