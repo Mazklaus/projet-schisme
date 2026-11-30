@@ -1936,8 +1936,24 @@ func titre_fin() -> String:
 	return Catalogue.episode(Jeu.etat.episode).get("titre", "")
 
 
+## Rappel de l'écran de fin : une ligne par choix majeur (cartons.json de la Narrative, section
+## ecran_fin.rappel : ordre, lignes par valeur de clé, defauts).
 func rappel_fin() -> String:
-	return ""
+	return ChapitreJouable.rappel_depuis(Chapitre.cartons(Jeu.etat.episode), Jeu.etat.drapeaux)
+
+
+static func rappel_depuis(c: Dictionary, drapeaux: Dictionary) -> String:
+	var r: Dictionary = c.get("ecran_fin", {}).get("rappel", {})
+	var lignes: PackedStringArray = []
+	for cle in r.get("ordre", []):
+		var v = drapeaux.get(cle, r.get("defauts", {}).get(cle, null))
+		if v == null:
+			continue
+		var k := str(int(v)) if typeof(v) in [TYPE_INT, TYPE_FLOAT] else str(v)
+		var t: String = r.get("lignes", {}).get(cle, {}).get(k, "")
+		if not t.is_empty():
+			lignes.append(BoiteDialogue.typographie(t))
+	return "\n".join(lignes)
 
 
 ## Écran de fin (maquette UI v0.1, écran 8) : « FIN DE L'ÉPISODE N », titre, « Ce que l'archive
@@ -1951,13 +1967,14 @@ func _construire_ecran_fin(titre: String, rappel: String) -> Control:
 	vb.add_theme_constant_override("separation", 26)
 	centre.add_child(vb)
 	var ep := Catalogue.episode(Jeu.etat.episode)
-	vb.add_child(StyleSchisme.surtitre("FIN DE L'ÉPISODE %d" % int(ep.get("numero", 1))))
+	var fin: Dictionary = Chapitre.cartons(Jeu.etat.episode).get("ecran_fin", {})
+	vb.add_child(StyleSchisme.surtitre(String(fin.get("surtitre", "FIN DE L'ÉPISODE %d" % int(ep.get("numero", 1))))))
 	var l_titre := StyleSchisme.label(titre, StyleSchisme.titre(500), 90, StyleSchisme.MARBRE, 0.06)
 	l_titre.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(l_titre)
 	vb.add_child(StyleSchisme.regle_fleur())
 	if not rappel.is_empty():
-		var tete := StyleSchisme.label("CE QUE L'ARCHIVE A GARDÉ", StyleSchisme.titre(600), 18, StyleSchisme.OR_TERNI, 0.36)
+		var tete := StyleSchisme.label(String(fin.get("tete_rappel", "CE QUE L'ARCHIVE A GARDÉ")), StyleSchisme.titre(600), 18, StyleSchisme.OR_TERNI, 0.36)
 		tete.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		vb.add_child(tete)
 	var ligne := StyleSchisme.label(rappel, StyleSchisme.italique(), 30, Color("#D8CFBB"))

@@ -37,3 +37,13 @@ func test_choix_garde_la_derniere_replique() -> void:
 	assert_eq(boite._choix.get_child_count(), 2)
 	assert_string_contains(boite._texte.text, "Et maintenant")
 	assert_eq(boite._nom.text, "Dremm")
+
+
+func test_rappel_de_fin_par_cle_et_defaut() -> void:
+	var c := {"ecran_fin": {"rappel": {
+		"ordre": ["a", "b", "c"],
+		"lignes": {"a": {"1": "Un.", "2": "Deux ?"}, "b": {"3": "Trois."}, "c": {"1": "Absent."}},
+		"defauts": {"b": "3"}}}}
+	var r := ChapitreJouable.rappel_depuis(c, {"a": 2.0})
+	assert_eq(r, "Deux" + NBSP + "?\nTrois.", "valeur flottante, défaut, clé sans valeur ignorée")
+	assert_eq(ChapitreJouable.rappel_depuis({}, {}), "")
