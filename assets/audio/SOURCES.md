@@ -180,3 +180,5 @@ python3 tools/son/encoder_ogg.py /tmp/wav_cines assets/audio
 | `sfx_hololithe_allume` | `hololithe_allume` | 9570 | hologramme allumé (hololithe_horus, briefing) | Claquement électrique, bourdon qui monte et se stabilise, grésillement. 4 s |
 | `sfx_hololithe_eteint` | `hololithe_eteint` | 9580 | hologramme éteint | Bourdon qui tombe et se coupe, dernier clic. 1 s |
 | `amb_ep04_respiration` | `amb_respiration` | 9590 | respiration_aube, le plan muet après l'assaut | Oreilles qui sifflent encore (s'éteint sur 7 s), puis le vent, la ville au loin, une sirène qui s'éteint, un oiseau vers 8 s. 30 s |
+| `sfx_hololithe_boucle` | `hololithe_boucle` | 9585 | tant qu'un hololithe est allumé (briefing) | Boucle de 6 s : bourdon de 110 Hz qui respire, grésillement de projection ; discret |
+| `sfx_hololithe_trace` | `hololithe_trace` | 9587 | briefing, 6e réplique : le trait tiré sur la carte | Sifflement fin qui glisse vers l'aigu, cliquetis de données, note de confirmation. 2 s |

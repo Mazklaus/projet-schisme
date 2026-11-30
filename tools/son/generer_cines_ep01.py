@@ -180,6 +180,40 @@ def hololithe_eteint():
     return st_de(y, 1.0, 0.25, 9581, 6000, n)
 
 
+def hololithe_boucle():
+    """Le bourdonnement d'un hololithe allumé, tant qu'il reste allumé : le même bourdon que
+    hololithe_allume (110 Hz et sa douzième), qui respire très lentement, un grésillement de
+    projection par moments. Discret sous les répliques. Boucle de 6 s."""
+    r = nouveau_hasard(9585)
+    L = mk(6.0)
+    n = L + mk(0.5)
+    t = np.arange(n) / SR
+    y = (np.sin(2 * np.pi * 110 * t) + 0.4 * np.sin(2 * np.pi * 330 * t)) * (0.9 + 0.1 * np.sin(2 * np.pi * t / 3.0)) * 0.1
+    y += filtre(bruit(r, n), lo=3000, hi=9000) * (0.5 + 0.5 * (filtre(r.standard_normal(n), hi=6) > 0)) * 0.015
+    return boucler(reverb_st(y, 1.0, 0.25, 9586, 6000), L, 0.5)
+
+
+def hololithe_trace():
+    """briefing, 6e réplique : un trait lumineux qu'on tire sur la carte hololithique. Un sifflement
+    fin qui glisse vers l'aigu sur 1,6 s, des cliquetis de données le long du trait, une petite note
+    de confirmation à l'arrivée. 2 s."""
+    r = nouveau_hasard(9587)
+    n = mk(2.2)
+    t = np.arange(n) / SR
+    f = 1400 * (1 + 0.6 * np.clip(t / 1.6, 0, 1))
+    trait = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.clip(t / 0.05, 0, 1) * (t < 1.6) * 0.05
+    clics = np.zeros(n)
+    for k in range(16):
+        kk = mk(0.01)
+        tt = np.arange(kk) / SR
+        place(clics, np.sin(2 * np.pi * r.uniform(3000, 5000) * tt) * np.exp(-tt * 400) * 0.06, k * 0.1 + r.uniform(0, 0.03))
+    note = np.zeros(n)
+    kk = mk(0.6)
+    tt = np.arange(kk) / SR
+    place(note, (np.sin(2 * np.pi * 1760 * tt) + 0.5 * np.sin(2 * np.pi * 2640 * tt)) * np.exp(-tt * 7) * 0.08, 1.6)
+    return st_de(trait + clics + note, 0.8, 0.25, 9588, 7000, n)
+
+
 def amb_respiration():
     """respiration_aube : le plan muet après l'assaut, où le son est seul (10 s, la musique coupée en
     2 s). Les oreilles sifflent encore des tirs (un sifflement aigu qui s'éteint sur 7 s, réaliste,
@@ -214,4 +248,6 @@ if __name__ == "__main__":
     sauver("sfx_stormbirds_boucle", stormbirds_boucle(), crete=0.3, finir=False)
     sauver("sfx_hololithe_allume", hololithe_allume(), crete=0.45)
     sauver("sfx_hololithe_eteint", hololithe_eteint(), crete=0.35)
+    sauver("sfx_hololithe_boucle", hololithe_boucle(), crete=0.12, finir=False)
+    sauver("sfx_hololithe_trace", hololithe_trace(), crete=0.4)
     sauver("amb_ep04_respiration", amb_respiration(), crete=0.5, rms_db=-30, finir=False)
