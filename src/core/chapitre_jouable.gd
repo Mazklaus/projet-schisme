@@ -480,9 +480,6 @@ static func construire_sprite_buste(chemin: String, tete_fond: Dictionary, cote:
 ## sans rien, une clé neutre de face. direction_camera = sens de la lumière (x à droite, y vers le
 ## haut, z vers la caméra : z > 0 vient de derrière, rasante ; z < 0 vient de face).
 ## Buste méthode A de CA1 (buste_<côté>_A_<expr>.png) : lumière peinte.
-const ACCORD_BUSTE_PEINT := 0.2
-
-
 static func buste_peint(chemin: String) -> bool:
 	return chemin.get_file().contains("_A_")
 
@@ -843,10 +840,9 @@ static func appliquer_accord_buste(mat: ShaderMaterial, accord: Dictionary, pers
 	if mat == null:
 		return
 	if peint:
-		# Buste méthode A (CA1 30/11) : déjà éclairé dans la peinture. Ni assombrissement ni liseré,
-		# au plus un léger accord à la teinte du fond (ACCORD_BUSTE_PEINT), jamais kaki.
-		var t := Color.WHITE.lerp(teinte_buste(accord, perso), ACCORD_BUSTE_PEINT)
-		mat.set_shader_parameter("teinte", t)
+		# Buste méthode A (CA1 30/11) : déjà éclairé dans la peinture. Ni assombrissement ni liseré ;
+		# l'accord de teinte de scène reste (DA 30/11 : humain à 75 %, sinon froid et gris sur l'ambre).
+		mat.set_shader_parameter("teinte", teinte_buste(accord, perso))
 		mat.set_shader_parameter("plafond", 10.0)
 		mat.set_shader_parameter("exposition", 1.0)
 		mat.set_shader_parameter("lisere_force", 0.0)
