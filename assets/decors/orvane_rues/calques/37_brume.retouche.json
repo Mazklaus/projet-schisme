@@ -1,0 +1,9 @@
+{
+  "calque": "37_brume",
+  "methode": "A (voile calculé depuis la profondeur 3D, sans diffusion)",
+  "force": 0.0,
+  "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/orvane_rues/base3d_v2/30_facades_profondeur.png",
+  "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/orvane_rues/base3d_v2/30_facades_neutre.png",
+  "auteur": "TP4",
+  "post": "alpha = clip((z-27)/90)^0,8 x 0,6, couleur #D8CCC4 ; la barricade (25 m) reste nette"
+}

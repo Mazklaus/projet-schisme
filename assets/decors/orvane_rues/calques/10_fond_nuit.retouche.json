@@ -1,0 +1,50 @@
+{
+  "entree": "/home/user/blender/rues_plaques3/10_fond_neutre.png",
+  "sortie": "rues/10_fond_r.png",
+  "date": "2026-11-30T02:42:02",
+  "modeles": [
+    "Lykon/dreamshaper-xl-lightning",
+    "diffusers/controlnet-depth-sdxl-1.0-small",
+    "madebyollin/sdxl-vae-fp16-fix"
+  ],
+  "invite": ", distant gothic citadel and square at the end of a street, hazy, overcast daylight, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+  "invite_negative": "text, letters, inscription, glyphs, fire escape, air conditioner, power lines, sash windows, contemporary, new york, brooklyn, modern apartment, people, figures, candles, sconces, flames, lit candles, glowing lamps, new light sources, neon, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+  "reglages": {
+    "modele": "xl",
+    "preset": "distant gothic citadel and square at the end of a street, hazy, overcast daylight",
+    "invite": "",
+    "force": 0.6,
+    "pas": 8,
+    "cfg": 1.0,
+    "controle": 0.5,
+    "largeur": 1536,
+    "profondeur": "/home/user/blender/rues_plaques3/10_fond_profondeur.png",
+    "fond": "50545C",
+    "marge": 0.08,
+    "alpha_nouveau": false,
+    "lumiere": 10.0,
+    "couleur": 0.5,
+    "composantes": false,
+    "masque": "",
+    "proteger": "",
+    "negatif": "text, letters, inscription, glyphs, fire escape, air conditioner, power lines, sash windows, contemporary, new york, brooklyn, modern apartment, people, figures, candles, sconces, flames, lit candles, glowing lamps, new light sources, neon",
+    "identite": "",
+    "identite_force": 0.6,
+    "graines": "81"
+  },
+  "statut": "fini_sans_peindre_plan",
+  "calque": "10_fond_nuit",
+  "methode": "A (scène Blender, base NEUTRE ciel couvert + img2img ControlNet profondeur, sans peindre_plan)",
+  "force": 0.6,
+  "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/orvane_rues/base3d_v2/10_fond_profondeur.png",
+  "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/orvane_rues/base3d_v2/10_fond_neutre.png",
+  "auteur": "TP4",
+  "choix": "en revue DA 30/11 (g81)",
+  "post": "fin_rues.py : lumiere_reprise r10 contre la base neutre ; variante _nuit = x lumière basse fréquence nuit/neutre (brasero, flaque, ciel froid), plancher froid ; états de jour (DA 30/11) : jour_rues.py (façade droite recollée de la base à 85 %, chroma des toiles remise, gamma 0,85)",
+  "variantes": {
+    "nuit": "10_fond_nuit.png",
+    "autres_etats": "10_fond.png"
+  },
+  "variante_de": "10_fond",
+  "etat": "nuit"
+}

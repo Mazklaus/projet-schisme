@@ -1,0 +1,19 @@
+{
+  "calque": "46_feu",
+  "methode": "main",
+  "auteur": "TP4",
+  "statut": "fini_sans_peindre_plan",
+  "date": "2026-11-30",
+  "outil": "/mnt/project-files/etude-heresie/chaine-images/retouche/soir_feu.py",
+  "note": "flammes peintes procédurales (sans diffusion) des deux braseros sur trépied, boucle de 8 images : 46_feu.png (image 0) puis 46_feu_f01 à f07.",
+  "images": [
+    "46_feu.png",
+    "46_feu_f01.png",
+    "46_feu_f02.png",
+    "46_feu_f03.png",
+    "46_feu_f04.png",
+    "46_feu_f05.png",
+    "46_feu_f06.png",
+    "46_feu_f07.png"
+  ]
+}

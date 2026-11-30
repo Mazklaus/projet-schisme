@@ -1,0 +1,49 @@
+{
+  "entree": "/home/user/blender/rues_plaques3/30_facades_neutre.png",
+  "sortie": "rues/30_facades_r.png",
+  "date": "2026-11-30T02:16:01",
+  "modeles": [
+    "Lykon/dreamshaper-xl-lightning",
+    "diffusers/controlnet-depth-sdxl-1.0-small",
+    "madebyollin/sdxl-vae-fp16-fix"
+  ],
+  "invite": ", narrow medieval gothic street of an old imperial city, weathered stone and plaster facades, string courses, deep small barred windows with wooden shutters, faded striped awnings, iron signs without text, cobblestones, rubble, overcast daylight, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+  "invite_negative": "text, letters, inscription, glyphs, fire escape, air conditioner, power lines, sash windows, contemporary, new york, brooklyn, modern apartment, people, figures, candles, sconces, flames, lit candles, glowing lamps, new light sources, neon, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+  "reglages": {
+    "modele": "xl",
+    "preset": "narrow medieval gothic street of an old imperial city, weathered stone and plaster facades, string courses, deep small barred windows with wooden shutters, faded striped awnings, iron signs without text, cobblestones, rubble, overcast daylight",
+    "invite": "",
+    "force": 0.7,
+    "pas": 8,
+    "cfg": 1.0,
+    "controle": 0.5,
+    "largeur": 1536,
+    "profondeur": "/home/user/blender/rues_plaques3/30_facades_profondeur.png",
+    "fond": "50545C",
+    "marge": 0.08,
+    "alpha_nouveau": false,
+    "lumiere": 10.0,
+    "couleur": 0.5,
+    "composantes": false,
+    "masque": "",
+    "proteger": "",
+    "negatif": "text, letters, inscription, glyphs, fire escape, air conditioner, power lines, sash windows, contemporary, new york, brooklyn, modern apartment, people, figures, candles, sconces, flames, lit candles, glowing lamps, new light sources, neon",
+    "identite": "",
+    "identite_force": 0.6,
+    "graines": "81"
+  },
+  "statut": "fini_sans_peindre_plan",
+  "calque": "30_facades",
+  "methode": "A (scène Blender, base NEUTRE ciel couvert + img2img ControlNet profondeur, sans peindre_plan)",
+  "force": 0.7,
+  "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/orvane_rues/base3d_v2/30_facades_profondeur.png",
+  "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/orvane_rues/base3d_v2/30_facades_neutre.png",
+  "auteur": "TP4",
+  "choix": "en revue DA 30/11 (g81)",
+  "post": "fin_rues.py : recollage ids gravats 55 % / fer 85 % / toiles 60 %, lumiere_reprise r10 contre la base neutre ; variante _nuit = x lumière basse fréquence nuit/neutre (brasero, flaque, ciel froid), plancher froid ; états de jour (DA 30/11) : jour_rues.py (façade droite recollée de la base à 85 %, chroma des toiles remise, gamma 0,85) ; v2 (DA 30/11 03:30) : mur droit recollé à 57 % seulement puis passe locale img2img force 0,5, ControlNet profondeur 0,7, masque mur droit (local.sh), chroma des toiles x1,9, ferronnerie recollée à 80 % (jour_local_rues.py) ; v3 (GD 30/11) : variante _nuit, mur droit vivant dans l'ombre (reflet chaud de la barricade, rebond des pavés, débord de deux baies, rendu Blender 30_reflet_nuit appliqué à la peinture, reflet_nuit_rues.py)",
+  "variantes": {
+    "nuit": "30_facades_nuit.png",
+    "autres_etats": "30_facades.png"
+  },
+  "date_post": "2026-11-30T04:30"
+}
