@@ -15,7 +15,44 @@
         },
         "defaut": "en_retard"
       }
+    },
+    "archive": {
+      "etat": "ch4"
     }
+  },
+  "briefing_entree": {
+    "_points": "Game Designer 30/11 (synthèse §1, validé GD) : 30 s jouables avant l'allumage. On longe l'avant-plan de gauche à droite ; le capitaine (figure à 540, 860) puis Dremm (820, 880, obligatoire, lance le briefing). La marche s'arrête vers x 700 : la ciné reprend Vaskar de dos à (660, 1010) (fiche 13, LD).",
+    "decor": "barge_briefing",
+    "depart": [
+      150,
+      1000
+    ],
+    "limites": [
+      100,
+      960,
+      640,
+      90
+    ],
+    "pois": {
+      "poi_capitaine": [
+        420,
+        1000
+      ],
+      "poi_dremm_gantelet": [
+        690,
+        1000
+      ]
+    },
+    "obligatoires": [
+      "poi_dremm_gantelet"
+    ],
+    "declencheurs": [
+      {
+        "apres": [],
+        "max_s": 60,
+        "noeud": "poi_dremm_gantelet"
+      }
+    ]
   },
   "assaut": {
     "decor": "orvane_rues",
@@ -126,6 +163,60 @@
         ]
       ],
       "tirs_cadence": 2.0
+    },
+    "briefing_entree": {
+      "_note": "Mêmes figures que le briefing (mêmes id : le briefing ne les repose pas), sans Vaskar, joué par le joueur. Pénombre : l'hololithe est éteint.",
+      "figures": [
+        {
+          "id": "capitaine_0",
+          "perso": "frere_capitaine",
+          "de": [
+            540,
+            860
+          ],
+          "echelle": 0.85,
+          "regard": "haut"
+        },
+        {
+          "id": "capitaine_1",
+          "perso": "frere_capitaine",
+          "de": [
+            700,
+            800
+          ],
+          "echelle": 0.85,
+          "regard": "haut"
+        },
+        {
+          "id": "capitaine_3",
+          "perso": "frere_capitaine",
+          "de": [
+            1220,
+            800
+          ],
+          "echelle": 0.85,
+          "regard": "haut"
+        },
+        {
+          "id": "capitaine_4",
+          "perso": "frere_capitaine",
+          "de": [
+            1380,
+            860
+          ],
+          "echelle": 0.85,
+          "regard": "haut"
+        },
+        {
+          "id": "dremm",
+          "perso": "dremm",
+          "de": [
+            820,
+            880
+          ],
+          "regard": "haut"
+        }
+      ]
     },
     "briefing": {
       "plan": [
@@ -1414,12 +1505,13 @@
           "id": "ilse",
           "perso": "ilse",
           "de": [
-            1200,
-            980
+            760,
+            985
           ],
           "geste": "donner",
-          "regard": "g",
-          "si": "vivant_ilse == true and choix_ep01_orvane != 1"
+          "regard": "d",
+          "si": "vivant_ilse == true and choix_ep01_orvane != 1",
+          "_note": "Ilse à gauche des civils, regard caméra droite (règle GD 30/11 : pas de miroir pour un nommé) ; Vaskar passe devant elle en venant de la gauche"
         },
         {
           "id": "frere_g",
@@ -1483,6 +1575,63 @@
           "id": "ilse",
           "geste": "graver",
           "duree": 2.0
+        }
+      ]
+    },
+    "respiration_aube": {
+      "_note": "Lot C : plan muet entre la citadelle et la retombée. Pas de texte, pas de musique ; l'ambiance seule.",
+      "particules": [
+        {
+          "type": "fumee",
+          "zone_px": [
+            440,
+            640,
+            140,
+            60
+          ],
+          "densite": 0.9
+        },
+        {
+          "type": "fumee",
+          "zone_px": [
+            1080,
+            620,
+            160,
+            60
+          ],
+          "densite": 0.7,
+          "debut_s": 0.8
+        },
+        {
+          "type": "fumee",
+          "zone_px": [
+            1460,
+            680,
+            120,
+            60
+          ],
+          "densite": 0.6,
+          "debut_s": 1.6
+        },
+        {
+          "type": "cendres",
+          "zone_px": [
+            300,
+            300,
+            1400,
+            300
+          ],
+          "densite": 0.4
+        },
+        {
+          "type": "braises",
+          "zone_px": [
+            1080,
+            640,
+            160,
+            40
+          ],
+          "densite": 0.25
         }
       ]
     }
