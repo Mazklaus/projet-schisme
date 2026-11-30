@@ -1264,8 +1264,9 @@ static func etiquettes_de_debogage() -> bool:
 ## « @geste <perso> <geste> [attendre] » : geste d'un personnage découpé (data/anim/gestes.json).
 ## Le personnage est un figurant posé ou le joueur. Sans « attendre », le dialogue continue
 ## pendant le geste ; avec, il reprend une fois le geste posé (ou fini s'il ne se tient pas).
-## Un personnage encore en sprite d'un bloc ignore le geste (pas d'erreur : les .dlg peuvent
-## être écrits avant la livraison des pièces).
+## Un personnage encore en sprite d'un bloc ignore le geste sans bloquer (les .dlg peuvent être
+## écrits avant la livraison des pièces), mais le signale par un avertissement, comme une cible
+## absente de la scène.
 func jouer_geste(args: Array) -> void:
 	if args.size() < 2:
 		push_warning("@geste : il faut un personnage et un geste (%s)" % [args])
@@ -1274,7 +1275,11 @@ func jouer_geste(args: Array) -> void:
 	var f = props.get(qui)
 	if not is_instance_valid(f) and joueur and joueur.sprite and String(joueur.sprite.name) == qui:
 		f = joueur.sprite
+	if not is_instance_valid(f):
+		push_warning("@geste : « %s » n'est pas en scène, geste « %s » ignoré" % [qui, args[1]])
+		return
 	if not (f is RigPersonnage):
+		push_warning("@geste : « %s » n'est pas découpé (sprite), geste « %s » ignoré" % [qui, args[1]])
 		return
 	var rig := f as RigPersonnage
 	if not rig.jouer_geste(String(args[1])):
@@ -1346,12 +1351,31 @@ func _figure(nom: String, vue := "") -> Node2D:
 		rig = RigPersonnage.charger(DOSSIER_RIGS % nom)
 	if rig == null:
 		rig = RigPersonnage.charger_frere(nom)
+	if rig == null and not doublure(nom).is_empty():
+		# Doublure provisoire (data/anim/doublures.json) : un rig livré tient la place d'un héros
+		# dont le pied n'est pas encore peint (DA 30/11 : Vaskar doublé par Dremm), sous son nom.
+		rig = RigPersonnage.charger(DOSSIER_RIGS % doublure(nom))
+		if rig:
+			rig.name = nom
+			rig.set_meta("doublure", doublure(nom))
 	if rig:
 		rig.scale = Vector2.ONE * _echelle_figure(rig)
 		if not vue.is_empty() and FileAccess.file_exists(((DOSSIER_RIGS % nom) + "_" + vue).path_join("rig.json")):
 			rig.set_meta("vue", vue)
 		return rig
 	return _sprite(nom)
+
+
+## Rig qui double provisoirement un personnage sans pied peint (data/anim/doublures.json,
+## clé « doublures ») ; "" sans doublure. Retirer l'entrée à la livraison du vrai pied.
+static func doublure(nom: String) -> String:
+	var f := "res://data/anim/doublures.json"
+	if not FileAccess.file_exists(f):
+		return ""
+	var d = JSON.parse_string(FileAccess.get_file_as_string(f))
+	if typeof(d) != TYPE_DICTIONARY:
+		return ""
+	return String(d.get("doublures", {}).get(nom, ""))
 
 
 ## Les pièces des rigs sont peintes au double de la taille en jeu (contrat v1).

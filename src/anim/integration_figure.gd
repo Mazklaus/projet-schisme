@@ -45,6 +45,8 @@ const CONTRE_JOUR_FORCE := 0.7
 ## Gain des Light2D sur les rigs (shader : gain_lumiere) et sa part gardée dans une salle très sombre.
 const GAIN_LUMIERE := 2.0
 ## Force d'ambiance gardée par une figure dont la lampe principale est dans son dos.
+## Chroma gardée des lampes (PointLight) sur l'armure des Astartes : os chaud, pas d'or.
+const LAMPE_CHROMA_ASTARTES := 0.25
 const DOS_FORCE := 0.7
 const GAIN_SALLE_SOMBRE := 0.4
 ## Part de la teinte de scène prise par un humain (l'Astartes suit data/blanc_os.json).
@@ -77,6 +79,9 @@ const float SPEC_GARDE = 0.6;
 // Blanc os des Astartes (data/blanc_os.json) : ivoire chaud un peu désaturé sur les blancs, et
 // crasse qui monte depuis les pieds (pieds_y, hauteur : figure en coordonnées du canvas).
 uniform float os_force = 0.0;
+// Chroma des lampes sur l'armure (1 = couleur de la lampe) : à 1, une lampe chaude dorait l'os
+// en métal saturé (DA 30/11, barge_quartiers_27) ; les Astartes la plafonnent.
+uniform float lampe_chroma = 1.0;
 uniform vec4 os_teinte : source_color = vec4(0.863, 0.835, 0.776, 1.0);
 uniform float os_desat = 0.35;
 uniform vec4 crasse : source_color = vec4(0.549, 0.510, 0.439, 1.0);
@@ -132,7 +137,11 @@ void light() {
 	// Dans l'ombre peinte, le soleil ne garde que le liseré de contre-jour (silhouette, retour DA).
 	float part = LIGHT_IS_DIRECTIONAL ? soleil : 1.0 - 0.7 * contre_jour;
 	float part_lisere = LIGHT_IS_DIRECTIONAL ? max(soleil, LISERE_OMBRE * (1.0 - 0.75 * froid)) : 1.0 + 0.6 * contre_jour;
-	LIGHT = vec4(albedo * LIGHT_COLOR.rgb * LIGHT_ENERGY * gain_lumiere * (part * ndl + part_lisere * lisere * bord * cote), LIGHT_COLOR.a);
+	vec3 lc = LIGHT_COLOR.rgb;
+	if (!LIGHT_IS_DIRECTIONAL) {
+		lc = mix(vec3(dot(lc, vec3(0.2126, 0.7152, 0.0722))), lc, lampe_chroma);
+	}
+	LIGHT = vec4(albedo * lc * LIGHT_ENERGY * gain_lumiere * (part * ndl + part_lisere * lisere * bord * cote), LIGHT_COLOR.a);
 }
 """
 static var _shader: Shader
@@ -239,6 +248,7 @@ func _preparer() -> void:
 		var t := OS_TEINTE_RIG
 		materiau.set_shader_parameter("os_force", float(b.get("force", 1.0)))
 		materiau.set_shader_parameter("peau_sat_min", 0.24)
+		materiau.set_shader_parameter("lampe_chroma", LAMPE_CHROMA_ASTARTES)
 		materiau.set_shader_parameter("os_teinte", t)
 		materiau.set_shader_parameter("os_desat", float(b.get("desaturation", 0.35)))
 		materiau.set_shader_parameter("crasse", Color(String(b.get("crasse", "#8C8270"))))
@@ -273,8 +283,10 @@ func _preparer() -> void:
 		k.texture = tache_noyau()
 		k.material = Decor25D.materiau_ombre()
 		k.light_mask = 0
-		var wk := rig.hauteur() * (0.36 if rig.type_rig == "astartes" else 0.30)
-		k.scale = Vector2(wk, wk * 0.24) / 256.0
+		# Astartes : plus large que l'écart des pieds (sabatons 5b), sinon le noyau disparaît
+		# derrière eux et la figure flotte sur un sol sombre (DA 30/11, Vaskar à orvane_aube).
+		var wk := rig.hauteur() * (0.52 if rig.type_rig == "astartes" else 0.30)
+		k.scale = Vector2(wk, wk * (0.26 if rig.type_rig == "astartes" else 0.24)) / 256.0
 		rig.add_child(k)
 		rig.move_child(k, mini(2, rig.get_child_count() - 1))
 	if ombre_portee == null:
