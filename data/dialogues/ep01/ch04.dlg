@@ -11,7 +11,7 @@
 @plan archive_drapeau
 > Un drapeau, à moitié brûlé, plié avec soin.
 @carton 4 Orvane. Un monde qui avait dit non.
--> briefing
+-> briefing_entree
 
 // ================================================================ 1a. Entrée jouable du briefing (zone : Game Designer, c04_jeu.json)
 // Nœuds sans clé. Le chaînage archive_ch4 -> briefing_entree est posé avec la zone.
