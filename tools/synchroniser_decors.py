@@ -61,6 +61,13 @@ def calques_source(src: pathlib.Path) -> list:
     c = src / "calques"
     pngs = [f for f in sorted(c.glob("*.png")) if not f.name.startswith("gabarit_")]
     noms = {f.stem for f in pngs}
+    # calques qui pointent vers un autre lieu (« ../../tranche-verticale/… ») : leur fiche est rangée ici
+    try:
+        plan = json.loads((src / f"{src.name}.json").read_text(encoding="utf-8"))
+        noms |= {pathlib.Path(c["fichier"]).stem for c in plan.get("calques", [])
+                 if isinstance(c, dict) and str(c.get("fichier", "")).startswith("..")}
+    except (OSError, ValueError, KeyError):
+        pass
     fiches = [f for motif in ("*.retouche.json", "*.peint.json") for f in sorted(c.glob(motif))
               if f.name.split(".")[0] in noms]
     return pngs + fiches
