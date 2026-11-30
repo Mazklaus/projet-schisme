@@ -158,3 +158,25 @@ python3 tools/son/encoder_ogg.py /tmp/wav_fin assets/audio
 | `sfx_lampe_sodium_boucle` | `lampe_sodium_boucle` | 9270 | lampe au sodium visible | Boucle de 4 s : ballast à 100 Hz, grésillement qui va et vient |
 | `amb_ep02_vs_galerie` | `amb_vs_galerie` | 9300 | ch. 2, la galerie du Vengeful Spirit (`vs_galerie`) | Boucle de 60 s : verrière qui ronronne, cœur du vaisseau lointain, air qui glisse, coque qui travaille très loin ; ni escouade ni sas |
 | `amb_ep05_barge_galerie` | `amb_barge_galerie` | 9310 | ch. 5, la galerie de la barge (`barge_galerie`) | Boucle de 50 s : baie d'acier qui vibre avec les moteurs, rivets qui travaillent, ventilation basse, navettes de la flotte qui passent loin |
+
+### Cinématiques du ch. 4 de l'épisode 1 (`tools/son/generer_cines_ep01.py`, graines 9500 à 9594)
+
+Calés sur la feuille de temps du Level Designer (30/11). Chaque son est porté par l'élément de mise en scène qui le déclenche (clé « son »), sauf `amb_ep04_respiration` (`@ambiance` du nœud).
+
+```
+python3 tools/son/generer_cines_ep01.py /tmp/wav_cines
+python3 tools/son/encoder_ogg.py /tmp/wav_cines assets/audio
+```
+
+| Fichier | Fonction du générateur | Graine | Où il sonne | Ce que c'est |
+|---|---|---|---|---|
+| `sfx_e1_stormbirds_approche` | `stormbirds_approche` | 9500 | approche, plan stormbirds (0 à 6 s) | Soute du Stormbird : réacteurs, carlingue qui vibre, sangles ; respire sur 3 s avec la coque. 7 s |
+| `sfx_e1_breche_souffle` | `breche_souffle` | 9510 | percer_suite, à 1,8 s (éclair blanc) | Souffle qui traverse l'immeuble, masses et gravats qui retombent, poutre qui ploie, jusqu'au carton de 4,0 s. 4 s |
+| `sfx_e1_civils_sortent_01`, `sfx_e1_civils_sortent_02`, `sfx_e1_civils_sortent_03` | `civils_sortent` | 9520–9522 | evacuer, à 1,5 ; 2,4 ; 3,3 s | Un groupe qui sort en 4 s : pas pressés sur les gravats, étoffes, souffle court, sans mots |
+| `sfx_explosion_lointaine` | `explosion_lointaine` | 9530 | citadelle, à 5,0 s | Explosion de l'autre côté de la ville, sourde, qui roule entre les tours. 6 s |
+| `sfx_e1_drapeau_descend` | `drapeau_descend` | 9540 | citadelle (à l'heure), 1,5 à 4,5 s | Poulie qui grince par tirées, drisse, étoffe qui claque puis retombe. 3,3 s |
+| `sfx_e1_etendard_monte` | `etendard_monte` | 9550 | citadelle (à l'heure), 4,5 à 7 s | Drisse tirée d'un geste ample, tissu lourd qui se déploie et prend le vent. 2,9 s |
+| `sfx_stormbirds_boucle` | `stormbirds_boucle` | 9560 | citadelle, trois Stormbirds en boucle de 20 s | Boucle de 20 s : trois passages, chacun s'approche puis s'éloigne |
+| `sfx_hololithe_allume` | `hololithe_allume` | 9570 | hologramme allumé (hololithe_horus, briefing) | Claquement électrique, bourdon qui monte et se stabilise, grésillement. 4 s |
+| `sfx_hololithe_eteint` | `hololithe_eteint` | 9580 | hologramme éteint | Bourdon qui tombe et se coupe, dernier clic. 1 s |
+| `amb_ep04_respiration` | `amb_respiration` | 9590 | respiration_aube, le plan muet après l'assaut | Oreilles qui sifflent encore (s'éteint sur 7 s), puis le vent, la ville au loin, une sirène qui s'éteint, un oiseau vers 8 s. 30 s |
