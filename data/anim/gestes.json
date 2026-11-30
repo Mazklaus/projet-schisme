@@ -24,7 +24,8 @@
         "os": {
           "torse": -3,
           "tete": -4,
-          "bras_avant": 6
+          "bras_avant": 6,
+          "bras_tendu_arriere": -25
         }
       },
       "montre": [

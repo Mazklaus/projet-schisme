@@ -186,6 +186,10 @@ func construire(d: Dictionary, dossier: String) -> void:
 	perso = StringName(d.get("perso", ""))
 	name = String(perso) if perso != &"" else "Rig"
 	type_rig = String(d.get("type", "humain"))
+	# Pièces peintes en x2 et réduites en jeu (une Astartes à 2,45 m fait environ 200 px) :
+	# sans mipmaps, le filtrage linéaire crénelait hanches et cuisses (DA 30/11). Les .import des
+	# pièces génèrent leurs mipmaps ; les enfants héritent du filtre.
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	casque_porte = bool(d.get("casque_porte", false))
 	var pieds := _vec(d.get("pieds", [0, 0]))
 	var P: Dictionary = d.pieces
