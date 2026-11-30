@@ -1009,7 +1009,8 @@ func _lumiere_montante(e: Dictionary) -> void:
 		# Échelle autour du centre de la lumière, pas du coin du calque.
 		cible.scale = Vector2.ONE * float(ech[0])
 		cible.position = centre - centre * float(ech[0])
-		t.tween_property(cible, "modulate:a", 1.0, duree)
+		# « opacite » : le calque de lumière plafonne là (DA 30/11 : le lieu reste lisible sous le blanc).
+		t.tween_property(cible, "modulate:a", float(e.get("opacite", 1.0)), duree)
 		t.tween_property(cible, "scale", Vector2.ONE * float(ech[1]), duree)
 		t.tween_property(cible, "position", centre - centre * float(ech[1]), duree)
 	if e.has("lumiere"):
