@@ -444,7 +444,9 @@ static func construire_sprite_buste(chemin: String, tete_fond: Dictionary, cote:
 	var m := ShaderMaterial.new()
 	m.shader = _shader_buste
 	var normale := chemin.get_basename() + "_normal.png"
-	if ResourceLoader.exists(normale):
+	# Buste méthode A (« _A_ ») : la lumière est peinte, pas de normales (sinon le corps tombe
+	# au noir en contre-jour, relevé QA/CA1 30/11 sur Ilse).
+	if ResourceLoader.exists(normale) and not chemin.get_file().contains("_A_"):
 		m.set_shader_parameter("normales", load(normale))
 		m.set_shader_parameter("a_normales", true)
 	m.set_shader_parameter("force_tete", FORCE_NORMALES_TETE)
