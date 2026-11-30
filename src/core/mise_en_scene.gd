@@ -50,7 +50,9 @@ const SON_PARTICULES := {
 ## Ricochet d'impact (Sound Designer 30/11) : bas, et pas à chaque impact quand la cadence est forte.
 const VOLUME_RICOCHET_DB := -10.0
 const CHANCE_RICOCHET := 0.5
-const SON_TIRS := {"laser": "tir_laser", "bolter": "tir_bolter", "projectile": "tir_projectile"}
+const SON_TIRS := {"laser": "tir_laser", "bolter": "tir_bolter", "projectile": "tir_projectile", "trace": ""}
+## Tirs qui sonnent à l'impact (ricochet) : pas la trace d'hololithe (relevé QA 30/11).
+const TIRS_ARMES := ["laser", "bolter", "projectile"]
 const VOLUME_BOUCLE_DB := -8.0
 const VOLUME_TIR_DB := -4.0
 
@@ -74,6 +76,10 @@ var position_joueur := Callable()
 var figurant := Callable()
 
 var lignes := 0
+## Coupé au début du fondu de sortie d'un décor : plus rien ne part ni ne sonne (relevé QA 30/11).
+var _coupe := false
+## Boucles de particules partagées : une seule par nom de son dans le décor ; nom -> [lecteur, n].
+var _boucles: Dictionary = {}
 var _en_attente: Array = []  # [N, Callable] : déclenchés à la N-ième réplique du nœud
 var _effets: Array[Node] = []
 var _tirs: Array[Node2D] = []
@@ -115,6 +121,7 @@ func jouer(m: Dictionary, decor_courant: Node2D, parent_effets: Node2D = null) -
 	decor = decor_courant
 	parent = parent_effets if parent_effets else decor_courant
 	lignes = 0
+	_coupe = false
 	_en_attente.clear()
 	if decor == null:
 		return
@@ -180,8 +187,21 @@ func ligne() -> void:
 	_en_attente = restants
 
 
+## Début du fondu de sortie d'un décor : les tirs, explosions et actions programmées ne partent
+## plus, les boucles s'éteignent. nettoyer() retire ensuite les nœuds.
+func couper() -> void:
+	_coupe = true
+	_en_attente.clear()
+	for em in _emetteurs():
+		em.set_meta("arrete", true)
+	for nom in _boucles.keys():
+		_eteindre_boucle(nom)
+	_boucles.clear()
+
+
 ## Retire tout ce que la mise en scène a posé (changement de décor).
 func nettoyer() -> void:
+	couper()
 	for t in _tweens_calques:
 		if t.is_valid():
 			t.kill()
@@ -253,6 +273,8 @@ func _programmer(e: Dictionary, action: Callable) -> void:
 	if typeof(e) != TYPE_DICTIONARY or not condition_vraie(String(e.get("si", "")), drapeaux):
 		return
 	var lancer := func():
+		if _coupe:
+			return
 		if e.has("son"):
 			Son.bruitage(String(e.son))
 		action.call()
@@ -269,7 +291,8 @@ func _minuterie(s: float, action: Callable) -> void:
 	t.one_shot = true
 	t.wait_time = maxf(s, 0.001)
 	t.timeout.connect(func():
-		action.call()
+		if not _coupe:
+			action.call()
 		t.queue_free())
 	_ajouter(t)
 	t.start()
@@ -379,21 +402,44 @@ func _son_particules(e: Dictionary, p: Node) -> void:
 	if s.has("coup"):
 		son.bruitage(s.coup)
 		return
-	var lecteur: AudioStreamPlayer = son.boucle_bruitage(s.boucle)
-	if lecteur == null:
-		return
-	lecteur.create_tween().tween_property(lecteur, "volume_db", VOLUME_BOUCLE_DB, 0.8)
-	p.set_meta("son_boucle", lecteur)
+	# Une seule boucle par son dans le décor (trois fumées : une boucle), comptée par émetteur.
+	var nom := String(s.boucle)
+	if not _boucles.has(nom) or not is_instance_valid(_boucles[nom][0]):
+		var lecteur: AudioStreamPlayer = son.boucle_bruitage(nom)
+		if lecteur == null:
+			return
+		lecteur.create_tween().tween_property(lecteur, "volume_db", VOLUME_BOUCLE_DB, 0.8)
+		_boucles[nom] = [lecteur, 0]
+	_boucles[nom][1] += 1
+	p.set_meta("son_boucle", nom)
 	p.tree_exiting.connect(_couper_son.bind(p))
+
+
+## Nombre de boucles de particules qui sonnent (tests).
+func boucles_actives() -> Dictionary:
+	var r := {}
+	for nom in _boucles:
+		r[nom] = int(_boucles[nom][1])
+	return r
 
 
 func _couper_son(p: Node) -> void:
 	if not is_instance_valid(p) or not p.has_meta("son_boucle"):
 		return
-	var lecteur: AudioStreamPlayer = p.get_meta("son_boucle")
+	var nom := String(p.get_meta("son_boucle"))
 	p.remove_meta("son_boucle")
+	if not _boucles.has(nom):
+		return
+	_boucles[nom][1] -= 1
+	if int(_boucles[nom][1]) <= 0:
+		_eteindre_boucle(nom)
+		_boucles.erase(nom)
+
+
+func _eteindre_boucle(nom: String) -> void:
+	var lecteur = _boucles[nom][0] if _boucles.has(nom) else null
 	if is_instance_valid(lecteur) and lecteur.is_inside_tree():
-		var t := lecteur.create_tween()
+		var t: Tween = lecteur.create_tween()
 		t.tween_property(lecteur, "volume_db", -60.0, 1.0)
 		t.tween_callback(lecteur.queue_free)
 
@@ -501,6 +547,8 @@ func _emetteur_tirs(e: Dictionary) -> void:
 
 
 func _tirer(e: Dictionary, bouche: PointLight2D) -> void:
+	if _coupe:
+		return
 	var de := point(e.de)
 	var vers: Vector2
 	if typeof(e.vers) == TYPE_STRING and e.vers == "joueur" and position_joueur.is_valid():
@@ -529,7 +577,7 @@ func _tirer(e: Dictionary, bouche: PointLight2D) -> void:
 	var tw := trace.create_tween()
 	trace.set_meta("tween", tw)
 	tw.tween_method(_poser_trait.bind(trace, de, vers, longueur), 0.0, 1.0, duree)
-	tw.tween_callback(_impact.bind(vers, bolter))
+	tw.tween_callback(_impact.bind(vers, bolter, TIRS_ARMES.has(String(e.get("type", "laser")))))
 	# La traînée chaude reste un instant derrière la tête, puis s'éteint.
 	tw.tween_property(trace, "modulate:a", 0.0, 0.18 if bolter else 0.08)
 	tw.tween_callback(trace.hide)
@@ -601,9 +649,11 @@ static func _courbe_tete() -> Curve:
 	return _courbe_trait
 
 
-func _impact(pos: Vector2, bolter: bool) -> void:
+func _impact(pos: Vector2, bolter: bool, sonore := true) -> void:
+	if _coupe:
+		return
 	var son := _son()
-	if son and randf() < CHANCE_RICOCHET:
+	if son and sonore and randf() < CHANCE_RICOCHET:
 		son.bruitage("ricochet", VOLUME_RICOCHET_DB, randf_range(0.92, 1.08))
 	_particules({"type": "etincelles", "zone_px": [pos.x - 6, pos.y - 6, 12, 12], "duree": 0.3,
 		"densite": 0.6 if bolter else 0.35})
@@ -657,6 +707,8 @@ func _regler_cadence(c: float) -> void:
 ## Obus et grenades : éclair, gerbe de gravats, fumée qui reste, tremblement. « intervalle_s »
 ## [min, max] les répète jusqu'au changement de décor.
 func _explosions(e: Dictionary) -> void:
+	if _coupe:
+		return
 	var pos: Vector2
 	if e.has("position_px"):
 		pos = point(e.position_px)

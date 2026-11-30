@@ -177,6 +177,8 @@ func test_son_porte_par_les_effets() -> void:
 		var nom: String = s.get("boucle", s.get("coup", ""))
 		assert_true(ResourceLoader.exists("res://assets/audio/sfx_%s.ogg" % nom) or ResourceLoader.exists("res://assets/audio/sfx_%s_01.ogg" % nom), nom)
 	for nom in MiseEnScene.SON_TIRS.values():
+		if nom == "":
+			continue  # trace d'hololithe : muette
 		assert_true(ResourceLoader.exists("res://assets/audio/sfx_%s_01.ogg" % nom), nom)
 
 

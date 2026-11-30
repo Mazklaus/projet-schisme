@@ -1,0 +1,285 @@
+// Épisode 2, chapitre 2 « Les Whisperheads » : répliques, v0.1 (Narrative Designer, 27/11).
+// Structure : ep02-sequenciers.md v0.2. Clés : ep02-game-design.md v0.1. Traits : spec v1.2 (trait_vaskar_<nom>).
+// Garde-fous : l'incident canonique (Jubal, abattu par Loken) a lieu AILLEURS le même jour, entendu seulement au vox.
+// Venn est un second foyer, effacé de l'histoire officielle. Sefa ne parle à aucun remembrancer canonique.
+// Premier éclat de surnaturel : une voix, des yeux, une lumière. Aucun monstre ni symbole.
+// MAJ 30/11 (Narrative Designer, pré-production) : @ambiance après chaque @decor, @geste, et les narrations que
+// la mise en scène montrera deviennent des commentaires « // MONTRER : » (voir mise-en-scene/01-gestes-regards-coupes.md).
+
+// ================================================================ 0. L'archive
+=== archive_ep02_ch2
+@decor archive
+@ambiance archive 1.5
+@plan archive_vox
+// MONTRER : un vox de casque, la grille fendue (plan archive_vox).
+@attendre 2
+-> corps_principal
+
+// ================================================================ 1. Le corps principal des remembrancers
+=== corps_principal
+@decor vs_galerie_haute
+@ambiance e2_navettes 2
+@titre 3 Trois mois plus tard.
+// MONTRER : des navettes de civils, par dizaines, se posent (état arrivee) ; de loin, des silhouettes, des malles, des appareils (gabarit_34_foule).
+POÈTE: Venez ! Ils sont des centaines ! Il y a des peintres de Terra !
+@geste sefa hocher
+SEFA: Allez-y.
+@plan serre:sefa
+// MONTRER : le poète court ; Sefa reste à la rambarde et regarde.
+@geste sefa tete_baissee
+SEFA: Nous étions les premiers. Ça ne durera pas.
+-> forteresse
+
+// ================================================================ 2. La forteresse
+=== forteresse
+@decor whisperheads
+@ambiance e2_whisperheads 2
+@jeu
+// MONTRER : des montagnes dans le brouillard, une forteresse au loin sur une crête (état approche).
+DREMM (vox): La Dixième monte à la forteresse. La 27e tient la crête voisine.
+KRENN (vox): Le brouillard est trop épais. Les auspex ne voient rien.
+-> FIN
+
+=== poi_fanal
+> Un fanal au mât, sur la crête. Il clignote, régulier.
+FRÈRE: Tant qu'il clignote, la Dixième nous voit.
+-> FIN
+
+// Obligatoire : lance la voix.
+=== poi_venn
+> Le frère Tarl Venn, arrêté au milieu du sentier. Il écoute quelque chose.
+-> voix
+
+// Facultatif (densité, décision du GD du 30/11) : points sans clé, zone à poser par le Game Designer.
+
+=== poi_auspex
+> Un auspex posé sur une pierre. L'écran ne montre que du gris, qui bouge.
+FRÈRE: Il voit le brouillard. Il ne voit que ça.
+-> FIN
+
+=== poi_frere_venn
+FRÈRE: Venn n'a pas dormi depuis la descente. Il dit qu'il entend la pluie avant qu'elle tombe.
+FRÈRE: Les gars des tunnels et leurs histoires.
+-> FIN
+
+=== poi_cairn
+> Un cairn de pierres plates, au bord du sentier. Quelqu'un l'a monté ici avant la Croisade.
+> Avant tout le monde.
+-> FIN
+
+=== poi_brouillard
+> Le brouillard bouge contre le vent.
+// MONTRER : les brumes 37-38 défilent vers l'ouest, contre la bruine qui part à l'est.
+VASKAR: Le vent souffle à l'est. Le brouillard va à l'ouest.
+FRÈRE: Les montagnes font des choses bizarres.
+-> FIN
+
+// ================================================================ 3. La voix
+=== voix
+// Au loin, au vox général : l'incident canonique, ailleurs (non montré).
+// MONTRER : le vox général crépite ; des cris très loin dans la forteresse, puis des tirs (état tirs, son de l'incident).
+// MONTRER : puis le vox de l'escouade grésille, tout bas (ambiance e2_vox_escouade, état voix).
+@ambiance e2_vox_escouade 1
+// MONTRER : une voix, pas un frère, qui dit un nom lentement (anomalie du signal, décision du GD : sans mots).
+@carton 2.5 « Samus. »
+@effet venn_yeux
+// Ses pupilles s'élargissent. La lumière vacille sur son visage, comme une flamme qu'on n'aurait pas allumée.
+@plan serre:venn
+VENN: Vous l'entendez ?
+@geste vaskar tete_levee
+VASKAR: J'entends le vent.
+VENN: Il connaît mon nom, Hol. Il connaît mon nom.
+-> venn_crise
+
+// ================================================================ 4. Le choix : C2
+=== venn_crise
+@plan serre:venn
+// MONTRER : Venn lève son bolter vers le brouillard, puis vers Vaskar ; ses mains tremblent ; puis il le baisse.
+@attendre 3
+VENN: Ne le dis pas. Je t'en supplie. Ne le dis à personne.
+* Le désarmer et le ramener -> venn_desarmer
+* Le couvrir et te taire -> venn_couvrir
+* Le signaler à Krenn -> venn_signaler
+*! 8 -> venn_signaler
+
+=== venn_desarmer
+~ choix_ep02_venn = 1
+~ vivant_venn = true
+~ relation_venn += 1
+~ relation_krenn += 0
+~ trait_vaskar_fraternite += 1
+@geste vaskar main_epaule
+> Vaskar pose la main sur le bolter. Venn le lâche.
+VASKAR: Je te ramène. On ne laisse personne dans le brouillard.
+VENN: Il n'y a plus de voix. Elle est partie quand tu m'as touché.
+@carton 3 Venn s'en souviendra.
+-> version_officielle
+
+=== venn_signaler
+~ choix_ep02_venn = 2
+~ vivant_venn = true
+~ relation_venn -= 1
+~ relation_krenn += 1
+~ trait_vaskar_obeissance += 1
+VASKAR (vox): Sergent. Venn a besoin d'aide. Il entend quelque chose.
+KRENN (vox): Ramène-le. Ne le laisse pas armé.
+@plan serre:venn
+> Venn regarde Vaskar comme s'il ne le connaissait pas.
+@carton 3 Krenn s'en souviendra.
+-> version_officielle
+
+=== venn_couvrir
+~ choix_ep02_venn = 3
+~ vivant_venn = true
+~ relation_venn += 2
+~ relation_krenn += 0
+~ trait_vaskar_orgueil += 1
+VASKAR: On règle ça entre frères. Personne n'en saura rien.
+VENN: Merci. Merci, Hol.
+@plan serre:venn
+> Ses yeux redeviennent normaux. Presque.
+@carton 3 Venn s'en souviendra.
+-> version_officielle
+
+// ================================================================ 5. La version officielle
+=== version_officielle
+@decor vs_quartiers_27
+@ambiance ep02_vengeful_spirit 2
+VOX DE BORD: Un sergent de la Dixième s'est retourné contre ses frères. Le capitaine Loken l'a abattu.
+VOX DE BORD: Une maladie de l'esprit, due aux montagnes. L'affaire est close.
+FRÈRE: Une maladie. Ça arrive.
+> Rien n'est dit de Venn.
+@jeu
+-> FIN
+
+// Points de la petite zone (Game Designer) : les trophées, puis Krenn (obligatoire).
+=== poi_trophees
+-> trophees_plaque_rangee [si choix_ep01_plaque == 2]
+-> trophees_plaque_gardee [si choix_ep01_plaque == 1]
+> Les trophées de la 27e. Des crocs d'ork, une lame xenos, la bannière brûlée.
+-> FIN
+
+=== trophees_plaque_rangee
+// MONTRER : le plan trophees_plaque de l'ép. 1 (asset existant).
+> La plaque d'Ilse est toujours là, entre les crocs et la bannière.
+-> FIN
+
+=== trophees_plaque_gardee
+> Les trophées de la 27e. Il manque une chose. Elle est sous son plastron.
+-> FIN
+
+// Facultatif (densité, décision du GD du 30/11) : points sans clé, zone à poser par le Game Designer.
+
+// Réagit à choix_ep02_venn. Défaut (2, signalé) : la couchette vide.
+=== poi_couchette_venn
+-> couchette_venn_dort [si choix_ep02_venn == 1]
+-> couchette_venn_assis [si choix_ep02_venn == 3]
+> La couchette de Venn est vide. Quelqu'un d'autre a rangé ses affaires.
+FRÈRE: Les apothicaires l'ont gardé. Pour voir.
+-> FIN
+
+=== couchette_venn_dort
+> Venn dort, enfin. Il serre contre lui son vox de casque, éteint.
+-> FIN
+
+=== couchette_venn_assis
+> Venn est assis sur sa couchette, éveillé. Il fait un signe de tête à Vaskar. Rien de plus.
+-> FIN
+
+=== poi_frere_rumeur
+FRÈRE: Un sergent de la Dixième. On dit qu'il parlait une langue que personne ne connaît.
+FRÈRE: Une maladie, ça ne parle pas.
+-> FIN
+
+=== poi_krenn
+@plan serre:krenn
+@geste krenn tete_face
+// MONTRER : Krenn ne regarde pas le vox ; il regarde Vaskar.
+@attendre 2
+* Regarder Krenn -> officielle_krenn
+* Y croire -> officielle_croire
+
+=== officielle_croire
+~ trait_vaskar_obeissance += 1
+~ trait_vaskar_doute += 0
+VASKAR: Une maladie. Les montagnes.
+KRENN: Si tu le dis.
+-> sefa_voix
+
+=== officielle_krenn
+~ trait_vaskar_obeissance += 0
+~ trait_vaskar_doute += 1
+@geste vaskar tete_face
+// MONTRER : Vaskar soutient le regard du vieux sergent.
+KRENN: Il y avait deux foyers sur cette montagne, Hol. Ils n'en ont compté qu'un.
+-> sefa_voix
+
+// ================================================================ 6. Sefa
+=== sefa_voix
+@decor vs_quartiers_sefa
+@ambiance ep03_quartiers_civils 2
+@jeu
+-> FIN
+
+// Facultatif (densité, décision du GD du 30/11) : petite zone dans la cabine ; poi_sefa est obligatoire, zone à poser par le Game Designer.
+
+=== poi_plaques_sefa
+> Des plaques de données, rangées par mondes. Sur la dernière, un titre : « Les Whisperheads ».
+> Rien dessous.
+-> FIN
+
+=== poi_hublot_sefa
+> Par le hublot, la flotte. Au bord du cadre, Sefa a écrit à l'encre : « Ne pas les trouver beaux. »
+-> FIN
+
+=== poi_sefa
+-> sefa_recit_verite [si choix_ep01_recit == 1]
+-> sefa_recit_silence [si choix_ep01_recit == 3]
+-> sefa_question
+
+// Reprise de choix_ep01_recit (ép. 1, ch. 3). Défaut (2) : rien.
+=== sefa_recit_verite
+SEFA: La dernière fois, vous m'avez dit la vérité.
+-> sefa_question
+
+=== sefa_recit_silence
+SEFA: La dernière fois, vous ne m'avez rien dit.
+-> sefa_question
+
+=== sefa_question
+SEFA: On dit que des frères ont entendu des choses, dans le brouillard.
+@geste sefa tete_levee
+SEFA: Vous étiez là-bas. Qu'avez-vous entendu ?
+* Le lui dire -> sefa_dire
+* Te taire -> sefa_taire
+
+=== sefa_dire
+~ connait_sefa_voix = true
+~ relation_sefa += 1
+~ trait_vaskar_compassion += 1
+VASKAR: Une voix. Dans le vox. Elle disait un nom.
+SEFA: Lequel ?
+VASKAR: Je ne veux pas l'écrire.
+-> archive_ep02_ch2_fin
+
+=== sefa_taire
+~ connait_sefa_voix = false
+~ relation_sefa += 0
+~ trait_vaskar_compassion += 0
+VASKAR: Le vent.
+SEFA: Tout le monde me dit « le vent ».
+-> archive_ep02_ch2_fin
+
+// ================================================================ 7. L'archive
+=== archive_ep02_ch2_fin
+@decor archive
+@ambiance archive 2
+@plan archive_vox
+-> archive_voix_connue [si connait_sefa_voix == true]
+@carton 5.5 Personne n'a entendu de voix. C'est ce qui a été écrit.
+-> FIN
+
+=== archive_voix_connue
+@carton 5.5 Personne n'a entendu de voix. C'est ce qui a été écrit.
+@carton 3 Un seul me l'a dit.
+-> FIN
