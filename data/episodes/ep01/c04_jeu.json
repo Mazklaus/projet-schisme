@@ -20,6 +20,40 @@
       "etat": "ch4"
     }
   },
+  "briefing_entree": {
+    "_points": "Game Designer 30/11 (synthèse §1, validé GD) : 30 s jouables avant l'allumage. On longe l'avant-plan de gauche à droite ; le capitaine (figure à 540, 860) puis Dremm (820, 880, obligatoire, lance le briefing). La marche s'arrête vers x 700 : la ciné reprend Vaskar de dos à (660, 1010) (fiche 13, LD).",
+    "decor": "barge_briefing",
+    "depart": [
+      150,
+      1000
+    ],
+    "limites": [
+      100,
+      960,
+      640,
+      90
+    ],
+    "pois": {
+      "poi_capitaine": [
+        420,
+        1000
+      ],
+      "poi_dremm_gantelet": [
+        690,
+        1000
+      ]
+    },
+    "obligatoires": [
+      "poi_dremm_gantelet"
+    ],
+    "declencheurs": [
+      {
+        "apres": [],
+        "max_s": 60,
+        "noeud": "poi_dremm_gantelet"
+      }
+    ]
+  },
   "assaut": {
     "decor": "orvane_rues",
     "depart": [
@@ -130,6 +164,60 @@
       ],
       "tirs_cadence": 2.0
     },
+    "briefing_entree": {
+      "_note": "Mêmes figures que le briefing (mêmes id : le briefing ne les repose pas), sans Vaskar, joué par le joueur. Pénombre : l'hololithe est éteint.",
+      "figures": [
+        {
+          "id": "capitaine_0",
+          "perso": "frere_capitaine",
+          "de": [
+            540,
+            860
+          ],
+          "echelle": 0.85,
+          "regard": "haut"
+        },
+        {
+          "id": "capitaine_1",
+          "perso": "frere_capitaine",
+          "de": [
+            700,
+            800
+          ],
+          "echelle": 0.85,
+          "regard": "haut"
+        },
+        {
+          "id": "capitaine_3",
+          "perso": "frere_capitaine",
+          "de": [
+            1220,
+            800
+          ],
+          "echelle": 0.85,
+          "regard": "haut"
+        },
+        {
+          "id": "capitaine_4",
+          "perso": "frere_capitaine",
+          "de": [
+            1380,
+            860
+          ],
+          "echelle": 0.85,
+          "regard": "haut"
+        },
+        {
+          "id": "dremm",
+          "perso": "dremm",
+          "de": [
+            820,
+            880
+          ],
+          "regard": "haut"
+        }
+      ]
+    },
     "briefing": {
       "plan": [
         {
@@ -137,23 +225,23 @@
         },
         {
           "plan": "briefing_horus",
-          "apres_ligne": 2
+          "apres_ligne": 1
         },
         {
           "plan": "briefing_dremm_avance",
-          "apres_ligne": 3
+          "apres_ligne": 2
         },
         {
           "plan": "briefing_rire",
-          "apres_ligne": 8
+          "apres_ligne": 5
         },
         {
           "plan": "briefing_carte",
-          "apres_ligne": 9
+          "apres_ligne": 5
         },
         {
           "plan": "briefing_dur",
-          "apres_ligne": 11
+          "apres_ligne": 7
         }
       ],
       "figures": [
@@ -214,7 +302,7 @@
           ],
           "duree": 1.6,
           "geste": "marche",
-          "apres_ligne": 2
+          "apres_ligne": 1
         },
         {
           "id": "vaskar",
@@ -230,23 +318,23 @@
         {
           "id": "capitaine_*",
           "geste": "rire",
-          "apres_ligne": 8
+          "apres_ligne": 5
         },
         {
           "id": "capitaine_1",
           "geste": "main_epaule",
           "cible": "dremm",
-          "apres_ligne": 8
+          "apres_ligne": 5
         },
         {
           "id": "capitaine_*",
           "geste": "se_redresser",
-          "apres_ligne": 11
+          "apres_ligne": 7
         },
         {
           "id": "dremm",
           "regard": "haut",
-          "apres_ligne": 12
+          "apres_ligne": 8
         }
       ],
       "hologramme": [
@@ -267,23 +355,23 @@
         {
           "vacillement": 0.3,
           "duree": 0.2,
-          "apres_ligne": 5
+          "apres_ligne": 3
         },
         {
           "image": "orvane_holo",
           "transition_s": 0.6,
-          "apres_ligne": 9
+          "apres_ligne": 5
         },
         {
           "image": "horus_holo",
           "echelle": 2.3,
           "transition_s": 0.4,
-          "apres_ligne": 11
+          "apres_ligne": 7
         },
         {
           "eteint_s": 0.6,
           "remanence_s": 1.0,
-          "apres_ligne": 12
+          "apres_ligne": 8
         }
       ],
       "particules": [
@@ -298,7 +386,7 @@
           ],
           "densite": 0.4,
           "apres_ligne": 1,
-          "jusqu_a_ligne": 12
+          "jusqu_a_ligne": 8
         }
       ],
       "tirs": [
@@ -314,7 +402,7 @@
           ],
           "couleur": "#8CC8E0",
           "duree": 2.0,
-          "apres_ligne": 10
+          "apres_ligne": 6
         }
       ],
       "eclairs": [
@@ -327,7 +415,7 @@
           "energie": 1.2,
           "rayon_px": 700,
           "apres_ligne": 1,
-          "jusqu_a_ligne": 12
+          "jusqu_a_ligne": 8
         }
       ]
     },
@@ -819,7 +907,7 @@
           ],
           "anim": "osciller",
           "amplitude_px": 3,
-          "apres_ligne": 3
+          "apres_ligne": 2
         }
       }
     },
@@ -1243,7 +1331,7 @@
         },
         {
           "eteint_s": 0.2,
-          "apres_ligne": 4
+          "apres_ligne": 2
         }
       ]
     },

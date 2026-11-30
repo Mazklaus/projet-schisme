@@ -16,10 +16,6 @@
 === embarquement
 @decor barge_pont_embarquement
 @ambiance ep03_barge_pont 2
-> Une lumière trop vive. Une navette s'ouvre. Trois civils descendent, minuscules.
-> La 27e forme la haie. Vaskar est dans le rang.
-> Une femme trébuche. Sa sacoche s'ouvre. Des plaques glissent sur le pont.
-> Personne ne bouge.
 * Ramasser les plaques -> plaques_ramasser
 * Ne pas bouger -> plaques_rang
 *! 5 -> plaques_rang
