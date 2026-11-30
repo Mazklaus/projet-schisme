@@ -292,7 +292,7 @@
             900
           ],
           "echelle": 0.8,
-          "geste": "se_relever",
+          "geste": "repos",
           "duree": 2.0
         }
       ]
@@ -308,7 +308,7 @@
             900
           ],
           "echelle": 0.8,
-          "geste": "front_au_sol"
+          "geste": "agenouiller"
         }
       ]
     },
