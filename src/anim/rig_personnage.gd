@@ -39,7 +39,9 @@ var type_rig := "humain"
 ## Réglages du type de rig (voir PROFIL_HUMAIN).
 var profil: Dictionary = PROFIL_HUMAIN.duplicate()
 ## Casque porté (Astartes, pièce tete_casque) ; un geste « casque »: "main" le met sous le bras.
-var casque_porte := true
+## Règle GD/DA (30/11) : un héros nommé (Dremm, Vaskar) est toujours tête nue ; seuls les frères
+## d'un kit portent le casque (freres.json « casque », vrai par défaut). rig.json « casque_porte ».
+var casque_porte := false
 var squelette: Skeleton2D
 var os: Dictionary = {}       # nom -> Bone2D
 var pieces: Dictionary = {}   # nom -> Sprite2D
@@ -117,7 +119,11 @@ static func charger_frere(nom: String, vue := "") -> RigPersonnage:
 		return null
 	var choix: Dictionary = entree.duplicate()
 	choix["perso"] = nom
-	return charger((DOSSIER_KITS % String(entree.kit)) + ("_" + vue if not vue.is_empty() else ""), choix)
+	var r := charger((DOSSIER_KITS % String(entree.kit)) + ("_" + vue if not vue.is_empty() else ""), choix)
+	if r:
+		r.casque_porte = bool(entree.get("casque", true))
+		r.actualiser_casque()
+	return r
 
 
 ## Variantes d'un kit générique (rig.json « options ») : des jeux (tete, arme, decalcomanie…),
@@ -173,6 +179,7 @@ func construire(d: Dictionary, dossier: String) -> void:
 	perso = StringName(d.get("perso", ""))
 	name = String(perso) if perso != &"" else "Rig"
 	type_rig = String(d.get("type", "humain"))
+	casque_porte = bool(d.get("casque_porte", false))
 	var pieds := _vec(d.get("pieds", [0, 0]))
 	var P: Dictionary = d.pieces
 	_hauteur = 0.0
@@ -552,6 +559,11 @@ func bassin_du_geste(g: Dictionary) -> float:
 	if propre.has("bassin_y"):
 		return float(propre.bassin_y)
 	return float(g.get("bassin_y", 0.0)) * echelle_hanche
+
+
+## Réaffiche la tête selon casque_porte (au repos).
+func actualiser_casque() -> void:
+	_variantes("", "", false)
 
 
 func _variantes(main: String, tete: String, casque_tenu: bool) -> void:
