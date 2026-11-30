@@ -229,15 +229,6 @@
       "ombre": "calques/40_personnages_ombre.png"
     },
     {
-      "fichier": "calques/40_personnages_vaskar.png",
-      "auteur": "CA1 / kit Blender",
-      "distance_m": 6.4,
-      "contenu": "deux frères de dos qui encadrent la table aux bords du cadre (presque noirs, règle 5) ; Vaskar debout à la porte, en silhouette contre le couloir froid. Gabarit : calques/gabarit_40_personnages.png",
-      "note": "distance : 3,8 à 9 m (valeur représentative ci-dessus) ; variante : Vaskar dans la porte (choix_ep01_loge == 1)",
-      "normal": "calques/40_personnages_vaskar_normal.png",
-      "ombre": "calques/40_personnages_vaskar_ombre.png"
-    },
-    {
       "fichier": "calques/45_bougies.png",
       "auteur": "CA2",
       "distance_m": 5.4,
@@ -268,5 +259,17 @@
     "vaskar": "40_personnages_vaskar : idem + Vaskar dans la porte (choix_ep01_loge == 1)"
   },
   "pret_jeu": true,
-  "pret_jeu_note": "décor validé DA en jeu (29/11) ; personnages en essai (chaîne 5b de CA1)"
+  "pret_jeu_note": "décor validé DA en jeu (29/11) ; personnages en essai (chaîne 5b de CA1)",
+  "calques_retires": [
+    {
+      "fichier": "calques/40_personnages_vaskar.png",
+      "auteur": "CA1 / kit Blender",
+      "distance_m": 6.4,
+      "contenu": "deux frères de dos qui encadrent la table aux bords du cadre (presque noirs, règle 5) ; Vaskar debout à la porte, en silhouette contre le couloir froid. Gabarit : calques/gabarit_40_personnages.png",
+      "note": "distance : 3,8 à 9 m (valeur représentative ci-dessus) ; variante : Vaskar dans la porte (choix_ep01_loge == 1)",
+      "normal": "calques/40_personnages_vaskar_normal.png",
+      "ombre": "calques/40_personnages_vaskar_ombre.png",
+      "retire": "Lead 30/11, aval DA : Vaskar joue en rig (marches dirigées), la variante peinte le doublait"
+    }
+  ]
 }

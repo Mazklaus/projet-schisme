@@ -55,6 +55,17 @@
       }
     },
     {
+      "fichier": "calques/15_flottes.png",
+      "auteur": "CA2 (base Blender vaisseau_or.py aube) + TP4",
+      "distance_m": 20000,
+      "etats": [
+        "aube"
+      ],
+      "retouche": "calques/15_flottes.retouche.json",
+      "contenu": "A9, plan depart_flottes (fin du ch. 1) : le VAISSEAU D'OR monte vers la GAUCHE, vers le soleil levant (vers Terra), au-dessus de la citadelle ; la flotte blanche (six croiseurs ivoire) part de l'autre côté, vers la droite, dans le ciel encore nocturne. Hors des fumées.",
+      "note": "absent de l'état avant_aube ; s'il gêne les autres plans de l'aube, le montrer seulement dans depart_flottes"
+    },
+    {
       "fichier": "calques/20_titans.png",
       "distance_m": 1050,
       "modulate_par_etat": {

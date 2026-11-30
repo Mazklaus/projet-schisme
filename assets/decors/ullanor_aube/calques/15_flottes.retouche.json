@@ -1,0 +1,32 @@
+{
+  "calque": "15_flottes",
+  "decor": "ullanor_aube",
+  "statut": "fini_sans_peindre_plan",
+  "auteur": "TP4",
+  "date": "2026-11-30",
+  "methode": "A (base Blender CA2 vaisseau_or.py + img2img ControlNet profondeur, sans peindre_plan)",
+  "force": 0.5,
+  "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/ullanor_aube/base3d_vaisseau_or/profondeur.png",
+  "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/ullanor_aube/base3d_vaisseau_or/15_flottes_eclaire.png",
+  "reglages": {
+    "vaisseau_or": {
+      "force": 0.5,
+      "controle": 0.6,
+      "largeur": 1024,
+      "lumiere": 10,
+      "couleur": 0.6,
+      "graine": 81,
+      "invite": "colossal gothic battleship in space, hull of dark tarnished patinated gold and old brass, ram prow, buttressed flanks, stepped bridge towers, warm grazing light glinting on worn gold, deep shadows, oil painting, painterly"
+    },
+    "flotte_ivoire": {
+      "force": 0.0,
+      "note": "vaisseaux trop petits (60-110 px en 4k) : la diffusion à 0,4 les détruisait ; base recollée à 100 %, teinte légèrement tirée vers l'os"
+    }
+  },
+  "invite_negative": "spires, church, cathedral, cross, eagle, aquila, text, letters, skull, yellow, new light sources, glowing windows, neon, planet, 3d render, cgi, plastic, toy",
+  "post": "silhouettes et transparence = alpha de la base (inchangé) ; --proteger non utilisé (le masque de CA2 couvre toute la silhouette)",
+  "fichiers": {
+    "1080": "15_flottes.png",
+    "4k": "4k/15_flottes.png"
+  }
+}
