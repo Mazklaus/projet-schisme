@@ -1292,12 +1292,13 @@
             1560,
             760
           ],
-          "echelle": 0.6,
+          "echelle": 0.11,
           "teinte": "#8CC8E0",
           "opacite": 0.65,
-          "lignes": true,
+          "lignes": false,
           "allume_s": 0.5,
-          "sur_plan": "hololithe_horus"
+          "sur_plan": "hololithe_horus",
+          "_note": "horus_holo de CA2 (figure v3b seule, 1024 px, lignes et teinte dans l'image) : 0,11 donne environ 110 px dans le décor, 170 px à l'écran au zoom 1,5 (Lead 30/11)"
         },
         {
           "eteint_s": 0.2,
@@ -1313,12 +1314,13 @@
             1560,
             760
           ],
-          "echelle": 0.6,
+          "echelle": 0.11,
           "teinte": "#8CC8E0",
           "opacite": 0.65,
-          "lignes": true,
+          "lignes": false,
           "allume_s": 0.5,
-          "sur_plan": "hololithe_horus"
+          "sur_plan": "hololithe_horus",
+          "_note": "horus_holo de CA2 (figure v3b seule, 1024 px, lignes et teinte dans l'image) : 0,11 donne environ 110 px dans le décor, 170 px à l'écran au zoom 1,5 (Lead 30/11)"
         },
         {
           "eteint_s": 0.6,

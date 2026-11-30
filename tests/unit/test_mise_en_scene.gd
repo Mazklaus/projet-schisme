@@ -199,8 +199,9 @@ func test_hologramme_sur_plan_puis_extinction() -> void:
 
 func test_hologramme_sans_image_ne_sort_pas() -> void:
 	# DA 30/11 : plus de secours (buste d'Horus recadré) ; sans image, rien à l'écran.
-	assert_null(MiseEnScene.texture_hologramme("horus_holo")[0])
-	mes.jouer({"hologramme": [{"image": "horus_holo", "allume_s": 0.1}]}, decor)
+	assert_null(MiseEnScene.texture_hologramme("holo_absent_test")[0])
+	mes.jouer({"hologramme": [{"image": "holo_absent_test", "allume_s": 0.1}]}, decor)
+	assert_not_null(MiseEnScene.texture_hologramme("horus_holo")[0], "image de CA2 livrée")
 	assert_null(decor.get_node_or_null("Hologramme"))
 
 
