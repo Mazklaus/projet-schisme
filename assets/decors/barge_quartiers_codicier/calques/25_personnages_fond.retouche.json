@@ -9,13 +9,13 @@
       "reglages": {
         "modele": "xl",
         "preset": "astartes",
-        "invite": "seated Librarian reading at a desk, bare head, realistic proportions, weathered veteran in his fifties, calm lined face, grey temples, clean-shaven, strong jaw, high rounded collar behind the head, ivory bone-white ceramite power armour, matte weathered ceramite, heavy wear, scratched dull plates, gold trim only on rims, chipped beveled edges, dark grey rubber joint bellows, cold blue night light, oil painting",
+        "invite": "seated Librarian reading at a desk, bare head, realistic proportions, weathered veteran in his fifties, calm lined face, grey temples, clean-shaven, strong jaw, ivory bone-white ceramite power armour, matte weathered ceramite, heavy wear, scratched dull plates, gold trim only on rims, chipped beveled edges, low ceramite gorget ring, oil painting",
         "force": 0.55,
         "pas": 8,
         "cfg": 2.0,
         "controle": 0.6,
         "largeur": 1024,
-        "profondeur": "/home/user/essais/fig_codi3/rendu/varo_prof.png",
+        "profondeur": "/home/user/essais/fig_varo6/codi/varo_prof.png",
         "fond": "3C322A",
         "marge": 0.08,
         "alpha_nouveau": false,
@@ -24,10 +24,10 @@
         "composantes": false,
         "masque": "",
         "proteger": "",
-        "negatif": "cartoon, caricature, clay, claymation, toy, figurine, chibi, big head, moustache, frown, grimace, young, glossy, shiny, plastic, toy, figurine, glowing eyes, glowing lenses, cross, skull, gear, glyphs, letters, runes, emblem, robot, mannequin, pendant, necklace, trousers, warm light, orange, rust, speckles, new light sources, glow",
+        "negatif": "cartoon, caricature, clay, claymation, chibi, big head, moustache, frown, grimace, headphones, young, glossy, shiny, plastic, toy, figurine, glowing eyes, cross, skull, gear, glyphs, letters, runes, emblem, robot, mannequin, pendant, necklace, trousers, hood, high collar, rust, speckles, new light sources, glow",
         "identite": "",
         "identite_force": 0.6,
-        "graines": "13"
+        "graines": "21"
       },
       "modeles": [
         "Lykon/dreamshaper-xl-lightning",
@@ -44,6 +44,5 @@
     "/home/user/essais/fig_codi3/rendu/varo_prof.png"
   ],
   "base_blender": "cA1/scenes_5b/barge_quartiers_codicier/ (caméra du base3d de CA2)",
-  "version": "v5 (TP2, 30/11)",
-  "post_lead": "30/11 retour DA : valeur baissée d'environ 20 % (×0,88 côté lanterne du bureau → ×0,72 côté opposé)"
+  "version": "v7 (TP2, Astartes à 2,45 m, accord ambre, 30/11)"
 }

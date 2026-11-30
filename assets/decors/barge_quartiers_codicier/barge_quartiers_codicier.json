@@ -22,7 +22,7 @@
   "regle_palette": "acier sombre, or terni assourdi aux nervures et au rebord du pupitre, cuir des livres ; chaud de la lumen contre froid du couloir",
   "echelle": {
     "salle_m": "7,2 de large, arcs à 3,4, clé à 5,2, profondeur 11",
-    "astartes_m": 2.3
+    "astartes_m": 2.45
   },
   "eclairage": "calques en ALBÉDO + occlusion ; ombres radiales de la lumen cuites dans 20_salle_ombre",
   "cle": {

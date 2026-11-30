@@ -9,13 +9,13 @@
       "reglages": {
         "modele": "xl",
         "preset": "astartes",
-        "invite": "standing warrior in profile, closed Mk V helmet with beaked muzzle, small dark almond lenses, ivory bone-white ceramite power armour, matte weathered ceramite, heavy wear, scratched dull plates, gold trim only on rims, chipped beveled edges, dark grey rubber joint bellows, oil painting",
+        "invite": "standing warrior in profile, closed Mk V helmet with beaked muzzle, small dark almond lenses, ivory bone-white ceramite power armour, matte weathered ceramite, heavy wear, scratched dull plates, gold trim only on rims, chipped beveled edges, low ceramite gorget ring, oil painting",
         "force": 0.5,
         "pas": 8,
         "cfg": 2.0,
         "controle": 0.65,
         "largeur": 1024,
-        "profondeur": "/home/user/essais/fig_v5/codi/casque_porte_prof.png",
+        "profondeur": "/home/user/essais/fig_varo6/codi/casque_porte_prof.png",
         "fond": "3C322A",
         "marge": 0.08,
         "alpha_nouveau": false,
@@ -24,7 +24,7 @@
         "composantes": false,
         "masque": "",
         "proteger": "",
-        "negatif": "face, grimace, eyebrows, mouth, teeth, glossy, shiny, plastic, toy, figurine, glowing eyes, glowing lenses, cross, skull, gear, glyphs, letters, runes, emblem, robot, mannequin, pendant, necklace, trousers, rust, speckles, new light sources, glow",
+        "negatif": "face, grimace, eyebrows, mouth, teeth, glossy, shiny, plastic, toy, figurine, glowing eyes, cross, skull, gear, glyphs, letters, runes, emblem, robot, mannequin, pendant, necklace, trousers, hood, high collar, rust, speckles, new light sources, glow",
         "identite": "",
         "identite_force": 0.6,
         "graines": "13"
@@ -44,6 +44,5 @@
     "/home/user/essais/fig_codi3/rendu/casque_porte_prof.png"
   ],
   "base_blender": "cA1/scenes_5b/barge_quartiers_codicier/ (caméra du base3d de CA2)",
-  "version": "v6 (TP2, placement CA1 gabarit 2,3 m, 30/11)",
-  "post_lead": "30/11 retour DA : valeur baissée d'environ 20 % (×0,88 côté lanterne du bureau → ×0,72 côté opposé)"
+  "version": "v7 (TP2, Astartes à 2,45 m, accord ambre, 30/11)"
 }
