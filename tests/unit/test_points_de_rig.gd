@@ -68,3 +68,22 @@ func test_prop_de_plan_conditionnel() -> void:
 	assert_true(ch.props.has("ilse_plaque"), "condition vraie : posé")
 	Jeu.etat = sauve[0]
 	Catalogue.episodes = sauve[1]
+
+
+func test_point_du_personnage_joue_en_cine() -> void:
+	# Bug LD (30/11) : le rig de Vaskar n'apparaissait pas dans « bloc » ni « emissaire » (ch. 4),
+	# le personnage joué restant « visible » après sa zone de jeu.
+	var sauve: Array = [Jeu.etat.duplicate(true), Catalogue.episodes.duplicate(true)]
+	var ch := await _chapitre()
+	var d := ch.decor_par_id(ch.decor_courant)
+	var perso := String(ch.joueur.sprite.name)
+	var point := [{"id": "joue_test", "perso": perso, "de": [600, 900]}]
+	assert_eq(ch.poser_figures_de_plan(point, d), 0, "en jeu : pas de double du personnage joué")
+	ch._quitter_jeu()
+	assert_eq(ch.poser_figures_de_plan(point, d), 1, "en ciné : le point est posé")
+	assert_false(ch.joueur.visible, "le personnage joué cède la place au point")
+	ch._placer_joueur(d)
+	assert_true(ch.joueur.visible)
+	assert_false(ch.props.has("joue_test"), "rendu au retour en jeu")
+	Jeu.etat = sauve[0]
+	Catalogue.episodes = sauve[1]

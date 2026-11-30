@@ -337,43 +337,6 @@
           "apres_ligne": 8
         }
       ],
-      "hologramme": [
-        {
-          "image": "horus_holo",
-          "position_px": [
-            960,
-            470
-          ],
-          "echelle": 2.1,
-          "teinte": "#8CC8E0",
-          "opacite": 0.65,
-          "lignes": true,
-          "vacillement": 0.08,
-          "allume_s": 0.9,
-          "apres_ligne": 1
-        },
-        {
-          "vacillement": 0.3,
-          "duree": 0.2,
-          "apres_ligne": 3
-        },
-        {
-          "image": "orvane_holo",
-          "transition_s": 0.6,
-          "apres_ligne": 5
-        },
-        {
-          "image": "horus_holo",
-          "echelle": 2.3,
-          "transition_s": 0.4,
-          "apres_ligne": 7
-        },
-        {
-          "eteint_s": 0.6,
-          "remanence_s": 1.0,
-          "apres_ligne": 8
-        }
-      ],
       "particules": [
         {
           "type": "etincelles",
@@ -416,6 +379,13 @@
           "rayon_px": 700,
           "apres_ligne": 1,
           "jusqu_a_ligne": 8
+        }
+      ],
+      "calques": [
+        {
+          "calque": "Calque_45_hololith",
+          "anim": "hololithe",
+          "_note": "DA 30/11 : le calque 45 (v3b) seul, animé par shader ; plus d'hologramme horus_holo"
         }
       ]
     },
@@ -1326,12 +1296,13 @@
             1560,
             760
           ],
-          "echelle": 0.6,
+          "echelle": 0.11,
           "teinte": "#8CC8E0",
           "opacite": 0.65,
-          "lignes": true,
+          "lignes": false,
           "allume_s": 0.5,
-          "sur_plan": "hololithe_horus"
+          "sur_plan": "hololithe_horus",
+          "_note": "horus_holo de CA2 (figure v3b seule, 1024 px, lignes et teinte dans l'image) : 0,11 donne environ 110 px dans le décor, 170 px à l'écran au zoom 1,5 (Lead 30/11)"
         },
         {
           "eteint_s": 0.2,
@@ -1347,12 +1318,13 @@
             1560,
             760
           ],
-          "echelle": 0.6,
+          "echelle": 0.11,
           "teinte": "#8CC8E0",
           "opacite": 0.65,
-          "lignes": true,
+          "lignes": false,
           "allume_s": 0.5,
-          "sur_plan": "hololithe_horus"
+          "sur_plan": "hololithe_horus",
+          "_note": "horus_holo de CA2 (figure v3b seule, 1024 px, lignes et teinte dans l'image) : 0,11 donne environ 110 px dans le décor, 170 px à l'écran au zoom 1,5 (Lead 30/11)"
         },
         {
           "eteint_s": 0.6,

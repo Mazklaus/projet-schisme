@@ -542,12 +542,12 @@ func _action(type: String) -> void:
 		"auxiliaires":
 			# Il lâche un signal sur le vox de l'Armée, pose la poutre sur une caisse et repart.
 			t.tween_property(poutre, "position", POUTRE + Vector2(0, -30), 0.4)
-			t.tween_callback(func(): joueur.sprite.flip_h = false)
+			t.tween_callback(func(): joueur.orienter(false))
 			t.tween_property(joueur, "position:x", arrivee, 1.8)
 		_:
 			# Il lâche la poutre et se retourne vers la voie.
 			t.tween_property(poutre, "position", POUTRE, 0.15)
-			t.tween_callback(func(): joueur.sprite.flip_h = false)
+			t.tween_callback(func(): joueur.orienter(false))
 			t.tween_property(joueur, "position:x", arrivee, 1.8)
 	await t.finished
 

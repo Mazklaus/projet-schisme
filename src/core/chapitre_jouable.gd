@@ -946,9 +946,12 @@ func poser_figures_de_plan(liste, d: Node2D) -> int:
 		# tant que le calque est là (il le remplacera quand la DA retirera la figure peinte).
 		if typeof(e.get("peint")) == TYPE_STRING and calque_peint_present(d, String(e.peint)):
 			continue
-		# Déjà en scène : figurant de zone du même nom, ou le personnage joué.
+		# Déjà en scène : figurant de zone du même nom, ou le personnage joué pendant le jeu.
+		# Hors du jeu (ciné), le point du plan remplace le personnage joué : celui-ci reste sinon
+		# « visible » dans le monde de sa dernière zone, et le rig du plan n'apparaissait jamais.
+		var est_joueur: bool = joueur != null and joueur.sprite != null and String(joueur.sprite.name) == perso
 		if is_instance_valid(props.get(id)) or is_instance_valid(props.get(perso)) \
-				or (joueur and joueur.visible and joueur.sprite and String(joueur.sprite.name) == perso):
+				or (est_joueur and joueur.visible and phase == "jeu"):
 			continue
 		var ech = e.get("echelle", 1.0)
 		var spec := spec_figure({"nom": perso, "geste": e.get("geste", ""), "miroir": e.get("miroir", false),
@@ -963,7 +966,10 @@ func poser_figures_de_plan(liste, d: Node2D) -> int:
 		var monde := monde_de(d)
 		monde.add_child(f)
 		f.add_to_group("props_de_plan")
+		f.set_meta("perso", perso)
 		props[id] = f
+		if est_joueur:
+			joueur.visible = false
 		if f is RigPersonnage:
 			IntegrationFigure.integrer(f, d as Decor25D)
 		elif f is Sprite2D:
@@ -1011,7 +1017,8 @@ func _lumiere_montante(e: Dictionary) -> void:
 		# Échelle autour du centre de la lumière, pas du coin du calque.
 		cible.scale = Vector2.ONE * float(ech[0])
 		cible.position = centre - centre * float(ech[0])
-		t.tween_property(cible, "modulate:a", 1.0, duree)
+		# « opacite » : le calque de lumière plafonne là (DA 30/11 : le lieu reste lisible sous le blanc).
+		t.tween_property(cible, "modulate:a", float(e.get("opacite", 1.0)), duree)
 		t.tween_property(cible, "scale", Vector2.ONE * float(ech[1]), duree)
 		t.tween_property(cible, "position", centre - centre * float(ech[1]), duree)
 	if e.has("lumiere"):
@@ -1263,8 +1270,9 @@ static func etiquettes_de_debogage() -> bool:
 ## « @geste <perso> <geste> [attendre] » : geste d'un personnage découpé (data/anim/gestes.json).
 ## Le personnage est un figurant posé ou le joueur. Sans « attendre », le dialogue continue
 ## pendant le geste ; avec, il reprend une fois le geste posé (ou fini s'il ne se tient pas).
-## Un personnage encore en sprite d'un bloc ignore le geste (pas d'erreur : les .dlg peuvent
-## être écrits avant la livraison des pièces).
+## Un personnage encore en sprite d'un bloc ignore le geste sans bloquer (les .dlg peuvent être
+## écrits avant la livraison des pièces), mais le signale par un avertissement, comme une cible
+## absente de la scène.
 func jouer_geste(args: Array) -> void:
 	if args.size() < 2:
 		push_warning("@geste : il faut un personnage et un geste (%s)" % [args])
@@ -1273,7 +1281,11 @@ func jouer_geste(args: Array) -> void:
 	var f = props.get(qui)
 	if not is_instance_valid(f) and joueur and joueur.sprite and String(joueur.sprite.name) == qui:
 		f = joueur.sprite
+	if not is_instance_valid(f):
+		push_warning("@geste : « %s » n'est pas en scène, geste « %s » ignoré" % [qui, args[1]])
+		return
 	if not (f is RigPersonnage):
+		push_warning("@geste : « %s » n'est pas découpé (sprite), geste « %s » ignoré" % [qui, args[1]])
 		return
 	var rig := f as RigPersonnage
 	if not rig.jouer_geste(String(args[1])):
@@ -1345,12 +1357,31 @@ func _figure(nom: String, vue := "") -> Node2D:
 		rig = RigPersonnage.charger(DOSSIER_RIGS % nom)
 	if rig == null:
 		rig = RigPersonnage.charger_frere(nom)
+	if rig == null and not doublure(nom).is_empty():
+		# Doublure provisoire (data/anim/doublures.json) : un rig livré tient la place d'un héros
+		# dont le pied n'est pas encore peint (DA 30/11 : Vaskar doublé par Dremm), sous son nom.
+		rig = RigPersonnage.charger(DOSSIER_RIGS % doublure(nom))
+		if rig:
+			rig.name = nom
+			rig.set_meta("doublure", doublure(nom))
 	if rig:
 		rig.scale = Vector2.ONE * _echelle_figure(rig)
 		if not vue.is_empty() and FileAccess.file_exists(((DOSSIER_RIGS % nom) + "_" + vue).path_join("rig.json")):
 			rig.set_meta("vue", vue)
 		return rig
 	return _sprite(nom)
+
+
+## Rig qui double provisoirement un personnage sans pied peint (data/anim/doublures.json,
+## clé « doublures ») ; "" sans doublure. Retirer l'entrée à la livraison du vrai pied.
+static func doublure(nom: String) -> String:
+	var f := "res://data/anim/doublures.json"
+	if not FileAccess.file_exists(f):
+		return ""
+	var d = JSON.parse_string(FileAccess.get_file_as_string(f))
+	if typeof(d) != TYPE_DICTIONARY:
+		return ""
+	return String(d.get("doublures", {}).get(nom, ""))
 
 
 ## Les pièces des rigs sont peintes au double de la taille en jeu (contrat v1).
@@ -1813,6 +1844,11 @@ func _placer_joueur(d: Node2D) -> void:
 	# Un rig respire et marche de lui-même.
 	if joueur.sprite is Sprite2D:
 		VieFigure.animer(joueur.sprite).reprendre()
+	# Le point de plan qui tenait le personnage joué pendant la ciné lui rend la place.
+	for n in get_tree().get_nodes_in_group("props_de_plan"):
+		if String(n.get_meta("perso", "")) == perso:
+			props.erase(String(n.name))
+			n.queue_free()
 	joueur.visible = true
 
 

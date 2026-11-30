@@ -184,7 +184,7 @@ func test_son_porte_par_les_effets() -> void:
 
 func test_hologramme_sur_plan_puis_extinction() -> void:
 	mes.jouer({"hologramme": [
-		{"image": "horus_holo", "position_px": [600, 500], "echelle": 0.6, "allume_s": 0.1, "sur_plan": "hololithe_horus"},
+		{"image": "res://tests/fixtures/rigs/ilse/pied/avant_bras_arriere.png", "position_px": [600, 500], "echelle": 0.6, "allume_s": 0.1, "sur_plan": "hololithe_horus"},
 		{"eteint_s": 0.1, "remanence_s": 0.1, "apres_ligne": 2}]}, decor)
 	assert_null(decor.get_node_or_null("Hologramme"), "attend son plan")
 	mes.plan("autre")
@@ -197,6 +197,29 @@ func test_hologramme_sur_plan_puis_extinction() -> void:
 	mes.ligne()
 	await wait_seconds(0.5)
 	assert_false(is_instance_valid(h), "éteint après la 2e ligne")
+
+
+func test_hologramme_sans_image_ne_sort_pas() -> void:
+	# DA 30/11 : plus de secours (buste d'Horus recadré) ; sans image, rien à l'écran.
+	assert_null(MiseEnScene.texture_hologramme("holo_absent_test")[0])
+	mes.jouer({"hologramme": [{"image": "holo_absent_test", "allume_s": 0.1}]}, decor)
+	assert_not_null(MiseEnScene.texture_hologramme("horus_holo")[0], "image de CA2 livrée")
+	assert_null(decor.get_node_or_null("Hologramme"))
+
+
+func test_calque_hololithe_anime_puis_rendu() -> void:
+	var couche := Node2D.new()
+	couche.name = "Calque_45_hololith"
+	var img := Sprite2D.new()
+	img.name = "Image"
+	var add := CanvasItemMaterial.new()
+	img.material = add
+	couche.add_child(img)
+	decor.add_child(couche)
+	mes.jouer({"calques": [{"calque": "Calque_45_hololith", "anim": "hololithe"}]}, decor)
+	assert_eq((img.material as ShaderMaterial).shader, MiseEnScene.shader_hololithe_calque())
+	mes.nettoyer()
+	assert_eq(img.material, add, "matériau additif d'origine rendu")
 
 
 func test_etat_decor_sans_decor_25d_ne_plante_pas() -> void:
