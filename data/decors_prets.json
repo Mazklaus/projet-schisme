@@ -78,7 +78,30 @@
         },
         {
           "type": "CanvasModulate",
-          "couleur": "#24202A"
+          "couleur": "#8A93A6",
+          "couleur_avant_methode_a": "#24202A",
+          "note": "remplissage froid et faible (DA 30/11) : #24202A rendait la moitié du cadre noire"
+        },
+        {
+          "type": "lanterne suspendue du fond, gauche (PointLight2D)",
+          "position_px": [
+            1168,
+            215
+          ],
+          "couleur": "#FFB868",
+          "energie": 0.25,
+          "portee_px": 260,
+          "note": "halo chaud faible qui détache le haut des rayonnages (DA 30/11)"
+        },
+        {
+          "type": "lanterne suspendue du fond, droite (PointLight2D)",
+          "position_px": [
+            1250,
+            215
+          ],
+          "couleur": "#FFB868",
+          "energie": 0.25,
+          "portee_px": 260
         }
       ]
     },
