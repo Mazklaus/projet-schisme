@@ -26,7 +26,7 @@
     "hololith_m": 4.2,
     "astartes_m": 2.3
   },
-  "eclairage": "calques en ALBÉDO + occlusion ; ombres des officiers cuites dans 20_salle_ombre (radiales depuis l'hololith)",
+  "eclairage": "20_salle = rendu Blender éclairé (méthode A) retouché : hololithe en clé, appliques et fente de porte chaudes cuites (20_salle_ombre retiré)",
   "cle": {
     "type": "hololith (PointLight2D au centre de la figure)",
     "position_px": [
@@ -39,7 +39,7 @@
       12
     ],
     "couleur": "#8FD6E8",
-    "energie": 1.7,
+    "energie": 0.5,
     "portee_px": 620,
     "scintillement": {
       "amplitude": 0.08,
@@ -48,40 +48,36 @@
         14
       ],
       "note": "micro-coupures synchrones avec les glitchs de 45_hololith"
-    }
+    },
+    "energie_avant_methode_a": 1.7
   },
   "appoints": [
     {
       "type": "CanvasModulate",
-      "couleur": "#0E1416",
-      "note": "aucune autre source"
+      "couleur": "#D2DCE0",
+      "note": "méthode A (règle DA 29/11) : la lumière est peinte, ambiant proche du neutre, légèrement froid",
+      "couleur_avant_methode_a": "#0E1416"
     }
   ],
   "calques": [
     {
-      "fichier": "calques/10_voute.png",
-      "normal": "calques/10_voute_normal.png",
-      "auteur": "CA2",
-      "distance_m": 12.0,
-      "contenu": "voûte d'acier, doubleaux d'or terni assourdi, sans rosaces",
-      "note": "distance : 2 à 22 m (valeur représentative ci-dessus)"
-    },
-    {
       "fichier": "calques/20_salle.png",
       "normal": "calques/20_salle_normal.png",
-      "ombre": "calques/20_salle_ombre.png",
-      "auteur": "CA2",
+      "auteur": "CA2 (base3d Blender v2) / TP2 (retouche v3)",
       "distance_m": 12.0,
-      "contenu": "sol, murs rivetés, écrans de données éteints (aucun texte), porte blindée au fond, deux étendards repliés, gradins bas en arc derrière la table ; ombres radiales des officiers",
-      "note": "distance : 2 à 22 m (valeur représentative ci-dessus)"
+      "contenu": "salle entière plein cadre : voûte d'acier à nervures d'or terni, cloisons rivetées, écrans éteints, appliques ambrées, bannières os au croissant, porte au fond (fente chaude), gradins, table, console ; éclairage de l'hololithe cuit",
+      "note": "distance : 2 à 22 m (valeur représentative ci-dessus)",
+      "retouche": "calques/20_salle.retouche.json",
+      "statut": "validé DA (v3 TP2)"
     },
     {
       "fichier": "calques/30_table.png",
       "normal": "calques/30_table_normal.png",
-      "auteur": "CA2",
+      "auteur": "CA2 / TP2 (v3)",
       "distance_m": 12.0,
-      "contenu": "table-projecteur octogonale d'acier, liseré d'or terni, lentille du projecteur, plaques de données (illisibles)",
-      "note": "distance : 9 à 15 m (valeur représentative ci-dessus)"
+      "contenu": "table-projecteur découpée de la même retouche (alpha de la découpe éclairée CA2) : à poser devant les personnages qui passent derrière",
+      "note": "distance : 9 à 15 m (valeur représentative ci-dessus)",
+      "retouche": "calques/30_table.retouche.json"
     },
     {
       "fichier": "calques/40_personnages.png",
@@ -123,9 +119,10 @@
     {
       "fichier": "calques/50_avant_plan.png",
       "normal": "calques/50_avant_plan_normal.png",
-      "auteur": "CA2",
+      "auteur": "CA2 / TP2 (v3)",
       "distance_m": 3.4,
-      "contenu": "rebord de console presque noir en bas du cadre, liseré froid, témoins éteints"
+      "contenu": "console du premier plan découpée de la même retouche (alpha de la découpe éclairée CA2) : à poser devant les personnages qui passent derrière",
+      "retouche": "calques/50_avant_plan.retouche.json"
     },
     {
       "fichier": "calques/90_particules.png",
@@ -139,5 +136,6 @@
   "apercus": [
     "apercu.png"
   ],
-  "statut": "essai v2"
+  "statut": "essai v2",
+  "sauvegarde_avant_base3d": "avant_base3d_2026-11-30/"
 }

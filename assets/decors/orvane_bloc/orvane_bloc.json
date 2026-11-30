@@ -1,7 +1,7 @@
 {
   "nom": "orvane_bloc",
   "lieu": "Orvane, l'immeuble d'habitation du choix minuté C7 (ép. 1 ch. 4 §5)",
-  "statut": "peint",
+  "statut": "fini_sans_peindre_plan",
   "resolution": [
     1920,
     1080
@@ -46,9 +46,9 @@
       "fichier": "calques/30_facade.png",
       "ordre": 30,
       "normal": "calques/30_facade_normal.png",
-      "ombre": "calques/30_facade_ombre.png",
+      "ombre": false,
       "eclaire": true,
-      "note": "façade de nuit ; l'ombre des balcons (30_facade_ombre) ne s'applique qu'ici, les aubes l'ont peinte",
+      "note": "façade de nuit v2 (31e millénaire) ; ombre CA2 coupée : elle dessinait les balcons de l'ancienne façade",
       "etat": "nuit"
     },
     {
@@ -183,5 +183,6 @@
   "regles": "pas d'Œil d'Horus, aucun texte lisible, aucune image officielle",
   "source": "etude-heresie/cA2/or_bloc_calques.py [--4k]",
   "etats_note": "Lead 29/11, règle DA : décor en méthode A, la nuit est dans la peinture ; ambiance moteur proche du neutre (0,9 à 1,0, teinte froide légère).",
-  "statut_note": "refusé GD 30/11 (architecture new-yorkaise du XXe s., hors charte 30K) : TP3 refait géométrie et façades aux mêmes noms ; réglages d'ambiance et d'états du Lead gardés"
+  "statut_note": "v2 (31e millénaire) validée GD 30/11 00:25 ; personnages en essai (5b de CA1)",
+  "pret_jeu": true
 }
