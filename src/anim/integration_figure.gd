@@ -33,6 +33,12 @@ const ACCORD_ASTARTES_RIG := 0.6
 const CHAUD_ASTARTES := Vector3(1.0, 0.985, 0.95)
 ## Accord de teinte d'un Astartes dans une ombre froide sans source chaude (DA 30/11 : 65-70 %).
 const ACCORD_ASTARTES_FROID := 0.68
+## Valeur prêtée au ciel et à l'espace dans la carte d'ambiance : une figure devant une baie est à
+## contre-jour (retour bascule Dremm 30/11, vs_galerie et barge_galerie).
+const CONTRE_JOUR := Color(0.07, 0.075, 0.095)
+## Marge du bleu sur le rouge de l'ivoire en ombre froide : le liseré et les appoints chauds du
+## décor (aube_est) ne doivent pas ramener le rouge devant.
+const MARGE_FROID := 1.5
 ## Part de la teinte de scène prise par un humain (l'Astartes suit data/blanc_os.json).
 const ACCORD_HUMAIN := 0.75
 ## Luminance du décor autour de la figure : sous la première, elle est dans l'ombre peinte et ne
@@ -50,6 +56,8 @@ uniform float gain_lumiere = 2.0;
 // Part du soleil (DirectionalLight2D) qui atteint la figure : 0 dans l'ombre peinte du décor.
 uniform float soleil = 1.0;
 const float LISERE_OMBRE = 0.45;
+// Ombre froide sans source chaude (0 à 1) : le liseré de la lumière directionnelle chaude s'éteint.
+uniform float froid = 0.0;
 // Blanc os des Astartes (data/blanc_os.json) : ivoire chaud un peu désaturé sur les blancs, et
 // crasse qui monte depuis les pieds (pieds_y, hauteur : figure en coordonnées du canvas).
 uniform float os_force = 0.0;
@@ -98,7 +106,7 @@ void light() {
 	float cote = length(n2) > 0.001 ? max(dot(normalize(n2), normalize(LIGHT_DIRECTION.xy + vec2(0.0001))), 0.0) : 0.0;
 	// Dans l'ombre peinte, le soleil ne garde que le liseré de contre-jour (silhouette, retour DA).
 	float part = LIGHT_IS_DIRECTIONAL ? soleil : 1.0;
-	float part_lisere = LIGHT_IS_DIRECTIONAL ? max(soleil, LISERE_OMBRE) : 1.0;
+	float part_lisere = LIGHT_IS_DIRECTIONAL ? max(soleil, LISERE_OMBRE * (1.0 - 0.75 * froid)) : 1.0;
 	LIGHT = vec4(albedo * LIGHT_COLOR.rgb * LIGHT_ENERGY * gain_lumiere * (part * ndl + part_lisere * lisere * bord * cote), LIGHT_COLOR.a);
 }
 """
@@ -118,6 +126,7 @@ var _lumieres: Array = []
 var _dernier_echantillon := Vector2(INF, INF)
 var _ambiance_locale := Color.WHITE
 var _soleil := 1.0
+var _froid := 0.0
 ## Luminance moyenne des pièces peintes (albédo) : référence de l'accord de valeur.
 var _albedo := LUMA_REFERENCE
 
@@ -273,8 +282,15 @@ func _chercher_ambiance() -> void:
 			break
 
 
-func _sur_etat(_nom: String, _duree: float) -> void:
-	if decor:
+func _sur_etat(_nom: String, duree: float) -> void:
+	_reechantillonner()
+	# La carte suit les fondus d'état : relue à la fin du fondu.
+	if duree > 0.0 and is_inside_tree():
+		get_tree().create_timer(duree + 0.05).timeout.connect(_reechantillonner)
+
+
+func _reechantillonner() -> void:
+	if is_instance_valid(decor):
 		decor.remove_meta("carte_ambiance")
 		_lumieres = decor.find_children("*", "PointLight2D", true, false)
 	_dernier_echantillon = Vector2(INF, INF)
@@ -342,6 +358,7 @@ func actualiser() -> void:
 		amb = Color(amb.r / maxf(c.r, 0.05), amb.g / maxf(c.g, 0.05), amb.b / maxf(c.b, 0.05))
 	materiau.set_shader_parameter("ambiance", Vector3(amb.r, amb.g, amb.b))
 	materiau.set_shader_parameter("soleil", _soleil)
+	materiau.set_shader_parameter("froid", _froid)
 	materiau.set_shader_parameter("pieds_y", rig.global_position.y)
 	materiau.set_shader_parameter("hauteur", rig.hauteur() * absf(rig.global_scale.y))
 	_ombre_portee(p)
@@ -382,7 +399,9 @@ func ambiance_locale(p: Vector2) -> Color:
 	_soleil = smoothstep(SOLEIL_SEUILS.x, SOLEIL_SEUILS.y, l)
 	var force := clampf(l * ACCORD_VALEUR / maxf(_albedo, 0.05), AMBIANCE_MIN, AMBIANCE_MAX)
 	var chaleur := maxf(_soleil, chaleur_lumieres(p - Vector2(0.0, h * 0.5)))
-	var teinte := teinte_accordee(m / maxf(m.x, maxf(m.y, m.z)), rig.type_rig == "astartes", chaleur)
+	var tn := m / maxf(m.x, maxf(m.y, m.z))
+	_froid = froid_de(tn, chaleur) if rig.type_rig == "astartes" else 0.0
+	var teinte := teinte_accordee(tn, rig.type_rig == "astartes", chaleur)
 	return Color(teinte.x * force, teinte.y * force, teinte.z * force)
 
 
@@ -395,12 +414,16 @@ func ambiance_locale(p: Vector2) -> Color:
 ## ACCORD_ASTARTES_FROID, le réchauffement disparaît et le bleu final rattrape le rouge de l'ivoire
 ## (os_teinte × teinte : B ≥ R), sinon l'ivoire × ambiant sombre vire au taupe olive.
 ## « chaleur » : 1 au soleil ou sous une lampe chaude, 0 dans l'ombre sans source.
+static func froid_de(teinte: Vector3, chaleur: float) -> float:
+	return clampf((teinte.z - teinte.x) * 10.0, 0.0, 1.0) * (1.0 - clampf(chaleur, 0.0, 1.0))
+
+
 static func teinte_accordee(teinte: Vector3, astartes: bool, chaleur := 1.0) -> Vector3:
 	if not astartes:
 		# Humain : une teinte de scène saturée (aube bleue) éteindrait les bruns ; 75 %.
 		var th := Vector3.ONE.lerp(teinte, ACCORD_HUMAIN)
 		return th / maxf(th.x, maxf(th.y, th.z))
-	var froid := clampf((teinte.z - teinte.x) * 10.0, 0.0, 1.0) * (1.0 - clampf(chaleur, 0.0, 1.0))
+	var froid := froid_de(teinte, chaleur)
 	var accord_chaud := float(Decor25D.blanc_os().get("accord_force", 0.5)) * ACCORD_ASTARTES_RIG
 	var accord := lerpf(accord_chaud, ACCORD_ASTARTES_FROID, froid)
 	var t := Vector3.ONE.lerp(teinte, accord) * CHAUD_ASTARTES.lerp(Vector3.ONE, froid)
@@ -408,7 +431,7 @@ static func teinte_accordee(teinte: Vector3, astartes: bool, chaleur := 1.0) -> 
 	if froid > 0.0:
 		var os := OS_TEINTE_RIG
 		# Bleu final ≥ rouge final sur l'ivoire, au prorata du froid.
-		t.z = maxf(t.z, lerpf(t.z, t.x * os.r / os.b, froid))
+		t.z = maxf(t.z, lerpf(t.z, t.x * os.r / os.b * MARGE_FROID, froid))
 		t.y = minf(t.y, t.x * os.r / os.g)
 		# Même valeur que l'accord chaud : le bleu ne doit pas assombrir la figure.
 		var tc := Vector3.ONE.lerp(teinte, accord_chaud) * CHAUD_ASTARTES
@@ -457,8 +480,15 @@ static func carte_ambiance(d: Decor25D) -> Image:
 		if nom.contains("avant_plan") or nom.contains("particule") or nom.contains("brume") \
 				or nom.contains("lisere") or nom.contains("personnage") or nom.contains("fenetres_allumees"):
 			continue
+		# Ciel et espace derrière une baie : une figure devant est à contre-jour, pas éclairée par
+		# eux ; ils comptent comme une ombre (CONTRE_JOUR), jamais comme leur propre clarté.
+		var ciel := nom.contains("exterieur") or nom.contains("ciel") or nom.contains("flotte")
 		var spr := c.get_node_or_null(^"Image") as Sprite2D
 		if spr == null or not spr.visible or spr.texture == null:
+			continue
+		# États en fondu (modulate_par_etat, calques d'état à alpha 0) : la carte suit l'état affiché.
+		var mod: Color = c.modulate * spr.modulate * spr.self_modulate if c is CanvasItem else spr.modulate * spr.self_modulate
+		if mod.a <= 0.02:
 			continue
 		var mat := spr.material as CanvasItemMaterial
 		if mat and mat.blend_mode != CanvasItemMaterial.BLEND_MODE_MIX:
@@ -480,6 +510,15 @@ static func carte_ambiance(d: Decor25D) -> Image:
 		var w := maxi(1, int(zone.size.x / t.x * CARTE.x))
 		var h := maxi(1, int(zone.size.y / t.y * CARTE.y))
 		img.resize(w, h, Image.INTERPOLATE_BILINEAR)
+		if ciel:
+			for y in h:
+				for x in w:
+					var px := img.get_pixel(x, y)
+					img.set_pixel(x, y, Color(CONTRE_JOUR, px.a * mod.a))
+		elif not mod.is_equal_approx(Color.WHITE):
+			for y in h:
+				for x in w:
+					img.set_pixel(x, y, img.get_pixel(x, y) * mod)
 		var origine := Vector2i(int(zone.position.x / t.x * CARTE.x), int(zone.position.y / t.y * CARTE.y))
 		carte.blend_rect(img, Rect2i(Vector2i.ZERO, Vector2i(w, h)), origine)
 	d.set_meta("carte_ambiance", carte)
