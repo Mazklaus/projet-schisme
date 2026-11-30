@@ -45,5 +45,6 @@
  "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_galerie/base3d_v3c/nuit/rendu.png",
  "alpha": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_galerie/base3d_v3b/nuit/rendu_interieur.png",
  "note_v3c": "zones masque_changements repeintes (DA 30/11 : cages sans croix, plus d orgue ni rosace, plaques sans motif)",
- "zones_v3c": "/mnt/project-files/etude-heresie/chaine-images/retouche/barge_galerie/v3c/20_baie_nuit.zones.retouche.json"
+ "zones_v3c": "/mnt/project-files/etude-heresie/chaine-images/retouche/barge_galerie/v3c/20_baie_nuit.zones.retouche.json",
+ "retouche_main": "TP3 30/11 (DA) : grande baie sans traverse ni bandeau de naissance (croix déguisées) : ouverture vidée sous l'intrados, 3 barres verticales au profil du meneau d'origine (outils galerie_baie_barres.py), couleur, normale et 4k ; originaux dans calques/avant_baie_barres_2026-11-30/"
 }
