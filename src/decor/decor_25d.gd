@@ -475,7 +475,12 @@ static func depuis_guide(g: Dictionary, dossier: String) -> Dictionary:
 			c.profondeur = clampf(ref / d, 0.0, 2.0)
 			c.lumiere = k.get("lumiere", true)
 			if voile.has("couleur") and voile.has("d0_m"):
-				c.voile = [voile.couleur, 1.0 - exp(-d / float(voile.d0_m))]
+				# « voile_max » : plafond du voile d'un calque (vaisseaux d'Ullanor à 20 km pris par
+				# la lumière rasante : sans plafond, le voile les rend en aplat saumon).
+				var force_voile := 1.0 - exp(-d / float(voile.d0_m))
+				if k.has("voile_max"):
+					force_voile = minf(force_voile, float(k.voile_max))
+				c.voile = [voile.couleur, force_voile]
 			# Personnages au premier plan (4x_, à quelques mètres) : ils reçoivent le rebond du
 			# sol en plus de la clé (retour DA : Vaskar et Dremm trop sombres) ; « ambiance »:
 			# false dans le JSON les sort aussi de l'ambiance de la scène.

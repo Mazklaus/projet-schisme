@@ -567,7 +567,7 @@
   "fichiers": {
    "calques/00_ciel.png": "bbd651ef971fea42b541e46b9eab5340",
    "calques/10_fond.peint.json": "b5a300733d54092d0391416a056f5ef9",
-   "calques/10_fond.png": "1efc5172a115d9d70ba7e714cb6f0618",
+   "calques/10_fond.png": "592eb2961d4de8d5737b3a1055ec2d93",
    "calques/10_fond.retouche.json": "a931660561c1e06a2e68d6455605a657",
    "calques/15_flottes.png": "ff74f3f8dd3b521b2b3c910147a95833",
    "calques/15_flottes.retouche.json": "80fdca964cb08f3df829a46336b1a5e9",
@@ -587,7 +587,7 @@
    "calques/50_avant_plan.png": "953650d41a235f3220282d4a993116ca",
    "calques/50_avant_plan.retouche.json": "7451d5aa34e419e3ca85c6ba454b29c9",
    "calques/90_particules.png": "cbc341ab9f9dab12c383a6a660d2fa1d",
-   "ullanor_aube.json": "a5a1149a7d1b137e276e78f61364ea41"
+   "ullanor_aube.json": "7369c9b7a197a840774c2adff27be867"
   },
   "source": "episode-01/ullanor_aube"
  },
@@ -755,8 +755,8 @@
    "calques/30_mobilier.png": "72e7c4afb00e30158012257faa7b0c16",
    "calques/30_mobilier.retouche.json": "8616ba843819f59551186dbde242fb2a",
    "calques/30_mobilier_normal.png": "3a9ef79ffd0b58c30b18c1fe81945ee0",
-   "calques/40_personnages.png": "ffcfa3729213c6199958b52c4d2a1c5d",
-   "calques/40_personnages.retouche.json": "fe62a72e7bcd1c4364278bb29d474011",
+   "calques/40_personnages.png": "1e7440b00a3d8b09b81ff66eca4a0560",
+   "calques/40_personnages.retouche.json": "b9295e2a6053958dd744c95c0d4716db",
    "calques/40_personnages_normal.png": "44b4857befdedebd9924897bd2c96482",
    "calques/40_personnages_ombre.png": "4f2105febe122f1b51992737d740f0ab",
    "calques/45_braises.png": "05220119c83159e12a0d8392e04fcd1c",
