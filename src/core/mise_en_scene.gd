@@ -129,11 +129,11 @@ func jouer(m: Dictionary, decor_courant: Node2D, parent_effets: Node2D = null) -
 			f.visible = false
 			_masques.append(f)
 	for e in _liste(m.get("particules")):
-		_programmer(e, _particules.bind(e))
+		_programmer(e, _particules.bind(e), false)
 	for e in _liste(m.get("eclairs")):
 		_programmer(e, _eclair.bind(e))
 	for e in _liste(m.get("tirs")) + _liste(m.get("tirs_allies")):
-		_programmer(e, _emetteur_tirs.bind(e))
+		_programmer(e, _emetteur_tirs.bind(e), false)
 	for e in _liste(m.get("obus")) + _liste(m.get("grenades")):
 		_programmer(e, _explosions.bind(e))
 	for e in _liste(m.get("tremblement")):
@@ -266,13 +266,15 @@ static func point(p) -> Vector2:
 	return Vector2(valeur(p[0]), valeur(p[1]))
 
 
-func _programmer(e: Dictionary, action: Callable) -> void:
+## son_propre : faux pour les particules et les tirs, qui jouent eux-mêmes leur « son » (boucle
+## ou coup par tir) ; sinon le son partirait deux fois.
+func _programmer(e: Dictionary, action: Callable, son_propre := true) -> void:
 	if typeof(e) != TYPE_DICTIONARY or not condition_vraie(String(e.get("si", "")), drapeaux):
 		return
 	var lancer := func():
 		if _coupe:
 			return
-		if e.has("son"):
+		if son_propre and e.has("son"):
 			Son.bruitage(String(e.son))
 		action.call()
 	if e.has("apres_ligne"):
