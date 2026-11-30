@@ -86,14 +86,14 @@ DREMM: On s'en souviendra. Après.
 DREMM (vox): La 27e avance. Personne ne traîne.
 -> FIN
 
-// Points d'intérêt de la rue, sans clé (Game Designer, 30/11 ; texte à relire par le Narrative).
+// Points d'intérêt de la rue, sans clé (Game Designer, 30/11 ; texte du Narrative).
 === poi_fenetre
-> Au rez-de-chaussée, une fenêtre ouverte. Sur le rebord, une tasse encore fumante.
+> Au rez-de-chaussée, une fenêtre ouverte. Sur le rebord, une tasse. Elle fume encore.
 -> FIN
 
 === poi_milicien
 > Un milicien, face contre le pavé. Son uniforme est trop grand pour lui.
-> Sous son bras, un drapeau d'Orvane, plié avec soin.
+> Sous son bras, plié avec soin, le drapeau d'Orvane.
 -> FIN
 
 // Rencontre facultative, sur la ligne de l'Armée (si vivant_ilse).
