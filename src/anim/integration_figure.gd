@@ -41,6 +41,9 @@ const CONTRE_JOUR := Color(0.07, 0.075, 0.095)
 const MARGE_FROID := 1.5
 ## Force gardée par une figure entièrement devant le ciel (contre-jour).
 const CONTRE_JOUR_FORCE := 0.7
+## Gain des Light2D sur les rigs (shader : gain_lumiere) et sa part gardée dans une salle très sombre.
+const GAIN_LUMIERE := 2.0
+const GAIN_SALLE_SOMBRE := 0.4
 ## Part de la teinte de scène prise par un humain (l'Astartes suit data/blanc_os.json).
 const ACCORD_HUMAIN := 0.75
 ## Luminance du décor autour de la figure : sous la première, elle est dans l'ombre peinte et ne
@@ -133,6 +136,7 @@ var _ambiance_locale := Color.WHITE
 var _soleil := 1.0
 var _froid := 0.0
 var _contre_jour := 0.0
+var _dos := 0.0
 ## Luminance moyenne des pièces peintes (albédo) : référence de l'accord de valeur.
 var _albedo := LUMA_REFERENCE
 
@@ -360,16 +364,25 @@ func actualiser() -> void:
 		_dernier_echantillon = p
 		_ambiance_locale = ambiance_locale(p)
 	var amb := _ambiance_locale
+	var gain := GAIN_LUMIERE
 	if is_instance_valid(_ambiance_canvas) and _ambiance_canvas.visible:
 		var c := _ambiance_canvas.color
 		amb = Color(amb.r / maxf(c.r, 0.05), amb.g / maxf(c.g, 0.05), amb.b / maxf(c.b, 0.05))
+		# Salle très sombre éclairée de lampes (vs_cales_loge, CanvasModulate #121010) : à gain
+		# plein, les lampes chromaient l'armure (DA 30/11) ; l'os doit rester mat.
+		gain *= lerpf(GAIN_SALLE_SOMBRE, 1.0, smoothstep(0.05, 0.4, c.get_luminance()))
+	materiau.set_shader_parameter("gain_lumiere", gain)
+	# Les ombres en multiplication suivent la compensation du CanvasModulate (sinon rectangle noir).
+	var noyau := rig.get_node_or_null(^"OmbreNoyau") as CanvasItem
+	if noyau and rig.ombre:
+		noyau.self_modulate = rig.ombre.self_modulate
 	materiau.set_shader_parameter("ambiance", Vector3(amb.r, amb.g, amb.b))
 	materiau.set_shader_parameter("soleil", _soleil)
 	materiau.set_shader_parameter("froid", _froid)
-	materiau.set_shader_parameter("contre_jour", smoothstep(0.1, 0.5, _contre_jour))
 	materiau.set_shader_parameter("pieds_y", rig.global_position.y)
 	materiau.set_shader_parameter("hauteur", rig.hauteur() * absf(rig.global_scale.y))
 	_ombre_portee(p)
+	materiau.set_shader_parameter("contre_jour", maxf(smoothstep(0.1, 0.5, _contre_jour), _dos))
 
 
 ## Échelle du rig (pièces peintes en px source) pour sa taille réelle à y. 0 sans caméra.
@@ -595,6 +608,8 @@ func _ombre_portee(p: Vector2) -> void:
 		if f > force:
 			force = f
 			meilleure = lum
+	# Lampe dans le dos (porte, baie) : la figure est découpée en silhouette, liseré seulement.
+	_dos = clampf(force * 2.0, 0.0, 1.0) if meilleure else 0.0
 	if meilleure == null or force < 0.05:
 		ombre_portee.visible = false
 		return
