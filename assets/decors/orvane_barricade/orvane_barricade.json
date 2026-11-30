@@ -181,5 +181,7 @@
   "canvas_modulate": "#3C4460",
   "apercu": "apercu_nuit.png (21 % sous #1A1612)",
   "regles": "pas d'Œil d'Horus, aucun texte lisible, aucune image officielle ; personnages non alignés",
-  "source": "etude-heresie/cA2/or_barricade_calques.py [--4k]"
+  "source": "etude-heresie/cA2/or_barricade_calques.py [--4k]",
+  "pret_jeu": true,
+  "pret_jeu_note": "décor v2 validé DA en jeu (30/11) ; personnages à venir (gabarits)"
 }
