@@ -816,7 +816,7 @@
           ],
           "anim": "osciller",
           "amplitude_px": 3,
-          "apres_ligne": 3
+          "apres_ligne": 2
         }
       }
     },
