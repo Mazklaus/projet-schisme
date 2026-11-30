@@ -1,11 +1,65 @@
 {
- "methode": "A (zone seule, recollée sur la v2)",
- "sortie": "20_salle.png",
- "force": 0.7,
- "profondeur": 0.5,
- "graine": 81,
- "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_quartiers_codicier/base3d_v3/rendu.png",
- "zone": "rectangle x 925-1105, y 420-715 (masque_changements CA2), flou 8",
- "negatif_tete": "candles, candelabra, chandelier, flames, cross",
- "finition": "lumiere_reprise r=8 + étalonnage radial de la v2 ; tête du lumen (cage à barreaux verticaux) recollée du rendu à 85 %"
+  "methode": "A (GD 29/11) : base 3D éclairée + img2img 0,7 / ControlNet 0,5 ; émissifs restitués ; détails recollés par ids",
+  "sortie": "calques/20_salle.png",
+  "force": 0.7,
+  "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_quartiers_codicier/base3d_v3/profondeur.png",
+  "graine": 81,
+  "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_quartiers_codicier/base3d_v3/rendu.png",
+  "zone": "rectangle x 925-1105, y 420-715 (masque_changements CA2), flou 8",
+  "negatif_tete": "candles, candelabra, chandelier, flames, cross",
+  "finition": "lumiere_reprise r=8 + étalonnage radial de la v2 ; tête du lumen (cage à barreaux verticaux) recollée du rendu à 85 %",
+  "entree": "pre_a0.25.png",
+  "date": "2026-11-30T19:10:26",
+  "modeles": [
+    "Lykon/dreamshaper-xl-lightning",
+    "diffusers/controlnet-depth-sdxl-1.0-small",
+    "madebyollin/sdxl-vae-fp16-fix"
+  ],
+  "invite": "worn cracked flagstone floor with grime, threadbare patterned rug, rough stone walls, visible painterly brushstrokes, rich texture, space marine, giant warrior in ornate white ceramite power armour with gold trim, huge rounded pauldrons, purity seals, scratched enamel, battle-worn, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+  "invite_negative": "flat colour, smooth gradient, plain surface, airbrushed, blurry, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon, glowing visor",
+  "reglages": {
+    "modele": "xl",
+    "preset": "astartes",
+    "invite": "worn cracked flagstone floor with grime, threadbare patterned rug, rough stone walls, visible painterly brushstrokes, rich texture",
+    "force": 0.7,
+    "pas": 8,
+    "cfg": 2.0,
+    "controle": 0.5,
+    "largeur": 1536,
+    "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_quartiers_codicier/base3d_v3/profondeur.png",
+    "fond": "3C322A",
+    "marge": 0.08,
+    "alpha_nouveau": false,
+    "lumiere": 10.0,
+    "couleur": 0.7,
+    "composantes": false,
+    "masque": "",
+    "proteger": "",
+    "origine": "",
+    "negatif": "flat colour, smooth gradient, plain surface, airbrushed, blurry",
+    "identite": "",
+    "identite_force": 0.6,
+    "graines": "81"
+  },
+  "statut": "fini_sans_peindre_plan",
+  "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
+  "controle": 0.5,
+  "pretraitement": "pretexture.py (amplitude 0,25-0,3), pour une matière qui reste visible en jeu",
+  "passe_aplats_2026-11-30": {
+    "par": "TP3",
+    "demande": "GD 30/11 : calques retouchés mais encore en aplats en jeu",
+    "passe_precedente": {
+      "force": 0.7
+    },
+    "mesure_en_jeu": {
+      "avant": 0.879,
+      "apres": 0.557,
+      "seuil": 0.86,
+      "outil": "tools/ci/verifier_episode.py (carte_aplats), captures capturer_episode"
+    },
+    "travail": "barge_quartiers_codicier__20_salle"
+  },
+  "choix": "GD 30/11, passe aplats sous le seuil en jeu, en revue DA (r_a0.25_f0.7)",
+  "installe": "2026-11-30T19:44:57",
+  "note_4k": "4k = agrandissement provisoire, à refaire au lot 4k de fin"
 }
