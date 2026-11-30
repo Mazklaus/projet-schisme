@@ -25,10 +25,10 @@
  },
  "barge_briefing": {
   "fichiers": {
-   "barge_briefing.json": "12a0258eb2db9d3861ab4421cfb9104a",
-   "calques/20_salle.png": "e69a5015f76ff731cf9cfcfbb69aacde",
+   "barge_briefing.json": "4aa507b20a62ef6ef20c830e7e8cf032",
+   "calques/20_salle.png": "3c2c043b325370b4c2b22111a38c683f",
    "calques/20_salle_normal.png": "c925fef203b0ca6e3205b6c22fa38552",
-   "calques/30_table.png": "af5ea22f2d32b0e12c6f697ece33bee5",
+   "calques/30_table.png": "7a702918840dc80af54e9ea857f8d1b4",
    "calques/30_table_normal.png": "5c3c4a488b132b79e004401a7e3c8f13",
    "calques/40_personnages.png": "070259c944e082897645b34f30489804",
    "calques/40_personnages_normal.png": "fd0f1ebd14b10eea0453ebcc30e2f008",
@@ -38,7 +38,7 @@
    "calques/47_vaskar.png": "439cdd1bbb6ca2b3c8fbcb61e899466b",
    "calques/47_vaskar_normal.png": "15e689e80272565da6cc217d366cd987",
    "calques/48_vaskar_lisere.png": "a9232c89498eb63172f9e4de6da6b0e8",
-   "calques/50_avant_plan.png": "38e635de9edcce1a2ef4e2733e26ac60",
+   "calques/50_avant_plan.png": "7e4fa37da478f9ee328c002aeeacc399",
    "calques/50_avant_plan_normal.png": "ec8a69d8776b7448157aa83d81e34984",
    "calques/90_particules.png": "8e26fb9f15349b16de84602558424923",
    "calques/gabarit_40_personnages.png": "82bc5d76783a19ccadffffbb76c8ec80"
@@ -340,8 +340,8 @@
    "calques/50_porte.png": "2fe3da7f9d9b99a56f0772357f5ac66d",
    "calques/50_porte_normal.png": "a38128fbbaa8a0b2db52b5eb07e0939f",
    "calques/51_lisere.png": "80fbae61672ddbe5a93c08bdfbc54c52",
-   "calques/55_vaisseau.png": "2ea5ef4c5fe3d7aa88eaee086bf5d919",
-   "calques/55_vaisseau_normal.png": "9a8385e8dbbc9bcfef543f9be828d2c0",
+   "calques/55_vaisseau.png": "99d33708b22f31e933870a8ac1544d8d",
+   "calques/55_vaisseau_normal.png": "9aae4f11227700fbcd3c8d17c392153d",
    "calques/56_phares.png": "42373d44022bb57b01dd11e134d73804",
    "calques/57_feux_vaisseau.png": "4e9614ff2966a7ace6837b95720c6d35",
    "calques/90_particules.png": "534539b05e49d20ae457955f7c7cafe1",
