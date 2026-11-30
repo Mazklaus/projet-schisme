@@ -70,3 +70,12 @@ func test_regard_gauche() -> void:
 	assert_false(CJ.a_vue("dremm", "gauche"))
 	var spec := CJ.resoudre_regard({"nom": "ilse", "miroir": true, "vue": ""})
 	assert_eq(spec.vue, "gauche" if CJ.a_vue("ilse", "gauche") else "")
+
+
+func test_doublure_provisoire() -> void:
+	# Vaskar sans pied peint : doublé par le rig de Dremm, sous son nom (DA 30/11).
+	if FileAccess.file_exists("res://assets/personnages/vaskar/pied/rig.json"):
+		pass_test("pied de Vaskar livré : doublure inutile")
+		return
+	assert_eq(CJ.doublure("vaskar"), "dremm")
+	assert_eq(CJ.doublure("sefa"), "")

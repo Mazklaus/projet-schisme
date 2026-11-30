@@ -1343,12 +1343,31 @@ func _figure(nom: String, vue := "") -> Node2D:
 		rig = RigPersonnage.charger(DOSSIER_RIGS % nom)
 	if rig == null:
 		rig = RigPersonnage.charger_frere(nom)
+	if rig == null and not doublure(nom).is_empty():
+		# Doublure provisoire (data/anim/doublures.json) : un rig livré tient la place d'un héros
+		# dont le pied n'est pas encore peint (DA 30/11 : Vaskar doublé par Dremm), sous son nom.
+		rig = RigPersonnage.charger(DOSSIER_RIGS % doublure(nom))
+		if rig:
+			rig.name = nom
+			rig.set_meta("doublure", doublure(nom))
 	if rig:
 		rig.scale = Vector2.ONE * _echelle_figure(rig)
 		if not vue.is_empty() and FileAccess.file_exists(((DOSSIER_RIGS % nom) + "_" + vue).path_join("rig.json")):
 			rig.set_meta("vue", vue)
 		return rig
 	return _sprite(nom)
+
+
+## Rig qui double provisoirement un personnage sans pied peint (data/anim/doublures.json,
+## clé « doublures ») ; "" sans doublure. Retirer l'entrée à la livraison du vrai pied.
+static func doublure(nom: String) -> String:
+	var f := "res://data/anim/doublures.json"
+	if not FileAccess.file_exists(f):
+		return ""
+	var d = JSON.parse_string(FileAccess.get_file_as_string(f))
+	if typeof(d) != TYPE_DICTIONARY:
+		return ""
+	return String(d.get("doublures", {}).get(nom, ""))
 
 
 ## Les pièces des rigs sont peintes au double de la taille en jeu (contrat v1).

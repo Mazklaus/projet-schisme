@@ -1,0 +1,6 @@
+{
+  "_doc": "Doublures provisoires : un rig livré tient la place d'un personnage dont le pied n'est pas encore peint (ChapitreJouable._figure), sous le nom du personnage. Le vrai pied, dès qu'il est dans assets/personnages/<nom>/pied, passe avant. Retirer l'entrée à sa livraison. DA 30/11 : Vaskar doublé par Dremm en attendant son pied 5b (TP2).",
+  "doublures": {
+    "vaskar": "dremm"
+  }
+}
