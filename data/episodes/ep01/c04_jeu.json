@@ -327,7 +327,7 @@
           "periode_s": 3
         },
         {
-          "calque": "Calque_45_fenetres_allumees",
+          "calque": "Calque_36_fenetres_allumees_nuit",
           "anim": "clignoter",
           "densite": 0.1
         }
@@ -662,7 +662,7 @@
       ],
       "calques": [
         {
-          "calque": "Calque_45_fenetres_allumees",
+          "calque": "Calque_36_fenetres_allumees_nuit",
           "anim": "clignoter",
           "densite": 0.1
         },
@@ -1427,7 +1427,7 @@
       ],
       "calques": [
         {
-          "calque": "Calque_45_fenetres_allumees",
+          "calque": "Calque_36_fenetres_allumees_nuit",
           "anim": "clignoter",
           "pres_du_joueur_px": 300
         }
