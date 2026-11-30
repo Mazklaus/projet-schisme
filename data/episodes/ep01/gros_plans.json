@@ -19,7 +19,9 @@
     {
       "chapitre": "c03",
       "decor": "barge_quartiers_civils_gros_plan",
-      "decalage_x": {"SEFA": -40},
+      "decalage_x": {
+        "SEFA": -40
+      },
       "noeuds": [
         "entretien*",
         "plaque_*",
@@ -27,7 +29,11 @@
         "poi_*",
         "dremm_sefa*"
       ],
-      "cotes": {"SEFA": "droite", "VASKAR": "droite", "DREMM": "gauche"}
+      "cotes": {
+        "SEFA": "droite",
+        "VASKAR": "gauche",
+        "DREMM": "gauche"
+      }
     },
     {
       "chapitre": "c01",

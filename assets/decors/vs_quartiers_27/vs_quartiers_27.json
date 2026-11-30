@@ -22,7 +22,7 @@
   "echelle": {
     "nef_m": "14 de large, naissance des arcs à 11, clé à 21, travées de 6",
     "statues_m": 5,
-    "astartes_m": 2.3,
+    "astartes_m": 2.45,
     "px_par_m_au_brasero": 75
   },
   "eclairage": "méthode A : lumière peinte (base 3D + retouche TP3, brasero en clé) ; brasero moteur réduit à l'appoint ; 20_nef_ombre désactivé",

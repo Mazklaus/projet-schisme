@@ -24,7 +24,7 @@
     "salle_m": "14 de large, arcs à 6, clé à 10, profondeur 22",
     "table_m": "octogone de 4,6, plateau à 1",
     "hololith_m": 4.2,
-    "astartes_m": 2.3
+    "astartes_m": 2.45
   },
   "eclairage": "20_salle = rendu Blender éclairé (méthode A) retouché : hololithe en clé, appliques et fente de porte chaudes cuites (20_salle_ombre retiré)",
   "cle": {

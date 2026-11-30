@@ -23,7 +23,7 @@
   "echelle": {
     "nef_m": "10 de large, naissance des arcs à 3,6, clé à 7, travées de 4",
     "table_m": "caisse 4,4 x 1,4, plateau à 0,75",
-    "astartes_m": 2.3
+    "astartes_m": 2.45
   },
   "eclairage": "calques en ALBÉDO (matière + occlusion), aucune lumière cuite ; éclairage en Light2D",
   "cle": {

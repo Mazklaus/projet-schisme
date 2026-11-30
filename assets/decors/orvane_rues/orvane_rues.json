@@ -19,7 +19,7 @@
     "note": "cadrage de biais : fond de rue dans le tiers gauche"
   },
   "echelle": {
-    "astartes_m": 2.3,
+    "astartes_m": 2.45,
     "civil_m": 1.75,
     "rue_largeur_m": 4.8,
     "auvents_m": 2.65
