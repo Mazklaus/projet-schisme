@@ -25,9 +25,10 @@
  },
  "barge_briefing": {
   "fichiers": {
-   "barge_briefing.json": "12a0258eb2db9d3861ab4421cfb9104a",
+   "barge_briefing.json": "f9e6f9e1e20ce21089710d2d2932cf22",
    "calques/20_salle.png": "8b43f3ee611f2ca9f4e5ec9300e774f9",
    "calques/20_salle_normal.png": "c925fef203b0ca6e3205b6c22fa38552",
+   "calques/21_mur_holo.png": "7c9c065a2b93a34ed8a18fa8ca4db273",
    "calques/30_table.png": "631f307f6691f607b3c907a312dc173f",
    "calques/30_table_normal.png": "5c3c4a488b132b79e004401a7e3c8f13",
    "calques/40_personnages.png": "070259c944e082897645b34f30489804",

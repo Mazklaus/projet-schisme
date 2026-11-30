@@ -71,6 +71,12 @@
       "statut": "validé DA (v3 TP2)"
     },
     {
+      "fichier": "calques/21_mur_holo.png",
+      "auteur": "Lead (raccord de mur, demande DA 30/11)",
+      "distance_m": 12.0,
+      "contenu": "pan de mur du dôme qui masque la porte du fond derrière l'hololithe (chambranle et barre dorée ne doivent plus se voir à travers l'additif). Texture prise sur la paroi voisine, éclairage raccordé aux bords. À supprimer si 20_salle est repeint sans porte."
+    },
+    {
       "fichier": "calques/30_table.png",
       "normal": "calques/30_table_normal.png",
       "auteur": "CA2 / TP2 (v3)",
