@@ -108,3 +108,15 @@ func test_camera_inclinee() -> void:
 	add_child_autofree(d)
 	var c := IntegrationFigure.camera_du_decor(d)
 	assert_almost_eq(float(c.get("horizon", 0.0)) / d.taille.y * 1080.0, 540.0 + 1000.0 * tan(deg_to_rad(16.0)), 0.5)
+
+
+func test_contre_jour_du_decor() -> void:
+	# vs_galerie : baie peinte dans un calque opaque, contre-jour imposé par son JSON (DA 30/11).
+	var d := Decor25D.new()
+	d.id_decor = "vs_galerie"
+	add_child_autofree(d)
+	assert_almost_eq(IntegrationFigure.contre_jour_du_decor(d), 0.3, 0.001)
+	var o := Decor25D.new()
+	o.id_decor = "orvane_bloc"
+	add_child_autofree(o)
+	assert_eq(IntegrationFigure.contre_jour_du_decor(o), 1.0, "sans clé : pas de contre-jour imposé")

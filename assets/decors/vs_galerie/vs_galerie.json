@@ -13,6 +13,8 @@
   "etat": "pur",
   "regle_palette": "marbre #EDE6D6 et or #B8963E dominants ; vert d'eau #1F4A47 dans les ombres seulement (<= 20 % de l'image), il gagne du terrain avec la corruption (états contaminé, corrompu : mêmes calques 20/30/50, teinte et signes changés)",
   "horizon_y": 600,
+  "contre_jour_force": 0.3,
+  "_contre_jour_force": "rigs à contre-jour devant la baie, comme les frères peints (DA 30/11) : force d'ambiance gardée",
   "camera": {
     "hauteur_m": 3.4,
     "point_de_fuite_px": [
