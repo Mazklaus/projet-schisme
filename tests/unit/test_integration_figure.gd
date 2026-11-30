@@ -124,3 +124,15 @@ func test_teinte_des_bustes_suit_l_accord_des_figures() -> void:
 		Color.GREEN, "dosage réglé par la DA gardé")
 	assert_true(ChapitreJouable.buste_astartes("krenn"))
 	assert_false(ChapitreJouable.buste_astartes("ilse"))
+
+
+func test_contre_jour_du_decor() -> void:
+	# vs_galerie : baie peinte dans un calque opaque, contre-jour imposé par son JSON (DA 30/11).
+	var d := Decor25D.new()
+	d.id_decor = "vs_galerie"
+	add_child_autofree(d)
+	assert_almost_eq(IntegrationFigure.contre_jour_du_decor(d), 0.3, 0.001)
+	var o := Decor25D.new()
+	o.id_decor = "orvane_bloc"
+	add_child_autofree(o)
+	assert_eq(IntegrationFigure.contre_jour_du_decor(o), 1.0, "sans clé : pas de contre-jour imposé")
