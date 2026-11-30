@@ -169,12 +169,12 @@
     },
     "vs_galerie": {
       "camera": {
-        "hauteur_m": 3.4,
+        "hauteur_m": 3.65,
         "point_de_fuite_px": [
           960,
           600
         ],
-        "note": "hauteur relevée sur les frères peints (30/11, Gameplay) : 149 px pour 2,30 m au sol y 822, soit une caméra à 3,4 m ; à 1,7 m (défaut) les rigs sortaient deux fois trop grands"
+        "note": "hauteur relevée sur les frères peints (30/11, Gameplay) : 149 px pour 2,45 m au sol y 822, soit une caméra à 3,65 m (CA1 : œil à 3,6 m) ; à 1,7 m (défaut) les rigs sortaient deux fois trop grands"
       },
       "contre_jour_force": 0.3,
       "_contre_jour_force": "rigs à contre-jour devant la baie, comme les frères peints (DA 30/11) : force d'ambiance gardée"

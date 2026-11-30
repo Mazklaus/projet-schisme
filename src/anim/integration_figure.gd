@@ -1,7 +1,7 @@
 class_name IntegrationFigure
 extends Node
 ## Fait tenir un rig de personnage (RigPersonnage) dans l'image d'un décor peint (retours GD 30/11) :
-## 1. échelle : taille réelle (1,70 m humain, 2,30 m Astartes) mise en perspective à la position
+## 1. échelle : taille réelle (1,70 m humain, 2,45 m Astartes) mise en perspective à la position
 ##    des pieds, depuis la caméra du JSON du décor (hauteur_m, point_de_fuite_px) ;
 ## 2. lumière : la figure prend la luminosité et la teinte du décor peint autour d'elle (carte
 ##    d'ambiance du décor), compensée du CanvasModulate comme les calques peints, et reçoit les
@@ -10,7 +10,8 @@ extends Node
 ##    la caméra quand une source est derrière elle.
 ## Nœud enfant du rig (« Integration ») ; le rig garde son signe d'échelle (miroir).
 
-const TAILLE_M := {"humain": 1.70, "astartes": 2.30}
+## Astartes en Mk II : 2,45 m (GD 30/11), comme les figures peintes de CA1 ; humain 1,70 m.
+const TAILLE_M := {"humain": 1.70, "astartes": 2.45}
 ## Luminance de référence d'une pièce peinte en albédo (éclairage plat) : à cette luminance de
 ## décor, la figure garde ses couleurs.
 const LUMA_REFERENCE := 0.30
@@ -40,7 +41,7 @@ const CONTRE_JOUR := Color(0.07, 0.075, 0.095)
 ## décor (aube_est) ne doivent pas ramener le rouge devant.
 const MARGE_FROID := 1.5
 ## Force gardée par une figure entièrement devant le ciel (contre-jour).
-const CONTRE_JOUR_FORCE := 0.85
+const CONTRE_JOUR_FORCE := 0.7
 ## Gain des Light2D sur les rigs (shader : gain_lumiere) et sa part gardée dans une salle très sombre.
 const GAIN_LUMIERE := 2.0
 ## Force d'ambiance gardée par une figure dont la lampe principale est dans son dos.
@@ -426,9 +427,11 @@ func ambiance_locale(p: Vector2) -> Color:
 	var n := 0.0
 	var ciel_carte: Image = decor.get_meta("carte_ciel") if decor.has_meta("carte_ciel") else null
 	var ciel := 0.0
-	for j in 6:
-		for i in 3:
-			var q := p + Vector2((float(i) - 1.0) * h * 0.25, -h * (float(j) + 0.5) / 6.0)
+	# Échantillonnage dense (12 × 5) : une ligne isolée qui tombe sur un bord clair (cadre de
+	# baie) ne doit pas doubler l'ambiance quand la taille change un peu.
+	for j in 12:
+		for i in 5:
+			var q := p + Vector2((float(i) - 2.0) * h * 0.125, -h * (float(j) + 0.5) / 12.0)
 			var x := clampi(int(q.x / t.x * CARTE.x), 0, CARTE.x - 1)
 			var y := clampi(int(q.y / t.y * CARTE.y), 0, CARTE.y - 1)
 			var c := carte.get_pixel(x, y)
