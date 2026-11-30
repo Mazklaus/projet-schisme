@@ -146,7 +146,8 @@ static func charger_frere(nom: String, vue := "") -> RigPersonnage:
 	choix["perso"] = nom
 	var r := charger((DOSSIER_KITS % String(entree.kit)) + ("_" + vue if not vue.is_empty() else ""), choix)
 	if r:
-		r.casque_porte = bool(entree.get("casque", true))
+		# Casque : « casque » explicite, sinon déduit de l'option de tête (nue_* : tête nue).
+		r.casque_porte = bool(entree.get("casque", not String(entree.get("tete", "casque")).begins_with("nue")))
 		r.actualiser_casque()
 		# Foule de frères : léger balancement déphasé (freres.json « balancement », degrés).
 		r.balancement = float(entree.get("balancement", BALANCEMENT_FRERE))
