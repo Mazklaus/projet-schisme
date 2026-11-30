@@ -49,11 +49,11 @@
   "bassin": {
    "fichier": "bassin.png",
    "pose": [
-    64,
+    70,
     230
    ],
    "pivot": [
-    87,
+    81,
     48
    ],
    "parent": null
@@ -97,12 +97,12 @@
   "cuisse_avant": {
    "fichier": "cuisse_avant.png",
    "pose": [
-    59,
-    254
+    58,
+    253
    ],
    "pivot": [
-    60,
-    24
+    61,
+    25
    ],
    "parent": "bassin"
   },
@@ -110,11 +110,11 @@
    "fichier": "cuisse_arriere.png",
    "pose": [
     156,
-    254
+    253
    ],
    "pivot": [
     26,
-    24
+    25
    ],
    "parent": "bassin"
   },
@@ -306,8 +306,8 @@
     34
    ],
    "pivot": [
-    37,
-    15
+    31,
+    14
    ],
    "parent": "tete_face"
   },
@@ -338,7 +338,7 @@
    "provisoire": true
   }
  },
- "_doc": "Généré par cA1/pied/decouper_pied.py (contrat v1). Coordonnées en px source (x2). Pièces marquées provisoire à remplacer.",
+ "_doc": "Généré par cA1/pied/decouper_pied.py (contrat v1). Coordonnées en px source (x2). Pièces marquées provisoire à remplacer. Normales rendues par Blender et ombre de contact : tools/sprites/preparer_sprite.py.",
  "ombre": {
   "fichier": "ombre_contact.png",
   "pose": [
@@ -350,7 +350,7 @@
   "outil": "tools/sprites/preparer_sprite.py",
   "script": "astartes_pied_5b.py",
   "date": "2026-11-30",
-  "couleur": "peinte v2 (TP2, figure complète 5b v4c redécoupée : cA1/astartes_5b/dremm_pied_5b_v2)",
+  "couleur": "albédo × occlusion",
   "normales": "Blender (espace caméra, OpenGL Y+)",
   "graine_retouche": 13
  }
