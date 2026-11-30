@@ -27,6 +27,16 @@ func test_camera_du_decor_peint() -> void:
 	assert_almost_eq(float(cam.horizon), 600.0 * d.taille.y / 1080.0, 0.5)
 
 
+func test_camera_par_defaut_depuis_horizon_y() -> void:
+	# ullanor_nuit n'a que horizon_y (620) : caméra à hauteur d'homme supposée.
+	var d := Decor25D.new()
+	d.id_decor = "ullanor_nuit"
+	add_child_autofree(d)
+	var cam := IntegrationFigure.camera_du_decor(d)
+	assert_almost_eq(float(cam.hauteur_m), IntegrationFigure.HAUTEUR_CAMERA_DEFAUT_M, 0.001)
+	assert_almost_eq(float(cam.horizon), 620.0 * d.taille.y / 1080.0, 0.5)
+
+
 func test_echelle_ombres_et_materiau() -> void:
 	var r := _rig()
 	r.position = Vector2(950, 980)
