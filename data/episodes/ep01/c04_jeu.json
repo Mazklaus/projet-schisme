@@ -328,7 +328,7 @@
         },
         {
           "id": "capitaine_*",
-          "geste": "se_redresser",
+          "geste": "tete_face",
           "apres_ligne": 7
         },
         {
@@ -397,7 +397,8 @@
           "calque": "Calque_55_vaisseau",
           "anim": "flotter",
           "amplitude_px": 10,
-          "periode_s": 3
+          "periode_s": 3,
+          "son": "e1_stormbirds_approche"
         },
         {
           "calque": "Calque_56_phares",
@@ -488,7 +489,7 @@
         },
         {
           "id": "dremm",
-          "geste": "tourner_tete",
+          "geste": "tete_face",
           "regard": "g",
           "apres_ligne": 5
         }
@@ -531,7 +532,7 @@
       "figures": [
         {
           "id": "emissaire",
-          "geste": "baisser_tete"
+          "geste": "tete_baissee"
         },
         {
           "id": "emissaire",
@@ -770,19 +771,21 @@
           "id": "vaskar",
           "perso": "vaskar",
           "de": [
-            740,
-            960
+            700,
+            1010
           ],
-          "geste": "couvrir"
+          "geste": "accroupi",
+          "_point": "LD 30/11 : à couvert derrière le muret du premier plan, à gauche de la porte"
         },
         {
           "id": "dremm",
           "perso": "dremm",
           "de": [
-            1000,
-            930
+            1240,
+            1000
           ],
-          "geste": "vox"
+          "geste": "parler",
+          "_point": "LD 30/11 : à couvert derrière le muret, à droite de la porte, au vox ; plus dans l'axe des fenêtres tireuses"
         }
       ],
       "etat_decor": [
@@ -856,14 +859,16 @@
           "couleur": "#FFFFFF",
           "energie": 3.0,
           "rayon_px": 1200,
-          "debut_s": 1.8
+          "debut_s": 1.8,
+          "son": "explosion"
         }
       ],
       "tremblement": [
         {
           "debut_s": 1.8,
           "amplitude_px": 10,
-          "duree": 1.0
+          "duree": 1.0,
+          "son": "e1_breche_souffle"
         }
       ]
     },
@@ -889,15 +894,15 @@
           "id": "vaskar",
           "perso": "vaskar",
           "de": [
-            740,
-            960
+            700,
+            1010
           ],
           "vers": [
-            900,
-            930
+            860,
+            990
           ],
           "duree": 1.0,
-          "geste": "debout"
+          "geste": "repos"
         },
         {
           "id": "civil_0",
@@ -1148,7 +1153,8 @@
           "debut_s": 1.5,
           "duree": 3.0,
           "puis": "disparaitre",
-          "si": "choix_ep01_orvane == 1"
+          "si": "choix_ep01_orvane == 1",
+          "son": "e1_drapeau_descend"
         },
         {
           "calque": "Calque_36_etendard_croissant",
@@ -1157,7 +1163,8 @@
           "debut_s": 4.5,
           "duree": 2.5,
           "puis": "osciller",
-          "si": "choix_ep01_orvane == 1"
+          "si": "choix_ep01_orvane == 1",
+          "son": "e1_etendard_monte"
         },
         {
           "calque": "Calque_35_drapeau_gouverneur",
@@ -1284,7 +1291,8 @@
           ],
           "couleur": "#FFD8A0",
           "energie": 1.0,
-          "debut_s": 5.0
+          "debut_s": 5.0,
+          "son": "explosion_lointaine"
         }
       ],
       "hologramme": [
@@ -1300,11 +1308,13 @@
           "lignes": false,
           "allume_s": 0.5,
           "sur_plan": "hololithe_horus",
-          "_note": "horus_holo de CA2 (figure v3b seule, 1024 px, lignes et teinte dans l'image) : 0,11 donne environ 110 px dans le décor, 170 px à l'écran au zoom 1,5 (Lead 30/11)"
+          "_note": "horus_holo de CA2 (figure v3b seule, 1024 px, lignes et teinte dans l'image) : 0,11 donne environ 110 px dans le décor, 170 px à l'écran au zoom 1,5 (Lead 30/11)",
+          "son": "hololithe_allume"
         },
         {
           "eteint_s": 0.2,
-          "apres_ligne": 2
+          "apres_ligne": 2,
+          "son": "hololithe_eteint"
         }
       ]
     },
@@ -1322,12 +1332,14 @@
           "lignes": false,
           "allume_s": 0.5,
           "sur_plan": "hololithe_horus",
-          "_note": "horus_holo de CA2 (figure v3b seule, 1024 px, lignes et teinte dans l'image) : 0,11 donne environ 110 px dans le décor, 170 px à l'écran au zoom 1,5 (Lead 30/11)"
+          "_note": "horus_holo de CA2 (figure v3b seule, 1024 px, lignes et teinte dans l'image) : 0,11 donne environ 110 px dans le décor, 170 px à l'écran au zoom 1,5 (Lead 30/11)",
+          "son": "hololithe_allume"
         },
         {
           "eteint_s": 0.6,
           "remanence_s": 1.0,
-          "apres_ligne": 3
+          "apres_ligne": 3,
+          "son": "hololithe_eteint"
         }
       ]
     },
@@ -1407,7 +1419,7 @@
             995
           ],
           "echelle": 0.6,
-          "geste": "assis_couverture",
+          "geste": "assis",
           "si": "choix_ep01_orvane != 1"
         },
         {
@@ -1418,7 +1430,7 @@
             995
           ],
           "echelle": 0.6,
-          "geste": "assis_couverture",
+          "geste": "assis",
           "si": "choix_ep01_orvane != 1"
         },
         {
@@ -1429,7 +1441,7 @@
             995
           ],
           "echelle": 0.45,
-          "geste": "assis_couverture",
+          "geste": "assis",
           "si": "choix_ep01_orvane != 1"
         },
         {
@@ -1440,7 +1452,7 @@
             995
           ],
           "echelle": 0.45,
-          "geste": "assis_couverture",
+          "geste": "assis",
           "si": "choix_ep01_orvane != 1"
         },
         {
@@ -1451,7 +1463,7 @@
             995
           ],
           "echelle": 0.6,
-          "geste": "assis_couverture",
+          "geste": "assis",
           "si": "choix_ep01_orvane != 1"
         },
         {
@@ -1462,7 +1474,7 @@
             995
           ],
           "echelle": 0.6,
-          "geste": "assis_couverture",
+          "geste": "assis",
           "si": "choix_ep01_orvane != 1"
         },
         {
@@ -1494,7 +1506,7 @@
             400,
             880
           ],
-          "geste": "debout_casque_bras",
+          "geste": "casque_sous_bras",
           "regard": "d",
           "si": "choix_ep01_orvane == 1"
         },
@@ -1505,7 +1517,7 @@
             1450,
             880
           ],
-          "geste": "debout_casque_bras",
+          "geste": "casque_sous_bras",
           "regard": "d",
           "si": "choix_ep01_orvane == 1"
         },
@@ -1574,7 +1586,8 @@
             60
           ],
           "densite": 0.7,
-          "debut_s": 0.8
+          "debut_s": 0.8,
+          "son": ""
         },
         {
           "type": "fumee",
@@ -1585,7 +1598,8 @@
             60
           ],
           "densite": 0.6,
-          "debut_s": 1.6
+          "debut_s": 1.6,
+          "son": ""
         },
         {
           "type": "cendres",
