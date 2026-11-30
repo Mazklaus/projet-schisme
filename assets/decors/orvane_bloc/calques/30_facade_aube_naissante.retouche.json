@@ -38,5 +38,9 @@
   "choix": "v2 31e millénaire, DA 30/11 00:16, à soumettre au GD (30_facade_final_aube_naissante)",
   "installe": "2026-11-30T00:21:24",
   "methode": "A (GD 29/11) : base 3D éclairée + img2img 0,7 / ControlNet 0,5 ; émissifs restitués ; détails recollés par ids",
-  "note_4k": "4k = agrandissement provisoire, à refaire au lot 4k de fin"
+  "note_4k": "4k = agrandissement provisoire, à refaire au lot 4k de fin",
+  "force": 0.7,
+  "profondeur": "chaine-images/retouche/orvane_bloc/v2_31e_millenaire/base/30_facade_profondeur.png",
+  "base_blender": "chaine-images/retouche/orvane_bloc/v2_31e_millenaire/base/30_facade_eclaire_aube_naissante.png",
+  "note_base": "base 3D éclairée numpy (rayons.py, outils TP3), pas Blender : orvane_bloc_3d_v2.py + orvane_bloc_eclaire.py"
 }
