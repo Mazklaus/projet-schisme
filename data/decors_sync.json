@@ -25,13 +25,13 @@
  },
  "barge_briefing": {
   "fichiers": {
-   "barge_briefing.json": "4aa507b20a62ef6ef20c830e7e8cf032",
+   "barge_briefing.json": "c8d0c95b9e5a3afe6ddf9359d0c5802b",
    "calques/20_salle.png": "3c2c043b325370b4c2b22111a38c683f",
    "calques/20_salle.retouche.json": "53ee6f54f18a7677b143056e9d685f70",
-   "calques/20_salle_normal.png": "c925fef203b0ca6e3205b6c22fa38552",
+   "calques/20_salle_normal.png": "82b3f278d3619f8aa4ade5fdb083aecc",
    "calques/30_table.png": "7a702918840dc80af54e9ea857f8d1b4",
    "calques/30_table.retouche.json": "242d4b09ae163d8a9c38594939819328",
-   "calques/30_table_normal.png": "5c3c4a488b132b79e004401a7e3c8f13",
+   "calques/30_table_normal.png": "a3f6f615a1380d4e8f08c40ad789a298",
    "calques/40_personnages.png": "070259c944e082897645b34f30489804",
    "calques/40_personnages.retouche.json": "b3313a4c92937a2ae995912d07fb8d54",
    "calques/40_personnages_normal.png": "fd0f1ebd14b10eea0453ebcc30e2f008",
@@ -45,7 +45,7 @@
    "calques/48_vaskar_lisere.png": "a9232c89498eb63172f9e4de6da6b0e8",
    "calques/50_avant_plan.png": "7e4fa37da478f9ee328c002aeeacc399",
    "calques/50_avant_plan.retouche.json": "13a8bb1754d1c2c2db7651f3d2848f50",
-   "calques/50_avant_plan_normal.png": "ec8a69d8776b7448157aa83d81e34984",
+   "calques/50_avant_plan_normal.png": "4793db9ba577e1d368cc442a8e5af830",
    "calques/90_particules.png": "8e26fb9f15349b16de84602558424923",
    "calques/gabarit_40_personnages.png": "82bc5d76783a19ccadffffbb76c8ec80"
   },
