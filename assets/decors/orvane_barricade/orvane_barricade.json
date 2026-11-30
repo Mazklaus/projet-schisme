@@ -52,12 +52,31 @@
       "note": "avenue, façades, linge et fanions tendus"
     },
     {
+      "fichier": "calques/31_fumee.png",
+      "ordre": 31,
+      "auteur": "TP3",
+      "note": "fumée entre les façades et les feux, fusion normale"
+    },
+    {
       "fichier": "calques/33_feux.png",
       "ordre": 33,
       "fusion": "additif",
       "emissif": true,
-      "anim": "flammes 6-9 Hz, braises montantes",
-      "note": "braseros DERRIÈRE la barricade"
+      "anim": "boucle de 8 images à 9 i/s (moteur : « boucle »)",
+      "note": "braseros DERRIÈRE la barricade",
+      "boucle": {
+        "images": [
+          "calques/33_feux.png",
+          "calques/33_feux_f01.png",
+          "calques/33_feux_f02.png",
+          "calques/33_feux_f03.png",
+          "calques/33_feux_f04.png",
+          "calques/33_feux_f05.png",
+          "calques/33_feux_f06.png",
+          "calques/33_feux_f07.png"
+        ],
+        "ips": 9
+      }
     },
     {
       "fichier": "calques/gabarit_34_civils.png",
