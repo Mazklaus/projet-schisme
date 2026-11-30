@@ -231,6 +231,25 @@
       "fusion": "additif",
       "couleur_intensite_par_etat": {
         "nuit": [
+          "#C99B7E",
+          0.35
+        ],
+        "aube_naissante": [
+          "#C89090",
+          0.45
+        ],
+        "aube": [
+          "#E8B48A",
+          0.6
+        ],
+        "matin": [
+          "#C8C8D0",
+          0.3
+        ]
+      },
+      "note": "liseré chaud du pilier : brasero la nuit, ciel à l'aube",
+      "couleur_intensite_par_etat_avant": {
+        "nuit": [
           "#E07A3A",
           0.7
         ],
@@ -246,8 +265,7 @@
           "#C8C8D0",
           0.3
         ]
-      },
-      "note": "liseré chaud du pilier : brasero la nuit, ciel à l'aube"
+      }
     },
     {
       "fichier": "calques/90_particules.png",
@@ -360,5 +378,6 @@
   },
   "reserves_da": [
     "silhouettes provisoires : les deux figures noires (gabarit 40_personnages)"
-  ]
+  ],
+  "pret_jeu": true
 }
