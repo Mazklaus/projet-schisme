@@ -86,6 +86,16 @@ DREMM: On s'en souviendra. Après.
 DREMM (vox): La 27e avance. Personne ne traîne.
 -> FIN
 
+// Points d'intérêt de la rue, sans clé (Game Designer, 30/11 ; texte du Narrative).
+=== poi_fenetre
+> Au rez-de-chaussée, une fenêtre ouverte. Sur le rebord, une tasse. Elle fume encore.
+-> FIN
+
+=== poi_milicien
+> Un milicien, face contre le pavé. Son uniforme est trop grand pour lui.
+> Sous son bras, plié avec soin, le drapeau d'Orvane.
+-> FIN
+
 // Rencontre facultative, sur la ligne de l'Armée (si vivant_ilse).
 === assaut_ilse
 -> assaut_ilse_scene [si vivant_ilse == true]
@@ -201,6 +211,10 @@ DREMM: Tu l'as entendu ? SA coupe.
 @musique stop 3
 @ambiance ep04_orvane_matin 2
 @jeu
+// Marche libre : on s'arrête devant la place de l'immeuble (point poi_retombee), ou on passe (Game Designer, 30/11).
+-> FIN
+
+=== poi_retombee
 -> retombee_percer [si choix_ep01_orvane == 1]
 // Défaut (2 ou 3) : les civils vivants, la 27e humiliée.
 > Des civils assis par terre, vivants, une couverture sur les épaules.
