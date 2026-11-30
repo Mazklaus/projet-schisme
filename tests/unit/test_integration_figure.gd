@@ -87,6 +87,21 @@ func test_teinte_astartes_jamais_kaki() -> void:
 	assert_true(absf(bleu.x - bleu.z) < 0.1 and bleu.y <= maxf(bleu.x, bleu.z) + 0.0001, "ombre bleue = gris neutre, ni bleu franc ni kaki : %s" % bleu)
 
 
+
+func test_ivoire_froid_sans_source_chaude() -> void:
+	# Aube bleue sans source chaude (DA 30/11) : sur l'ivoire, bleu final >= rouge, jamais kaki ;
+	# sous une source chaude, l'accord chaud est inchangé.
+	var aube := Vector3(0.6, 0.65, 1.0)
+	var os := IntegrationFigure.OS_TEINTE_RIG
+	var f := IntegrationFigure.teinte_accordee(aube, true, 0.0)
+	var fin := Vector3(f.x * os.r, f.y * os.g, f.z * os.b)
+	assert_true(fin.z >= fin.x - 0.001, "ombre froide : B >= R sur l'ivoire : %s" % fin)
+	assert_true(fin.y <= fin.x + 0.001, "ombre froide : jamais G > R : %s" % fin)
+	var c := IntegrationFigure.teinte_accordee(aube, true, 1.0)
+	assert_eq(c, IntegrationFigure.teinte_accordee(aube, true), "source chaude : accord chaud")
+	var luma := func(v: Vector3) -> float: return 0.2126 * v.x + 0.7152 * v.y + 0.0722 * v.z
+	assert_almost_eq(luma.call(f), luma.call(c), 0.01, "le froid n'assombrit pas la figure")
+
 func test_camera_inclinee() -> void:
 	var d := Decor25D.new()
 	d.id_decor = "orvane_bloc"
