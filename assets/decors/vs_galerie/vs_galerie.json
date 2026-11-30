@@ -106,7 +106,9 @@
       "fichier": "calques/10_flotte.png",
       "auteur": "CA2",
       "distance_m": 50000,
-      "contenu": "vaisseaux de la flotte en silhouette gothique (éperon, dos crénelé, flèches, tour de commandement), liseré de clé, réacteurs ; parallaxe quasi nulle"
+      "contenu": "A9 (DA 30/11) : le VAISSEAU D'OR (or patiné, éperon, contreforts, tours de pont étagées) part vers la DROITE, seul ; la flotte blanche des Luna Wolves (sept croiseurs ivoire, liseré d'or) part vers la GAUCHE. Parallaxe quasi nulle",
+      "retouche": "calques/10_flotte.retouche.json",
+      "base_blender": "cA2/finition/vaisseau_or.py galerie"
     },
     {
       "fichier": "calques/20_verriere.png",
@@ -127,7 +129,7 @@
       "fichier": "calques/40_personnages.png",
       "auteur": "CA1 (kit Blender, caméra déduite du JSON : oeil à 3,6 m, 28,6 mm) ; notes dans cA1/vs_galerie/",
       "distance_m": 25,
-      "contenu": "Vaskar en profil perdu vers Dremm, Dremm de trois quarts dos ; pieds y ~822, ~140 px ; silhouettes à liseré froid",
+      "contenu": "vide depuis le 30/11 : Dremm et Vaskar jouent en rig (figures peintes retirées, sauvegardes avant_dremm_rig et avant_vaskar_rig)",
       "statut": "v2 CA1 modelé contre-jour (+ _normal, _ombre, 41_lisere_froid) ; passe TP2 g91 à venir",
       "normal": "calques/40_personnages_normal.png",
       "ombre": "calques/40_personnages_ombre.png"

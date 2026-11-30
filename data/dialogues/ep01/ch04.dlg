@@ -11,6 +11,26 @@
 @plan archive_drapeau
 > Un drapeau, à moitié brûlé, plié avec soin.
 @carton 4 Orvane. Un monde qui avait dit non.
+-> briefing_entree
+
+// ================================================================ 1a. Entrée jouable du briefing (zone : Game Designer, c04_jeu.json)
+// Nœuds sans clé. Le chaînage archive_ch4 -> briefing_entree est posé avec la zone.
+=== briefing_entree
+@decor barge_salle_briefing
+@ambiance ep03_barge 2
+> Les capitaines attendent que l'hololithe s'allume.
+@jeu
+-> FIN
+
+=== poi_capitaine
+CAPITAINE (bas): Orvane a renvoyé notre émissaire avec une chanson.
+CAPITAINE (bas): Il paraît qu'elle était belle.
+-> FIN
+
+// Obligatoire : lance le briefing.
+=== poi_dremm_gantelet
+> Dremm resserre son gantelet. Deux fois.
+DREMM: Il va nous regarder, Hol. Vraiment nous regarder.
 -> briefing
 
 // ================================================================ 1. Le briefing d'Horus (scène dirigée)
@@ -20,20 +40,15 @@
 // CANON (scène dirigée) : Horus en hololithe devant les capitaines. Répliques originales.
 // Le motif d'Horus tant que l'hololithe est allumé : noble, et sa note qui doute.
 @musique ep01_horus 2
-> L'hololithe s'allume. Horus, plus grand que nature, même en lumière bleue.
 HORUS: Capitaines. Asaro. Approche.
-> Dremm s'avance, surpris.
 @geste dremm saluer
 HORUS: La 27e a perdu onze frères à Ullanor. Je connais leurs noms.
 HORUS: Je les ai lus hier soir. Tous les onze.
-> Le silence. Puis Horus sourit.
 HORUS: Et l'un d'eux me devait encore un pari. Je ne le lui réclamerai pas.
-> Les capitaines rient. Même Dremm. Surtout Dremm.
 HORUS: Orvane est un monde humain. Des nôtres, qui ont oublié qu'ils l'étaient.
 HORUS: Je veux leur citadelle avant l'aube.
 HORUS: Ils apprendront ce que vaut un refus. Ensuite, ils apprendront ce que vaut un oui.
 @plan serre:dremm
-> L'hololithe s'éteint. Dremm reste un moment à regarder l'endroit où il était.
 @musique stop 3
 DREMM: Il savait mon nom, Hol.
 -> approche
@@ -43,8 +58,6 @@ DREMM: Il savait mon nom, Hol.
 @decor orvane_nuit
 @ambiance ep04_orvane_nuit 2
 @plan stormbirds
-> Les Stormbirds descendent dans la nuit.
-> En bas, des fenêtres allumées. Du linge tendu entre les tours. Des drapeaux.
 @geste vaskar montrer
 VASKAR: Ils ont des enfants, en bas.
 FRÈRE: Tout le monde a des enfants.
@@ -158,7 +171,6 @@ ILSE (vox de l'Armée): Il y a des familles dans les caves. On peut les sortir p
 -> percer_suite
 
 === percer_suite
-> La façade cède. La poussière, encore. Le même cadrage bas qu'à Ullanor.
 @carton 3.5 Orvane s'en souviendra.
 -> citadelle
 
@@ -170,7 +182,6 @@ ILSE (vox de l'Armée): Il y a des familles dans les caves. On peut les sortir p
 ~ trait_vaskar_compassion += 1
 VASKAR: Ils vont se rendre. Laissons-leur une minute.
 DREMM (vox): Hol. Il n'y a pas de minute.
-> Une minute. Puis une deuxième. Un drapeau blanc sort d'une fenêtre.
 @carton 3 Dremm s'en souviendra.
 -> citadelle
 
@@ -183,7 +194,6 @@ DREMM (vox): Hol. Il n'y a pas de minute.
 @geste vaskar degainer
 VASKAR: Varga. Par l'arrière. Je couvre la façade.
 ILSE (vox de l'Armée): On y va.
-> Des familles sortent des caves en file, sous le bras d'un géant.
 @carton 3 Dremm s'en souviendra.
 -> citadelle
 
@@ -193,16 +203,13 @@ ILSE (vox de l'Armée): On y va.
 // Les combats retombent : la ville après, la même pour toutes les branches.
 @ambiance ep04_orvane_matin 3
 @plan citadelle_tombe
-> La citadelle tombe.
 -> citadelle_a_l_heure [si choix_ep01_orvane == 1]
 // Défaut (2 ou 3) : en retard.
 @musique ep01_horus 1.5
-> Le soleil est déjà levé.
 @plan hololithe_horus
 HORUS: En retard, capitaine.
-> Rien de plus. L'hololithe s'éteint.
 DREMM: Il ne l'oubliera pas, Hol.
--> retombee_rues
+-> respiration_aube
 
 === citadelle_a_l_heure
 @musique ep01_horus 1.5
@@ -210,6 +217,13 @@ DREMM: Il ne l'oubliera pas, Hol.
 @plan hololithe_horus
 HORUS: Avant l'aube. Asaro, la 27e boira dans ma propre coupe ce soir.
 DREMM: Tu l'as entendu ? SA coupe.
+-> respiration_aube
+
+// Respiration après l'assaut (lot C, LD) : plan muet sur les fumées, décor orvane_aube.
+=== respiration_aube
+@plan orvane_fumees
+@musique stop 2
+@attendre 9
 -> retombee_rues
 
 // ================================================================ 7. Retombée

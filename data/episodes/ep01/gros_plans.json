@@ -57,6 +57,7 @@
       "etat": "flotte",
       "noeuds": [
         "depart",
+        "depart_verriere",
         "annonce"
       ],
       "cotes": {
@@ -85,6 +86,7 @@
       "decor": "vs_cales_loge_gros_plan",
       "noeuds": [
         "loge",
+        "loge_table",
         "loge_entrer",
         "loge_refuser"
       ],
@@ -165,7 +167,8 @@
       "chapitre": "c03",
       "decor": "barge_quartiers_27_gros_plan",
       "noeuds": [
-        "accroche_orvane"
+        "accroche_orvane",
+        "accroche_dremm"
       ],
       "cotes": {
         "DREMM": "gauche",
@@ -237,7 +240,8 @@
       "chapitre": "c05",
       "decor": "barge_quartiers_codicier_gros_plan",
       "noeuds": [
-        "codicier"
+        "codicier",
+        "codicier_pupitre"
       ],
       "cotes": {
         "VARO": "gauche",

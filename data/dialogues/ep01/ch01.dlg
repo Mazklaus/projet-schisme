@@ -244,6 +244,11 @@ DREMM (vox): Hol. Tu te perds encore dans les tunnels ?
 @musique stop 2
 @ambiance ullanor_bivouac 2
 > Les feux du bivouac. Les Titans sont des ombres.
+@jeu
+-> FIN
+
+// Marche dirigée vers le feu (zone nuit, LD) : la conversation commence au feu.
+=== nuit_feu
 -> nuit_sortir [si choix_ep01_ullanor == 1]
 -> nuit_auxiliaires [si choix_ep01_ullanor == 2]
 -> nuit_obeir
