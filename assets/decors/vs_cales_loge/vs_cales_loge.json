@@ -205,11 +205,11 @@
     },
     {
       "fichier": "calques/25_personnages_fond.png",
-      "auteur": "CA1 / kit Blender",
+      "auteur": "CA1 (rendus 2,45 m) / TP2 (figures 5b v6)",
       "distance_m": 6.3,
-      "contenu": "côté lointain de la table, PAS alignés : un frère penché coudes sur la table (profil), un renversé en arrière qui rit, un de profil tourné vers son voisin, Dremm debout gobelet levé ; un frère accoudé en bout de table à droite. Coupés à la taille par le calque 30. Gabarit : calques/gabarit_25_personnages_fond.png",
+      "contenu": "côté lointain de la table : trois frères 5b repeints (accoudé casqué, gobelet tête nue, parle casqué ; centres 636, 831, 1026) et Dremm (région de l'ancien calque). Coupés à la taille par le calque 30. Lumière peinte, sans normale.",
       "note": "distance : 5,6 à 7 m (valeur représentative ci-dessus)",
-      "normal": "calques/25_personnages_fond_normal.png"
+      "normal_avant_5b": "calques/avant_figures_5b_v6_2026-11-30/25_personnages_fond_normal.png"
     },
     {
       "fichier": "calques/30_table.png",

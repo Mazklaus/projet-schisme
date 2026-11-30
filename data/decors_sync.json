@@ -673,7 +673,7 @@
    "calques/20_cale.retouche.json": "f1b3d2cb74faa96dcce99065d6586c37",
    "calques/20_cale_normal.png": "ad3cbb6c6afdd0f5e2a568b44f88bf3c",
    "calques/20_cale_ombre.png": "134f12fd2bc6c9be4ac880595f5a7034",
-   "calques/25_personnages_fond.png": "00a7e00c5011b1cb710ce3bd0fd905bc",
+   "calques/25_personnages_fond.png": "d6e3e97d8abd360d133c647e3a680cda",
    "calques/25_personnages_fond.retouche.json": "1149893f1550c1e989044e20d7dc9f61",
    "calques/25_personnages_fond_normal.png": "4dddaa7e2c6add8eb84f7fbe5944763e",
    "calques/30_table.png": "2907d272fa596b25446d272e9c93d87a",
@@ -695,7 +695,7 @@
    "calques/90_particules.png": "96efbaa220d160f8cc2d65d9d1595388",
    "calques/gabarit_25_personnages_fond.png": "7cee6ed9312dcadd76a5f137488754a4",
    "calques/gabarit_40_personnages.png": "c102b78237d3cd5a8ba2000930950b6c",
-   "vs_cales_loge.json": "a5c003a24864e7244be4b8f40b00694d"
+   "vs_cales_loge.json": "ba18e904758310d54105b1d1293f72be"
   },
   "source": "episode-01/vs_cales_loge"
  },
