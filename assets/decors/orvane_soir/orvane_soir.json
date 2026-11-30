@@ -1,7 +1,7 @@
 {
   "nom": "orvane_soir",
   "lieu": "Orvane, cour de la citadelle : la 27e grave ses morts (ép. 1 ch. 5 §1, jouable, POI poi_mur)",
-  "statut": "v1.1 (correctif DA : pilier droit retiré)",
+  "statut": "essai (méthode A, TP4)",
   "resolution": [
     1920,
     1080
@@ -43,12 +43,14 @@
   "etats": {
     "soir": {
       "ciel": "00_ciel_soir",
-      "canvas_modulate": "#463E54"
+      "canvas_modulate": "#E6E0EA",
+      "canvas_modulate_avant_methode_a": "#463E54"
     },
     "crepuscule": {
       "ciel": "00_ciel_crepuscule",
-      "canvas_modulate": "#2C3050",
-      "note": "pour la phase jouable si elle s'étire : les braseros prennent le relais"
+      "canvas_modulate": "#D6D8E6",
+      "note": "pour la phase jouable si elle s'étire : les braseros prennent le relais",
+      "canvas_modulate_avant_methode_a": "#2C3050"
     }
   },
   "calques": [
@@ -66,32 +68,84 @@
       "fichier": "calques/10_fond.png",
       "ordre": 10,
       "parallaxe": 0.05,
-      "note": "la ville en contrebas au-delà du parapet"
+      "note": "la ville en contrebas au-delà du parapet",
+      "normal": "calques/10_fond_normal.png",
+      "etat": "soir",
+      "methode_a": "TP4 (méthode A) ; variante crépuscule : 10_fond_crepuscule.png"
+    },
+    {
+      "fichier": "calques/10_fond_crepuscule.png",
+      "ordre": 10,
+      "parallaxe": 0.05,
+      "note": "la ville en contrebas au-delà du parapet",
+      "normal": "calques/10_fond_normal.png",
+      "etat": "crepuscule",
+      "methode_a": "TP4 (méthode A)"
     },
     {
       "fichier": "calques/30_mur.png",
       "ordre": 30,
       "normal": "calques/30_mur_normal.png",
-      "ombre": "calques/30_mur_ombre.png",
       "eclaire": true,
-      "note": "mur à grand appareil, contreforts, créneaux, cour dallée, parapet ; ombre des contreforts : état soir seulement"
+      "note": "mur à grand appareil, contreforts, créneaux, cour dallée, parapet ; ombre des contreforts : état soir seulement",
+      "etat": "soir",
+      "methode_a": "TP4 (méthode A) ; variante crépuscule : 30_mur_crepuscule.png"
+    },
+    {
+      "fichier": "calques/30_mur_crepuscule.png",
+      "ordre": 30,
+      "normal": "calques/30_mur_normal.png",
+      "eclaire": true,
+      "note": "mur à grand appareil, contreforts, créneaux, cour dallée, parapet ; ombre des contreforts : état soir seulement",
+      "etat": "crepuscule",
+      "methode_a": "TP4 (méthode A)"
+    },
+    {
+      "fichier": "calques/32_vie.png",
+      "ordre": 32,
+      "eclaire": true,
+      "etat": "soir",
+      "note": "bannière lie-de-vin, anneaux et crochets (TP4 v2, DA 30/11)"
+    },
+    {
+      "fichier": "calques/32_vie_crepuscule.png",
+      "ordre": 32,
+      "eclaire": true,
+      "etat": "crepuscule"
     },
     {
       "fichier": "calques/34_gravures.png",
       "ordre": 34,
       "normal": "calques/34_gravures_normal.png",
       "eclaire": true,
-      "note": "les trois noms : entailles de couteau illisibles + poussière de pierre au pied du mur"
+      "note": "les trois noms : entailles de couteau illisibles + poussière de pierre au pied du mur",
+      "etat": "soir",
+      "methode_a": "TP4 (méthode A) ; variante crépuscule : 34_gravures_crepuscule.png"
+    },
+    {
+      "fichier": "calques/34_gravures_crepuscule.png",
+      "ordre": 34,
+      "normal": "calques/34_gravures_normal.png",
+      "eclaire": true,
+      "note": "les trois noms : entailles de couteau illisibles + poussière de pierre au pied du mur",
+      "etat": "crepuscule",
+      "methode_a": "TP4 (méthode A)"
     },
     {
       "fichier": "calques/38_braseros.png",
       "ordre": 38,
-      "eclaire": true
+      "eclaire": true,
+      "normal": "calques/38_braseros_normal.png",
+      "etat": "soir",
+      "methode_a": "TP4 (méthode A) ; variante crépuscule : 38_braseros_crepuscule.png"
     },
     {
-      "fichier": "calques/gabarit_40_personnages.png",
-      "ordre": 40,
-      "note": "gabarit : le graveur face au mur, un frère en retrait, un autre vers le parapet, un assis tête basse (pas alignés)"
+      "fichier": "calques/38_braseros_crepuscule.png",
+      "ordre": 38,
+      "eclaire": true,
+      "normal": "calques/38_braseros_normal.png",
+      "etat": "crepuscule",
+      "methode_a": "TP4 (méthode A)"
     },
     {
       "fichier": "calques/46_feu.png",
@@ -102,6 +156,19 @@
       "intensite_par_etat": {
         "soir": 0.5,
         "crepuscule": 1.0
+      },
+      "boucle": {
+        "images": [
+          "calques/46_feu.png",
+          "calques/46_feu_f01.png",
+          "calques/46_feu_f02.png",
+          "calques/46_feu_f03.png",
+          "calques/46_feu_f04.png",
+          "calques/46_feu_f05.png",
+          "calques/46_feu_f06.png",
+          "calques/46_feu_f07.png"
+        ],
+        "ips": 10
       }
     },
     {
@@ -110,7 +177,19 @@
       "parallaxe": 1.1,
       "normal": "calques/50_avant_plan_normal.png",
       "eclaire": true,
-      "note": "dernière marche de la cour, sombre, en bas du cadre"
+      "note": "dernière marche de la cour, sombre, en bas du cadre",
+      "etat": "soir",
+      "methode_a": "TP4 (méthode A) ; variante crépuscule : 50_avant_plan_crepuscule.png"
+    },
+    {
+      "fichier": "calques/50_avant_plan_crepuscule.png",
+      "ordre": 50,
+      "parallaxe": 1.1,
+      "normal": "calques/50_avant_plan_normal.png",
+      "eclaire": true,
+      "note": "dernière marche de la cour, sombre, en bas du cadre",
+      "etat": "crepuscule",
+      "methode_a": "TP4 (méthode A)"
     },
     {
       "fichier": "calques/51_lisere.png",
@@ -141,10 +220,14 @@
       "couleur": "#E8905A",
       "direction": "de la droite, rasante",
       "energie_par_etat": {
+        "soir": 0.35,
+        "crepuscule": 0.08
+      },
+      "note": "rasante pour que les arêtes fraîches des entailles accrochent (normal map de 34)",
+      "energie_par_etat_avant_methode_a": {
         "soir": 1.0,
         "crepuscule": 0.2
-      },
-      "note": "rasante pour que les arêtes fraîches des entailles accrochent (normal map de 34)"
+      }
     },
     {
       "nom": "brasero_1",
@@ -156,10 +239,14 @@
       ],
       "rayon_px": 640,
       "energie_par_etat": {
+        "soir": 0.2,
+        "crepuscule": 0.55
+      },
+      "scintillement": true,
+      "energie_par_etat_avant_methode_a": {
         "soir": 0.5,
         "crepuscule": 1.6
-      },
-      "scintillement": true
+      }
     },
     {
       "nom": "brasero_2",
@@ -171,10 +258,14 @@
       ],
       "rayon_px": 640,
       "energie_par_etat": {
+        "soir": 0.2,
+        "crepuscule": 0.55
+      },
+      "scintillement": true,
+      "energie_par_etat_avant_methode_a": {
         "soir": 0.5,
         "crepuscule": 1.6
-      },
-      "scintillement": true
+      }
     }
   ],
   "apercus": {
@@ -182,5 +273,16 @@
     "crepuscule": "apercu_crepuscule.png (16 %)"
   },
   "regles": "aucun texte lisible (les noms sont des entailles), pas d'Œil d'Horus, aucune image officielle",
-  "source": "etude-heresie/cA2/or_soir_calques.py [--4k]"
+  "source": "etude-heresie/cA2/or_soir_calques.py [--4k]",
+  "calques_retires": [
+    {
+      "calque": {
+        "fichier": "calques/gabarit_40_personnages.png",
+        "ordre": 40,
+        "note": "gabarit : le graveur face au mur, un frère en retrait, un autre vers le parapet, un assis tête basse (pas alignés)"
+      },
+      "retire": "2026-11-30",
+      "raison": "règle GD : aucun gabarit dans une scène, personnages par les rigs (Lead)"
+    }
+  ]
 }

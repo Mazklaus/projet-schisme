@@ -33,9 +33,17 @@
       110
     ],
     "pois": {
+      "poi_fenetre": [
+        700,
+        990
+      ],
       "assaut_ilse": [
         950,
         990
+      ],
+      "poi_milicien": [
+        1380,
+        1000
       ]
     },
     "figurants": {
@@ -74,7 +82,8 @@
         "x": 1120,
         "rayon_px": 80
       }
-    }
+    },
+    "_points": "Game Designer 30/11 : fenêtre (700) et milicien (1380) sans condition, pour que la rue garde deux arrêts quand Ilse est morte ; écarts 250 à 430 px entre les abris (fiche 14)."
   },
   "retombee_rues": {
     "decor": "orvane_matin",
@@ -98,7 +107,14 @@
         "max_s": 90,
         "noeud": "FIN"
       }
-    ]
+    ],
+    "pois": {
+      "poi_retombee": [
+        980,
+        1000
+      ]
+    },
+    "_points": "Game Designer 30/11 : les répliques de la retombée passent au point de la place (civils ou draps, fiche 16) ; la sortie reste au bord droit (x 1600), qui ignore « tout vu » (§9)."
   },
   "mises_en_scene": {
     "bloc_choix": {
@@ -330,7 +346,7 @@
           "periode_s": 3
         },
         {
-          "calque": "Calque_45_fenetres_allumees",
+          "calque": "Calque_36_fenetres_allumees_nuit",
           "anim": "clignoter",
           "densite": 0.1
         }
@@ -356,6 +372,18 @@
             1.0
           ],
           "periode_s": 2.0
+        }
+      ],
+      "figures": [
+        {
+          "id": "vaskar",
+          "perso": "vaskar",
+          "de": [
+            329,
+            1076
+          ],
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; place du gabarit 48 retiré, gardée (premier plan gauche, dans la soute ouverte)",
+          "_hauteur_gabarit_px": 296
         }
       ]
     },
@@ -665,9 +693,16 @@
       ],
       "calques": [
         {
-          "calque": "Calque_45_fenetres_allumees",
+          "calque": "Calque_36_fenetres_allumees_nuit",
           "anim": "clignoter",
           "densite": 0.1
+        },
+        {
+          "calque": "Calque_46_tirs",
+          "anim": "eclairs",
+          "cellule_px": 60,
+          "cadence": 3.0,
+          "part": 0.12
         }
       ],
       "figures": [
@@ -688,6 +723,13 @@
             930
           ],
           "geste": "vox"
+        }
+      ],
+      "etat_decor": [
+        {
+          "etat": "aube_naissante",
+          "duree_s": 30,
+          "apres_ligne": 2
         }
       ]
     },
@@ -1161,6 +1203,17 @@
           ],
           "duree": 20,
           "boucle": true
+        },
+        {
+          "id": "dremm",
+          "perso": "dremm",
+          "de": [
+            420,
+            1040
+          ],
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; sur le toit du premier plan, tourné vers la citadelle ; plan large à 28 m : le toit est plus près que le sol de la caméra, d'où l'échelle ×6 (à vérifier sur capture)",
+          "echelle": 6.0,
+          "regard": "d"
         }
       ],
       "eclairs": [
@@ -1364,12 +1417,13 @@
           "id": "ilse",
           "perso": "ilse",
           "de": [
-            1200,
-            980
+            760,
+            985
           ],
           "geste": "donner",
-          "regard": "g",
-          "si": "vivant_ilse == true and choix_ep01_orvane != 1"
+          "regard": "d",
+          "si": "vivant_ilse == true and choix_ep01_orvane != 1",
+          "_note": "Ilse à gauche des civils, regard caméra droite (règle GD 30/11 : pas de miroir pour un nommé) ; Vaskar passe devant elle en venant de la gauche"
         },
         {
           "id": "frere_g",
@@ -1416,7 +1470,7 @@
       ],
       "calques": [
         {
-          "calque": "Calque_45_fenetres_allumees",
+          "calque": "Calque_36_fenetres_allumees_nuit",
           "anim": "clignoter",
           "pres_du_joueur_px": 300
         }

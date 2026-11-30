@@ -1,0 +1,40 @@
+{
+  "entree": "/mnt/project-files/etude-heresie/episode-01/vs_galerie/calques/30_galerie.png",
+  "sortie": "essais/galerie/30_galerie_g61.png",
+  "date": "2026-11-27T02:20:13",
+  "modeles": [
+    "Lykon/dreamshaper-xl-lightning",
+    "diffusers/controlnet-depth-sdxl-1.0-small",
+    "madebyollin/sdxl-vae-fp16-fix"
+  ],
+  "invite": ", interior of a gothic starship observation gallery, dark marble side walls with statues in niches, gilded railing, polished warm cream marble floor with inlaid gold diamonds and joints, crisp reflections, cold starlight from the windows, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+  "invite_negative": "people, figures, text, letters, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+  "reglages": {
+    "modele": "xl",
+    "preset": "interior of a gothic starship observation gallery, dark marble side walls with statues in niches, gilded railing, polished warm cream marble floor with inlaid gold diamonds and joints, crisp reflections, cold starlight from the windows",
+    "invite": "",
+    "force": 0.55,
+    "pas": 8,
+    "cfg": 2.0,
+    "controle": 0.6,
+    "largeur": 1536,
+    "profondeur": "",
+    "fond": "141A2A",
+    "marge": 0.08,
+    "alpha_nouveau": false,
+    "lumiere": 10.0,
+    "couleur": 0.7,
+    "composantes": false,
+    "proteger": "",
+    "negatif": "people, figures, text, letters",
+    "identite": "",
+    "identite_force": 0.6,
+    "graines": "61"
+  },
+  "statut": "fige",
+  "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
+  "choix": "DA 27/11",
+  "derive": {
+    "30_galerie_g61_prot.png": "--proteger masque_proteger_30.png (losanges et filets d'or, ombres des meneaux, d'après la base)"
+  }
+}

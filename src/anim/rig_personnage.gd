@@ -18,7 +18,7 @@ const ORDRE := [
 	"bras_tendu_arriere", "bras_arriere", "avant_bras_arriere", "main_arriere", "epauliere_arriere", "cuisse_arriere",
 	"jambe_arriere", "pied_arriere", "cape", "arme_dos", "bassin", "arme_fourreau", "torse", "tete", "tete_face", "tete_casque",
 	"yeux_fermes", "yeux_fermes_face", "cuisse_avant", "jambe_avant", "pied_avant", "bras_avant",
-	"avant_bras_avant", "main_avant", "main_avant_pointe", "main_avant_poing", "main_avant_pommeau", "casque_main", "bras_croises", "bras_tendu", "arme_levee", "arme_main",
+	"avant_bras_avant", "main_avant", "main_avant_pointe", "main_avant_poing", "main_avant_pommeau", "casque_main", "bras_croises", "mains_graver", "bras_tendu", "arme_levee", "arme_main",
 	"epauliere_avant",
 ]
 ## Variantes : même os que leur pièce de base pour les angles, une seule visible à la fois.
@@ -39,7 +39,9 @@ var type_rig := "humain"
 ## Réglages du type de rig (voir PROFIL_HUMAIN).
 var profil: Dictionary = PROFIL_HUMAIN.duplicate()
 ## Casque porté (Astartes, pièce tete_casque) ; un geste « casque »: "main" le met sous le bras.
-var casque_porte := true
+## Règle GD/DA (30/11) : un héros nommé (Dremm, Vaskar) est toujours tête nue ; seuls les frères
+## d'un kit portent le casque (freres.json « casque », vrai par défaut). rig.json « casque_porte ».
+var casque_porte := false
 var squelette: Skeleton2D
 var os: Dictionary = {}       # nom -> Bone2D
 var pieces: Dictionary = {}   # nom -> Sprite2D
@@ -68,7 +70,17 @@ var _relancer := false
 ## Pièces dédiées à un geste (« montre » dans gestes.json) : cachées hors de leur geste.
 var _pieces_de_geste: Array = []
 var _pieces_cachees: Array = []
+## Ombre de contact (Sprite2D « Ombre ») et CanvasModulate de la scène, à compenser.
+var ombre: Sprite2D
+var _ambiance: CanvasModulate
 var _hauteur := 0.0
+## Marques héraldiques (rig.json « heraldique » : fichiers de calques) : jamais en miroir (règle GD
+## 30/11). Chacune vit dans un nœud à part qui se contre-retourne quand le rig est retourné, et qui
+## passe sur l'épaulière opposée : le croissant reste sur l'épaulière gauche anatomique, le chevron
+## à l'endroit. [{noeud: Node2D, piece: String, centre_uv: Vector2}]
+var _heraldiques: Array = []
+var _miroir_heraldique := false
+const PAIRES_HERALDIQUE := {"epauliere_avant": "epauliere_arriere", "epauliere_arriere": "epauliere_avant"}
 ## Hauteur de hanche rapportée à celle d'Ilse (165 px source) : la descente du bassin d'un
 ## geste (agenouiller) suit la taille du personnage.
 var echelle_hanche := 1.0
@@ -80,8 +92,14 @@ var _prochain_clignement := 2.0
 var _fin_clignement := -1.0
 
 
+## Registre des figurants tirés d'un kit générique (les douze frères Luna Wolves) :
+## { "<perso>": {"kit": "<dossier du kit>", "tete": "nue_2", "arme": "epee", …} }.
+const FRERES := "res://data/anim/freres.json"
+const DOSSIER_KITS := "res://assets/personnages/%s/pied"
+
 ## Construit le rig depuis un dossier « pied » (rig.json + pièces). null si rig.json manque.
-static func charger(dossier: String) -> RigPersonnage:
+## choix : variantes d'un kit (voir appliquer_choix), plus « perso » et « teinte ».
+static func charger(dossier: String, choix: Dictionary = {}) -> RigPersonnage:
 	var chemin := dossier.path_join("rig.json")
 	if not FileAccess.file_exists(chemin):
 		return null
@@ -90,7 +108,77 @@ static func charger(dossier: String) -> RigPersonnage:
 		push_error("Rig : %s illisible" % chemin)
 		return null
 	var r := RigPersonnage.new()
-	r.construire(donnees, dossier)
+	r.construire(appliquer_choix(donnees, choix), dossier)
+	return r
+
+
+## Figurant tiré d'un kit (data/anim/freres.json). null s'il n'est pas inscrit ou si son kit
+## n'est pas encore livré : l'appelant garde alors la silhouette actuelle. vue : "face" ou
+## "dos" (dossier pied_face / pied_dos du kit, mêmes options).
+static func charger_frere(nom: String, vue := "") -> RigPersonnage:
+	if not FileAccess.file_exists(FRERES):
+		return null
+	var registre = JSON.parse_string(FileAccess.get_file_as_string(FRERES))
+	if typeof(registre) != TYPE_DICTIONARY or typeof(registre.get("freres")) != TYPE_DICTIONARY:
+		return null
+	var entree = registre.freres.get(nom)
+	if typeof(entree) != TYPE_DICTIONARY or not entree.has("kit"):
+		return null
+	var choix: Dictionary = entree.duplicate()
+	choix["perso"] = nom
+	var r := charger((DOSSIER_KITS % String(entree.kit)) + ("_" + vue if not vue.is_empty() else ""), choix)
+	if r:
+		r.casque_porte = bool(entree.get("casque", true))
+		r.actualiser_casque()
+	return r
+
+
+## Variantes d'un kit générique (rig.json « options ») : des jeux (tete, arme, decalcomanie…),
+## chacun avec ses options. Une option remplace ou ajoute des pièces (« pieces » : nom ->
+## définition complète, ou seulement les champs à changer ; null retire la pièce) et pose des
+## calques (« calques » : pièce -> image de même taille, dessinée par-dessus, sans teinte).
+## Le jeu prend choix[jeu], sinon son « _defaut ». « teinte » : modulation de la couleur des
+## pièces (sauf rig.json « sans_teinte »), sinon une variation tirée du nom (« teinte_variation »).
+static func appliquer_choix(d: Dictionary, choix: Dictionary) -> Dictionary:
+	var r: Dictionary = d.duplicate(true)
+	if choix.has("perso"):
+		r["perso"] = String(choix.perso)
+	var calques: Dictionary = {}
+	var options: Dictionary = r.get("options", {})
+	for jeu in options:
+		if String(jeu).begins_with("_"):
+			continue
+		var jeu_options: Dictionary = options[jeu]
+		var nom := String(choix.get(jeu, jeu_options.get("_defaut", "")))
+		if nom.is_empty():
+			continue
+		if not jeu_options.has(nom):
+			push_warning("Rig %s : option %s inconnue pour %s" % [r.get("perso", ""), nom, jeu])
+			continue
+		var opt: Dictionary = jeu_options[nom]
+		var remplacees: Dictionary = opt.get("pieces", {})
+		for p in remplacees:
+			if remplacees[p] == null:
+				r.pieces.erase(p)
+			else:
+				var piece: Dictionary = r.pieces.get(p, {}).duplicate()
+				piece.merge(remplacees[p], true)
+				r.pieces[p] = piece
+		var poses: Dictionary = opt.get("calques", {})
+		for p in poses:
+			var liste: Array = calques.get(p, [])
+			liste.append(String(poses[p]))
+			calques[p] = liste
+	r["calques"] = calques
+	if choix.has("teinte"):
+		r["teinte"] = String(choix.teinte)
+	elif r.has("teinte_variation"):
+		var rng := RandomNumberGenerator.new()
+		rng.seed = hash(String(r.get("perso", "")) + "#teinte")
+		var v := float(r.teinte_variation)
+		var k := 1.0 + rng.randf_range(-v, v)
+		var chaud := rng.randf_range(-v, v) * 0.5
+		r["teinte"] = Color(clampf(k + chaud, 0.0, 1.0), clampf(k, 0.0, 1.0), clampf(k - chaud, 0.0, 1.0)).to_html(false)
 	return r
 
 
@@ -98,6 +186,7 @@ func construire(d: Dictionary, dossier: String) -> void:
 	perso = StringName(d.get("perso", ""))
 	name = String(perso) if perso != &"" else "Rig"
 	type_rig = String(d.get("type", "humain"))
+	casque_porte = bool(d.get("casque_porte", false))
 	var pieds := _vec(d.get("pieds", [0, 0]))
 	var P: Dictionary = d.pieces
 	_hauteur = 0.0
@@ -135,6 +224,8 @@ func construire(d: Dictionary, dossier: String) -> void:
 			break
 	# Ombre de contact (outil preparer_sprite.py) : « ombre » {fichier, pose}, posée sous tout
 	# le reste, en multiplication comme les ombres des décors ; elle ne suit pas les os.
+	# Hors des Light2D (light_mask 0) : en multiplication, une lampe l'éclairait comme un
+	# rectangle. Le CanvasModulate, lui, s'applique quand même : compenser_ambiance().
 	if typeof(d.get("ombre")) == TYPE_DICTIONARY and d.ombre.has("fichier"):
 		var o := Sprite2D.new()
 		o.name = "Ombre"
@@ -142,7 +233,9 @@ func construire(d: Dictionary, dossier: String) -> void:
 		o.texture = _texture(dossier.path_join(String(d.ombre.fichier)))
 		o.position = _vec(d.ombre.get("pose", [0, 0])) - pieds
 		o.material = Decor25D.materiau_ombre()
+		o.light_mask = 0
 		add_child(o)
+		ombre = o
 	# Pièces à plat dans l'ordre z (celles hors contrat à la fin, dans l'ordre du fichier).
 	var noms: Array = ORDRE.filter(func(n): return P.has(n))
 	for n in P:
@@ -167,6 +260,35 @@ func construire(d: Dictionary, dossier: String) -> void:
 		os[n].add_child(rt)
 		s.set_meta("suivi", rt)
 		pieces[n] = s
+	# Variantes de kit : teinte par instance (self_modulate : les calques n'en héritent pas),
+	# décalcomanies en calques enfants de leur pièce (même transformation, même visibilité).
+	var teinte := Color(String(d.get("teinte", "#FFFFFF")))
+	var sans_teinte: Array = d.get("sans_teinte", [])
+	for n in pieces:
+		if not n in sans_teinte:
+			pieces[n].self_modulate = teinte
+	var calques: Dictionary = d.get("calques", {})
+	var heraldiques: Array = d.get("heraldique", [])
+	_heraldiques.clear()
+	for n in calques:
+		if not pieces.has(n):
+			continue
+		for fichier in calques[n]:
+			var c := Sprite2D.new()
+			c.name = "Calque_" + String(fichier).get_basename().get_file()
+			c.centered = false
+			c.offset = pieces[n].offset
+			var tc := CanvasTexture.new()
+			var fc := dossier.path_join(String(fichier))
+			tc.diffuse_texture = _texture(fc)
+			var fcn := fc.get_basename() + "_normal.png"
+			if ResourceLoader.exists(fcn) or FileAccess.file_exists(fcn):
+				tc.normal_texture = _texture(fcn)
+			c.texture = tc
+			if String(fichier) in heraldiques or String(fichier).get_file() in heraldiques:
+				_poser_heraldique(c, n)
+			else:
+				pieces[n].add_child(c)
 	_gestes = _lire_gestes()
 	profil = PROFIL_HUMAIN.duplicate()
 	profil.merge(_gestes.get("profils", {}).get(type_rig, {}), true)
@@ -197,6 +319,22 @@ func _ready() -> void:
 	for n in pieces:
 		var rt: RemoteTransform2D = pieces[n].get_meta("suivi")
 		rt.remote_path = rt.get_path_to(pieces[n])
+	if ombre:
+		for c in get_tree().root.find_children("*", "CanvasModulate", true, false):
+			if (c as CanvasModulate).get_canvas() == get_canvas():
+				_ambiance = c as CanvasModulate
+				break
+
+
+## Ombre en multiplication : le CanvasModulate s'applique aussi à sa sortie, donc deux fois au
+## fond ; on le compense (comme Decor25D.appliquer_rebond) pour que blanc reste neutre.
+func compenser_ambiance() -> void:
+	if ombre == null:
+		return
+	var amb := Color.WHITE
+	if is_instance_valid(_ambiance) and _ambiance.visible:
+		amb = _ambiance.color
+	ombre.self_modulate = Color(1.0 / maxf(amb.r, 0.05), 1.0 / maxf(amb.g, 0.05), 1.0 / maxf(amb.b, 0.05))
 
 
 static func _vec(a) -> Vector2:
@@ -238,38 +376,59 @@ func jouer_geste(nom: String) -> bool:
 	# Un nouveau geste (ou « repos ») repart de la pose courante, même si un autre était posé.
 	_relancer = true
 	evenement_anim.emit(StringName("geste_" + nom), perso)
-	_son_geste(String(g.get("son", "")))
+	_son_geste(nom, String(g.get("son", "")))
 	return true
 
 
 ## Temps avant que le geste soit lisible (posé) : l'entrée, plus la durée s'il ne se tient pas.
 func duree_visible(nom: String) -> float:
 	var g: Dictionary = _gestes.get("gestes", {}).get(nom, {})
-	return _entree + (0.0 if g.get("tenir", false) else float(g.get("duree", 0.0)))
+	return _entree_du_geste(g) + (0.0 if g.get("tenir", false) else float(g.get("duree", 0.0)))
+
+
+## Durée d'entrée : celle du profil, sauf si le geste en fixe une (« entree_s », geste lent).
+func _entree_du_geste(g: Dictionary) -> float:
+	return float(g.get("entree_s", _entree))
 
 
 func geste_en_cours() -> String:
 	return _geste
 
 
-func _son_geste(ampleur: String) -> void:
+## Bruitage du geste, lancé au début (le contact tombe à la fin de l'entrée du profil) : le son
+## propre au geste (Sound Designer, 30/11 : sfx_geste_<nom>, ou sfx_geste_<nom>_civil pour un
+## humain) s'il existe ; sinon le repli par ampleur (céramite ample, servo fin).
+func _son_geste(nom: String, ampleur: String) -> void:
 	var son := get_node_or_null(^"/root/Son")
-	if son == null or ampleur.is_empty():
+	if son == null or nom == "repos":
 		return
-	# Bruitages de l'ép. 1 (Sound Designer) : céramite pour un geste ample, servo pour un fin.
+	var specifique := nom_son_geste(nom, type_rig)
+	if son.existe("sfx_" + specifique):
+		son.bruitage(specifique)
+		return
+	if ampleur.is_empty():
+		return
 	if type_rig == "astartes":
 		son.bruitage("geste_armure" if ampleur == "ample" else "servo")
 	elif ampleur == "ample":
 		son.bruitage("geste_armure")
 
 
+## Nom du bruitage propre à un geste pour ce type de rig (sans le préfixe sfx_).
+static func nom_son_geste(nom: String, type: String) -> String:
+	return "geste_%s%s" % [nom, "" if type == "astartes" else "_civil"]
+
+
 func _process(delta: float) -> void:
 	avancer(delta)
+	compenser_ambiance()
 
 
 ## Avance l'animation de delta secondes (appelée chaque image, et par les tests).
 func avancer(delta: float) -> void:
 	_temps += delta
+	if not _heraldiques.is_empty():
+		actualiser_heraldique()
 	var angles := {}
 	# Respiration : le torse s'étire un peu (bras et tête suivent, portés par lui).
 	var s := 0.5 + 0.5 * sin(TAU * _temps / float(profil.souffle_s) + _souffle_phase)
@@ -295,11 +454,11 @@ func avancer(delta: float) -> void:
 	var g: Dictionary = _gestes.get("gestes", {}).get(_geste, {})
 	_temps_geste += delta
 	var actif: bool = not g.is_empty() and _geste != "repos" \
-		and (g.get("tenir", false) or _temps_geste < _entree + float(g.get("duree", 1.0)))
+		and (g.get("tenir", false) or _temps_geste < _entree_du_geste(g) + float(g.get("duree", 1.0)))
 	if actif != _transition_vers_geste or _relancer:
 		_relancer = false
 		_lancer_transition(os_du_geste(g) if actif else {}, bassin_du_geste(g) if actif else 0.0, actif)
-	_t_transition = minf(1.0, _t_transition + delta / (_entree if actif else _sortie))
+	_t_transition = minf(1.0, _t_transition + delta / (_entree_du_geste(g) if actif else _sortie))
 	var f := courbe_geste(_t_transition)
 	for n in _cible_geste:
 		_pose_geste[n] = lerpf(float(_depart_geste.get(n, 0.0)), float(_cible_geste[n]), f)
@@ -427,6 +586,62 @@ func bassin_du_geste(g: Dictionary) -> float:
 	if propre.has("bassin_y"):
 		return float(propre.bassin_y)
 	return float(g.get("bassin_y", 0.0)) * echelle_hanche
+
+
+## Calque héraldique : un nœud porteur centré sur la marque (centre de ses pixels opaques), qui se
+## retourne seul ; la position de la marque est gardée en coordonnées relatives à sa pièce.
+func _poser_heraldique(c: Sprite2D, piece: String) -> void:
+	var img: Image = null
+	var diffuse: Texture2D = c.texture
+	if c.texture is CanvasTexture:
+		diffuse = (c.texture as CanvasTexture).diffuse_texture
+	if diffuse:
+		img = diffuse.get_image()
+	var zone := img.get_used_rect() if img else Rect2i()
+	var taille := Vector2(img.get_size()) if img else Vector2.ONE
+	var centre := Vector2(zone.position) + Vector2(zone.size) / 2.0
+	var porteur := Node2D.new()
+	porteur.name = "Heraldique_" + c.name.trim_prefix("Calque_")
+	c.offset = Vector2.ZERO
+	c.position = -centre
+	porteur.add_child(c)
+	var h := {"noeud": porteur, "piece": piece, "centre_uv": centre / taille, "taille": taille}
+	_heraldiques.append(h)
+	_placer_heraldique(h, piece, false)
+
+
+func _placer_heraldique(h: Dictionary, piece: String, miroir: bool) -> void:
+	var hote: Sprite2D = pieces.get(piece)
+	if hote == null:
+		return
+	var porteur: Node2D = h.noeud
+	if porteur.get_parent() != hote:
+		if porteur.get_parent():
+			porteur.get_parent().remove_child(porteur)
+		hote.add_child(porteur)
+	var t_hote := hote.texture.get_size() if hote.texture else Vector2(h.taille)
+	var uv: Vector2 = h.centre_uv
+	# Sur l'épaulière opposée, la marque prend la place symétrique (le corps est retourné).
+	if piece != h.piece:
+		uv.x = 1.0 - uv.x
+	porteur.position = hote.offset + uv * t_hote
+	porteur.scale = Vector2(-1.0 if miroir else 1.0, 1.0)
+
+
+## Contre-retourne les marques quand le rig est vu en miroir (échelle globale négative en x).
+func actualiser_heraldique() -> void:
+	var miroir := get_global_transform().determinant() < 0.0
+	if miroir == _miroir_heraldique:
+		return
+	_miroir_heraldique = miroir
+	for h in _heraldiques:
+		var cible: String = PAIRES_HERALDIQUE.get(h.piece, h.piece) if miroir else String(h.piece)
+		_placer_heraldique(h, cible, miroir)
+
+
+## Réaffiche la tête selon casque_porte (au repos).
+func actualiser_casque() -> void:
+	_variantes("", "", false)
 
 
 func _variantes(main: String, tete: String, casque_tenu: bool) -> void:

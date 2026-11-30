@@ -1,0 +1,80 @@
+{
+  "_doc": "Figurants tirés d'un kit générique (RigPersonnage.charger_frere). Clé = nom du figurant dans les chapitres (figurants, @geste). kit = dossier assets/personnages/<kit>/pied ; les autres clés choisissent une option par jeu du rig.json du kit (« options ») ; « teinte » (#rrggbb) force la teinte, sinon elle varie un peu selon le nom (« teinte_variation » du kit). Tant que le kit n'est pas livré, le figurant garde sa silhouette actuelle. « grade »: \"sergent\" ajoute le liseré de genouillère (un sergent par compagnie). Vue de face ou de dos d'un plan fixe : clé « vue » du figurant dans le chapitre ({\"nom\": \"frere_3\", \"vue\": \"dos\"}).",
+  "freres": {
+    "frere_1": {
+      "kit": "astartes_lw",
+      "tete": "casque",
+      "arme": "bolter",
+      "decalcomanie": "cie_1",
+      "grade": "sergent"
+    },
+    "frere_2": {
+      "kit": "astartes_lw",
+      "tete": "nue_1",
+      "arme": "bolter",
+      "decalcomanie": "cie_1"
+    },
+    "frere_3": {
+      "kit": "astartes_lw",
+      "tete": "casque",
+      "arme": "epee",
+      "decalcomanie": "cie_1"
+    },
+    "frere_4": {
+      "kit": "astartes_lw",
+      "tete": "nue_2",
+      "arme": "bolter",
+      "decalcomanie": "cie_1"
+    },
+    "frere_5": {
+      "kit": "astartes_lw",
+      "tete": "casque",
+      "arme": "bolter",
+      "decalcomanie": "cie_2",
+      "grade": "sergent"
+    },
+    "frere_6": {
+      "kit": "astartes_lw",
+      "tete": "nue_3",
+      "arme": "epee",
+      "decalcomanie": "cie_2"
+    },
+    "frere_7": {
+      "kit": "astartes_lw",
+      "tete": "casque",
+      "arme": "bolter",
+      "decalcomanie": "cie_2"
+    },
+    "frere_8": {
+      "kit": "astartes_lw",
+      "tete": "casque",
+      "arme": "epee",
+      "decalcomanie": "cie_2"
+    },
+    "frere_9": {
+      "kit": "astartes_lw",
+      "tete": "nue_4",
+      "arme": "bolter",
+      "decalcomanie": "cie_3",
+      "grade": "sergent"
+    },
+    "frere_10": {
+      "kit": "astartes_lw",
+      "tete": "casque",
+      "arme": "bolter",
+      "decalcomanie": "cie_3"
+    },
+    "frere_11": {
+      "kit": "astartes_lw",
+      "tete": "nue_1",
+      "arme": "epee",
+      "decalcomanie": "cie_3"
+    },
+    "frere_12": {
+      "kit": "astartes_lw",
+      "tete": "casque",
+      "arme": "bolter",
+      "decalcomanie": "cie_3"
+    }
+  }
+}

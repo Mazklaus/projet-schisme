@@ -1,0 +1,85 @@
+{
+  "statut": "fige",
+  "choix": "DA, message du 27/11 05:34 UTC",
+  "passes": {
+    "astartes": {
+      "entree": "/mnt/project-files/etude-heresie/episode-01/barge_pont_embarquement/calques/4k/40_personnages.png",
+      "sortie": "essais/pe/A.png",
+      "date": "2026-11-27T05:27:18",
+      "modeles": [
+        "Lykon/dreamshaper-xl-lightning",
+        "diffusers/controlnet-depth-sdxl-1.0-small",
+        "madebyollin/sdxl-vae-fp16-fix"
+      ],
+      "invite": ", oil painting, flat even diffuse lighting, space marine in heavy mark II power armour, bareheaded, weathered cream ceramite plates, tarnished gold trim, leather joints and cables under the plates, armoured gauntlets, helmet held in hand, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+      "invite_negative": "rim light, dramatic lighting, strong shadows, specular highlights, glow, glowing eyes, text, letters, eye emblem, chaos symbols, helmet on head, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+      "reglages": {
+        "modele": "xl",
+        "preset": "oil painting, flat even diffuse lighting, space marine in heavy mark II power armour, bareheaded, weathered cream ceramite plates, tarnished gold trim, leather joints and cables under the plates, armoured gauntlets, helmet held in hand",
+        "invite": "",
+        "force": 0.65,
+        "pas": 8,
+        "cfg": 2.0,
+        "controle": 0.5,
+        "largeur": 1024,
+        "profondeur": "",
+        "fond": "6A625A",
+        "marge": 0.08,
+        "alpha_nouveau": false,
+        "lumiere": 10.0,
+        "couleur": 0.7,
+        "composantes": true,
+        "masque": "",
+        "proteger": "essais/pe/proteger.png",
+        "negatif": "rim light, dramatic lighting, strong shadows, specular highlights, glow, glowing eyes, text, letters, eye emblem, chaos symbols, helmet on head",
+        "identite": "",
+        "identite_force": 0.6,
+        "graines": "74"
+      },
+      "statut": "essai",
+      "note": "passer statut a 'fige' quand la DA a choisi et le GD valide"
+    },
+    "civils (x 1500-1900 en 4k)": {
+      "entree": "/mnt/project-files/etude-heresie/episode-01/barge_pont_embarquement/calques/4k/40_personnages.png",
+      "sortie": "essais/pe/C.png",
+      "date": "2026-11-27T05:29:41",
+      "modeles": [
+        "Lykon/dreamshaper-xl-lightning",
+        "diffusers/controlnet-depth-sdxl-1.0-small",
+        "madebyollin/sdxl-vae-fp16-fix"
+      ],
+      "invite": ", oil painting, flat even diffuse lighting, imperial civilian remembrancer in a long heavy wool coat with soft folds, leather belt and boots, small human figure, painted face, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+      "invite_negative": "rim light, dramatic lighting, strong shadows, specular highlights, glow, glowing eyes, text, letters, eye emblem, chaos symbols, armour, helmet, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+      "reglages": {
+        "modele": "xl",
+        "preset": "oil painting, flat even diffuse lighting, imperial civilian remembrancer in a long heavy wool coat with soft folds, leather belt and boots, small human figure, painted face",
+        "invite": "",
+        "force": 0.6,
+        "pas": 8,
+        "cfg": 2.0,
+        "controle": 0.5,
+        "largeur": 1024,
+        "profondeur": "",
+        "fond": "6A625A",
+        "marge": 0.08,
+        "alpha_nouveau": false,
+        "lumiere": 10.0,
+        "couleur": 0.7,
+        "composantes": true,
+        "masque": "",
+        "proteger": "",
+        "negatif": "rim light, dramatic lighting, strong shadows, specular highlights, glow, glowing eyes, text, letters, eye emblem, chaos symbols, armour, helmet",
+        "identite": "",
+        "identite_force": 0.6,
+        "graines": "74"
+      },
+      "statut": "essai",
+      "note": "passer statut a 'fige' quand la DA a choisi et le GD valide"
+    }
+  },
+  "post_traitement": "plastron du frère du milieu remis depuis la base (masque teinte jaune pâle, x 2240-2460, y 1180-1330 en 4k)",
+  "sorties": [
+    "4k/40_personnages.png",
+    "40_personnages.png (réduction Lanczos)"
+  ]
+}

@@ -64,5 +64,129 @@
         "noeud": "rumeur_nom"
       }
     ]
+  },
+  "mises_en_scene": {
+    "graver": {
+      "figures": [
+        {
+          "id": "dremm",
+          "perso": "dremm",
+          "de": [
+            943,
+            856
+          ],
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; place du gabarit retiré, la plus proche du mur : il passe le doigt dans un nom frais",
+          "_hauteur_gabarit_px": 356,
+          "regard": "g"
+        }
+      ]
+    },
+    "codicier": {
+      "figures": [
+        {
+          "id": "varo",
+          "perso": "varo",
+          "de": [
+            1230,
+            756
+          ],
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Varo assis au pupitre ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
+          "peint": "25_personnages_fond"
+        },
+        {
+          "id": "vaskar",
+          "perso": "vaskar",
+          "de": [
+            1644,
+            716
+          ],
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Vaskar dans l'embrasure ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
+          "peint": "40_personnages"
+        }
+      ]
+    },
+    "ordre_depart": {
+      "figures": [
+        {
+          "id": "krenn",
+          "perso": "krenn",
+          "de": [
+            1624,
+            736
+          ],
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; le frère assis qui nettoie son bolter, au bord de la couchette ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
+          "peint": "40_personnages"
+        }
+      ],
+      "particules": [
+        {
+          "type": "poussiere",
+          "zone_px": [
+            1450,
+            520,
+            320,
+            220
+          ],
+          "densite": 0.12,
+          "son": "vox_crepite",
+          "_note": "crépitement du vox à l'ouverture du plan krenn_bolter"
+        }
+      ]
+    },
+    "galerie_fin": {
+      "figures": [
+        {
+          "id": "dremm",
+          "perso": "dremm",
+          "de": [
+            1066,
+            915
+          ],
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Dremm adossé au meneau ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là"
+        },
+        {
+          "id": "vaskar",
+          "perso": "vaskar",
+          "de": [
+            764,
+            925
+          ],
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Vaskar de profil vers Dremm ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là (variantes d'écart, fiche 17 §5, quand le rig remplacera la peinture)",
+          "peint": "40_personnages"
+        }
+      ]
+    }
+  },
+  "codicier_entree": {
+    "_note": "Marche dirigée (revue Game Designer validée GD, 30/11) ; LD : de l'embrasure vers le pupitre de Varo, avec un point facultatif aux rayonnages (un livre ouvert sur une page blanche, texte Narrative). Demande que la DA retire Vaskar de 40_personnages.",
+    "decor": "barge_quartiers_codicier",
+    "depart": [
+      1640,
+      900
+    ],
+    "limites": [
+      700,
+      860,
+      1000,
+      140
+    ],
+    "relisibles": false,
+    "pois": {
+      "poi_rayonnages": [
+        760,
+        920
+      ]
+    },
+    "declencheurs": [
+      {
+        "x_max": 1420,
+        "noeud": "codicier_pupitre"
+      },
+      {
+        "apres": [],
+        "max_s": 40,
+        "noeud": "codicier_pupitre"
+      }
+    ]
   }
 }

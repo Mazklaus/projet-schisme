@@ -1,7 +1,7 @@
 {
   "nom": "orvane_bloc",
   "lieu": "Orvane, l'immeuble d'habitation du choix minuté C7 (ép. 1 ch. 4 §5)",
-  "statut": "essai v1, en revue DA",
+  "statut": "fini_sans_peindre_plan",
   "resolution": [
     1920,
     1080
@@ -46,30 +46,49 @@
       "fichier": "calques/30_facade.png",
       "ordre": 30,
       "normal": "calques/30_facade_normal.png",
-      "ombre": "calques/30_facade_ombre.png",
+      "ombre": false,
       "eclaire": true,
-      "note": "façade, balcons, impacts, drapeaux du gouverneur ; l'ombre des balcons ne vaut qu'avec la lumière d'aube"
+      "note": "façade de nuit v2 (31e millénaire) ; ombre CA2 coupée : elle dessinait les balcons de l'ancienne façade",
+      "etat": "nuit"
     },
     {
-      "fichier": "calques/gabarit_36_fenetres.png",
+      "fichier": "calques/30_facade_aube_naissante.png",
+      "ordre": 30,
+      "etat": "aube_naissante",
+      "normal": "calques/30_facade_normal.png",
+      "ombre": false,
+      "eclaire": true,
+      "note": "façade aube_naissante (TP3, fini_sans_peindre_plan) : ombre des balcons déjà peinte"
+    },
+    {
+      "fichier": "calques/30_facade_aube.png",
+      "ordre": 30,
+      "etat": "aube",
+      "normal": "calques/30_facade_normal.png",
+      "ombre": false,
+      "eclaire": true,
+      "note": "façade aube (TP3, fini_sans_peindre_plan) : ombre des balcons déjà peinte"
+    },
+    {
+      "fichier": "calques/36_fenetres_allumees_nuit.png",
       "ordre": 36,
-      "note": "gabarit : tireurs et « visages qui ne tirent pas », à moitié cachés par les cadres ; CA1 fera les vrais"
-    },
-    {
-      "fichier": "calques/gabarit_40_personnages.png",
-      "ordre": 40,
-      "note": "gabarit : Vaskar accroupi derrière la margelle, Dremm debout au vox"
-    },
-    {
-      "fichier": "calques/45_fenetres_allumees.png",
-      "ordre": 45,
+      "etat": "nuit",
       "fusion": "additif",
-      "emissif": true,
-      "intensite_par_etat": {
-        "nuit": 1.0,
-        "aube_naissante": 0.7,
-        "aube": 0.3
-      }
+      "emissif": true
+    },
+    {
+      "fichier": "calques/36_fenetres_allumees_aube_naissante.png",
+      "ordre": 36,
+      "etat": "aube_naissante",
+      "fusion": "additif",
+      "emissif": true
+    },
+    {
+      "fichier": "calques/36_fenetres_allumees_aube.png",
+      "ordre": 36,
+      "etat": "aube",
+      "fusion": "additif",
+      "emissif": true
     },
     {
       "fichier": "calques/46_tirs.png",
@@ -81,7 +100,8 @@
         "nuit": 1.0,
         "aube_naissante": 1.0,
         "aube": 0.8
-      }
+      },
+      "note_lead": "gerbes de bouche (tools/eclairs_bouche.py, positions : chaine-images/retouche/orvane_bloc/tirs/) à la place des croix refusées ; gardées à l'aube (les tirs continuent pendant le choix)"
     },
     {
       "fichier": "calques/50_avant_plan.png",
@@ -98,17 +118,19 @@
       "couleur_intensite_par_etat": {
         "nuit": [
           "#FFE6B0",
-          0.25
+          0.1
         ],
         "aube_naissante": [
           "#C8B0B8",
-          0.4
+          0.0
         ],
         "aube": [
           "#E8B48A",
-          0.6
+          0.0
         ]
-      }
+      },
+      "note": "nuit 0,1 (liseré de lune déjà peint) ; aube coupé : le soleil vient de l'autre côté",
+      "note_lead": "aube_naissante coupé le 30/11 (DA via Gameplay) : trait rectiligne qui ne suit pas la margelle, lu comme un trait de debug ; ancienne valeur 0,4"
     },
     {
       "fichier": "calques/90_particules.png",
@@ -125,9 +147,10 @@
       "energie_par_etat": {
         "nuit": 0.0,
         "aube_naissante": 0.6,
-        "aube": 1.2
+        "aube": 0.3
       },
-      "note": "l'horloge du choix : interpoler sur la durée du compte à rebours C7"
+      "note": "l'horloge du choix : interpoler sur la durée du compte à rebours C7",
+      "note_lead": "aube 0,3 (30/11) : le soleil rasant est peint dans 30_facade_aube, la lumière moteur ne fait qu'appoint (médiane du mur 0,193, planche 0,196)"
     },
     {
       "nom": "eclairs_tirs",
@@ -135,17 +158,65 @@
       "couleur": "#FFE6B0",
       "energie": 0.8,
       "note": "synchronisées avec 46_tirs"
+    },
+    {
+      "nom": "fenetre_1011_690",
+      "type": "PointLight2D",
+      "position_px": [
+        1011,
+        690
+      ],
+      "couleur": "#FFB070",
+      "rayon_px": 300,
+      "energie_par_etat": {
+        "nuit": 0.35,
+        "aube_naissante": 0.0,
+        "aube": 0.0
+      },
+      "note": "fenêtre émissive de TP3 près de Dremm : liseré chaud des rigs (GD 30/11), allumée de nuit seulement"
+    },
+    {
+      "nom": "fenetre_1136_534",
+      "type": "PointLight2D",
+      "position_px": [
+        1136,
+        534
+      ],
+      "couleur": "#FFB070",
+      "rayon_px": 300,
+      "energie_par_etat": {
+        "nuit": 0.3,
+        "aube_naissante": 0.0,
+        "aube": 0.0
+      },
+      "note": "idem, nuit seulement"
+    },
+    {
+      "nom": "fenetre_720_495",
+      "type": "PointLight2D",
+      "position_px": [
+        720,
+        495
+      ],
+      "couleur": "#FFB070",
+      "rayon_px": 340,
+      "energie_par_etat": {
+        "nuit": 0.25,
+        "aube_naissante": 0.3,
+        "aube": 0.2
+      },
+      "note": "fenêtre allumée dans les trois états, au-dessus de Vaskar (740, 960)"
     }
   ],
   "etats": {
     "nuit": {
-      "canvas_modulate": "#4E5A78"
+      "canvas_modulate": "#DCE2EE"
     },
     "aube_naissante": {
-      "canvas_modulate": "#4A4A60"
+      "canvas_modulate": "#E8E4EA"
     },
     "aube": {
-      "canvas_modulate": "#5E5C6C"
+      "canvas_modulate": "#F6F8FA"
     }
   },
   "transition": "nuit → aube_naissante → aube pendant le compte à rebours du C7 (même mécanique que orvane_rues)",
@@ -155,5 +226,48 @@
     "aube": "apercu_aube.png (20 %)"
   },
   "regles": "pas d'Œil d'Horus, aucun texte lisible, aucune image officielle",
-  "source": "etude-heresie/cA2/or_bloc_calques.py [--4k]"
+  "source": "etude-heresie/cA2/or_bloc_calques.py [--4k]",
+  "etats_note": "Lead 29/11, règle DA : décor en méthode A, la nuit est dans la peinture ; ambiance moteur proche du neutre (0,9 à 1,0, teinte froide légère).",
+  "statut_note": "v2 (31e millénaire) validée GD 30/11 00:25 ; personnages en rigs animés (GD 30/11, calque peint retiré)",
+  "pret_jeu": true,
+  "calques_retires": [
+    {
+      "calque": {
+        "fichier": "calques/gabarit_36_fenetres.png",
+        "ordre": 36,
+        "note": "gabarit : tireurs et « visages qui ne tirent pas », à moitié cachés par les cadres ; CA1 fera les vrais"
+      },
+      "retire": "2026-11-30",
+      "raison": "règle GD : aucun gabarit dans une scène, personnages par les rigs (Lead)"
+    },
+    {
+      "calque": {
+        "fichier": "calques/gabarit_40_personnages.png",
+        "ordre": 40,
+        "note": "gabarit : Vaskar accroupi derrière la margelle, Dremm debout au vox ; pas un asset. Figures en rigs animés (GD 30/11 : le calque peint 40_personnages aux figurines de kit est retiré, archivé dans calques/retire_2026-11-30/)"
+      },
+      "retire": "2026-11-30",
+      "raison": "règle GD : aucun gabarit dans une scène, personnages par les rigs (Lead)"
+    },
+    {
+      "calque": {
+        "fichier": "calques/45_fenetres_allumees.png",
+        "ordre": 45,
+        "fusion": "additif",
+        "emissif": true,
+        "intensite_par_etat": {
+          "nuit": 1.0,
+          "aube_naissante": 0.5,
+          "aube": 0.08
+        },
+        "note": "aube 0,08 : soleil rasant sur le haut de la façade, trois fenêtres seulement restent allumées dans la peinture (TP3)"
+      },
+      "retire": "2026-11-30",
+      "raison": "ancien émissif en rectangles pleins, remplacé par 36_fenetres_allumees_<état> (TP3, arbitrage GD)"
+    }
+  ],
+  "boucles": [
+    "lampe_sodium_boucle"
+  ],
+  "_note_boucles": "Lead 30/11 (Sound Designer) : une boucle de lampe sodium pour les fenêtres, très bas"
 }

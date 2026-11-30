@@ -126,6 +126,8 @@ func test_gestes_json() -> void:
 	for nom in ["montrer", "croiser_bras", "main_epaule", "saluer", "degainer", "agenouiller",
 			"casque_sous_bras", "main_pommeau"]:
 		assert_true(d.gestes.has(nom), "geste demandé par le GD : " + nom)
+	for nom in ["graver", "accroupi"]:
+		assert_true(d.gestes.has(nom), "geste demandé par le LD (ép. 1) : " + nom)
 
 
 func test_courbe_anticipation_et_depassement() -> void:
@@ -283,8 +285,194 @@ func test_ombre_de_contact() -> void:
 	assert_eq(r.get_child(1), o, "sous toutes les pièces (juste après le squelette)")
 	assert_eq(o.position, Vector2(20 - 51, 340 - 347), "pose relative aux pieds")
 	assert_string_contains((o.material as ShaderMaterial).shader.code, "blend_mul")
+	assert_eq(o.light_mask, 0, "hors des Light2D : sinon la lampe l'éclaire en rectangle")
+
+
+func test_ombre_compense_l_ambiance() -> void:
+	var cm := CanvasModulate.new()
+	cm.color = Color(0.5, 0.25, 1.0)
+	add_child_autofree(cm)
+	var d = JSON.parse_string(FileAccess.get_file_as_string(DOSSIER + "/rig.json"))
+	d["ombre"] = {"fichier": "pied_avant.png", "pose": [20, 340]}
+	var r := RigPersonnage.new()
+	r.construire(d, DOSSIER)
+	add_child_autofree(r)
+	r.compenser_ambiance()
+	var m: Color = r.ombre.self_modulate
+	assert_almost_eq(m.r, 2.0, 0.001)
+	assert_almost_eq(m.g, 4.0, 0.001)
+	assert_almost_eq(m.b, 1.0, 0.001)
+	cm.visible = false
+	r.compenser_ambiance()
+	assert_eq(r.ombre.self_modulate, Color.WHITE)
 
 
 func test_arme_dos_derriere_le_corps() -> void:
 	assert_lt(RigPersonnage.ORDRE.find("arme_dos"), RigPersonnage.ORDRE.find("bassin"), "fusil sur le dos : derrière le corps")
 	assert_gt(RigPersonnage.ORDRE.find("arme_dos"), RigPersonnage.ORDRE.find("cape"))
+
+
+func test_graver_lent_avec_mains_dediees() -> void:
+	# mains_graver ajoutée pour le test : entrée lente de 2 s (fiche 16), bascule à mi-geste.
+	var d = JSON.parse_string(FileAccess.get_file_as_string(DOSSIER + "/rig.json"))
+	d.pieces["mains_graver"] = {"fichier": "avant_bras_avant.png", "pose": [6, 100], "pivot": [10, 5], "parent": "torse"}
+	var r := RigPersonnage.new()
+	r.construire(d, DOSSIER)
+	add_child_autofree(r)
+	assert_almost_eq(r.duree_visible("graver"), 2.0, 0.001, "entrée propre au geste")
+	r.avancer(0.016)
+	assert_false(r.pieces.mains_graver.visible)
+	r.jouer_geste("graver")
+	_avancer(r, 0.6)
+	assert_false(r.pieces.mains_graver.visible, "geste lent : pas encore à mi-chemin")
+	_avancer(r, 1.8)
+	assert_true(r.pieces.mains_graver.visible)
+	assert_false(r.pieces.avant_bras_avant.visible)
+	assert_false(r.pieces.main_arriere.visible)
+	assert_eq(r.geste_en_cours(), "graver", "tenu")
+	r.jouer_geste("repos")
+	_avancer(r, 3.0)
+	assert_false(r.pieces.mains_graver.visible)
+	assert_true(r.pieces.avant_bras_avant.visible)
+
+
+func test_accroupi_baisse_le_bassin() -> void:
+	var r := _rig()
+	r.jouer_geste("accroupi")
+	_avancer(r, 2.0)
+	assert_gt(r._bassin_y, 60.0)
+	assert_eq(r.geste_en_cours(), "accroupi", "tenu derrière le muret")
+
+
+func _kit() -> Dictionary:
+	# Kit générique fabriqué depuis la fixture : deux têtes, deux armes, une décalcomanie.
+	var d = JSON.parse_string(FileAccess.get_file_as_string(DOSSIER + "/rig.json"))
+	d["sans_teinte"] = ["tete", "tete_face", "yeux_fermes"]
+	d["teinte_variation"] = 0.04
+	d["options"] = {
+		"tete": {"_defaut": "casque",
+			"casque": {"pieces": {"tete_casque": {"fichier": "tete.png", "pose": [30, 0], "pivot": [20, 50], "parent": "torse"}}},
+			"nue_1": {"pieces": {"tete": {"fichier": "tete_face.png"}}}},
+		"arme": {"_defaut": "bolter",
+			"bolter": {"pieces": {"arme_dos": {"fichier": "bassin.png", "pose": [40, 60], "pivot": [10, 10], "parent": "torse"}}},
+			"epee": {"pieces": {"arme_fourreau": {"fichier": "bassin.png", "pose": [40, 160], "pivot": [10, 10], "parent": "bassin"}}}},
+		"decalcomanie": {"cie_2": {"calques": {"torse": "yeux_fermes.png"}}},
+	}
+	return d
+
+
+func test_kit_options_par_defaut() -> void:
+	var d := RigPersonnage.appliquer_choix(_kit(), {"perso": "frere_7"})
+	assert_eq(d.perso, "frere_7")
+	assert_true(d.pieces.has("tete_casque"), "casque par défaut")
+	assert_true(d.pieces.has("arme_dos"), "bolter par défaut")
+	assert_false(d.pieces.has("arme_fourreau"))
+	assert_eq(d.calques, {}, "pas de décalcomanie sans choix ni défaut")
+	assert_true(d.has("teinte"), "variation tirée du nom")
+	var autre := RigPersonnage.appliquer_choix(_kit(), {"perso": "frere_8"})
+	assert_ne(d.teinte, autre.teinte, "deux frères, deux ivoires")
+	assert_eq(RigPersonnage.appliquer_choix(_kit(), {"perso": "frere_7"}).teinte, d.teinte, "stable")
+
+
+func test_kit_tete_nue_epee_decalcomanie() -> void:
+	var r := RigPersonnage.new()
+	r.construire(RigPersonnage.appliquer_choix(_kit(), {"perso": "frere_3", "tete": "nue_1",
+		"arme": "epee", "decalcomanie": "cie_2", "teinte": "#e0d8c8"}), DOSSIER)
+	add_child_autofree(r)
+	r.avancer(0.016)
+	assert_false(r.pieces.has("tete_casque"), "tête nue : pas de casque")
+	assert_true(r.pieces.tete.visible)
+	assert_true(r.pieces.has("arme_fourreau"))
+	assert_false(r.pieces.has("arme_dos"))
+	assert_eq(r.pieces.torse.self_modulate, Color("#e0d8c8"), "teinte de l'armure")
+	assert_eq(r.pieces.tete.self_modulate, Color.WHITE, "la peau n'est pas teintée")
+	var c := r.pieces.torse.get_node("Calque_yeux_fermes") as Sprite2D
+	assert_not_null(c, "décalcomanie posée sur sa pièce")
+	assert_eq(c.offset, r.pieces.torse.offset, "même cadrage que la pièce")
+	assert_eq(c.self_modulate, Color.WHITE, "la décalcomanie garde ses couleurs")
+
+
+func test_kit_option_inconnue_garde_le_defaut_du_kit() -> void:
+	var d := RigPersonnage.appliquer_choix(_kit(), {"tete": "inconnue"})
+	assert_false(d.pieces.has("tete_casque"), "option ignorée, aucune pièce ajoutée")
+	assert_true(d.pieces.has("arme_dos"))
+
+
+func test_frere_sans_kit_livre() -> void:
+	assert_null(RigPersonnage.charger_frere("frere_1"), "kit astartes_lw pas encore livré : silhouette")
+	assert_null(RigPersonnage.charger_frere("personne"))
+
+
+func test_registre_des_freres() -> void:
+	var d = JSON.parse_string(FileAccess.get_file_as_string(RigPersonnage.FRERES))
+	assert_eq(d.freres.size(), 12, "douze frères Luna Wolves")
+	for nom in d.freres:
+		assert_eq(d.freres[nom].kit, "astartes_lw")
+
+
+func test_degainer_sort_l_arme_du_fourreau() -> void:
+	var d = JSON.parse_string(FileAccess.get_file_as_string(DOSSIER + "/rig.json"))
+	d.pieces["arme_fourreau"] = {"fichier": "bassin.png", "pose": [40, 160], "pivot": [10, 10], "parent": "bassin"}
+	d.pieces["arme_main"] = {"fichier": "bassin.png", "pose": [30, 200], "pivot": [10, 10], "parent": "main_avant_poing"}
+	var r := RigPersonnage.new()
+	r.construire(d, DOSSIER)
+	add_child_autofree(r)
+	r.avancer(0.016)
+	assert_true(r.pieces.arme_fourreau.visible)
+	assert_false(r.pieces.arme_main.visible, "arme rangée au repos")
+	r.jouer_geste("degainer")
+	_avancer(r, 1.5)
+	assert_true(r.pieces.arme_main.visible, "en main")
+	assert_false(r.pieces.arme_fourreau.visible, "fourreau vide")
+	r.jouer_geste("repos")
+	_avancer(r, 3.0)
+	assert_true(r.pieces.arme_fourreau.visible)
+	assert_false(r.pieces.arme_main.visible)
+
+
+func test_heros_tete_nue_frere_casque() -> void:
+	# Règle GD/DA (30/11) : un héros nommé ne porte jamais le casque ; un frère de kit, si.
+	var d = JSON.parse_string(FileAccess.get_file_as_string(DOSSIER + "/rig.json"))
+	d.type = "astartes"
+	d.pieces["tete_casque"] = {"fichier": "tete.png", "pose": [30, 0], "pivot": [20, 50], "parent": "torse"}
+	var h := RigPersonnage.new()
+	h.construire(d, DOSSIER)
+	add_child_autofree(h)
+	h.avancer(0.1)
+	assert_false(h.pieces.tete_casque.visible, "héros : casque jamais porté")
+	assert_true(h.pieces.tete.visible, "héros : tête nue")
+	d["casque_porte"] = true
+	var f := RigPersonnage.new()
+	f.construire(d, DOSSIER)
+	add_child_autofree(f)
+	f.avancer(0.1)
+	assert_true(f.pieces.tete_casque.visible, "frère : casque porté")
+
+
+func test_heraldique_jamais_en_miroir() -> void:
+	# Règle GD 30/11 : au flip, la marque se contre-retourne et passe sur l'épaulière opposée.
+	var d := _kit()
+	d.pieces["epauliere_avant"] = {"fichier": "bras_avant.png", "pose": [6, 61], "pivot": [17, 18], "parent": "torse"}
+	d.pieces["epauliere_arriere"] = {"fichier": "bras_avant.png", "pose": [60, 61], "pivot": [17, 18], "parent": "torse"}
+	d.options["decalcomanie"] = {"cie_2": {"calques": {"epauliere_avant": "yeux_fermes.png"}}}
+	d["heraldique"] = ["yeux_fermes.png"]
+	var r := RigPersonnage.new()
+	r.construire(RigPersonnage.appliquer_choix(d, {"decalcomanie": "cie_2"}), DOSSIER)
+	add_child_autofree(r)
+	r.avancer(0.016)
+	var h := r.pieces.epauliere_avant.get_node_or_null("Heraldique_yeux_fermes") as Node2D
+	assert_not_null(h, "marque dans son porteur, sur sa pièce")
+	assert_eq(h.scale.x, 1.0)
+	r.scale = Vector2(-0.5, 0.5)
+	r.avancer(0.016)
+	assert_eq(h.get_parent(), r.pieces.epauliere_arriere, "flip : passe sur l'épaulière opposée")
+	assert_eq(h.scale.x, -1.0, "flip : contre-retournée, donc lue à l'endroit")
+	r.scale = Vector2(0.5, 0.5)
+	r.avancer(0.016)
+	assert_eq(h.get_parent(), r.pieces.epauliere_avant, "retour à sa place")
+	assert_eq(h.scale.x, 1.0)
+
+
+func test_nom_son_geste() -> void:
+	assert_eq(RigPersonnage.nom_son_geste("saluer", "astartes"), "geste_saluer")
+	assert_eq(RigPersonnage.nom_son_geste("saluer", "humain"), "geste_saluer_civil")

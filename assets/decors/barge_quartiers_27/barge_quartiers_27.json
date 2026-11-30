@@ -27,7 +27,7 @@
     "astartes_m": 2.3,
     "px_par_m_a_l_etabli": 90
   },
-  "eclairage": "calques en ALBÉDO + occlusion ; ombres de la lampe cuites dans 20_nef_ombre (multiply, blanc neutre)",
+  "eclairage": "méthode A : lumière peinte dans 20_nef (rendu Blender éclairé + retouche TP2) ; lumières moteur réduites à l'appoint",
   "cle": {
     "type": "servo-lampe industrielle d'armurier (bras articulé, tête à cage, globe lumen ; PointLight2D)",
     "position_px": [
@@ -40,53 +40,49 @@
       10.6
     ],
     "couleur": "#FFB868",
-    "energie": 1.6,
+    "energie": 0.5,
     "portee_px": 380,
     "scintillement": {
       "amplitude": 0.02,
       "note": "quasi fixe"
     },
-    "note": "prend l'établi, Dremm, l'étendard (tissu mat) et les râteliers proches ; la voûte se perd vers le haut"
+    "note": "prend l'établi, Dremm, l'étendard (tissu mat) et les râteliers proches ; la voûte se perd vers le haut",
+    "energie_avant_methode_a": 1.6
   },
   "appoints": [
     {
-      "type": "veille de bord froide (masque ou Light2D texturée)",
-      "couleur": "#C8D2DC",
-      "niveau": 0.3,
-      "zone": "fond et porte blindée seulement ; ambiant 0,17 ailleurs"
+      "type": "CanvasModulate",
+      "couleur": "#D6DAE0",
+      "note": "méthode A (règle DA 29/11) : la lumière est peinte, ambiant proche du neutre, légèrement froid ; la lampe d'établi chaude est cuite dans 20_nef",
+      "avant_methode_a": [
+        {
+          "type": "veille de bord froide (masque ou Light2D texturée)",
+          "couleur": "#C8D2DC",
+          "niveau": 0.3,
+          "zone": "fond et porte blindée seulement ; ambiant 0,17 ailleurs"
+        }
+      ]
     }
   ],
   "calques": [
     {
-      "fichier": "calques/00_fond.png",
-      "auteur": "CA2",
-      "distance_m": 38,
-      "contenu": "mur du fond, porte blindée en ogive à liseré d'or terni, rivets"
-    },
-    {
-      "fichier": "calques/10_voute.png",
-      "normal": "calques/10_voute_normal.png",
-      "auteur": "CA2",
-      "distance_m": 19.5,
-      "contenu": "voûtains d'acier, doubleaux et ogives d'or terni assourdi (moitié de la valeur précédente), sans rosaces ; conduites le long de la retombée gauche",
-      "note": "distance : 1 à 38 (hauteur 7 à 12) m (valeur représentative ci-dessus)"
-    },
-    {
       "fichier": "calques/20_nef.png",
       "normal": "calques/20_nef_normal.png",
-      "ombre": "calques/20_nef_ombre.png",
-      "auteur": "CA2",
-      "distance_m": 19.5,
-      "contenu": "sol d'acier, murs d'acier gris-brun rivetés (raidisseurs, lisses), colonnes engagées d'acier rivetées à bagues sombres ; ombres des colonnes et de l'établi projetées depuis la lampe",
-      "note": "distance : 1 à 38 m (valeur représentative ci-dessus)"
+      "auteur": "CA2 (base3d Blender) / TP2 (retouche v1, graine 82, retouches DA)",
+      "distance_m": 6.0,
+      "contenu": "nef entière plein cadre : voûte d'acier à doubleaux d'or terni, murs rivetés à gaines et colliers, couchettes et tables en métal, râteliers, établi et servo-lampe, étendard en os vieilli au croissant, crânes-consoles, premier plan ; lumière de la lampe et veille froide cuites.",
+      "note": "distance : 0,5 à 38 m (valeur représentative ci-dessus)",
+      "retouche": "calques/20_nef.retouche.json",
+      "statut": "essai (méthode A, fini_sans_peindre_plan)"
     },
     {
       "fichier": "calques/30_mobilier.png",
       "normal": "calques/30_mobilier_normal.png",
-      "auteur": "CA2",
-      "distance_m": 20.75,
-      "contenu": "couchettes d'acier, râteliers d'armure (plastron, épaulières à lamelles, gorgerin, casque sur support), établi d'armurier (outils, bolter démonté, bras de servo-lampe articulé (socle boulonné, vérin)), étendard de compagnie en TISSU mat, plus sombre que la lampe, sur le mur gauche (plis, pointes, liseré ; motif Luna Wolves à poser par CA1, cA1/bannieres option B)",
-      "note": "distance : 5,5 à 36 m (valeur représentative ci-dessus)"
+      "auteur": "CA2 / TP2 (v1, graine 82)",
+      "contenu": "couchettes, tables, établi et râteliers découpé de la même 20_nef retouchée (alpha de la découpe éclairée CA2) : à poser devant les personnages qui passent derrière",
+      "retouche": "calques/30_mobilier.retouche.json",
+      "distance_m": 6.0,
+      "note_lead": "distance de 20_nef ; SOUS 40_personnages : la découpe contient aussi le mobilier lointain (râteliers, couchettes du fond) qui masquait Dremm et le frère assis. À scinder par profondeur (proche / lointain) pour poser la partie proche devant."
     },
     {
       "fichier": "calques/40_personnages.png",
@@ -101,17 +97,21 @@
     },
     {
       "fichier": "calques/45_lampe.png",
-      "auteur": "CA2",
-      "distance_m": 10.6,
-      "contenu": "tête de servo-lampe : capot, globe lumen dans une cage de laiton (émissif) ; la lumière est la Light2D"
+      "normal": "calques/45_lampe_normal.png",
+      "auteur": "CA2 / TP2 (v1, graine 82)",
+      "contenu": "servo-lampe (bras, tête à cage, globe lumen) découpé de la même 20_nef retouchée (alpha de la découpe éclairée CA2) : à poser devant les personnages qui passent derrière",
+      "retouche": "calques/45_lampe.retouche.json",
+      "distance_m": 6.0,
+      "note_lead": "distance de 20_nef (même image, même parallaxe) ; posé après 40_personnages"
     },
     {
       "fichier": "calques/50_avant_plan.png",
       "normal": "calques/50_avant_plan_normal.png",
-      "auteur": "CA2",
-      "distance_m": 2.85,
-      "contenu": "armure sur support presque noire au premier plan gauche, liseré chaud côté lampe ; coin de couchette en bas à droite",
-      "note": "distance : 2,3 à 3,4 m (valeur représentative ci-dessus)"
+      "auteur": "CA2 / TP2 (v1, graine 82)",
+      "contenu": "premier plan découpé de la même 20_nef retouchée (alpha de la découpe éclairée CA2) : à poser devant les personnages qui passent derrière",
+      "retouche": "calques/50_avant_plan.retouche.json",
+      "distance_m": 6.0,
+      "note_lead": "distance de 20_nef (même image, même parallaxe) ; posé après 40_personnages"
     },
     {
       "fichier": "calques/90_particules.png",
@@ -126,5 +126,10 @@
   "apercus": [
     "apercu.png"
   ],
-  "statut": "essai v2"
+  "statut": "essai (méthode A)",
+  "sauvegarde_avant_base3d": "avant_base3d_2026-11-30/",
+  "pret_jeu": true,
+  "reserves_da": [
+    "figures : kit brut non peint, passent devant le mobilier peint ; en attente des découpes TP2 (mobilier, avant-plan) et du 5b peint"
+  ]
 }

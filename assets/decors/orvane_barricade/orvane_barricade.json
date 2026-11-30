@@ -52,17 +52,31 @@
       "note": "avenue, façades, linge et fanions tendus"
     },
     {
+      "fichier": "calques/31_fumee.png",
+      "ordre": 31,
+      "auteur": "TP3",
+      "note": "fumée entre les façades et les feux, fusion normale"
+    },
+    {
       "fichier": "calques/33_feux.png",
       "ordre": 33,
       "fusion": "additif",
       "emissif": true,
-      "anim": "flammes 6-9 Hz, braises montantes",
-      "note": "braseros DERRIÈRE la barricade"
-    },
-    {
-      "fichier": "calques/gabarit_34_civils.png",
-      "ordre": 34,
-      "note": "gabarit : têtes des civils derrière la barricade"
+      "anim": "boucle de 8 images à 9 i/s (moteur : « boucle »)",
+      "note": "braseros DERRIÈRE la barricade",
+      "boucle": {
+        "images": [
+          "calques/33_feux.png",
+          "calques/33_feux_f01.png",
+          "calques/33_feux_f02.png",
+          "calques/33_feux_f03.png",
+          "calques/33_feux_f04.png",
+          "calques/33_feux_f05.png",
+          "calques/33_feux_f06.png",
+          "calques/33_feux_f07.png"
+        ],
+        "ips": 9
+      }
     },
     {
       "fichier": "calques/35_barricade.png",
@@ -70,11 +84,6 @@
       "normal": "calques/35_barricade_normal.png",
       "eclaire": true,
       "note": "meubles, porte, roue, sacs, drapeau du gouverneur (pourpre, bande blanche) ; à animer : le drapeau ondule"
-    },
-    {
-      "fichier": "calques/gabarit_40_personnages.png",
-      "ordre": 40,
-      "note": "gabarit : l'émissaire (manteau évasé, mains vides), Vaskar de dos coupé à gauche, Dremm à droite"
     },
     {
       "fichier": "calques/45_fenetres_allumees.png",
@@ -162,5 +171,27 @@
   "canvas_modulate": "#3C4460",
   "apercu": "apercu_nuit.png (21 % sous #1A1612)",
   "regles": "pas d'Œil d'Horus, aucun texte lisible, aucune image officielle ; personnages non alignés",
-  "source": "etude-heresie/cA2/or_barricade_calques.py [--4k]"
+  "source": "etude-heresie/cA2/or_barricade_calques.py [--4k]",
+  "pret_jeu": true,
+  "pret_jeu_note": "décor v2 validé DA en jeu (30/11) ; personnages à venir (gabarits)",
+  "calques_retires": [
+    {
+      "calque": {
+        "fichier": "calques/gabarit_34_civils.png",
+        "ordre": 34,
+        "note": "gabarit : têtes des civils derrière la barricade"
+      },
+      "retire": "2026-11-30",
+      "raison": "règle GD : aucun gabarit dans une scène, personnages par les rigs (Lead)"
+    },
+    {
+      "calque": {
+        "fichier": "calques/gabarit_40_personnages.png",
+        "ordre": 40,
+        "note": "gabarit : l'émissaire (manteau évasé, mains vides), Vaskar de dos coupé à gauche, Dremm à droite"
+      },
+      "retire": "2026-11-30",
+      "raison": "règle GD : aucun gabarit dans une scène, personnages par les rigs (Lead)"
+    }
+  ]
 }

@@ -115,7 +115,7 @@ KRENN: La flotte du Maître de Guerre. On rentre à la maison.
 // ================================================================ 5. La galerie : dernière scène de l'épisode
 === galerie_fin
 @decor barge_galerie
-@ambiance ep03_barge 2
+@ambiance ep05_barge_galerie 2
 @plan galerie_etoiles
 -> galerie_fin_haute [si relation_dremm >= 2]
 -> galerie_fin_basse [si relation_dremm <= -2]
@@ -154,7 +154,7 @@ DREMM (assurance): Moi, je suis monté. Toi, tu regardes en bas.
 
 // ================================================================ 6. L'archive : fin de l'épisode 1
 === archive_fin
-@decor archive
+@decor archive_fin
 @musique stop 4
 @ambiance archive 2
 @plan archive_table_fin

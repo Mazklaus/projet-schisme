@@ -112,7 +112,20 @@
       ],
       "lampe_suit_joueur": {
         "distance_px": 500
-      }
+      },
+      "figures": [
+        {
+          "id": "dremm",
+          "perso": "dremm_enfant",
+          "de": [
+            1300,
+            760
+          ],
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Dremm enfant, accroupi derrière la lampe ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
+          "echelle": 0.55,
+          "peint": "40_personnages"
+        }
+      ]
     },
     "cthonia_proche": {
       "plan": "cthonia_main_tendue",
@@ -406,7 +419,47 @@
             "duree": 3.0
           }
         }
-      }
+      },
+      "figures": [
+        {
+          "id": "vaskar",
+          "perso": "vaskar",
+          "de": [
+            760,
+            940
+          ],
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Vaskar du Triomphe ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
+          "peint": "45_vaskar"
+        },
+        {
+          "id": "krenn",
+          "perso": "krenn",
+          "de": [
+            1250,
+            880
+          ],
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; même place que le figurant de la tranche (poi_sergent), qui l'emporte"
+        },
+        {
+          "id": "ilse",
+          "perso": "ilse",
+          "de": [
+            2470,
+            905
+          ],
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; même place que le prop de la tranche (poi_ilse), qui l'emporte"
+        },
+        {
+          "id": "dremm",
+          "perso": "dremm",
+          "de": [
+            1360,
+            940
+          ],
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Dremm du Triomphe ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
+          "peint": "48_dremm"
+        }
+      ]
     },
     "triomphe": {
       "plein_ecran": {
@@ -423,7 +476,78 @@
         "sortie_s": 0.6,
         "_note": "Raccord par le regard : l'œil de l'enfant (cthonia_regard), puis celui de Vaskar adulte (CA1, commande du GD 27/11), qui s'ouvre sur Ullanor 1a."
       }
+    },
+    "aube": {
+      "etat_decor": [
+        {
+          "depuis": "avant_aube",
+          "etat": "aube",
+          "duree_s": 25
+        }
+      ],
+      "figures": [
+        {
+          "id": "vaskar",
+          "perso": "vaskar",
+          "de": [
+            700,
+            980
+          ],
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; bord gauche de la voie, au premier plan, tourné vers la voie et la poutre ; décor sans bloc camera : échelle à régler (Lead)",
+          "regard": "d"
+        }
+      ]
+    },
+    "nuit": {
+      "figures": [
+        {
+          "id": "dremm",
+          "perso": "dremm",
+          "de": [
+            760,
+            905
+          ],
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; près du feu de gauche ; décor sans bloc camera : échelle à régler (Lead)",
+          "regard": "d"
+        },
+        {
+          "id": "vaskar",
+          "perso": "vaskar",
+          "de": [
+            640,
+            935
+          ],
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; un pas devant Dremm, il regarde vers la voie (« Vers la poutre ») ; décor sans bloc camera",
+          "regard": "d"
+        }
+      ]
     }
+  },
+  "nuit": {
+    "_note": "Marche dirigée (revue Game Designer validée GD, 30/11) ; LD : Vaskar vient s'asseoir à côté de Dremm, qui regarde la voie (vers la droite, règle GD : pas de miroir). Sans point.",
+    "decor": "ullanor_nuit",
+    "depart": [
+      250,
+      940
+    ],
+    "limites": [
+      200,
+      880,
+      900,
+      120
+    ],
+    "echelle": 0.55,
+    "declencheurs": [
+      {
+        "x": 620,
+        "noeud": "nuit_feu"
+      },
+      {
+        "apres": [],
+        "max_s": 20,
+        "noeud": "nuit_feu"
+      }
+    ]
   },
   "decors": {
     "archive": {

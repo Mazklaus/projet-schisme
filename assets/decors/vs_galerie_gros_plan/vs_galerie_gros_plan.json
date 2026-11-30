@@ -125,25 +125,6 @@
       "note": "déjà éclairé et flou"
     },
     {
-      "fichier": "calques/gabarit_40_gauche.png",
-      "pour": "CA1"
-    },
-    {
-      "fichier": "calques/gabarit_40_droite.png",
-      "pour": "CA1"
-    },
-    {
-      "fichier": "calques/gabarit_41_lisere_gauche.png",
-      "mode": "additif",
-      "pour": "CA1",
-      "contenu": "liseré du soleil côté droit (état flotte)"
-    },
-    {
-      "fichier": "calques/gabarit_41_lisere_droite.png",
-      "mode": "additif",
-      "pour": "CA1"
-    },
-    {
       "fichier": "calques/90_poussiere.png",
       "auteur": "CA2",
       "contenu": "poussière floue, à faire dériver ; état nuit : opacité 0,4"
@@ -151,5 +132,42 @@
   ],
   "generateur": "cA2/gros_plans_ep01.py galerie [--4k]",
   "statut": "VALIDÉ par le DA (27/11, corrections faites), 1080 et 4k",
-  "4k": "calques/4k/ (mêmes noms)"
+  "4k": "calques/4k/ (mêmes noms)",
+  "calques_retires": [
+    {
+      "calque": {
+        "fichier": "calques/gabarit_40_gauche.png",
+        "pour": "CA1"
+      },
+      "retire": "2026-11-30",
+      "raison": "règle GD : aucun gabarit dans une scène, personnages par les rigs (Lead)"
+    },
+    {
+      "calque": {
+        "fichier": "calques/gabarit_40_droite.png",
+        "pour": "CA1"
+      },
+      "retire": "2026-11-30",
+      "raison": "règle GD : aucun gabarit dans une scène, personnages par les rigs (Lead)"
+    },
+    {
+      "calque": {
+        "fichier": "calques/gabarit_41_lisere_gauche.png",
+        "mode": "additif",
+        "pour": "CA1",
+        "contenu": "liseré du soleil côté droit (état flotte)"
+      },
+      "retire": "2026-11-30",
+      "raison": "règle GD : aucun gabarit dans une scène, personnages par les rigs (Lead)"
+    },
+    {
+      "calque": {
+        "fichier": "calques/gabarit_41_lisere_droite.png",
+        "mode": "additif",
+        "pour": "CA1"
+      },
+      "retire": "2026-11-30",
+      "raison": "règle GD : aucun gabarit dans une scène, personnages par les rigs (Lead)"
+    }
+  ]
 }

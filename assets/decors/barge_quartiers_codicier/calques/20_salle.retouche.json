@@ -1,0 +1,11 @@
+{
+ "methode": "A (zone seule, recollée sur la v2)",
+ "sortie": "20_salle.png",
+ "force": 0.7,
+ "profondeur": 0.5,
+ "graine": 81,
+ "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_quartiers_codicier/base3d_v3/rendu.png",
+ "zone": "rectangle x 925-1105, y 420-715 (masque_changements CA2), flou 8",
+ "negatif_tete": "candles, candelabra, chandelier, flames, cross",
+ "finition": "lumiere_reprise r=8 + étalonnage radial de la v2 ; tête du lumen (cage à barreaux verticaux) recollée du rendu à 85 %"
+}

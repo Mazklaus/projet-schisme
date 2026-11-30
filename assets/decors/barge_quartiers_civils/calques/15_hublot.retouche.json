@@ -1,0 +1,39 @@
+{
+  "entree": "/mnt/project-files/etude-heresie/chaine-images/retouche/barge_quartiers_civils/blender_v1/15_hublot.png",
+  "sortie": "calques/15_hublot.png",
+  "date": "2026-11-30T00:17:48",
+  "modeles": [
+    "Lykon/dreamshaper-xl-lightning",
+    "diffusers/controlnet-depth-sdxl-1.0-small",
+    "madebyollin/sdxl-vae-fp16-fix"
+  ],
+  "invite": ", thick dark porthole glass in a riveted brass ring on a steel bulkhead, cold faint reflection, grimdark oil painting, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+  "invite_negative": "people, figures, text, letters, writing, words, wires, thin lines, flat yellow, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+  "reglages": {
+    "modele": "xl",
+    "preset": "thick dark porthole glass in a riveted brass ring on a steel bulkhead, cold faint reflection, grimdark oil painting",
+    "invite": "",
+    "force": 0.65,
+    "pas": 8,
+    "cfg": 2.0,
+    "controle": 0.6,
+    "largeur": 1536,
+    "profondeur": "/mnt/project-files/etude-heresie/chaine-images/retouche/barge_quartiers_civils/blender_v1/15_hublot_profondeur.png",
+    "fond": "2A2C30",
+    "marge": 0.08,
+    "alpha_nouveau": false,
+    "lumiere": 10.0,
+    "couleur": 0.7,
+    "composantes": false,
+    "masque": "",
+    "proteger": "/home/user/essais/civ/prot_15_hublot.png",
+    "negatif": "people, figures, text, letters, writing, words, wires, thin lines, flat yellow",
+    "identite": "",
+    "identite_force": 0.6,
+    "graines": "72"
+  },
+  "statut": "essai",
+  "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
+  "finir_decor": true,
+  "reprise_de": "/mnt/project-files/etude-heresie/chaine-images/retouche/barge_quartiers_civils/fond_blender/15_hublot_g72.png"
+}

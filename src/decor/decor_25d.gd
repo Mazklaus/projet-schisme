@@ -106,6 +106,22 @@ uniform float balancement = 0.0;
 uniform vec2 taille_px = vec2(1.0);
 uniform float graine = 0.0;
 uniform float vitesse = 1.0;
+// Blanc os (décision GD 30/11, en attendant l'armure 5b) : les blancs peu saturés des figurines
+// de kit virent à l'ivoire chaud, désaturés, et se salissent vers les pieds (ligne « pieds »).
+uniform float os_force = 0.0;
+uniform vec4 os_teinte : source_color = vec4(0.902, 0.863, 0.769, 1.0);
+uniform float os_desat = 0.25;
+uniform float crasse_px = 70.0;
+uniform float crasse_force = 0.55;
+uniform vec4 crasse : source_color = vec4(0.62, 0.56, 0.46, 1.0);
+// Accord à la scène (comme les bustes) : teinte d'ambiance du décor, plafond de luminance sous
+// ses hautes lumières, liseré côté source (position en px de l'image).
+uniform vec4 accord : source_color = vec4(1.0);
+uniform float accord_force = 0.0;
+uniform float plafond = 1.0;
+uniform vec2 source_px = vec2(0.0);
+uniform vec4 source_couleur : source_color = vec4(1.0);
+uniform float lisere = 0.0;
 varying vec4 modulation;
 void vertex() {
 	modulation = COLOR;
@@ -127,6 +143,23 @@ void fragment() {
 	}
 	vec4 c = texture(TEXTURE, uv);
 	NORMAL_MAP = texture(NORMAL_TEXTURE, uv).rgb;
+	if (os_force > 0.0) {
+		float l = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
+		float mx = max(c.r, max(c.g, c.b));
+		float sat = (mx - min(c.r, min(c.g, c.b))) / max(mx, 0.001);
+		float blanc = smoothstep(0.30, 0.65, l) * (1.0 - smoothstep(0.10, 0.28, sat));
+		vec3 t = mix(c.rgb, vec3(l), os_desat) * os_teinte.rgb;
+		float sale = h > 0.0 ? (1.0 - smoothstep(0.0, crasse_px, h * taille_px.y)) * crasse_force : 0.0;
+		t = mix(t, t * crasse.rgb, sale);
+		t = mix(t, t * accord.rgb, accord_force);
+		{ float lt = max(dot(t, vec3(0.2126, 0.7152, 0.0722)), 0.001); float g = plafond * 0.7; float lp = lt < g ? lt : g + (plafond - g) * (1.0 - exp(-(lt - g) / (plafond - g))); t *= lp / lt; }
+		c.rgb = mix(c.rgb, t, blanc * os_force);
+		if (lisere > 0.0 && c.a > 0.5) {
+			vec2 dir = normalize(source_px - UV * taille_px + vec2(0.001));
+			float voisin = texture(TEXTURE, uv + dir * 3.0 / taille_px).a;
+			c.rgb += source_couleur.rgb * lisere * (1.0 - voisin) * os_force;
+		}
+	}
 	COLOR = vec4(mix(c.rgb, voile.rgb, force), c.a) * modulation;
 }
 """
@@ -272,10 +305,24 @@ static func lire(id: String, dossier_decors := DOSSIER) -> Dictionary:
 		d = depuis_guide(d, chemin.get_base_dir())
 	elif typeof(d) == TYPE_DICTIONARY and d.has("resolution") and d.has("calques"):
 		d = depuis_planche(d, chemin.get_base_dir())
+	if typeof(d) == TYPE_DICTIONARY and typeof(d.get("calques")) == TYPE_ARRAY:
+		d.calques = sans_gabarits(d.calques, id)
 	var erreurs := valider(d)
 	if not erreurs.is_empty():
 		return {"erreurs": erreurs}
 	return d
+
+
+## Règle GD (30/11) : aucun gabarit_* dans une scène. Les silhouettes de mise en place de la DA
+## ne vont plus en jeu (les personnages viennent des rigs) ; on les écarte à la lecture, avant
+## que les indices des calques ne soient fixés (appliquer_etat s'appuie sur eux).
+static func sans_gabarits(calques: Array, id := "") -> Array:
+	return calques.filter(func(k):
+		var f := String(k.get("fichier", "")) if typeof(k) == TYPE_DICTIONARY else ""
+		if f.get_file().begins_with("gabarit_"):
+			push_warning("Décor %s : gabarit écarté (règle GD) : %s" % [id, f])
+			return false
+		return true)
 
 
 ## Convertit un <plan>.json du guide de style (§6) au format moteur :
@@ -297,9 +344,6 @@ static func depuis_planche(g: Dictionary, dossier: String) -> Dictionary:
 	var calques := []
 	for k in liste:
 		var f: String = k.fichier
-		var gabarit := f.get_base_dir().path_join("gabarit_" + f.get_file())
-		if not ResourceLoader.exists(dossier.path_join(f)) and ResourceLoader.exists(dossier.path_join(gabarit)):
-			f = gabarit
 		if not ResourceLoader.exists(dossier.path_join(f)):
 			push_warning("Décor %s : calque absent, ignoré : %s" % [g.get("nom", "?"), f])
 			continue
@@ -313,7 +357,7 @@ static func depuis_planche(g: Dictionary, dossier: String) -> Dictionary:
 			c.ombre = k.ombre
 		if String(k.get("fusion", "")).contains("additif"):
 			c.melange = "addition"
-		for cle in ["etat", "intensite_par_etat", "couleur_intensite_par_etat", "modulate_par_etat"]:
+		for cle in ["etat", "intensite_par_etat", "couleur_intensite_par_etat", "modulate_par_etat", "boucle"]:
 			if k.has(cle):
 				c[cle] = k[cle]
 		if k.has("couleur") or k.has("intensite"):
@@ -354,7 +398,8 @@ static func depuis_planche(g: Dictionary, dossier: String) -> Dictionary:
 	var ambiant := String(g.get("canvas_modulate", ""))
 	return {"version": VERSION_FORMAT, "taille": g.resolution, "calques": calques, "source": "planche",
 		"lumieres": lum, "ambiant": ambiant, "etats": etats, "veille": {},
-		"etat_initial": g.get("etat_initial", etats.keys()[0] if not etats.is_empty() else "")}
+		"etat_initial": g.get("etat_initial", etats.keys()[0] if not etats.is_empty() else ""),
+		"boucles": g.get("boucles", null)}
 
 
 ## Vrai si le moteur éclaire ce plan (lumières d'état, ou clé / appoint prévus en Light2D) :
@@ -413,16 +458,17 @@ static func depuis_guide(g: Dictionary, dossier: String) -> Dictionary:
 			k = k.duplicate()
 			k.distance_m = "infini"
 		var f: String = k.fichier
-		var gabarit := f.get_base_dir().path_join("gabarit_" + f.get_file())
-		if not ResourceLoader.exists(dossier.path_join(f)) and ResourceLoader.exists(dossier.path_join(gabarit)):
-			# Personnages pas encore livrés : le gabarit de la DA (silhouettes) tient leur place.
-			push_warning("Décor %s : %s remplacé par son gabarit" % [g.get("plan", "?"), f])
-			f = gabarit
 		if not ResourceLoader.exists(dossier.path_join(f)):
 			# Calque pas encore livré (la DA génère certains calques à l'assemblage) : on le saute.
 			push_warning("Décor %s : calque absent, ignoré : %s" % [g.get("plan", "?"), f])
 			continue
 		var c := {"fichier": f}
+		# « etats » / « etat » posés sur le calque (barge_galerie v3 : 20_baie_aube ["aube", "vs"]) :
+		# le calque n'est visible que dans ces états, avant la règle du suffixe <nom>_<etat>.
+		if typeof(k.get("etats")) == TYPE_ARRAY and not k.etats.is_empty():
+			c.etat = k.etats[0] if k.etats.size() == 1 else k.etats.duplicate()
+		elif typeof(k.get("etat")) == TYPE_STRING and String(k.etat) != "":
+			c.etat = k.etat
 		var base := f.get_basename()
 		if distance_guide(k.get("distance_m")) > 0.0:
 			var d := distance_guide(k.distance_m)
@@ -475,6 +521,9 @@ static func depuis_guide(g: Dictionary, dossier: String) -> Dictionary:
 			var t := Color(amb.couleur) * float(amb.get("gain", 1.0))
 			t.a = 1.0
 			c.teinte = t.to_html()
+		# « exposition » : gain du calque (un mur peint trop sombre qu'on doit lire dans la pénombre).
+		if float(k.get("exposition", 1.0)) != 1.0:
+			c.exposition = float(k.exposition)
 		# Vie du décor (« vie », « foule ») : passée telle quelle au moteur.
 		for cle_vie in ["vie", "foule"]:
 			if k.has(cle_vie):
@@ -491,6 +540,13 @@ static func depuis_guide(g: Dictionary, dossier: String) -> Dictionary:
 		# Le guide écrit « additif » ou « addition ».
 		if String(c.get("melange", "")) in ["additif", "add", "ADD"]:
 			c.melange = "addition"
+		# « position_px » du guide : calque plus petit que le cadre, ou décalé (recadrage caméra).
+		if typeof(k.get("position_px")) == TYPE_ARRAY and k.position_px.size() >= 2:
+			c.position = [float(k.position_px[0]), float(k.position_px[1])]
+		# Réglages par état (comme les planches) : le ciel qui pâlit d'un état à l'autre.
+		for cle_etat in ["intensite_par_etat", "couleur_intensite_par_etat", "modulate_par_etat", "boucle"]:
+			if typeof(k.get(cle_etat)) == TYPE_DICTIONARY:
+				c[cle_etat] = k[cle_etat]
 		calques.append(c)
 	# « etats » du guide : {nom: "00_exterieur_nuit : …"} ; le calque nommé n'est visible que
 	# dans son état.
@@ -640,7 +696,8 @@ static func depuis_guide(g: Dictionary, dossier: String) -> Dictionary:
 		# Plan à lumière peinte sans « ambiance » (Ullanor) : posé à 1,0, comme assembler.py.
 		"peint_sans_ambiance": not g.has("ambiance") and not plan_eclaire(g), "ambiant": ambiant, "veille": veille,
 		"etats": etats_guide, "etat_initial": etats_guide.keys()[0] if not etats_guide.is_empty() else "",
-		"particules": g.particules if typeof(g.get("particules")) == TYPE_ARRAY else []}
+		"particules": g.particules if typeof(g.get("particules")) == TYPE_ARRAY else [],
+		"boucles": g.get("boucles", null)}
 
 
 ## Lumières ponctuelles décrites par la clé ou un appoint du guide de la DA : une seule
@@ -681,12 +738,26 @@ static func lumieres_du_plan(L: Dictionary) -> Array:
 			sortie.append({"position_px": pt, "couleur": L.get("couleur", "#FFB060"), "intensite": energie,
 				"rayon_px": float(L.get("portee_bougie_px", 120.0)) / 2.5, "scintillement": amplitude})
 		return sortie
+	# « portee_px » peut aussi varier par état ({veille: 620, nuit_lampe: 380}) : une lampe seule,
+	# la nuit, porte moins loin.
+	var portee = L.get("portee_px", L.get("rayon_px", 300))
+	var portee_par_etat: Dictionary = portee if typeof(portee) == TYPE_DICTIONARY else {}
+	if not portee_par_etat.is_empty():
+		portee = portee_par_etat.values()[0]
 	for pt in points:
 		var e := {"position_px": pt, "couleur": L.get("couleur", "#FFB060"), "intensite": energie,
-			"rayon_px": float(L.get("portee_px", L.get("rayon_px", 300))) / 2.5, "scintillement": amplitude,
+			"rayon_px": float(portee) / 2.5, "scintillement": amplitude,
 			"hauteur_px": 200.0}
 		if not par_etat.is_empty():
 			e.energie_par_etat = par_etat
+		if L.has("calque"):
+			e.calque = String(L.calque)
+		if not portee_par_etat.is_empty():
+			# en rapport à la portée du premier état : la loi des aperçus peut encore changer rayon_px
+			var r := {}
+			for nom in portee_par_etat:
+				r[nom] = float(portee_par_etat[nom]) / maxf(float(portee), 1.0)
+			e.portee_relative_par_etat = r
 		sortie.append(e)
 	# Cône (lampe à main de Cthonia) : une seconde lumière orientée vers « vers_px ».
 	var cone = L.get("cone")
@@ -731,6 +802,7 @@ func construire() -> void:
 	for c in calques:
 		c.queue_free()
 	calques.clear()
+	_lumieres_en_calque.clear()
 	if id_decor.is_empty():
 		return
 	var d := lire(id_decor, dossier_decors)
@@ -745,6 +817,7 @@ func construire() -> void:
 	_poser_lumieres(d.get("lumieres", []))
 	_poser_particules(d.get("particules", []))
 	set_meta("cle", d.get("cle", {}))
+	_accorder_blanc_os(d)
 	set_meta("rebond", d.get("rebond", {}))
 	peint_sans_ambiance = bool(d.get("peint_sans_ambiance", false))
 	for i in mini(calques.size(), d.calques.size()):
@@ -760,6 +833,67 @@ func construire() -> void:
 	etats = d.get("etats", {})
 	if not String(d.get("etat_initial", "")).is_empty():
 		appliquer_etat(d.etat_initial, 0.0)
+	boucles = boucles_sonores(d)
+	_maj_boucles()
+
+
+# --------------------------------------------------------------------------- son
+
+## Boucles sonores du décor (règle GD 27/11 : un effet visible porte son son) : une seule par nom,
+## même avec deux braseros. Jouées tant que le décor est affiché.
+var boucles := PackedStringArray()
+var _lecteurs_boucles: Array[AudioStreamPlayer] = []
+const VOLUME_BOUCLE_DB := -8.0
+## Volumes propres (Sound Designer 30/11) : la lampe sodium d'orvane_bloc très bas.
+const VOLUMES_BOUCLES := {"lampe_sodium_boucle": -22.0}
+
+
+## « boucles » du JSON (liste de noms sfx_<nom>.ogg, [] : muet), sinon déduites des effets :
+## lumières « brasero… » qui scintillent, particules « braises ».
+static func boucles_sonores(d: Dictionary) -> PackedStringArray:
+	if typeof(d.get("boucles")) == TYPE_ARRAY:
+		return PackedStringArray(d.boucles)
+	var r := PackedStringArray()
+	for L in d.get("lumieres", []):
+		if typeof(L) == TYPE_DICTIONARY and String(L.get("nom", "")).begins_with("brasero") \
+				and float(L.get("scintillement", 0.0)) > 0.0 and not r.has("brasero_boucle"):
+			r.append("brasero_boucle")
+	for p in d.get("particules", []):
+		if typeof(p) == TYPE_DICTIONARY and p.get("type") == "braises" and not r.has("brasero_boucle"):
+			r.append("brasero_boucle")
+	return r
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_VISIBILITY_CHANGED or what == NOTIFICATION_ENTER_TREE:
+		_maj_boucles.call_deferred()
+	elif what == NOTIFICATION_EXIT_TREE:
+		_couper_boucles()
+
+
+func _maj_boucles() -> void:
+	if not is_inside_tree() or not is_visible_in_tree() or boucles.is_empty():
+		_couper_boucles()
+		return
+	if not _lecteurs_boucles.is_empty():
+		return
+	var son := get_tree().root.get_node_or_null(^"Son")
+	if son == null:
+		return
+	for nom in boucles:
+		var l: AudioStreamPlayer = son.boucle_bruitage(nom)
+		if l:
+			l.create_tween().tween_property(l, "volume_db", float(VOLUMES_BOUCLES.get(nom, VOLUME_BOUCLE_DB)), 1.5)
+			_lecteurs_boucles.append(l)
+
+
+func _couper_boucles() -> void:
+	for l in _lecteurs_boucles:
+		if is_instance_valid(l) and l.is_inside_tree():
+			var t := l.create_tween()
+			t.tween_property(l, "volume_db", -60.0, 1.0)
+			t.tween_callback(l.queue_free)
+	_lecteurs_boucles.clear()
 
 
 # --------------------------------------------------------------------------- états
@@ -804,13 +938,19 @@ func appliquer_etat(nom: String, duree := 0.0) -> void:
 		else:
 			image.modulate = cible
 			image.self_modulate = teinte
-	for l in get_children():
+	for l in lumieres():
 		if l is PointLight2D and l.has_meta("couleur_par_etat") and l.get_meta("couleur_par_etat").has(nom):
 			var c: Color = l.get_meta("couleur_par_etat")[nom]
 			if t:
 				t.tween_property(l, "color", c, duree)
 			else:
 				l.color = c
+		if l is PointLight2D and l.has_meta("echelle_par_etat") and l.get_meta("echelle_par_etat").has(nom):
+			var ech := float(l.get_meta("echelle_par_etat")[nom])
+			if t:
+				t.tween_property(l, "texture_scale", ech, duree)
+			else:
+				l.texture_scale = ech
 		if l is Light2D and l.has_meta("energie_par_etat"):
 			var e: Dictionary = l.get_meta("energie_par_etat")
 			if e.has(nom):
@@ -903,6 +1043,19 @@ func _poser_veille(v: Dictionary) -> void:
 	add_child(l)
 
 
+## Lumières posées dans un calque (« calque » de la clé ou d'un appoint), en plus des enfants.
+var _lumieres_en_calque: Array[Light2D] = []
+
+
+## Toutes les lumières du décor : enfants directs et lumières posées dans un calque.
+func lumieres() -> Array:
+	var liste: Array = get_children().filter(func(n): return n is Light2D)
+	for l in _lumieres_en_calque:
+		if is_instance_valid(l):
+			liste.append(l)
+	return liste
+
+
 ## Lumières ponctuelles d'un état (feux du bivouac, lampes) : une PointLight2D chacune, avec
 ## un scintillement léger. Elles éclairent les calques « lumiere » et les personnages posés.
 func _poser_lumieres(liste: Array) -> void:
@@ -950,6 +1103,11 @@ func _poser_lumieres(liste: Array) -> void:
 		l.range_item_cull_mask = int(L.get("masque", MASQUE_LUMIERE))
 		if typeof(L.get("energie_par_etat")) == TYPE_DICTIONARY:
 			l.set_meta("energie_par_etat", L.energie_par_etat)
+		if typeof(L.get("portee_relative_par_etat")) == TYPE_DICTIONARY:
+			var echelles := {}
+			for nom in L.portee_relative_par_etat:
+				echelles[nom] = l.texture_scale * float(L.portee_relative_par_etat[nom])
+			l.set_meta("echelle_par_etat", echelles)
 		if typeof(L.get("compense")) == TYPE_ARRAY:
 			var k: Array = L.compense
 			l.color = Color(l.color.r / maxf(k[0], 0.02), l.color.g / maxf(k[1], 0.02), l.color.b / maxf(k[2], 0.02))
@@ -958,7 +1116,17 @@ func _poser_lumieres(liste: Array) -> void:
 			l.set_meta("energie", l.energy)
 			l.set_meta("scintillement", sc)
 			l.set_meta("phase", randf() * TAU)
-		add_child(l)
+		# « calque » : la lumière suit la parallaxe du calque qui la peint (la lampe de bureau
+		# dans 45_lampe), sinon elle glisse hors de sa source dès que la caméra quitte le centre.
+		var parent: Node = self
+		if L.has("calque"):
+			var couche := get_node_or_null(NodePath("Calque_" + String(L.calque)))
+			if couche is Parallax2D:
+				parent = couche
+				_lumieres_en_calque.append(l)
+			else:
+				push_warning("Décor %s : lumière sur un calque absent (%s)" % [id_decor, L.calque])
+		parent.add_child(l)
 		if float(L.get("halo", 0.0)) > 0.0:
 			if not textures.has("feu_halo"):
 				textures["feu_halo"] = _texture_lumiere("feu_halo")
@@ -977,7 +1145,7 @@ func _poser_lumieres(liste: Array) -> void:
 			h.modulate = Color(c.r, c.g, c.b, 1.0)
 			h.set_meta("modulate_base", h.modulate)
 			l.set_meta("halo", h)
-			add_child(h)
+			parent.add_child(h)
 
 
 ## Texture radiale d'une lumière (256 px, rayon 128) : « lineaire » (feux) ou « traine »
@@ -1164,7 +1332,7 @@ static func _tache(taille: int, coeur: float) -> GradientTexture2D:
 func _process(_delta: float) -> void:
 	# Scintillement des feux : bruit lent et propre à chaque lumière.
 	var t := Time.get_ticks_msec() / 1000.0
-	for l in get_children():
+	for l in lumieres():
 		if l is PointLight2D and l.has_meta("scintillement"):
 			var e: float = l.get_meta("energie")
 			var sc: float = l.get_meta("scintillement")
@@ -1183,6 +1351,8 @@ func _creer_calque(dossier: String, k: Dictionary, index: int) -> Parallax2D:
 	var couche := Parallax2D.new()
 	# Nom de nœud sans « / » (les fichiers du guide sont dans calques/) : Calque_45_vaskar.
 	couche.name = "Calque_%s" % k.get("nom", String(k.fichier).get_file().get_basename())
+	# Gabarit de la DA tenant la place d'un calque pas encore livré : pas des personnages peints.
+	couche.set_meta("gabarit", String(k.fichier).get_file().begins_with("gabarit_"))
 	couche.scroll_scale = Vector2(p, p)
 	# Parallax2D décale le calque de (1 - p) × (coin haut-gauche de la caméra). On compense
 	# pour que la composition peinte soit exacte quand la caméra est centrée sur le décor :
@@ -1211,9 +1381,11 @@ func _creer_calque(dossier: String, k: Dictionary, index: int) -> Parallax2D:
 			m.set_shader_parameter("voile", Color(k.voile[0]))
 			m.set_shader_parameter("force", float(k.voile[1]))
 		sprite.material = m
-	elif est_foule(k):
-		var m := materiau_foule(tex.diffuse_texture, String(couche.name),
-			k.foule if typeof(k.get("foule")) == TYPE_DICTIONARY else {})
+	elif est_foule(k) or (est_astartes_peint(k) and not k.has("tete") and k.get("melange", "") != "addition"):
+		var reglages: Dictionary = k.foule if typeof(k.get("foule")) == TYPE_DICTIONARY else {}
+		if not est_foule(k):
+			reglages = {"respiration": 0.0, "balancement": 0.0}
+		var m := materiau_foule(tex.diffuse_texture, String(couche.name), reglages)
 		if k.has("voile"):
 			m.set_shader_parameter("voile", Color(k.voile[0]))
 			m.set_shader_parameter("force", float(k.voile[1]))
@@ -1231,12 +1403,23 @@ func _creer_calque(dossier: String, k: Dictionary, index: int) -> Parallax2D:
 		ml.set_shader_parameter("force", float(k.get("force", 1.0)))
 		ml.set_shader_parameter("durete", float(k.get("durete", 1.0)))
 		sprite.material = ml
+	elif k.get("melange", "") in ["multiply", "multiplication"]:
+		# Ombre portée peinte (blanc = sans effet), en multiplication comme les « ombre » des
+		# calques ; hors des Light2D, sinon une lampe l'éclaire comme un rectangle.
+		sprite.material = materiau_ombre()
+		sprite.light_mask = 0
 	elif k.get("melange", "") == "addition":
 		var add := CanvasItemMaterial.new()
 		add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 		sprite.material = add
+	if typeof(k.get("boucle")) == TYPE_DICTIONARY:
+		_boucler(sprite, dossier, k.boucle, String(couche.name))
 	if k.has("teinte"):
 		sprite.self_modulate = Color(k.teinte)
+	if k.has("exposition"):
+		# Au-delà de 1 : le modulate multiplie dans le shader (pas d'écrêtage à 8 bits ici).
+		var e := float(k.exposition)
+		sprite.self_modulate = Color(sprite.self_modulate.r * e, sprite.self_modulate.g * e, sprite.self_modulate.b * e, sprite.self_modulate.a)
 	couche.add_child(sprite)
 	if k.has("tete"):
 		_poser_tete(couche, sprite, dossier, k.tete)
@@ -1251,6 +1434,33 @@ func _creer_calque(dossier: String, k: Dictionary, index: int) -> Parallax2D:
 		couche.add_child(ombre)
 	add_child(couche)
 	return couche
+
+
+## Boucle d'images peintes (feux de la barricade : 33_feux + 33_feux_f01…f07) :
+##   "boucle": {"images": ["calques/33_feux.png", "calques/33_feux_f01.png", …], "ips": 9}
+## L'image du calque est la première ; un Timer fait tourner les suivantes à « ips » images/s,
+## avec un départ décalé par calque pour que deux boucles voisines ne battent pas ensemble.
+func _boucler(sprite: Sprite2D, dossier: String, b: Dictionary, graine: String) -> void:
+	var images: Array[Texture2D] = []
+	for f in b.get("images", []):
+		var chemin := dossier.path_join(String(f))
+		if ResourceLoader.exists(chemin):
+			images.append(load(chemin))
+		else:
+			push_warning("Décor %s : image de boucle introuvable %s" % [id_decor, chemin])
+	if images.size() < 2 or not sprite.texture is CanvasTexture:
+		return
+	var tex := sprite.texture as CanvasTexture
+	var i := [absi(hash(graine)) % images.size()]
+	tex.diffuse_texture = images[i[0]]
+	var t := Timer.new()
+	t.name = "Boucle"
+	t.wait_time = 1.0 / clampf(float(b.get("ips", 9.0)), 1.0, 30.0)
+	t.autostart = true
+	t.timeout.connect(func():
+		i[0] = (i[0] + 1) % images.size()
+		tex.diffuse_texture = images[i[0]])
+	sprite.add_child(t)
 
 
 ## Texture couleur + normales d'une partie ; préfère la version plate (_plat, _plat_normal).
@@ -1291,7 +1501,7 @@ func _poser_tete(couche: Node, corps: Sprite2D, dossier: String, t: Dictionary) 
 
 
 ## Ombre portée en multiplication, dosée par son alpha comme dans assembler.py :
-## img × (1 − a·(1 − rvb)). Le mélange MUL de Godot ignore l'alpha : une ombre livrée en RVB noir
+## img × (1 − a·(1 − rvb)), a dosé en plus par l'alpha du modulate. Le mélange MUL de Godot ignore l'alpha : une ombre livrée en RVB noir
 ## sous un alpha partiel (Astartes des quartiers) noircissait tout le décor.
 const SHADER_OMBRE := """
 shader_type canvas_item;
@@ -1302,7 +1512,7 @@ void vertex() {
 }
 void fragment() {
 	vec4 t = texture(TEXTURE, UV);
-	COLOR = vec4(mix(vec3(1.0), t.rgb, t.a) * modulation.rgb, 1.0);
+	COLOR = vec4(mix(vec3(1.0), t.rgb, t.a * modulation.a) * modulation.rgb, 1.0);
 }
 """
 static var _shader_ombre: Shader
@@ -1371,7 +1581,189 @@ static func materiau_foule(image: Texture2D, graine := "", reglages: Dictionary 
 	if image:
 		m.set_shader_parameter("taille_px", Vector2(image.get_size()))
 		m.set_shader_parameter("pieds", ImageTexture.create_from_image(lignes_de_pieds(image.get_image())))
+	appliquer_blanc_os(m)
 	return m
+
+
+## Réglages du blanc os (data/blanc_os.json) ; {} quand il est coupé.
+const BLANC_OS := "res://data/blanc_os.json"
+static var _blanc_os = null
+static func blanc_os() -> Dictionary:
+	if _blanc_os == null:
+		var d = JSON.parse_string(FileAccess.get_file_as_string(BLANC_OS)) if FileAccess.file_exists(BLANC_OS) else null
+		_blanc_os = d if typeof(d) == TYPE_DICTIONARY and d.get("actif", false) else {}
+	return _blanc_os
+
+
+static func appliquer_blanc_os(m: ShaderMaterial) -> void:
+	var b := blanc_os()
+	if b.is_empty():
+		return
+	m.set_shader_parameter("os_force", float(b.get("force", 1.0)))
+	m.set_shader_parameter("os_teinte", Color(String(b.get("teinte", "#E6DCC4"))))
+	m.set_shader_parameter("os_desat", float(b.get("desaturation", 0.25)))
+	m.set_shader_parameter("crasse_px", float(b.get("crasse_px", 70.0)))
+	m.set_shader_parameter("crasse_force", float(b.get("crasse_force", 0.55)))
+	m.set_shader_parameter("crasse", Color(String(b.get("crasse", "#9E8F75"))))
+
+
+## Figurant d'Astartes en sprite (frere_1, vaskar… : data/blanc_os.json « figurants ») : même
+## blanc os, la crasse monte depuis le bas de l'image.
+const SHADER_OS_SPRITE := """
+shader_type canvas_item;
+uniform vec4 os_teinte : source_color = vec4(0.902, 0.863, 0.769, 1.0);
+uniform float os_force = 1.0;
+uniform float os_desat = 0.25;
+uniform float crasse_frac = 0.3;
+uniform float crasse_force = 0.55;
+uniform vec4 crasse : source_color = vec4(0.62, 0.56, 0.46, 1.0);
+uniform vec4 accord : source_color = vec4(1.0);
+uniform float accord_force = 0.0;
+uniform float plafond = 1.0;
+uniform vec2 source_dir = vec2(0.0);
+uniform vec4 source_couleur : source_color = vec4(1.0);
+uniform float lisere = 0.0;
+void fragment() {
+	vec4 c = texture(TEXTURE, UV);
+	float l = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
+	float mx = max(c.r, max(c.g, c.b));
+	float sat = (mx - min(c.r, min(c.g, c.b))) / max(mx, 0.001);
+	float blanc = smoothstep(0.30, 0.65, l) * (1.0 - smoothstep(0.10, 0.28, sat));
+	vec3 t = mix(c.rgb, vec3(l), os_desat) * os_teinte.rgb;
+	t = mix(t, t * crasse.rgb, (1.0 - smoothstep(0.0, crasse_frac, 1.0 - UV.y)) * crasse_force);
+	t = mix(t, t * accord.rgb, accord_force);
+	{ float lt = max(dot(t, vec3(0.2126, 0.7152, 0.0722)), 0.001); float g = plafond * 0.7; float lp = lt < g ? lt : g + (plafond - g) * (1.0 - exp(-(lt - g) / (plafond - g))); t *= lp / lt; }
+	c.rgb = mix(c.rgb, t, blanc * os_force);
+	if (lisere > 0.0 && c.a > 0.5 && length(source_dir) > 0.0) {
+		float voisin = texture(TEXTURE, UV + normalize(source_dir) * 3.0 * TEXTURE_PIXEL_SIZE).a;
+		c.rgb += source_couleur.rgb * lisere * (1.0 - voisin) * os_force;
+	}
+	COLOR = c * COLOR;
+}
+"""
+static var _shader_os_sprite: Shader
+
+
+static func materiau_os_sprite(nom: String) -> ShaderMaterial:
+	var b := blanc_os()
+	if b.is_empty() or not nom in b.get("figurants", []):
+		return null
+	if _shader_os_sprite == null:
+		_shader_os_sprite = Shader.new()
+		_shader_os_sprite.code = SHADER_OS_SPRITE
+	var m := ShaderMaterial.new()
+	m.shader = _shader_os_sprite
+	m.set_shader_parameter("os_force", float(b.get("force", 1.0)))
+	m.set_shader_parameter("os_teinte", Color(String(b.get("teinte", "#E6DCC4"))))
+	m.set_shader_parameter("os_desat", float(b.get("desaturation", 0.25)))
+	m.set_shader_parameter("crasse_frac", float(b.get("crasse_frac", 0.3)))
+	m.set_shader_parameter("crasse_force", float(b.get("crasse_force", 0.55)))
+	m.set_shader_parameter("crasse", Color(String(b.get("crasse", "#9E8F75"))))
+	return m
+
+
+## Accord des Astartes en blanc os à la scène (retour DA 30/11) : teinte moyenne du décor
+## (calque peint le plus couvrant, hors personnages et additifs), plafond de luminance au
+## centile « plafond_centile » de ce calque, liseré venant de la clé (position_px, couleur).
+## Le résultat reste en méta « accord_os » pour les figurants posés ensuite (accorder_sprite).
+func _accorder_blanc_os(d: Dictionary) -> void:
+	var b := blanc_os()
+	if b.is_empty():
+		return
+	var ref: Image = null
+	var couverture := -1.0
+	for i in mini(calques.size(), d.calques.size()):
+		var k: Dictionary = d.calques[i]
+		if est_foule(k) or est_astartes_peint(k) or k.get("melange", "") != "" or k.has("etat"):
+			continue
+		var spr := calques[i].get_node_or_null("Image") as Sprite2D
+		if spr == null or spr.texture == null:
+			continue
+		var tex: Texture2D = spr.texture.diffuse_texture if spr.texture is CanvasTexture else spr.texture
+		var img := tex.get_image()
+		if img == null:
+			continue
+		img = img.duplicate()
+		if img.is_compressed():
+			img.decompress()
+		img.resize(96, 54, Image.INTERPOLATE_BILINEAR)
+		var n := 0.0
+		for y in 54:
+			for x in 96:
+				n += img.get_pixel(x, y).a
+		if n > couverture:
+			couverture = n
+			ref = img
+	var acc := {"accord": Color.WHITE, "plafond": 1.0}
+	if ref:
+		var somme := Vector3.ZERO
+		var poids := 0.0
+		var lums: Array[float] = []
+		for y in 54:
+			for x in 96:
+				var c := ref.get_pixel(x, y)
+				if c.a > 0.5:
+					somme += Vector3(c.r, c.g, c.b)
+					poids += 1.0
+					lums.append(c.get_luminance())
+		if poids > 0.0:
+			var m := somme / poids
+			var mx := maxf(m.x, maxf(m.y, m.z))
+			acc.accord = Color(m.x / mx, m.y / mx, m.z / mx) if mx > 0.0 else Color.WHITE
+			lums.sort()
+			acc.plafond = lums[int(clampf(float(b.get("plafond_centile", 0.97)), 0.0, 1.0) * (lums.size() - 1))]
+	var cle: Dictionary = d.get("cle", {}) if typeof(d.get("cle")) == TYPE_DICTIONARY else {}
+	acc.source_px = Vector2(cle.position_px[0], cle.position_px[1]) if typeof(cle.get("position_px")) == TYPE_ARRAY else Vector2(-1, -1)
+	var coul = cle.get("couleur", "#FFFFFF")
+	if typeof(coul) == TYPE_DICTIONARY and not coul.is_empty():
+		coul = coul.values()[0]
+	acc.source_couleur = couleur_guide(coul) if typeof(coul) in [TYPE_STRING, TYPE_COLOR] else Color.WHITE
+	set_meta("accord_os", acc)
+	for c in calques:
+		var spr := c.get_node_or_null("Image") as Sprite2D
+		if spr and spr.material is ShaderMaterial and spr.material.shader == _shader_foule:
+			_regler_accord(spr.material, acc, b)
+			spr.material.set_shader_parameter("source_px", acc.source_px)
+
+
+static func _regler_accord(m: ShaderMaterial, acc: Dictionary, b: Dictionary) -> void:
+	m.set_shader_parameter("accord", acc.accord)
+	m.set_shader_parameter("accord_force", float(b.get("accord_force", 0.5)))
+	m.set_shader_parameter("plafond", float(acc.plafond) * float(b.get("plafond_marge", 1.0)))
+	m.set_shader_parameter("source_couleur", acc.get("source_couleur", Color.WHITE))
+	m.set_shader_parameter("lisere", float(b.get("lisere", 0.25)) if acc.get("source_px", Vector2(-1, -1)).x >= 0.0 else 0.0)
+
+
+## Figurant d'Astartes en sprite posé dans un décor : même accord, liseré vers la clé.
+static func accorder_sprite(s: Sprite2D) -> void:
+	if s == null or not (s.material is ShaderMaterial) or s.material.shader != _shader_os_sprite:
+		return
+	var n: Node = s.get_parent()
+	while n and not n is Decor25D:
+		n = n.get_parent()
+	var decor := n as Decor25D
+	if decor == null:
+		# Le monde des figurants est frère du décor dans certains chapitres : on cherche à côté.
+		for frere in (s.get_parent().get_parent().get_children() if s.get_parent() and s.get_parent().get_parent() else []):
+			if frere is Decor25D:
+				decor = frere
+				break
+	if decor == null or not decor.has_meta("accord_os"):
+		return
+	var acc: Dictionary = decor.get_meta("accord_os")
+	_regler_accord(s.material, acc, blanc_os())
+	if acc.source_px.x >= 0.0:
+		s.material.set_shader_parameter("source_dir", acc.source_px - s.global_position)
+
+
+## Calque d'Astartes peint hors des « personnages » (47_vaskar du briefing) : blanc os sans vie.
+static func est_astartes_peint(k: Dictionary) -> bool:
+	var b := blanc_os()
+	var nom := String(k.get("nom", String(k.get("fichier", "")).get_file().get_basename()))
+	for motif in b.get("calques", []):
+		if nom.contains(String(motif)) and not nom.contains("lisere"):
+			return true
+	return false
 
 
 ## Matériau d'un calque qui vit (bloc « vie ») :

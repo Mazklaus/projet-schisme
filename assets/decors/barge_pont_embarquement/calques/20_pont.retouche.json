@@ -1,0 +1,51 @@
+{
+ "entree": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_pont_embarquement/base3d/rendu.png",
+ "sortie": "20_pont.png",
+ "date": "2026-11-30T00:15:08",
+ "modeles": [
+  "Lykon/dreamshaper-xl-lightning",
+  "diffusers/controlnet-depth-sdxl-1.0-small",
+  "madebyollin/sdxl-vae-fp16-fix"
+ ],
+ "invite": ", gothic starship embarkation deck hangar, riveted dark steel bulkheads, buttressed pilasters with conduits and cable bundles, ribbed bronze arches, carved skull corbels, hanging banners, unlit lumen lanterns, worn riveted steel deck plates with hazard stripes, oil stains, hoses, heavy chains, crates, barrels, dusty sunbeam, warm sodium lamps, painterly concept art, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+ "invite_negative": "people, figures, text, letters, writing, chaos symbols, eye, glowing eyes, lit candles, flames, glowing lamps, new light sources, thin wires, flat smooth walls, blurry, wood, wooden planks, horns, demon skull, inscription, glyphs, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+ "reglages": {
+  "modele": "xl",
+  "preset": "gothic starship embarkation deck hangar, riveted dark steel bulkheads, buttressed pilasters with conduits and cable bundles, ribbed bronze arches, carved skull corbels, hanging banners, unlit lumen lanterns, worn riveted steel deck plates with hazard stripes, oil stains, hoses, heavy chains, crates, barrels, dusty sunbeam, warm sodium lamps, painterly concept art",
+  "invite": "",
+  "force": 0.65,
+  "pas": 8,
+  "cfg": 2.0,
+  "controle": 0.5,
+  "largeur": 1536,
+  "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_pont_embarquement/base3d/profondeur.png",
+  "fond": "3C322A",
+  "marge": 0.08,
+  "alpha_nouveau": false,
+  "lumiere": 10.0,
+  "couleur": 0.5,
+  "composantes": false,
+  "masque": "masque.png",
+  "proteger": "",
+  "negatif": "people, figures, text, letters, writing, chaos symbols, eye, glowing eyes, lit candles, flames, glowing lamps, new light sources, thin wires, flat smooth walls, blurry, wood, wooden planks, horns, demon skull, inscription, glyphs",
+  "identite": "",
+  "identite_force": 0.6,
+  "graines": "81"
+ },
+ "statut": "essai",
+ "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
+ "calque": "20_pont (alpha de base3d/rendu_interieur.png)",
+ "base": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_pont_embarquement/base3d_v3/rendu.png",
+ "finition": "force 0,65 ; masque emblèmes/or/crânes/trappe (mélange) ; bande du mur du fond (taches de soleil) reprise du rendu ; lumière basse fréquence du rendu remise (lumiere_reprise.py r=8) ; pas de peindre_plan ; étalonnage DA 30/11 (etalon_pont.py) : tache de soleil et faisceau ~+22 % réchauffés sous masque rendu/plat, baie en dégradé chaud bas-gauche + salissure (alpha du verre monté localement 34→190, autorisé DA), pré-texture légère sur la bande recollée || 30/11 nuit : verrière v3 de CA2 (meneaux rivetés, imposte, lancettes, oculus) repeinte sur base3d_v3 avec les mêmes réglages (0,65, graine 81, masque v3 + verrière protégée à ~16 %), lumière reprise r=8, étalonnage etalon_pont3.py (même logique), verre adouci ; recollée dans la verrière (x>1560, y 80-760) et sur la zone où la base v2 contenait l ancienne navette, fondu 8 px ; reste identique à la 20_pont validée",
+ "4k": "4k/20_pont.png : agrandissement Lanczos",
+ "temps_s": 76,
+ "validation": "DA 30/11, après étalonnage",
+ "methode": "A (base Blender éclairée de CA2 + img2img ControlNet profondeur, sans peindre_plan, GD 29/11)",
+ "force": 0.65,
+ "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_pont_embarquement/base3d/profondeur.png",
+ "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_pont_embarquement/base3d_v3/rendu.png",
+ "verriere_v3": {
+  "retouche": "pont3_f0.65_g81.png",
+  "script": "etalon_pont3.py"
+ }
+}

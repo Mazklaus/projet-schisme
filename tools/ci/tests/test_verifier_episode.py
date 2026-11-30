@@ -105,10 +105,72 @@ class TestFinition(Base):
         self.assertTrue(f["maquette"])
         self.assertTrue(any(a.startswith("10_salle") for a in f["aplats"]))
         self.assertFalse(any(a.startswith("00_ciel") for a in f["aplats"]))
-        ecrire(f"{self.r}/assets/decors/salle_reelle/calques/10_salle.retouche.json", {"sortie": "x.png", "date": "2026-11-27T05:00:00"})
+        ret = f"{self.r}/assets/decors/salle_reelle/calques/10_salle.retouche.json"
+        ecrire(ret, {"sortie": "x.png", "date": "2026-11-27T05:00:00", "reglages": {"force": 0.5}})
+        f = self.analyser()["scenes"][0]["f"]
+        self.assertTrue(f["maquette"])                           # force < 0,65 : reste maquette
+        self.assertGreater(f["pct_ancien"], 0)                   # ancienne courbe : comptée peinte
+        ecrire(ret, {"sortie": "x.png", "date": "2026-11-27T05:00:00", "reglages": {"force": 0.7}})
         f = self.analyser()["scenes"][0]["f"]
         self.assertFalse(f["maquette"])
         self.assertGreater(f["pct"], 0)
+
+    def test_methode_a(self):
+        ret = f"{self.r}/assets/decors/salle_reelle/calques/10_salle.retouche.json"
+        fiche = {"sortie": "x.png", "date": "2020-01-01T00:00:00", "methode": "A (GD 29/11)",
+                 "reglages": {"force": 0.5, "profondeur": "10_salle_profondeur.png"}}
+        ecrire(ret, fiche)
+        self.assertTrue(self.analyser()["scenes"][0]["f"]["maquette"])          # base_blender manquante
+        fiche["base_blender"] = "base3d/rendu.png"
+        ecrire(ret, fiche)
+        self.assertFalse(self.analyser()["scenes"][0]["f"]["maquette"])         # complète : peinte (force libre)
+
+    def test_fini_sans_fiche(self):
+        p = f"{self.r}/assets/decors/salle_reelle/salle_reelle.json"
+        with open(p, encoding="utf-8") as f:
+            d = json.load(f)
+        d["pret_jeu"] = True; ecrire(p, d)
+        err = self.analyser()["erreurs"]
+        self.assertTrue(any("pret_jeu : calques/10_salle.png sans fiche" in e for e in err))
+        self.assertFalse(any("00_ciel" in e for e in err))                       # ciel : lissé, exempté
+        for c in ("10_salle", "20_table", "30_mur"):
+            ecrire(f"{self.r}/assets/decors/salle_reelle/calques/{c}.retouche.json",
+                   {"sortie": "x.png", "date": "2020-01-01T00:00:00", "methode": "A", "reglages": {"force": 0.7}})
+        err = self.analyser()["erreurs"]
+        self.assertTrue(any("10_salle.png incomplète (manque profondeur, base_blender)" in e for e in err))
+
+    def test_methodes_retouche_et_main(self):
+        ret = f"{self.r}/assets/decors/salle_reelle/calques/10_salle.retouche.json"
+        ecrire(ret, {"sortie": "x.png", "date": "2020-01-01T00:00:00", "methode": "main"})
+        self.assertTrue(self.analyser()["scenes"][0]["f"]["maquette"])          # main sans auteur
+        ecrire(ret, {"sortie": "x.png", "date": "2020-01-01T00:00:00", "methode": "main", "auteur": "CA2"})
+        self.assertFalse(self.analyser()["scenes"][0]["f"]["maquette"])
+        ecrire(ret, {"sortie": "x.png", "date": "2020-01-01T00:00:00", "methode": "retouche", "force": 0.7})
+        p = f"{self.r}/assets/decors/salle_reelle/salle_reelle.json"
+        with open(p, encoding="utf-8") as f:
+            d = json.load(f)
+        d["pret_jeu"] = True; ecrire(p, d)
+        ecrire(ret, {"sortie": "x.png", "date": "2020-01-01T00:00:00", "methode": "retouche"})
+        self.assertTrue(any("méthode retouche de calques/10_salle.png incomplète (manque force)" in e
+                            for e in self.analyser()["erreurs"]))
+
+    def test_style_verifie_sur_la_capture(self):
+        cap = f"{self.r}/qa/captures/build"
+        ecrire(f"{self.r}/assets/decors/salle_reelle/calques/20_table.retouche.json",
+               {"sortie": "x.png", "date": "2026-11-27T05:00:00", "reglages": {"force": 0.7}})
+        try:
+            ve.CAPTURES = cap
+            png(f"{cap}/salle_reelle.png", plat=True, taille=(960, 540))        # en jeu : encore en aplats
+            f = self.analyser()["scenes"][0]["f"]
+            self.assertTrue(f["maquette"])
+            self.assertTrue(any(x.startswith("20_table") for x in f["refuses"]))
+            a = np.random.default_rng(2).integers(40, 220, (540, 960, 3)).astype(np.uint8)
+            Image.fromarray(a).save(f"{cap}/salle_reelle.png")                 # en jeu : texture partout
+            f = self.analyser()["scenes"][0]["f"]
+            self.assertEqual(f["refuses"], [])
+            self.assertIn("20_table", f["peints_jeu"])
+        finally:
+            ve.CAPTURES = None
 
     def test_4k_plus_ancien_que_la_retouche(self):
         d = f"{self.r}/assets/decors/salle_reelle/calques"
@@ -132,7 +194,7 @@ class TestFinition(Base):
         d = json.load(open(p)); d["statut"] = "fini"; ecrire(p, d)
         self.assertTrue(any("sans capture" in e for e in self.analyser()["erreurs"]))
         png(f"{self.r}/qa/captures/salle_reelle_build.png")
-        self.assertEqual(self.analyser()["erreurs"], [])
+        self.assertFalse(any("sans capture" in e for e in self.analyser()["erreurs"]))
 
     def test_historique(self):
         h = f"{self.r}/qa/historique_ep09.csv"
@@ -150,3 +212,19 @@ class TestFinition(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SpritesRig(unittest.TestCase):
+    """Un rig RigPersonnage (pied/rig.json, ou kit de data/anim/freres.json) compte comme animé."""
+
+    def test_rig_en_pied_et_frere_de_kit(self):
+        with tempfile.TemporaryDirectory() as r:
+            ecrire(f"{r}/assets/personnages/ilse/pied/rig.json", {"pieces": {}})
+            ecrire(f"{r}/assets/personnages/vaskar/pied_dos/rig.json", {"pieces": {}})
+            ecrire(f"{r}/data/anim/freres.json", {"freres": {"frere_1": {"kit": "kit_lw"}, "frere_2": {"kit": "absent"}}})
+            ecrire(f"{r}/assets/personnages/kit_lw/pied/rig.json", {"pieces": {}})
+            self.assertEqual(ve.sprites(r, "ilse"), "animé")
+            self.assertEqual(ve.sprites(r, "vaskar"), "animé")
+            self.assertEqual(ve.sprites(r, "frere_1"), "animé")
+            self.assertEqual(ve.sprites(r, "frere_2"), "provisoire", "kit pas encore livré")
+            self.assertEqual(ve.sprites(r, "dremm"), "provisoire")

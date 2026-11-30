@@ -1,0 +1,51 @@
+{
+  "entree": "/home/user/blender/soir_v4/38_braseros_neutre.png",
+  "sortie": "soir/38_braseros_r.png",
+  "date": "2026-11-30T04:50:22",
+  "modeles": [
+    "Lykon/dreamshaper-xl-lightning",
+    "diffusers/controlnet-depth-sdxl-1.0-small",
+    "madebyollin/sdxl-vae-fp16-fix"
+  ],
+  "invite": ", wrought iron braziers on tripods with brass rims, overcast daylight, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+  "invite_negative": "text, letters, inscription, glyphs, runes, numbers, cross, crucifix, modern, contemporary, power lines, people, figures, candles, sconces, flames, glowing lamps, new light sources, neon, 3d render, cgi, plastic, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+  "reglages": {
+    "modele": "xl",
+    "preset": "wrought iron braziers on tripods with brass rims, overcast daylight",
+    "invite": "",
+    "force": 0.6,
+    "pas": 8,
+    "cfg": 1.0,
+    "controle": 0.5,
+    "largeur": 1536,
+    "profondeur": "/home/user/blender/soir_plaques4/38_braseros_profondeur.png",
+    "fond": "50545C",
+    "marge": 0.08,
+    "alpha_nouveau": false,
+    "lumiere": 10.0,
+    "couleur": 0.5,
+    "composantes": false,
+    "masque": "",
+    "proteger": "",
+    "negatif": "text, letters, inscription, glyphs, runes, numbers, cross, crucifix, modern, contemporary, power lines, people, figures, candles, sconces, flames, glowing lamps, new light sources, neon, 3d render, cgi, plastic",
+    "identite": "",
+    "identite_force": 0.6,
+    "graines": "81"
+  },
+  "statut": "fini_sans_peindre_plan",
+  "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
+  "calque": "38_braseros_crepuscule",
+  "methode": "A (scène Blender, base NEUTRE ciel couvert + img2img ControlNet profondeur, sans peindre_plan)",
+  "force": 0.6,
+  "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/orvane_soir/base3d_v4/38_braseros_profondeur.png",
+  "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/orvane_soir/base3d_v4/38_braseros_neutre.png",
+  "auteur": "TP4",
+  "choix": "base v2 validée DA 30/11 03:47 (direction), réglages v3/v4 appliqués (g81)",
+  "post": "fin_soir.py : recollage ids impacts 70 % (30), fer et laiton 85 % (38), suie peinte au-dessus du brasero proche (30) ; états = calque x lumière état/neutre (rendus Blender par calque, flou 2,5 px)",
+  "variantes": {
+    "soir": "38_braseros.png",
+    "crepuscule": "38_braseros_crepuscule.png"
+  },
+  "variante_de": "38_braseros",
+  "etat": "crepuscule"
+}

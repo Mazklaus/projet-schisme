@@ -1,0 +1,318 @@
+{
+ "_doc": "Textes de cartons de l'épisode 1 (Narrative Designer, 30/11), pour l'UI/UX. Source de vérité des textes : les .dlg pour les cartons et titres en jeu (relevés ici, avec leur ligne) ; ce fichier pour le carton de chapitre et l'écran de fin. Règle des durées : d >= 1,6 + caractères/16, arrondie au demi-point supérieur (toutes conformes). Aucun texte ne doit être réécrit à l'écran (majuscules : seulement par le style).",
+ "episode": {
+  "numero": 1,
+  "titre": "Le Maître de Guerre",
+  "ligne_chapitre": "Épisode 1 · Le Maître de Guerre"
+ },
+ "chapitres": [
+  {
+   "numero": 1,
+   "surtitre": "CHAPITRE I",
+   "titre": "Le Triomphe"
+  },
+  {
+   "numero": 2,
+   "surtitre": "CHAPITRE II",
+   "titre": "Le Vengeful Spirit"
+  },
+  {
+   "numero": 3,
+   "surtitre": "CHAPITRE III",
+   "titre": "Les remembrancers"
+  },
+  {
+   "numero": 4,
+   "surtitre": "CHAPITRE IV",
+   "titre": "Conformité"
+  },
+  {
+   "numero": 5,
+   "surtitre": "CHAPITRE V",
+   "titre": "Le nom des morts"
+  }
+ ],
+ "cartons_en_jeu": [
+  {
+   "fichier": "ch01.dlg",
+   "ligne": 16,
+   "noeud": "archive_ouverture",
+   "type": "carton",
+   "duree_s": 3.5,
+   "texte": "Ce que j'ai pu rassembler."
+  },
+  {
+   "fichier": "ch01.dlg",
+   "ligne": 17,
+   "noeud": "archive_ouverture",
+   "type": "titre",
+   "duree_s": 3.0,
+   "texte": "017.M31."
+  },
+  {
+   "fichier": "ch01.dlg",
+   "ligne": 24,
+   "noeud": "cthonia",
+   "type": "titre",
+   "duree_s": 3.0,
+   "texte": "Cthonia. Bien avant."
+  },
+  {
+   "fichier": "ch01.dlg",
+   "ligne": 81,
+   "noeud": "ouverture",
+   "type": "titre",
+   "duree_s": 4.0,
+   "texte": "Ullanor. 000.M31."
+  },
+  {
+   "fichier": "ch01.dlg",
+   "ligne": 92,
+   "noeud": "ouverture",
+   "type": "titre",
+   "duree_s": 3.0,
+   "texte": "Maître de Guerre."
+  },
+  {
+   "fichier": "ch01.dlg",
+   "ligne": 417,
+   "noeud": "aube_depart",
+   "type": "carton",
+   "duree_s": 4.0,
+   "texte": "Ils ne se reverraient qu'une fois."
+  },
+  {
+   "fichier": "ullanor.dlg",
+   "ligne": 15,
+   "noeud": "ouverture",
+   "type": "titre",
+   "duree_s": 4.0,
+   "texte": "Ullanor. 000.M31."
+  },
+  {
+   "fichier": "ullanor.dlg",
+   "ligne": 30,
+   "noeud": "ouverture",
+   "type": "titre",
+   "duree_s": 3.0,
+   "texte": "Maître de Guerre."
+  },
+  {
+   "fichier": "ullanor.dlg",
+   "ligne": 149,
+   "noeud": "fin_5b",
+   "type": "clameur",
+   "duree_s": 2.5,
+   "texte": "LUPERCAL !"
+  },
+  {
+   "fichier": "ullanor.dlg",
+   "ligne": 156,
+   "noeud": "fin_5b",
+   "type": "carton",
+   "duree_s": 3.5,
+   "texte": "Le capitaine s'en souviendra."
+  },
+  {
+   "fichier": "ullanor.dlg",
+   "ligne": 163,
+   "noeud": "fin_5e_sauvee",
+   "type": "carton",
+   "duree_s": 3.0,
+   "texte": "Elle s'en souviendra."
+  },
+  {
+   "fichier": "ullanor.dlg",
+   "ligne": 170,
+   "noeud": "fin_5e_auxiliaires",
+   "type": "carton",
+   "duree_s": 4.0,
+   "texte": "Personne ne saura qui l'a sauvée."
+  },
+  {
+   "fichier": "ch02.dlg",
+   "ligne": 12,
+   "noeud": "archive_ch2",
+   "type": "carton",
+   "duree_s": 4.5,
+   "texte": "Il disait qu'il l'avait vu, une fois. De près."
+  },
+  {
+   "fichier": "ch02.dlg",
+   "ligne": 83,
+   "noeud": "unification",
+   "type": "titre",
+   "duree_s": 3.5,
+   "texte": "Terra. Avant la Croisade."
+  },
+  {
+   "fichier": "ch02.dlg",
+   "ligne": 230,
+   "noeud": "loge_echo",
+   "type": "carton",
+   "duree_s": 3.0,
+   "texte": "Dremm s'en souviendra."
+  },
+  {
+   "fichier": "ch03.dlg",
+   "ligne": 12,
+   "noeud": "archive_ch3",
+   "type": "carton",
+   "duree_s": 5.0,
+   "texte": "Nous étions trois. Les autres viendraient plus tard."
+  },
+  {
+   "fichier": "ch03.dlg",
+   "ligne": 138,
+   "noeud": "recit_verite",
+   "type": "carton",
+   "duree_s": 3.0,
+   "texte": "Elle l'écrira."
+  },
+  {
+   "fichier": "ch03.dlg",
+   "ligne": 150,
+   "noeud": "recit_triomphe",
+   "type": "carton",
+   "duree_s": 3.0,
+   "texte": "Elle l'écrira."
+  },
+  {
+   "fichier": "ch03.dlg",
+   "ligne": 161,
+   "noeud": "recit_refus",
+   "type": "carton",
+   "duree_s": 3.5,
+   "texte": "Elle écrira votre silence."
+  },
+  {
+   "fichier": "ch04.dlg",
+   "ligne": 13,
+   "noeud": "archive_ch4",
+   "type": "carton",
+   "duree_s": 4.0,
+   "texte": "Orvane. Un monde qui avait dit non."
+  },
+  {
+   "fichier": "ch04.dlg",
+   "ligne": 146,
+   "noeud": "percer_suite",
+   "type": "carton",
+   "duree_s": 3.5,
+   "texte": "Orvane s'en souviendra."
+  },
+  {
+   "fichier": "ch04.dlg",
+   "ligne": 158,
+   "noeud": "attendre",
+   "type": "carton",
+   "duree_s": 3.0,
+   "texte": "Dremm s'en souviendra."
+  },
+  {
+   "fichier": "ch04.dlg",
+   "ligne": 170,
+   "noeud": "evacuer",
+   "type": "carton",
+   "duree_s": 3.0,
+   "texte": "Dremm s'en souviendra."
+  },
+  {
+   "fichier": "ch05.dlg",
+   "ligne": 13,
+   "noeud": "archive_ch5",
+   "type": "carton",
+   "duree_s": 3.5,
+   "texte": "Peu de noms, cette fois."
+  },
+  {
+   "fichier": "ch05.dlg",
+   "ligne": 17,
+   "noeud": "archive_ch5_percer",
+   "type": "carton",
+   "duree_s": 4.0,
+   "texte": "Personne d'autre ne les avait notés."
+  },
+  {
+   "fichier": "ch05.dlg",
+   "ligne": 166,
+   "noeud": "archive_fin",
+   "type": "carton",
+   "duree_s": 6.0,
+   "texte": "Ce qu'il m'a dit, je l'ai gardé. Ce qu'il ne m'a pas dit aussi."
+  },
+  {
+   "fichier": "ch05.dlg",
+   "ligne": 170,
+   "noeud": "archive_fin_verite",
+   "type": "carton",
+   "duree_s": 4.0,
+   "texte": "Ce qu'il m'a dit, je l'ai gardé."
+  },
+  {
+   "fichier": "ch05.dlg",
+   "ligne": 174,
+   "noeud": "archive_fin_refus",
+   "type": "carton",
+   "duree_s": 4.5,
+   "texte": "Il ne m'a rien dit. Je l'ai gardé aussi."
+  },
+  {
+   "fichier": "ch05.dlg",
+   "ligne": 180,
+   "noeud": "archive_fin_sauver",
+   "type": "titre",
+   "duree_s": 4.5,
+   "texte": "Fin de l'épisode 1. Le Maître de Guerre."
+  }
+ ],
+ "ecran_fin": {
+  "surtitre": "FIN DE L'ÉPISODE 1",
+  "titre": "Le Maître de Guerre",
+  "tete_rappel": "CE QUE L'ARCHIVE A GARDÉ",
+  "rappel": {
+   "_doc": "Une ligne par clé, dans cet ordre, en italique, une par ligne. Clé absente : valeur de « defauts ». Cinq lignes au plus.",
+   "ordre": [
+    "choix_ep01_ullanor",
+    "choix_ep01_loge",
+    "choix_ep01_recit",
+    "choix_ep01_orvane",
+    "choix_ep01_nom"
+   ],
+   "lignes": {
+    "choix_ep01_ullanor": {
+     "1": "À Ullanor, Vaskar a sorti une soldate de sous la poutre. Il est arrivé en retard.",
+     "2": "À Ullanor, Vaskar a appelé à l'aide pour une soldate, puis il a rejoint le rang.",
+     "3": "À Ullanor, Vaskar a laissé une soldate sous la poutre pour rejoindre le rang."
+    },
+    "choix_ep01_loge": {
+     "1": "Dans les cales, il a juré avec Dremm qu'aucun d'eux ne resterait seul.",
+     "2": "Dans les cales, il a dit à Dremm : « Pas encore. »",
+     "3": "Dans les cales, il est parti sans répondre."
+    },
+    "choix_ep01_recit": {
+     "1": "Il m'a raconté ce qu'il avait vu.",
+     "2": "Il m'a raconté ce que tout le monde avait vu.",
+     "3": "Il ne m'a rien raconté."
+    },
+    "choix_ep01_orvane": {
+     "1": "À Orvane, la 27e a percé avant l'aube.",
+     "2": "À Orvane, il a attendu qu'ils se rendent.",
+     "3": "À Orvane, il a fait sortir les familles par l'arrière."
+    },
+    "choix_ep01_nom": {
+     "1": "Il pensait que le Maître de Guerre aurait dû prendre le nom.",
+     "2": "Il pensait que le Maître de Guerre avait eu raison de le refuser.",
+     "3": "Du nom, il n'a rien dit."
+    }
+   },
+   "defauts": {
+    "choix_ep01_ullanor": "3",
+    "choix_ep01_loge": "3",
+    "choix_ep01_recit": "3",
+    "choix_ep01_orvane": "1",
+    "choix_ep01_nom": "3"
+   }
+  }
+ }
+}

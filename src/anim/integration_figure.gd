@@ -1,0 +1,524 @@
+class_name IntegrationFigure
+extends Node
+## Fait tenir un rig de personnage (RigPersonnage) dans l'image d'un décor peint (retours GD 30/11) :
+## 1. échelle : taille réelle (1,70 m humain, 2,30 m Astartes) mise en perspective à la position
+##    des pieds, depuis la caméra du JSON du décor (hauteur_m, point_de_fuite_px) ;
+## 2. lumière : la figure prend la luminosité et la teinte du décor peint autour d'elle (carte
+##    d'ambiance du décor), compensée du CanvasModulate comme les calques peints, et reçoit les
+##    Light2D de la scène sur ses normales, avec un liseré du côté de la source ;
+## 3. ombres : ombre de contact (celle du rig.json, sinon une tache) et ombre portée allongée vers
+##    la caméra quand une source est derrière elle.
+## Nœud enfant du rig (« Integration ») ; le rig garde son signe d'échelle (miroir).
+
+const TAILLE_M := {"humain": 1.70, "astartes": 2.30}
+## Luminance de référence d'une pièce peinte en albédo (éclairage plat) : à cette luminance de
+## décor, la figure garde ses couleurs.
+const LUMA_REFERENCE := 0.30
+## Accord de valeur (retour DA 30/11) : sans lumière directe, la figure tombe à la luminance du
+## décor autour d'elle, à ce facteur près (un peu au-dessus, pour qu'elle se lise) ; une armure
+## blanche n'y brille donc pas plus qu'une façade dans l'ombre. Seuls le liseré et les Light2D
+## l'éclaircissent.
+const ACCORD_VALEUR := 1.1
+## Bornes de l'ambiance appliquée à la figure (jamais noire, jamais surexposée).
+const AMBIANCE_MIN := 0.18
+const AMBIANCE_MAX := 1.0
+const CARTE := Vector2i(192, 108)
+## Liseré de contre-jour (réglage du Lead sur la galerie, retour DA 30/11) : force et dureté.
+const LISERE_FORCE := 1.8
+const LISERE_DURETE := 2.2
+## Astartes des rigs (GD 30/11) : ivoire chaud #D8CDB4 (au lieu du blanc os des sprites), part de
+## la teinte de scène réduite de moitié, et biais chaud sur l'ambiance (ombres brun-gris).
+const OS_TEINTE_RIG := Color("#D8CDB4")
+const ACCORD_ASTARTES_RIG := 0.6
+const CHAUD_ASTARTES := Vector3(1.0, 0.985, 0.95)
+## Part de la teinte de scène prise par un humain (l'Astartes suit data/blanc_os.json).
+const ACCORD_HUMAIN := 0.75
+## Luminance du décor autour de la figure : sous la première, elle est dans l'ombre peinte et ne
+## reçoit pas le soleil (DirectionalLight2D) ; au-dessus de la seconde, elle le reçoit en plein.
+const SOLEIL_SEUILS := Vector2(0.28, 0.55)
+
+const SHADER_FIGURE := """
+shader_type canvas_item;
+// Ambiance locale (teinte et luminosité du décor peint autour de la figure) sur l'albédo ; les
+// Light2D éclairent l'albédo d'origine par les normales, avec un liseré rasant côté source.
+uniform vec3 ambiance = vec3(1.0);
+uniform float lisere = 1.8;
+uniform float durete = 2.2;
+uniform float gain_lumiere = 2.0;
+// Part du soleil (DirectionalLight2D) qui atteint la figure : 0 dans l'ombre peinte du décor.
+uniform float soleil = 1.0;
+const float LISERE_OMBRE = 0.45;
+// Blanc os des Astartes (data/blanc_os.json) : ivoire chaud un peu désaturé sur les blancs, et
+// crasse qui monte depuis les pieds (pieds_y, hauteur : figure en coordonnées du canvas).
+uniform float os_force = 0.0;
+uniform vec4 os_teinte : source_color = vec4(0.863, 0.835, 0.776, 1.0);
+uniform float os_desat = 0.35;
+uniform vec4 crasse : source_color = vec4(0.549, 0.510, 0.439, 1.0);
+uniform float crasse_frac = 0.22;
+uniform float crasse_force = 0.45;
+uniform float pieds_y = 0.0;
+uniform float hauteur = 1.0;
+varying float monde_y;
+uniform float peau_force = 1.0;
+const float PEAU_ACCORD = 0.3;
+const float PEAU_VALEUR = 1.5;
+void vertex() {
+	monde_y = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).y;
+}
+void fragment() {
+	COLOR = texture(TEXTURE, UV) * COLOR;
+	if (os_force > 0.0) {
+		vec3 c = COLOR.rgb;
+		float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
+		float mx = max(c.r, max(c.g, c.b));
+		float sat = (mx - min(c.r, min(c.g, c.b))) / max(mx, 0.001);
+		float blanc = smoothstep(0.30, 0.65, l) * (1.0 - smoothstep(0.10, 0.28, sat));
+		vec3 t = mix(c, vec3(l), os_desat) * os_teinte.rgb;
+		float haut = clamp((pieds_y - monde_y) / max(hauteur, 1.0), 0.0, 1.0);
+		t = mix(t, t * crasse.rgb, (1.0 - smoothstep(0.0, crasse_frac, haut)) * crasse_force);
+		COLOR.rgb = mix(c, t, blanc * os_force);
+	}
+	// Peau (retour DA) : l'accord de scène n'y prend que ~30 % de la teinte, et la valeur est
+	// relevée pour que le visage reste lisible.
+	vec3 c2 = COLOR.rgb;
+	float mx2 = max(c2.r, max(c2.g, c2.b));
+	float sat2 = (mx2 - min(c2.r, min(c2.g, c2.b))) / max(mx2, 0.001);
+	float peau = step(c2.b, c2.g) * step(c2.g, c2.r) * smoothstep(0.18, 0.30, sat2) * (1.0 - smoothstep(0.65, 0.8, sat2)) * smoothstep(0.36, 0.48, mx2);
+	float la = dot(ambiance, vec3(0.2126, 0.7152, 0.0722));
+	vec3 amb_peau = min(mix(vec3(la), ambiance, PEAU_ACCORD) * PEAU_VALEUR, vec3(1.0));
+	COLOR.rgb *= mix(ambiance, amb_peau, peau * peau_force);
+}
+void light() {
+	vec3 albedo = COLOR.rgb / max(ambiance, vec3(0.02));
+	float ndl = max(dot(NORMAL, LIGHT_DIRECTION), 0.0);
+	vec2 n2 = NORMAL.xy;
+	float bord = pow(1.0 - clamp(NORMAL.z, 0.0, 1.0), durete);
+	float cote = length(n2) > 0.001 ? max(dot(normalize(n2), normalize(LIGHT_DIRECTION.xy + vec2(0.0001))), 0.0) : 0.0;
+	// Dans l'ombre peinte, le soleil ne garde que le liseré de contre-jour (silhouette, retour DA).
+	float part = LIGHT_IS_DIRECTIONAL ? soleil : 1.0;
+	float part_lisere = LIGHT_IS_DIRECTIONAL ? max(soleil, LISERE_OMBRE) : 1.0;
+	LIGHT = vec4(albedo * LIGHT_COLOR.rgb * LIGHT_ENERGY * gain_lumiere * (part * ndl + part_lisere * lisere * bord * cote), LIGHT_COLOR.a);
+}
+"""
+static var _shader: Shader
+static var _tache: Texture2D
+
+var rig: RigPersonnage
+var decor: Decor25D
+## Multiplicateur de l'échelle calculée (« echelle » d'un figurant posé par le LD).
+var facteur := 1.0
+var taille_m := 1.70
+var materiau: ShaderMaterial
+var ombre_portee: Sprite2D
+var _camera: Dictionary = {}
+var _ambiance_canvas: CanvasModulate
+var _lumieres: Array = []
+var _dernier_echantillon := Vector2(INF, INF)
+var _ambiance_locale := Color.WHITE
+var _soleil := 1.0
+## Luminance moyenne des pièces peintes (albédo) : référence de l'accord de valeur.
+var _albedo := LUMA_REFERENCE
+
+
+## Intègre le rig au décor ; sans décor (ou décor sans caméra), seule la lumière s'applique.
+static func integrer(r: RigPersonnage, d: Decor25D) -> IntegrationFigure:
+	if r == null:
+		return null
+	var i := de(r)
+	if i == null:
+		i = IntegrationFigure.new()
+		i.name = "Integration"
+		i.rig = r
+		i.decor = d
+		r.add_child(i)
+	i.rig = r
+	i.decor = d
+	i._preparer()
+	return i
+
+
+static func de(r: Node) -> IntegrationFigure:
+	return r.get_node_or_null(^"Integration") as IntegrationFigure if r else null
+
+
+## Hauteur à l'écran (px du décor) d'un objet de hauteur_m posé au sol à y : caméra à hauteur_m
+## au-dessus du sol, horizon à la ligne du point de fuite. 0 sans caméra connue.
+static func hauteur_px(camera: Dictionary, y_sol: float, hauteur_m: float) -> float:
+	if camera.is_empty():
+		return 0.0
+	var dy := y_sol - float(camera.horizon)
+	return maxf(dy, 1.0) * hauteur_m / float(camera.hauteur_m)
+
+
+## Hauteur de caméra supposée d'un décor qui ne donne que son horizon (horizon_y).
+const HAUTEUR_CAMERA_DEFAUT_M := 1.7
+
+
+## Caméra du JSON brut d'un décor (bloc « camera » : hauteur_m, point_de_fuite_px), à l'échelle
+## des coordonnées du décor (le point de fuite est donné en 1080p). {} si absente.
+static func camera_du_decor(d: Decor25D) -> Dictionary:
+	if d == null:
+		return {}
+	if d.has_meta("camera_sol"):
+		return d.get_meta("camera_sol")
+	var cam := {}
+	var chemin := Decor25D.chemin_json(d.id_decor)
+	if FileAccess.file_exists(chemin):
+		var j = JSON.parse_string(FileAccess.get_file_as_string(chemin))
+		if typeof(j) == TYPE_DICTIONARY and typeof(j.get("camera")) == TYPE_DICTIONARY:
+			var c: Dictionary = j.camera
+			var k := (d.taille.y / 1080.0) if d.taille.y > 0.0 else 1.0
+			if c.has("hauteur_m") and typeof(c.get("point_de_fuite_px")) == TYPE_ARRAY:
+				cam = {"hauteur_m": float(c.hauteur_m), "horizon": float(c.point_de_fuite_px[1]) * k}
+			elif c.has("hauteur_m") and c.has("focale_px_1080p") and c.has("tangage_deg"):
+				# Caméra inclinée (orvane_bloc) : l'horizon passe à f·tan(tangage) sous le centre
+				# quand elle regarde vers le haut (tangage positif).
+				var h := 540.0 + float(c.focale_px_1080p) * tan(deg_to_rad(float(c.tangage_deg)))
+				cam = {"hauteur_m": float(c.hauteur_m), "horizon": h * k}
+		elif typeof(j) == TYPE_DICTIONARY and typeof(j.get("horizon_y")) in [TYPE_FLOAT, TYPE_INT]:
+			# Décor sans bloc « camera » (ullanor_aube, ullanor_nuit : horizon_y seul) : caméra à
+			# hauteur d'homme, faute de mieux, pour que les figures suivent la perspective.
+			var k2 := (d.taille.y / 1080.0) if d.taille.y > 0.0 else 1.0
+			cam = {"hauteur_m": HAUTEUR_CAMERA_DEFAUT_M, "horizon": float(j.horizon_y) * k2}
+	d.set_meta("camera_sol", cam)
+	return cam
+
+
+func _preparer() -> void:
+	taille_m = float(TAILLE_M.get(rig.type_rig, 1.70))
+	_camera = camera_du_decor(decor)
+	if _shader == null:
+		_shader = Shader.new()
+		_shader.code = SHADER_FIGURE
+	materiau = ShaderMaterial.new()
+	materiau.shader = _shader
+	materiau.set_shader_parameter("lisere", LISERE_FORCE)
+	materiau.set_shader_parameter("durete", LISERE_DURETE)
+	var os_luma := 1.0
+	var b := Decor25D.blanc_os()
+	if rig.type_rig == "astartes" and not b.is_empty():
+		var t := OS_TEINTE_RIG
+		materiau.set_shader_parameter("os_force", float(b.get("force", 1.0)))
+		materiau.set_shader_parameter("os_teinte", t)
+		materiau.set_shader_parameter("os_desat", float(b.get("desaturation", 0.35)))
+		materiau.set_shader_parameter("crasse", Color(String(b.get("crasse", "#8C8270"))))
+		materiau.set_shader_parameter("crasse_frac", float(b.get("crasse_frac", 0.22)))
+		materiau.set_shader_parameter("crasse_force", float(b.get("crasse_force", 0.45)))
+		os_luma = t.get_luminance()
+	_albedo = albedo_moyen(rig) * os_luma
+	for n in rig.pieces:
+		var s: Sprite2D = rig.pieces[n]
+		s.material = materiau
+		s.light_mask = Decor25D.MASQUE_LUMIERE | Decor25D.MASQUE_PERSONNAGES
+		for c in s.get_children():
+			if c is Sprite2D:
+				(c as Sprite2D).use_parent_material = true
+				(c as Sprite2D).light_mask = s.light_mask
+	if rig.ombre == null:
+		var o := Sprite2D.new()
+		o.name = "Ombre"
+		o.texture = tache()
+		o.material = Decor25D.materiau_ombre()
+		o.light_mask = 0
+		var w := rig.hauteur() * (0.42 if rig.type_rig == "astartes" else 0.36)
+		o.scale = Vector2(w, w * 0.2) / 256.0
+		rig.add_child(o)
+		rig.move_child(o, 1)
+		rig.ombre = o
+	# Noyau de contact (retours DA/GD 30/11 : ombre trop discrète) : ovale sombre et doux, plus
+	# étroit, sous les pieds, par-dessus l'ombre du rig.json.
+	if rig.get_node_or_null(^"OmbreNoyau") == null:
+		var k := Sprite2D.new()
+		k.name = "OmbreNoyau"
+		k.texture = tache_noyau()
+		k.material = Decor25D.materiau_ombre()
+		k.light_mask = 0
+		var wk := rig.hauteur() * (0.36 if rig.type_rig == "astartes" else 0.30)
+		k.scale = Vector2(wk, wk * 0.24) / 256.0
+		rig.add_child(k)
+		rig.move_child(k, mini(2, rig.get_child_count() - 1))
+	if ombre_portee == null:
+		ombre_portee = Sprite2D.new()
+		ombre_portee.name = "OmbrePortee"
+		ombre_portee.texture = tache()
+		ombre_portee.material = Decor25D.materiau_ombre()
+		ombre_portee.light_mask = 0
+		ombre_portee.visible = false
+		rig.add_child(ombre_portee)
+		rig.move_child(ombre_portee, 1)
+	_lumieres.clear()
+	if decor:
+		for l in decor.find_children("*", "PointLight2D", true, false):
+			_lumieres.append(l)
+		if not decor.etat_change.is_connected(_sur_etat):
+			decor.etat_change.connect(_sur_etat)
+	_dernier_echantillon = Vector2(INF, INF)
+	if _ambiance_canvas == null:
+		_chercher_ambiance()
+	actualiser()
+
+
+func _ready() -> void:
+	_chercher_ambiance()
+
+
+func _chercher_ambiance() -> void:
+	if rig == null or not rig.is_inside_tree():
+		return
+	for c in get_tree().root.find_children("*", "CanvasModulate", true, false):
+		if (c as CanvasModulate).get_canvas() == rig.get_canvas():
+			_ambiance_canvas = c as CanvasModulate
+			break
+
+
+func _sur_etat(_nom: String, _duree: float) -> void:
+	if decor:
+		decor.remove_meta("carte_ambiance")
+		_lumieres = decor.find_children("*", "PointLight2D", true, false)
+	_dernier_echantillon = Vector2(INF, INF)
+
+
+func _process(_delta: float) -> void:
+	actualiser()
+
+
+## Luminance de référence des pièces visibles du rig : le 70e centile (pondéré par l'alpha) sur
+## des vignettes, soit la matière claire dominante (l'ivoire d'une armure), que l'accord de valeur
+## ramène à la luminance du décor ; une moyenne laisserait les blancs trop clairs.
+static func albedo_moyen(r: RigPersonnage) -> float:
+	var valeurs: Array[float] = []
+	for n in r.pieces:
+		var sp: Sprite2D = r.pieces[n]
+		if not sp.visible or sp.texture == null:
+			continue
+		var tex: Texture2D = sp.texture
+		if tex is CanvasTexture:
+			tex = (tex as CanvasTexture).diffuse_texture
+		if tex == null:
+			continue
+		var img := tex.get_image()
+		if img == null:
+			continue
+		if img.is_compressed():
+			img.decompress()
+		img.resize(16, 16, Image.INTERPOLATE_BILINEAR)
+		for y in 16:
+			for x in 16:
+				var c := img.get_pixel(x, y)
+				if c.a > 0.5:
+					valeurs.append(c.get_luminance())
+	if valeurs.is_empty():
+		return LUMA_REFERENCE
+	valeurs.sort()
+	return valeurs[int(valeurs.size() * 0.7)]
+
+
+## Position des pieds dans les coordonnées du décor.
+func pieds() -> Vector2:
+	if decor:
+		return decor.to_local(rig.global_position)
+	return rig.global_position
+
+
+## Échelle de perspective, ambiance locale (rééchantillonnée quand la figure bouge), ombres.
+func actualiser() -> void:
+	if rig == null:
+		return
+	var p := pieds()
+	var e := echelle_au_sol(p.y)
+	if e > 0.0:
+		var parent_echelle := absf(rig.get_parent().global_scale.y) if rig.get_parent() is Node2D else 1.0
+		var parent_decor := absf(decor.global_scale.y) if decor else 1.0
+		var k := e * facteur * parent_decor / maxf(parent_echelle, 0.001)
+		rig.scale = Vector2(k * signf(rig.scale.x if rig.scale.x != 0.0 else 1.0), k)
+	if p.distance_to(_dernier_echantillon) > 12.0:
+		_dernier_echantillon = p
+		_ambiance_locale = ambiance_locale(p)
+	var amb := _ambiance_locale
+	if is_instance_valid(_ambiance_canvas) and _ambiance_canvas.visible:
+		var c := _ambiance_canvas.color
+		amb = Color(amb.r / maxf(c.r, 0.05), amb.g / maxf(c.g, 0.05), amb.b / maxf(c.b, 0.05))
+	materiau.set_shader_parameter("ambiance", Vector3(amb.r, amb.g, amb.b))
+	materiau.set_shader_parameter("soleil", _soleil)
+	materiau.set_shader_parameter("pieds_y", rig.global_position.y)
+	materiau.set_shader_parameter("hauteur", rig.hauteur() * absf(rig.global_scale.y))
+	_ombre_portee(p)
+
+
+## Échelle du rig (pièces peintes en px source) pour sa taille réelle à y. 0 sans caméra.
+func echelle_au_sol(y: float) -> float:
+	var h := hauteur_px(_camera, y, taille_m)
+	return h / rig.hauteur() if h > 0.0 and rig.hauteur() > 0.0 else 0.0
+
+
+## Couleur du décor peint derrière la figure (de ses pieds à sa tête), ramenée à la luminance de
+## référence d'une pièce en albédo : une ruelle sombre assombrit la figure, un plein jour non.
+func ambiance_locale(p: Vector2) -> Color:
+	var carte := carte_ambiance(decor)
+	if carte == null:
+		return Color.WHITE
+	var h := hauteur_px(_camera, p.y, taille_m)
+	if h <= 0.0:
+		h = rig.hauteur() * absf(rig.scale.y)
+	var t := decor.taille if decor.taille.x > 0.0 else Vector2(1920, 1080)
+	var somme := Vector3.ZERO
+	var n := 0.0
+	for j in 6:
+		for i in 3:
+			var q := p + Vector2((float(i) - 1.0) * h * 0.25, -h * (float(j) + 0.5) / 6.0)
+			var x := clampi(int(q.x / t.x * CARTE.x), 0, CARTE.x - 1)
+			var y := clampi(int(q.y / t.y * CARTE.y), 0, CARTE.y - 1)
+			var c := carte.get_pixel(x, y)
+			if c.a > 0.1:
+				somme += Vector3(c.r, c.g, c.b)
+				n += 1.0
+	if n == 0.0:
+		return Color.WHITE
+	var m := somme / n
+	var l := maxf(0.2126 * m.x + 0.7152 * m.y + 0.0722 * m.z, 0.001)
+	# Le soleil n'est reçu que là où le décor est peint au soleil (luminance haute).
+	_soleil = smoothstep(SOLEIL_SEUILS.x, SOLEIL_SEUILS.y, l)
+	var force := clampf(l * ACCORD_VALEUR / maxf(_albedo, 0.05), AMBIANCE_MIN, AMBIANCE_MAX)
+	var teinte := teinte_accordee(m / maxf(m.x, maxf(m.y, m.z)), rig.type_rig == "astartes")
+	return Color(teinte.x * force, teinte.y * force, teinte.z * force)
+
+
+## Teinte du décor appliquée à la figure. Astartes (retour DA 30/11) : l'ivoire « os et lune » ne
+## prend la teinte de scène qu'à « accord_force » (data/blanc_os.json, 50 %) et ne vire jamais au
+## kaki : le vert ne dépasse pas le rouge. Rig (GD 30/11) : l'ivoire reste
+## chaud, ombres brun-gris et non gris bleu : la teinte de scène est réduite (ACCORD_ASTARTES_RIG
+## × accord_force) et réchauffée (CHAUD_ASTARTES).
+static func teinte_accordee(teinte: Vector3, astartes: bool) -> Vector3:
+	if not astartes:
+		# Humain : une teinte de scène saturée (aube bleue) éteindrait les bruns ; 75 %.
+		var th := Vector3.ONE.lerp(teinte, ACCORD_HUMAIN)
+		return th / maxf(th.x, maxf(th.y, th.z))
+	var accord := float(Decor25D.blanc_os().get("accord_force", 0.5)) * ACCORD_ASTARTES_RIG
+	var t := Vector3.ONE.lerp(teinte, accord) * CHAUD_ASTARTES
+	t.y = minf(t.y, t.x)  # jamais plus vert que rouge : sur l'ivoire, ça vire au kaki
+	return t / maxf(t.x, maxf(t.y, t.z))
+
+
+## Carte basse définition du décor peint tel qu'il est composé (calques visibles, du fond vers
+## l'avant, sans foules, additifs ni avant-plans) ; gardée en méta jusqu'au changement d'état.
+static func carte_ambiance(d: Decor25D) -> Image:
+	if d == null:
+		return null
+	if d.has_meta("carte_ambiance"):
+		return d.get_meta("carte_ambiance")
+	var carte := Image.create(CARTE.x, CARTE.y, false, Image.FORMAT_RGBA8)
+	carte.fill(Color(0, 0, 0, 0))
+	var t := d.taille if d.taille.x > 0.0 else Vector2(1920, 1080)
+	for c in d.calques:
+		if not c.visible:
+			continue
+		var nom := String(c.name).to_lower()
+		if nom.contains("avant_plan") or nom.contains("particule") or nom.contains("brume") \
+				or nom.contains("lisere") or nom.contains("personnage") or nom.contains("fenetres_allumees"):
+			continue
+		var spr := c.get_node_or_null(^"Image") as Sprite2D
+		if spr == null or not spr.visible or spr.texture == null:
+			continue
+		var mat := spr.material as CanvasItemMaterial
+		if mat and mat.blend_mode != CanvasItemMaterial.BLEND_MODE_MIX:
+			continue
+		var tex: Texture2D = spr.texture.diffuse_texture if spr.texture is CanvasTexture else spr.texture
+		if tex == null:
+			continue
+		var img := tex.get_image()
+		if img == null:
+			continue
+		img = img.duplicate()
+		if img.is_compressed():
+			img.decompress()
+		img.convert(Image.FORMAT_RGBA8)
+		# Le calque couvre sa zone du décor (position et échelle de l'image).
+		var zone := Rect2(spr.position, Vector2(tex.get_size()) * spr.scale)
+		if spr.centered:
+			zone.position -= zone.size / 2.0
+		var w := maxi(1, int(zone.size.x / t.x * CARTE.x))
+		var h := maxi(1, int(zone.size.y / t.y * CARTE.y))
+		img.resize(w, h, Image.INTERPOLATE_BILINEAR)
+		var origine := Vector2i(int(zone.position.x / t.x * CARTE.x), int(zone.position.y / t.y * CARTE.y))
+		carte.blend_rect(img, Rect2i(Vector2i.ZERO, Vector2i(w, h)), origine)
+	d.set_meta("carte_ambiance", carte)
+	return carte
+
+
+## Ombre portée : la source la plus forte derrière la figure (plus loin qu'elle, donc plus haut à
+## l'écran) et à portée allonge une tache vers la caméra, à l'opposé de la source.
+func _ombre_portee(p: Vector2) -> void:
+	var meilleure: Node2D = null
+	var force := 0.0
+	for l in _lumieres:
+		if not is_instance_valid(l):
+			continue
+		var lum := l as PointLight2D
+		if lum == null or not lum.enabled or not lum.is_visible_in_tree() or lum.energy <= 0.01:
+			continue
+		var lp := decor.to_local(lum.global_position) if decor else lum.global_position
+		if lp.y >= p.y - 10.0:
+			continue
+		var portee := (lum.texture.get_size().x * lum.texture_scale * 0.5) if lum.texture else 512.0
+		var dist := lp.distance_to(p)
+		if dist >= portee:
+			continue
+		var f := lum.energy * (1.0 - dist / portee)
+		if f > force:
+			force = f
+			meilleure = lum
+	if meilleure == null or force < 0.05:
+		ombre_portee.visible = false
+		return
+	var lp2 := decor.to_local(meilleure.global_position) if decor else meilleure.global_position
+	var dir := (p - lp2).normalized()
+	# Projetée au sol : l'axe de profondeur est écrasé à l'écran.
+	var d_sol := Vector2(dir.x, dir.y * 0.5).normalized()
+	var h := rig.hauteur()
+	var longueur := h * clampf(0.5 + force * 0.6, 0.5, 1.1)
+	var largeur := h * (0.30 if rig.type_rig == "astartes" else 0.24)
+	# Dans le repère du rig (miroir compris) : la tache de 256 px est mise à la taille voulue.
+	var d_loc := Vector2(d_sol.x * signf(rig.scale.x if rig.scale.x != 0.0 else 1.0), d_sol.y)
+	ombre_portee.rotation = d_loc.angle()
+	ombre_portee.scale = Vector2(longueur, largeur) / 256.0
+	ombre_portee.position = d_loc * longueur * 0.45
+	ombre_portee.modulate = Color(1, 1, 1, clampf(force * 0.7, 0.15, 0.6))
+	ombre_portee.self_modulate = rig.ombre.self_modulate if rig.ombre else Color.WHITE
+	ombre_portee.visible = true
+
+
+static var _noyau: Texture2D
+
+
+## Noyau de l'ombre de contact : plus sombre au centre, bord doux.
+static func tache_noyau() -> Texture2D:
+	if _noyau == null:
+		var g := Gradient.new()
+		g.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+		g.colors = PackedColorArray([Color(0.09, 0.08, 0.09, 0.85), Color(0.09, 0.08, 0.09, 0.5), Color(0.09, 0.08, 0.09, 0.0)])
+		var t := GradientTexture2D.new()
+		t.gradient = g
+		t.fill = GradientTexture2D.FILL_RADIAL
+		t.fill_from = Vector2(0.5, 0.5)
+		t.fill_to = Vector2(1.0, 0.5)
+		t.width = 256
+		t.height = 256
+		_noyau = t
+	return _noyau
+
+
+## Tache ronde dégradée (256 px) : ombre de contact de secours et ombre portée, en multiplication
+## (RVB = teinte de l'ombre, alpha = force), comme ombre_contact.png de Tools.
+static func tache() -> Texture2D:
+	if _tache == null:
+		var g := Gradient.new()
+		g.colors = PackedColorArray([Color(0.118, 0.106, 0.125, 0.75), Color(0.118, 0.106, 0.125, 0.0)])
+		var t := GradientTexture2D.new()
+		t.gradient = g
+		t.fill = GradientTexture2D.FILL_RADIAL
+		t.fill_from = Vector2(0.5, 0.5)
+		t.fill_to = Vector2(1.0, 0.5)
+		t.width = 256
+		t.height = 256
+		_tache = t
+	return _tache

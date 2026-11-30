@@ -1,0 +1,42 @@
+{
+  "entree": "episode-01/terra_unification/calques/30_champ.png (maquette)",
+  "sortie": "calques/30_champ.png",
+  "date": "2026-11-27T20:15:50",
+  "modeles": [
+    "Lykon/dreamshaper-xl-lightning",
+    "diffusers/controlnet-depth-sdxl-1.0-small",
+    "madebyollin/sdxl-vae-fp16-fix"
+  ],
+  "invite": ", muddy no man's land, shell craters, churned ash mud with puddles, debris, coiled barbed wire on stakes, wrecked tank hull with broken cannon, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+  "invite_negative": "people, figures, faces, text, letters, glowing light, lamp, sun, colour, saturated, smooth, flat, plain, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+  "reglages": {
+    "modele": "xl",
+    "preset": "muddy no man's land, shell craters, churned ash mud with puddles, debris, coiled barbed wire on stakes, wrecked tank hull with broken cannon",
+    "invite": "",
+    "force": 0.7,
+    "pas": 8,
+    "cfg": 2.0,
+    "controle": 0.5,
+    "largeur": 1536,
+    "profondeur": "",
+    "fond": "B6AE9C",
+    "marge": 0.08,
+    "alpha_nouveau": false,
+    "lumiere": 10.0,
+    "couleur": 0.7,
+    "composantes": false,
+    "masque": "",
+    "proteger": "prot_lumiere.png",
+    "negatif": "people, figures, faces, text, letters, glowing light, lamp, sun, colour, saturated, smooth, flat, plain",
+    "identite": "",
+    "identite_force": 0.6,
+    "graines": "62"
+  },
+  "statut": "fige",
+  "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
+  "pretraitement": "pretexture amp 0.2 graine 7 ; zone protégée (prot_lumiere) reprise de la maquette d'origine, pas de l'entrée pré-texturée",
+  "peindre_plan": "réglage par défaut (pas le 30_ : son fondu au-dessus de y 720 lissait la plaine en aplat)",
+  "choix": "DA 27/11 20:30 (30_champ_g64)",
+  "installe": "2026-11-27T20:32:48",
+  "note_4k": "4k = agrandissement provisoire du 1080 peint, à refaire au lot 4k de fin"
+}

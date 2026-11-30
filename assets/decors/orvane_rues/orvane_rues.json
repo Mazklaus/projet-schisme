@@ -1,7 +1,7 @@
 {
   "nom": "orvane_rues",
   "lieu": "Orvane, la rue habitée (OR-2), ép. 1 ch. 4, choix minuté C7",
-  "statut": "v2 (corrections DA : avant-plan, nuit, aube), en revue DA",
+  "statut": "essai (méthode A, TP4)",
   "resolution": [
     1920,
     1080
@@ -49,15 +49,43 @@
       "fichier": "calques/10_fond.png",
       "ordre": 10,
       "parallaxe": 0.05,
-      "note": "citadelle à 600 m, place"
+      "note": "citadelle à 600 m, place",
+      "etat": [
+        "aube_naissante",
+        "aube",
+        "matin"
+      ],
+      "methode_a": "TP4 (méthode A) ; variante nuit : 10_fond_nuit.png"
+    },
+    {
+      "fichier": "calques/10_fond_nuit.png",
+      "ordre": 10,
+      "parallaxe": 0.05,
+      "note": "citadelle à 600 m, place",
+      "etat": "nuit",
+      "methode_a": "TP4 : brasero, flaque sur les pavés et ciel froid peints"
     },
     {
       "fichier": "calques/30_facades.png",
       "ordre": 30,
       "parallaxe": 1.0,
       "normal": "calques/30_facades_normal.png",
-      "ombre": "calques/30_facades_ombre.png",
-      "eclaire": true
+      "eclaire": true,
+      "etat": [
+        "aube_naissante",
+        "aube",
+        "matin"
+      ],
+      "methode_a": "TP4 (méthode A) ; variante nuit : 30_facades_nuit.png"
+    },
+    {
+      "fichier": "calques/30_facades_nuit.png",
+      "ordre": 30,
+      "parallaxe": 1.0,
+      "normal": "calques/30_facades_normal.png",
+      "eclaire": true,
+      "etat": "nuit",
+      "methode_a": "TP4 : brasero, flaque sur les pavés et ciel froid peints"
     },
     {
       "fichier": "calques/32_linge.png",
@@ -65,19 +93,57 @@
       "parallaxe": 1.0,
       "anim": "vent : ondulation verticale lente, amplitude 6 px, déphasée par fil",
       "modulate_par_etat": {
+        "aube_naissante": 0.9,
+        "aube": 1.0,
+        "matin": 1.0
+      },
+      "note": "fanions en silhouette à contre-jour à l'aube",
+      "etat": [
+        "aube_naissante",
+        "aube",
+        "matin"
+      ],
+      "methode_a": "TP4 (méthode A) ; variante nuit : 32_linge_nuit.png",
+      "modulate_par_etat_avant_methode_a": {
         "nuit": 1.0,
         "aube_naissante": 0.55,
         "aube": 0.28,
         "matin": 0.75
-      },
-      "note": "fanions en silhouette à contre-jour à l'aube"
+      }
+    },
+    {
+      "fichier": "calques/32_linge_nuit.png",
+      "ordre": 32,
+      "parallaxe": 1.0,
+      "anim": "vent : ondulation verticale lente, amplitude 6 px, déphasée par fil",
+      "note": "fanions en silhouette à contre-jour à l'aube",
+      "etat": "nuit",
+      "methode_a": "TP4 : brasero, flaque sur les pavés et ciel froid peints",
+      "modulate_par_etat": {
+        "nuit": 1.0
+      }
     },
     {
       "fichier": "calques/35_barricade.png",
       "ordre": 35,
       "parallaxe": 1.0,
       "normal": "calques/35_barricade_normal.png",
-      "eclaire": true
+      "eclaire": true,
+      "etat": [
+        "aube_naissante",
+        "aube",
+        "matin"
+      ],
+      "methode_a": "TP4 (méthode A) ; variante nuit : 35_barricade_nuit.png"
+    },
+    {
+      "fichier": "calques/35_barricade_nuit.png",
+      "ordre": 35,
+      "parallaxe": 1.0,
+      "normal": "calques/35_barricade_normal.png",
+      "eclaire": true,
+      "etat": "nuit",
+      "methode_a": "TP4 : brasero, flaque sur les pavés et ciel froid peints"
     },
     {
       "fichier": "calques/37_brume.png",
@@ -90,11 +156,6 @@
         "matin": 0.6
       },
       "note": "nappe et voile de fond de rue, masqués par la profondeur (façades proches nettes) ; sous les personnages"
-    },
-    {
-      "fichier": "calques/gabarit_40_personnages.png",
-      "ordre": 40,
-      "note": "gabarit : Vaskar (de dos), Dremm (trois-quarts), civils derrière la barricade ; pas un asset"
     },
     {
       "fichier": "calques/45_fenetres_allumees.png",
@@ -113,8 +174,27 @@
       "ordre": 46,
       "fusion": "additif",
       "emissif": true,
-      "anim": "scintillement 6-9 Hz, échelle verticale 0.9-1.1",
-      "note": "flammes + braises montantes"
+      "note": "flammes + braises montantes",
+      "boucle": {
+        "images": [
+          "calques/46_feu.png",
+          "calques/46_feu_f01.png",
+          "calques/46_feu_f02.png",
+          "calques/46_feu_f03.png",
+          "calques/46_feu_f04.png",
+          "calques/46_feu_f05.png",
+          "calques/46_feu_f06.png",
+          "calques/46_feu_f07.png"
+        ],
+        "ips": 10
+      },
+      "intensite_par_etat": {
+        "nuit": 1.0,
+        "aube_naissante": 0.5,
+        "aube": 0.25,
+        "matin": 0.12
+      },
+      "auteur": "TP4 (boucle peinte, braises et étincelles)"
     },
     {
       "fichier": "calques/50_avant_plan.png",
@@ -122,13 +202,48 @@
       "parallaxe": 1.15,
       "normal": "calques/50_avant_plan_normal.png",
       "eclaire": true,
-      "note": "pilier de boutique (~9 % de la largeur) collé au bord droit, auvent, lanterne éteinte à cage de laiton"
+      "note": "pilier de boutique (~9 % de la largeur) collé au bord droit, auvent, lanterne éteinte à cage de laiton",
+      "etat": [
+        "aube_naissante",
+        "aube",
+        "matin"
+      ],
+      "methode_a": "TP4 (méthode A) ; variante nuit : 50_avant_plan_nuit.png"
+    },
+    {
+      "fichier": "calques/50_avant_plan_nuit.png",
+      "ordre": 50,
+      "parallaxe": 1.15,
+      "normal": "calques/50_avant_plan_normal.png",
+      "eclaire": true,
+      "note": "pilier de boutique (~9 % de la largeur) collé au bord droit, auvent, lanterne éteinte à cage de laiton",
+      "etat": "nuit",
+      "methode_a": "TP4 : brasero, flaque sur les pavés et ciel froid peints"
     },
     {
       "fichier": "calques/51_lisere.png",
       "ordre": 51,
       "fusion": "additif",
       "couleur_intensite_par_etat": {
+        "nuit": [
+          "#C99B7E",
+          0.35
+        ],
+        "aube_naissante": [
+          "#C89090",
+          0.45
+        ],
+        "aube": [
+          "#E8B48A",
+          0.6
+        ],
+        "matin": [
+          "#C8C8D0",
+          0.3
+        ]
+      },
+      "note": "liseré chaud du pilier : brasero la nuit, ciel à l'aube",
+      "couleur_intensite_par_etat_avant": {
         "nuit": [
           "#E07A3A",
           0.7
@@ -145,8 +260,7 @@
           "#C8C8D0",
           0.3
         ]
-      },
-      "note": "liseré chaud du pilier : brasero la nuit, ciel à l'aube"
+      }
     },
     {
       "fichier": "calques/90_particules.png",
@@ -167,10 +281,17 @@
       "note": "contre-jour du fond de rue ; n'éclaire que la profondeur > 14 m (masque de profondeur ou occluders sur les façades proches)",
       "energie_par_etat": {
         "nuit": 0.0,
+        "aube_naissante": 0.4,
+        "aube": 0.8,
+        "matin": 0.5
+      },
+      "energie_par_etat_avant_methode_a": {
+        "nuit": 0.0,
         "aube_naissante": 0.95,
         "aube": 1.9,
         "matin": 0.5
-      }
+      },
+      "note_methode_a": "appoint (méthode A) : la lumière d'aube est peinte"
     },
     {
       "nom": "feu_barricade",
@@ -183,11 +304,18 @@
       "rayon_px": 920,
       "scintillement": true,
       "energie_par_etat": {
+        "nuit": 0.7,
+        "aube_naissante": 0.9,
+        "aube": 0.3,
+        "matin": 0.0
+      },
+      "energie_par_etat_avant_methode_a": {
         "nuit": 2.3,
         "aube_naissante": 0.9,
         "aube": 0.3,
         "matin": 0.0
-      }
+      },
+      "note_methode_a": "nuit à ~0,3 de l'ancienne énergie : la lumière est peinte dans les _nuit, il ne reste que le scintillement"
     },
     {
       "nom": "feu_flaque_sol",
@@ -197,26 +325,37 @@
         683,
         633
       ],
-      "note": "flaque chaude sur les pavés, ~4 m autour du brasero, même énergie que feu_barricade × 0.4"
+      "note": "flaque chaude sur les pavés, ~4 m autour du brasero, même énergie que feu_barricade × 0.4",
+      "energie_par_etat": {
+        "nuit": 0.28,
+        "aube_naissante": 0.36,
+        "aube": 0.12,
+        "matin": 0.0
+      },
+      "note_methode_a": "× 0,4 de feu_barricade (nuit réduite à ~0,3, méthode A)"
     }
   ],
   "etats": {
     "nuit": {
       "ciel": "00_ciel_nuit",
-      "canvas_modulate": "#46506E"
+      "canvas_modulate": "#E4E8F0",
+      "canvas_modulate_avant_methode_a": "#46506E"
     },
     "aube_naissante": {
       "ciel": "00_ciel_aube_naissante",
-      "canvas_modulate": "#4C4458"
+      "canvas_modulate": "#8A8098",
+      "canvas_modulate_avant_methode_a": "#4C4458"
     },
     "aube": {
       "ciel": "00_ciel_aube",
-      "canvas_modulate": "#5E5664"
+      "canvas_modulate": "#B4A296",
+      "canvas_modulate_avant_methode_a": "#5E5664"
     },
     "matin": {
       "ciel": "00_ciel_matin",
-      "canvas_modulate": "#7A7C86",
-      "note": "brasero éteint (46_feu masqué), fenêtres éteintes, fumée (37_brume 0.6)"
+      "canvas_modulate": "#C4C8D2",
+      "note": "brasero éteint (46_feu masqué), fenêtres éteintes, fumée (37_brume 0.6)",
+      "canvas_modulate_avant_methode_a": "#7A7C86"
     }
   },
   "transition": "le choix C7 est minuté : interpoler nuit → aube_naissante → aube sur la durée du compte à rebours (ciel en fondu, modulate, énergies)",
@@ -231,5 +370,20 @@
   "facades_note": "base en aplats ; passe de retouche TP2 prévue ensuite",
   "alias": {
     "orvane_matin": "même lieu, état matin (retombée, ch. 4 §7)"
-  }
+  },
+  "reserves_da": [
+    "silhouettes provisoires : les deux figures noires (gabarit 40_personnages)"
+  ],
+  "pret_jeu": true,
+  "calques_retires": [
+    {
+      "calque": {
+        "fichier": "calques/gabarit_40_personnages.png",
+        "ordre": 40,
+        "note": "gabarit : Vaskar (de dos), Dremm (trois-quarts), civils derrière la barricade ; pas un asset"
+      },
+      "retire": "2026-11-30",
+      "raison": "règle GD : aucun gabarit dans une scène, personnages par les rigs (Lead)"
+    }
+  ]
 }

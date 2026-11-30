@@ -30,8 +30,9 @@ static func verifier_decor(decor: Decor25D) -> PackedStringArray:
 	var mio := decor.memoire_textures() / 1048576.0
 	if mio > DECOR_TEXTURES_MIO:
 		e.append("%s : %.0f Mio de textures (max %.0f)" % [decor.id_decor, mio, DECOR_TEXTURES_MIO])
-	if decor.calques.size() > CALQUES_MAX:
-		e.append("%s : %d calques (max %d)" % [decor.id_decor, decor.calques.size(), CALQUES_MAX])
+	var actifs := calques_actifs_max(decor)
+	if actifs > CALQUES_MAX:
+		e.append("%s : %d calques (max %d)" % [decor.id_decor, actifs, CALQUES_MAX])
 	for c in decor.calques:
 		var tex := (c.get_node("Image") as Sprite2D).texture as CanvasTexture
 		var t := tex.diffuse_texture
@@ -40,3 +41,27 @@ static func verifier_decor(decor: Decor25D) -> PackedStringArray:
 		if tex.normal_texture and tex.normal_texture.get_size() != t.get_size():
 			e.append("%s/%s : normales d'une autre taille que l'image" % [decor.id_decor, c.name])
 	return e
+
+
+## Calques dessinés dans l'état le plus chargé. Un calque réservé à d'autres états
+## (« etat ») reste à alpha 0, et le moteur ne le dessine pas : orvane_rues compte
+## 20 calques pour 4 états, mais seulement 12 à l'écran dans chaque état.
+static func calques_actifs_max(decor: Decor25D) -> int:
+	var n := decor.calques.size()
+	if decor.etats.is_empty():
+		return n
+	var d := Decor25D.lire(decor.id_decor, decor.dossier_decors)
+	var k_calques: Array = d.get("calques", [])
+	var pire := 0
+	for nom in decor.etats:
+		var actifs := 0
+		for i in n:
+			var k: Dictionary = k_calques[i] if i < k_calques.size() else {}
+			if not k.has("etat"):
+				actifs += 1
+			elif typeof(k.etat) == TYPE_ARRAY:
+				actifs += 1 if k.etat.has(nom) else 0
+			else:
+				actifs += 1 if k.etat == nom else 0
+		pire = maxi(pire, actifs)
+	return pire

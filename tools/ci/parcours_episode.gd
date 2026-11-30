@@ -5,8 +5,10 @@ extends SceneTree
 ##   godot --headless -s res://tools/ci/parcours_episode.gd -- --episode=ep01 [options]
 ##
 ## Options :
-##   --politique=premier|dernier|silence   option prise à chaque menu : la première, la dernière,
-##                     ou rien (les menus minutés expirent, les autres prennent la dernière option)
+##   --politique=premier|dernier|silence|mixte   option prise à chaque menu : la première, la dernière,
+##                     rien (les menus minutés expirent, les autres prennent la dernière option),
+##                     ou mixte : la première au choix de la poutre (nœud « choix » d'ullanor.dlg), la
+##                     dernière partout ailleurs (Ilse vivante, plaque rangée : choix GD du 30/11)
 ##   --attendu=cle1,cle2…   clés qui doivent être dans la sauvegarde finale
 ##   --valeurs=cle=v,…  valeurs exactes attendues dans la sauvegarde finale (true/false ou nombre)
 ##   --vitesse=N       accélère le temps (4 par défaut)
@@ -17,6 +19,8 @@ extends SceneTree
 
 var episode := "ep01"
 var politique := "premier"
+## Nœud du choix de la poutre (ullanor.dlg, repris par ch01.dlg) : politique « mixte ».
+const NOEUD_POUTRE := "choix"
 var attendu: PackedStringArray = []
 var valeurs := {}
 var vitesse := 4.0
@@ -119,7 +123,7 @@ func _process(delta: float) -> bool:
 		if politique == "silence" and minute:
 			return false
 		_menus += 1
-		boite._choisir(0 if politique == "premier" else boutons.size() - 1)
+		boite._choisir(_option(boite, boutons.size()))
 		return false
 	if boite.visible:
 		_relacher()
@@ -153,6 +157,16 @@ func _process(delta: float) -> bool:
 		_:
 			_relacher()
 	return false
+
+
+
+## Index de l'option prise au menu affiché, selon la politique.
+func _option(boite, nombre: int) -> int:
+	if politique == "premier":
+		return 0
+	if politique == "mixte" and boite.lecteur != null and boite.lecteur.noeud == NOEUD_POUTRE:
+		return 0
+	return nombre - 1
 
 
 ## Visite les points d'intérêt encore lisibles, de gauche à droite, puis avance vers la droite
@@ -202,6 +216,19 @@ func _verifier(jeu, scene) -> bool:
 		for cle in attendu:
 			if not sauve.drapeaux.has(cle):
 				erreurs.append("%s absent de la sauvegarde" % cle)
+		# --valeurs : chaque drapeau doit exister et valoir exactement ce qui est attendu (QA).
+		for cle in valeurs:
+			if not sauve.drapeaux.has(cle):
+				erreurs.append("%s absent de la sauvegarde (attendu %s)" % [cle, valeurs[cle]])
+				continue
+			var v = sauve.drapeaux[cle]
+			var ok: bool
+			if typeof(valeurs[cle]) == TYPE_BOOL:
+				ok = typeof(v) == TYPE_BOOL and v == valeurs[cle]
+			else:
+				ok = typeof(v) in [TYPE_INT, TYPE_FLOAT] and is_equal_approx(float(v), float(valeurs[cle]))
+			if not ok:
+				erreurs.append("%s vaut %s, attendu %s" % [cle, v, valeurs[cle]])
 	var exiges := chapitre.is_empty()
 	for c in root.get_node(^"Catalogue").episode(episode).chapitres:
 		exiges = exiges or c.id == chapitre
