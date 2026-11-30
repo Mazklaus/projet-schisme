@@ -395,7 +395,8 @@
           "calque": "Calque_55_vaisseau",
           "anim": "flotter",
           "amplitude_px": 10,
-          "periode_s": 3
+          "periode_s": 3,
+          "son": "e1_stormbirds_approche"
         },
         {
           "calque": "Calque_56_phares",
@@ -864,7 +865,8 @@
         {
           "debut_s": 1.8,
           "amplitude_px": 10,
-          "duree": 1.0
+          "duree": 1.0,
+          "son": "e1_breche_souffle"
         }
       ]
     },
@@ -1149,7 +1151,8 @@
           "debut_s": 1.5,
           "duree": 3.0,
           "puis": "disparaitre",
-          "si": "choix_ep01_orvane == 1"
+          "si": "choix_ep01_orvane == 1",
+          "son": "e1_drapeau_descend"
         },
         {
           "calque": "Calque_36_etendard_croissant",
@@ -1158,7 +1161,8 @@
           "debut_s": 4.5,
           "duree": 2.5,
           "puis": "osciller",
-          "si": "choix_ep01_orvane == 1"
+          "si": "choix_ep01_orvane == 1",
+          "son": "e1_etendard_monte"
         },
         {
           "calque": "Calque_35_drapeau_gouverneur",
@@ -1286,7 +1290,7 @@
           "couleur": "#FFD8A0",
           "energie": 1.0,
           "debut_s": 5.0,
-          "son": "explosion"
+          "son": "explosion_lointaine"
         }
       ],
       "hologramme": [
@@ -1302,11 +1306,13 @@
           "lignes": false,
           "allume_s": 0.5,
           "sur_plan": "hololithe_horus",
-          "_note": "horus_holo de CA2 (figure v3b seule, 1024 px, lignes et teinte dans l'image) : 0,11 donne environ 110 px dans le décor, 170 px à l'écran au zoom 1,5 (Lead 30/11)"
+          "_note": "horus_holo de CA2 (figure v3b seule, 1024 px, lignes et teinte dans l'image) : 0,11 donne environ 110 px dans le décor, 170 px à l'écran au zoom 1,5 (Lead 30/11)",
+          "son": "hololithe_allume"
         },
         {
           "eteint_s": 0.2,
-          "apres_ligne": 2
+          "apres_ligne": 2,
+          "son": "hololithe_eteint"
         }
       ]
     },
@@ -1324,12 +1330,14 @@
           "lignes": false,
           "allume_s": 0.5,
           "sur_plan": "hololithe_horus",
-          "_note": "horus_holo de CA2 (figure v3b seule, 1024 px, lignes et teinte dans l'image) : 0,11 donne environ 110 px dans le décor, 170 px à l'écran au zoom 1,5 (Lead 30/11)"
+          "_note": "horus_holo de CA2 (figure v3b seule, 1024 px, lignes et teinte dans l'image) : 0,11 donne environ 110 px dans le décor, 170 px à l'écran au zoom 1,5 (Lead 30/11)",
+          "son": "hololithe_allume"
         },
         {
           "eteint_s": 0.6,
           "remanence_s": 1.0,
-          "apres_ligne": 3
+          "apres_ligne": 3,
+          "son": "hololithe_eteint"
         }
       ]
     },
