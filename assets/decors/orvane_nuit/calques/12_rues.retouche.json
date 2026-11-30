@@ -1,0 +1,12 @@
+{
+  "calque": "12_rues",
+  "methode": "A (émissif rendu depuis la scène Blender, sans diffusion)",
+  "force": 0.0,
+  "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/orvane_nuit/base3d_v3/20_ville_profondeur.png",
+  "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/orvane_nuit/base3d_v3/12_rues_plat_v3c.png",
+  "auteur": "TP4",
+  "statut": "fini_sans_peindre_plan",
+  "choix": "DA 30/11",
+  "post": "rendu émissif séparé de 45 (holdout de tout le reste), intensité x1,8, brume.py (brouillard de distance)",
+  "note": "lampadaires 3D, pas de passe img2img : les lueurs restent des sources"
+}

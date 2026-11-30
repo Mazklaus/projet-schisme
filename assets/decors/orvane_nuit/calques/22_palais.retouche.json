@@ -1,0 +1,12 @@
+{
+  "calque": "22_palais",
+  "methode": "A (rendu Blender seul, la ville en holdout, sans diffusion)",
+  "force": 0.0,
+  "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/orvane_nuit/base3d_v3/20_ville_profondeur.png",
+  "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/orvane_nuit/base3d_v3/22_palais_eclaire.png",
+  "auteur": "TP4",
+  "statut": "fini_sans_peindre_plan",
+  "choix": "DA 30/11",
+  "post": "palais_compo.py : voilé à 47 % + brume 24 %, plus sombre que le voile, feux de position x1,6 avec halo",
+  "note": "silhouette dans la brume, volontairement non retouchée (demande DA)"
+}
