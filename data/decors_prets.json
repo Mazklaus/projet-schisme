@@ -46,7 +46,7 @@
   ],
   "surcharges": {
     "vs_quartiers_27": {
-      "reglage_moteur": {
+      "reglage_moteur_avant_methode_a": {
         "portee": 0.36,
         "energie": 2.0,
         "veille": 0.25,
