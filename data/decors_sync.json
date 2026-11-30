@@ -671,16 +671,16 @@
    "calques/20_cale.retouche.json": "f1b3d2cb74faa96dcce99065d6586c37",
    "calques/20_cale_normal.png": "ad3cbb6c6afdd0f5e2a568b44f88bf3c",
    "calques/20_cale_ombre.png": "134f12fd2bc6c9be4ac880595f5a7034",
-   "calques/25_personnages_fond.png": "b21f59f318b828fd73ca6061e6b8b571",
+   "calques/25_personnages_fond.png": "00a7e00c5011b1cb710ce3bd0fd905bc",
    "calques/25_personnages_fond.retouche.json": "1149893f1550c1e989044e20d7dc9f61",
-   "calques/25_personnages_fond_normal.png": "abb1b9f7e16d5a38d3bf20e98b7be129",
+   "calques/25_personnages_fond_normal.png": "4dddaa7e2c6add8eb84f7fbe5944763e",
    "calques/30_table.png": "2907d272fa596b25446d272e9c93d87a",
    "calques/30_table.retouche.json": "75b40e6762ff19adc6cc0daa7b0909e7",
    "calques/30_table_normal.png": "143f75256f8815ce330e594193456515",
    "calques/40_personnages.png": "845b82f46715c447bd89aec1f9e4c7c2",
    "calques/40_personnages.retouche.json": "bd08da35691e44575d4ab612bb56c808",
    "calques/40_personnages_normal.png": "14425218315f8f984229476679a97d8f",
-   "calques/40_personnages_ombre.png": "d28075d1633c1d30b072b46080840a9d",
+   "calques/40_personnages_ombre.png": "a16bd7bb520a10012f3b87eac5e99ca7",
    "calques/40_personnages_vaskar.png": "db1ee5ec2fe6439cc34089b8769b2fb7",
    "calques/40_personnages_vaskar.retouche.json": "0c5480630c8f4a14e3b8b4013224038c",
    "calques/40_personnages_vaskar_normal.png": "dbef616c7b9282c5e024c45d757ed342",
@@ -729,7 +729,7 @@
    "calques/50_avant_plan_normal.png": "8853b585ea92b355cc0935f98a81cfd7",
    "calques/90_particules.png": "84defdf46ac142a927d196bae2210bdb",
    "calques/gabarit_40_personnages.png": "f59288cd873cffcdea220e96d281fbfa",
-   "vs_galerie.json": "2a6d91029fc1cc38a83a9ffab162a6aa"
+   "vs_galerie.json": "7a54c066d801f66b9e8e3a67e0f378db"
   },
   "source": "episode-01/vs_galerie"
  },
