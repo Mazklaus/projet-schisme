@@ -83,7 +83,7 @@ func test_teinte_astartes_jamais_kaki() -> void:
 	var t := IntegrationFigure.teinte_accordee(olive, true)
 	assert_true(t.y <= maxf(t.x, t.z) + 0.0001, "pas de vert dominant : %s" % t)
 	var bleu := IntegrationFigure.teinte_accordee(Vector3(0.6, 0.75, 1.0), true)
-	assert_true(bleu.z >= bleu.x and bleu.x > 0.75, "ombre bleue = gris bleuté clair : %s" % bleu)
+	assert_true(absf(bleu.x - bleu.z) < 0.1 and bleu.y <= maxf(bleu.x, bleu.z) + 0.0001, "ombre bleue = gris neutre, ni bleu franc ni kaki : %s" % bleu)
 
 
 func test_camera_inclinee() -> void:
