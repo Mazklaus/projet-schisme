@@ -42,5 +42,6 @@
   "choix": "DA 30/11 13:08 (épées sans garde v2c, à valider) (50_avant_plan)",
   "installe": "2026-11-30T14:13:28",
   "methode": "A (GD 29/11) : base 3D éclairée + img2img 0,7 / ControlNet 0,5 ; émissifs restitués ; détails recollés par ids",
-  "note_4k": "4k = agrandissement provisoire, à refaire au lot 4k de fin"
+  "note_4k": "4k = agrandissement provisoire, à refaire au lot 4k de fin",
+  "pommeaux_v2d": "30/11 (TP3) : pommeaux ronds (sphères lisses, base3d_v2d de CA2) recollés depuis la passe 3D assombrie, zone = diff v2c/v2d autour des lames, 1080 et 4k ; sauvegarde calques/avant_pommeaux_2026-11-30/ ; outil travail vs27/pommeaux_v2d.py"
 }
