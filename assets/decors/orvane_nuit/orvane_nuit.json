@@ -133,7 +133,6 @@
   "statut_note": "méthode A v3 TP4, validée DA 30/11 (passe sans diffusion faite)",
   "pret_jeu": true,
   "reserves_da": [
-    "gabarit_48_vaskar : attend le sprite 5b de Vaskar",
-    "55_vaisseau : refait en méthode A par TP4, à revalider en jeu"
+    "gabarit_48_vaskar : attend le sprite 5b de Vaskar"
   ]
 }

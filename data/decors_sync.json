@@ -80,14 +80,14 @@
  },
  "barge_pont_embarquement": {
   "fichiers": {
-   "barge_pont_embarquement.json": "30a4e65aa2fbca06f7facd139ed5ccfc",
+   "barge_pont_embarquement.json": "769f25b37f8346f62d5451d545c4e0b2",
    "calques/00_exterieur_arrivee.png": "ab750a8fce5306955a223aaea017fcbf",
    "calques/00_exterieur_orbite.png": "f57269d75fdbf6bd6a435e2c3ae4fa6b",
    "calques/20_pont.png": "98688a8a45d94dc4ed6419875c319bf0",
    "calques/20_pont_normal.png": "fbdd13396dd49c81292e2b45de2955fd",
-   "calques/29_navette_ombre.png": "6bcc60d1624378b7099c70d3144e36d6",
-   "calques/30_navette.png": "70cffc466580de6c777f51e4c661385a",
-   "calques/30_navette_normal.png": "462197c3d5ca94d4c726a4568a489e82",
+   "calques/29_navette_ombre.png": "91a66ea207d028783a4b7a5605c59628",
+   "calques/30_navette.png": "c8cdbb912e040c356d73fa6f9cd5d7ae",
+   "calques/30_navette_normal.png": "591037ddaf5057de63917e906223e61c",
    "calques/40_personnages.png": "520cf22fb9f5ba414e3c08456dab6e5b",
    "calques/40_personnages_normal.png": "a646e616201cbf170319eef25a352076",
    "calques/40_personnages_ombre.png": "5bd100af561578a667784e09a6c62bdb",
@@ -337,13 +337,13 @@
    "calques/50_porte.png": "2fe3da7f9d9b99a56f0772357f5ac66d",
    "calques/50_porte_normal.png": "a38128fbbaa8a0b2db52b5eb07e0939f",
    "calques/51_lisere.png": "80fbae61672ddbe5a93c08bdfbc54c52",
-   "calques/55_vaisseau.png": "99d33708b22f31e933870a8ac1544d8d",
-   "calques/55_vaisseau_normal.png": "9aae4f11227700fbcd3c8d17c392153d",
+   "calques/55_vaisseau.png": "f61fd7102af08559fec6b410e2f36c0c",
+   "calques/55_vaisseau_normal.png": "094c63cf2229e6981ca81e9f81a061cf",
    "calques/56_phares.png": "42373d44022bb57b01dd11e134d73804",
    "calques/57_feux_vaisseau.png": "4e9614ff2966a7ace6837b95720c6d35",
    "calques/90_particules.png": "534539b05e49d20ae457955f7c7cafe1",
    "calques/gabarit_48_vaskar.png": "aefefe5d94cc0a30efdab759997699cb",
-   "orvane_nuit.json": "0208fc0529cf881533d81d5f91d190a4"
+   "orvane_nuit.json": "89cdda784949d665f818c39407ea960f"
   },
   "source": "episode-01/orvane_nuit"
  },
