@@ -548,5 +548,10 @@
         "noeud": "nuit_feu"
       }
     ]
+  },
+  "decors": {
+    "archive": {
+      "etat": "ch1"
+    }
   }
 }

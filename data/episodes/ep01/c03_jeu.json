@@ -132,5 +132,10 @@
         "noeud": "accroche_dremm"
       }
     ]
+  },
+  "decors": {
+    "archive": {
+      "etat": "ch3"
+    }
   }
 }
