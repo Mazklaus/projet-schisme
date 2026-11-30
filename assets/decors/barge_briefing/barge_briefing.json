@@ -81,34 +81,21 @@
     },
     {
       "fichier": "calques/40_personnages.png",
-      "auteur": "CA1 / kit Blender",
+      "auteur": "CA1 (rendus 2,45 m, caméra CA2) / TP2 (figures 5b)",
       "distance_m": 11.0,
-      "contenu": "7 officiers Mk II (2,45 m) en arc irrégulier autour de la table, tournés vers l'hololith : l'un désigne la figure, un penché vers la table, un en léger recul, deux casques à la main ; deux plus proches à droite (l'un penché, l'autre assis sur un banc bas). Jambes masquées par la table (holdout de la géométrie de CA2). Vaskar est sur 47_vaskar.",
+      "contenu": "cinq frères 5b assis : gradin haut face à la table (deux casqués, un tête nue), devant à droite de trois quarts dos sur tabourets (un tête nue, un casqué) ; ombres peintes, valeurs accordées au cyan de l'hololithe. Lumière peinte, sans normale.",
       "note": "distance : 6 à 16 m (valeur représentative ci-dessus)",
-      "normal": "calques/40_personnages_normal.png",
       "ombre": "calques/40_personnages_ombre.png (multiply, noir + alpha, sous 40 ; ombres radiales de l'hololith pour TOUTES les figures, Vaskar compris)",
       "generateur": "cA1/barge_briefing/rendu_bb.py + post_bb.py (-- 1920|3840)",
-      "statut": "v1b CA1, validé DA, retouche TP2"
+      "statut": "figures 5b TP2 (30/11), à valider DA en jeu",
+      "normal_avant_5b": "calques/avant_figures_5b_2026-11-30/40_personnages_normal.png"
     },
     {
       "fichier": "calques/41_lisere_holo.png",
       "auteur": "CA1",
       "melange": "additif",
-      "contenu": "liseré bleu #9FD0E0 de l'hololith sur les arêtes des deux figures proches de dos (épaulières, sac, casque) ; leur albédo est assombri (silhouette)"
-    },
-    {
-      "fichier": "calques/47_vaskar.png",
-      "normal": "calques/47_vaskar_normal.png",
-      "auteur": "CA1 / kit Blender",
-      "distance_m": 6.2,
-      "contenu": "Vaskar de dos et de trois-quarts au premier plan, casque à la main gauche, poids sur une jambe ; AU-DESSUS de 45_hololith (passe devant sa lumière)",
-      "statut": "v1b CA1, validé DA, retouche TP2"
-    },
-    {
-      "fichier": "calques/48_vaskar_lisere.png",
-      "auteur": "CA1",
-      "melange": "additif",
-      "contenu": "liseré bleu #9FD0E0 de l'hololith sur les arêtes de Vaskar (de dos, albédo assombri en silhouette)"
+      "contenu": "liseré bleu #9FD0E0 de l'hololith sur les arêtes des deux figures proches de dos (épaulières, sac, casque) ; leur albédo est assombri (silhouette)",
+      "note_lead": "30/11 : vidé, le liseré était peint sur les anciens officiers ; les figures 5b portent le leur"
     },
     {
       "fichier": "calques/45_hololith.png",
@@ -139,5 +126,23 @@
   ],
   "statut": "essai v2",
   "sauvegarde_avant_base3d": "avant_base3d_2026-11-30/",
-  "pret_jeu": true
+  "pret_jeu": true,
+  "calques_retires": [
+    {
+      "fichier": "calques/47_vaskar.png",
+      "normal": "calques/47_vaskar_normal.png",
+      "auteur": "CA1 / kit Blender",
+      "distance_m": 6.2,
+      "contenu": "Vaskar de dos et de trois-quarts au premier plan, casque à la main gauche, poids sur une jambe ; AU-DESSUS de 45_hololith (passe devant sa lumière)",
+      "statut": "v1b CA1, validé DA, retouche TP2",
+      "retire": "30/11 Lead : Vaskar est un rig (point de la mise en scène briefing), l'ancienne figure peinte doublait (DA)"
+    },
+    {
+      "fichier": "calques/48_vaskar_lisere.png",
+      "auteur": "CA1",
+      "melange": "additif",
+      "contenu": "liseré bleu #9FD0E0 de l'hololith sur les arêtes de Vaskar (de dos, albédo assombri en silhouette)",
+      "retire": "30/11 Lead : Vaskar est un rig (point de la mise en scène briefing), l'ancienne figure peinte doublait (DA)"
+    }
+  ]
 }
