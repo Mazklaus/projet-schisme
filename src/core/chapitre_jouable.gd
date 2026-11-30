@@ -257,19 +257,6 @@ func _afficher_gros_plan(p: String) -> void:
 		_racine_gp = construire_fond_gros_plan(id_fond, scene_gp)
 		_couche_gp.add_child(_racine_gp)
 		_fond_gp = cle_fond
-		var accord: Dictionary = _racine_gp.get_meta("accord", {})
-		var mat := _ecran_buste.material as ShaderMaterial
-		mat.set_shader_parameter("teinte", accord.get("teinte", Color.WHITE))
-		mat.set_shader_parameter("plafond", float(accord.get("plafond", 10.0)))
-		mat.set_shader_parameter("exposition", float(accord.get("exposition", 1.0)))
-		var lis: Dictionary = accord.get("lisere", {})
-		mat.set_shader_parameter("lisere_force", float(lis.get("force", 0.0)))
-		if not lis.is_empty():
-			var c := Color(String(lis.get("couleur", "#FFE8B0")))
-			mat.set_shader_parameter("lisere_couleur", Vector3(c.r, c.g, c.b))
-			var dl: Array = lis.get("direction", [-1.0, 0.0])
-			mat.set_shader_parameter("lisere_dir", Vector2(dl[0], dl[1]).normalized())
-			mat.set_shader_parameter("lisere_px", float(lis.get("px", 3.0)))
 	_poser_buste(p, false)
 	if not _couche_gp.visible:
 		_racine_gp.modulate.a = 0.0
@@ -301,6 +288,8 @@ func _poser_buste(p: String, enchaine := true) -> void:
 		_cle_eclairage = cle_ecl
 	var chemin := RegieGrosPlans.chemin_buste(p, cote, _regie.expression)
 	var cle := "%s|%s" % [chemin, cote]
+	if _racine_gp:
+		appliquer_accord_buste(_ecran_buste.material as ShaderMaterial, _racine_gp.get_meta("accord", {}), p)
 	if cle == _cle_buste:
 		return
 	var ancien := _racine_buste.get_child(_racine_buste.get_child_count() - 1) as Sprite2D \
@@ -753,6 +742,60 @@ static func exposition_du_fond(cle: String) -> float:
 	return float(reglage_du_fond(cle).get("exposition", 1.0))
 
 
+## Personnages des bustes en armure (accord Astartes) quand leur rig ne le dit pas.
+const BUSTES_ASTARTES := ["dremm", "vaskar", "krenn", "varo", "horus"]
+## Part de la teinte du fond prise par un buste d'Astartes devant une source chaude (DA 30/11).
+const ACCORD_BUSTE_CHAUD := 0.5
+
+
+static func buste_astartes(perso: String) -> bool:
+	var p := perso.to_lower()
+	var chemin := "%s/%s/pied/rig.json" % [RegieGrosPlans.DOSSIER_PERSOS, p]
+	if FileAccess.file_exists(chemin):
+		var d = JSON.parse_string(FileAccess.get_file_as_string(chemin))
+		if typeof(d) == TYPE_DICTIONARY and d.has("type"):
+			return String(d.type) == "astartes"
+	return p in BUSTES_ASTARTES
+
+
+## Teinte du buste sur son fond (retour DA 30/11) : l'accord des figures en pied, pas un dosage
+## fixe. Astartes : 50 % de la teinte du fond si le fond a une source chaude (dominante rouge),
+## jusqu'à 68 % dans une ombre froide ; humain : 75 % (IntegrationFigure.teinte_accordee).
+## Un « force_teinte » réglé dans gros_plans_accord.json garde le dosage fixe de la DA.
+## Ramenée à une luminance de 1 : « exposition » règle la valeur.
+static func teinte_buste(accord: Dictionary, perso: String) -> Color:
+	if not accord.has("chroma") or accord.get("force_teinte_reglee", false):
+		return accord.get("teinte", Color.WHITE)
+	var ch: Color = accord.chroma
+	var m := maxf(ch.r, maxf(ch.g, ch.b))
+	var v := Vector3(ch.r, ch.g, ch.b) / maxf(m, 0.0001)
+	var accord_part := IntegrationFigure.ACCORD_HUMAIN
+	if buste_astartes(perso):
+		accord_part = ACCORD_BUSTE_CHAUD if ch.r >= ch.b else IntegrationFigure.ACCORD_ASTARTES_FROID
+	var t := Vector3.ONE.lerp(v, accord_part)
+	t.y = minf(t.y, maxf(t.x, t.z))  # pas de dominante verte (kaki)
+	var c := Color(t.x, t.y, t.z)
+	var l := maxf(c.get_luminance(), 0.01)
+	return Color(c.r / l, c.g / l, c.b / l)
+
+
+## Réglages d'accord du buste sur le matériau de l'écran (jeu et banc de captures).
+static func appliquer_accord_buste(mat: ShaderMaterial, accord: Dictionary, perso: String) -> void:
+	if mat == null:
+		return
+	mat.set_shader_parameter("teinte", teinte_buste(accord, perso))
+	mat.set_shader_parameter("plafond", float(accord.get("plafond", 10.0)))
+	mat.set_shader_parameter("exposition", float(accord.get("exposition", 1.0)))
+	var lis: Dictionary = accord.get("lisere", {})
+	mat.set_shader_parameter("lisere_force", float(lis.get("force", 0.0)))
+	if not lis.is_empty():
+		var c := Color(String(lis.get("couleur", "#FFE8B0")))
+		mat.set_shader_parameter("lisere_couleur", Vector3(c.r, c.g, c.b))
+		var dl: Array = lis.get("direction", [-1.0, 0.0])
+		mat.set_shader_parameter("lisere_dir", Vector2(dl[0], dl[1]).normalized())
+		mat.set_shader_parameter("lisere_px", float(lis.get("px", 3.0)))
+
+
 static func accord_du_fond(racine: Node2D, cle: String) -> Dictionary:
 	if _accords.has(cle):
 		return _accords[cle]
@@ -795,7 +838,8 @@ static func accord_du_fond(racine: Node2D, cle: String) -> Dictionary:
 	var t := Color(1, 1, 1).lerp(chroma, float(reg.get("force_teinte", FORCE_TEINTE_FOND)))
 	var lt := maxf(t.get_luminance(), 0.01)
 	var r := {"teinte": Color(t.r / lt, t.g / lt, t.b / lt), "plafond": maxf(lums[int(lums.size() * 0.995)], 0.12),
-		"exposition": float(reg.get("exposition", 1.0)), "lisere": reg.get("lisere", {})}
+		"exposition": float(reg.get("exposition", 1.0)), "lisere": reg.get("lisere", {}),
+		"chroma": chroma, "force_teinte_reglee": reg.has("force_teinte")}
 	_accords[cle] = r
 	return r
 

@@ -164,7 +164,10 @@ func _poser_gros_plan(t: Dictionary) -> String:
 	var ecran := Sprite2D.new()
 	ecran.centered = false
 	ecran.texture = vue.get_texture()
-	ecran.material = _cj.materiau_premultiplie()
+	ecran.material = _cj.materiau_premultiplie().duplicate()
+	# Même accord que le jeu (teinte, plafond, exposition, liseré) : sans lui, le buste sortait
+	# identique sur tous les fonds (retour DA 30/11).
+	_cj.appliquer_accord_buste(ecran.material, fond.get_meta("accord", {}), perso)
 	couche_buste.add_child(ecran)
 	var zones: Dictionary = fond.get_meta("zones", {})
 	var tete: Dictionary = _cj.tete_du_fond(id_fond, cote, zones)
