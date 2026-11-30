@@ -137,5 +137,9 @@
     "apercu.png"
   ],
   "statut": "essai v2",
-  "sauvegarde_avant_base3d": "avant_base3d_2026-11-30/"
+  "sauvegarde_avant_base3d": "avant_base3d_2026-11-30/",
+  "pret_jeu": true,
+  "reserves_da": [
+    "20_salle_normal : vient encore de la 3D avec la porte, à refaire par CA2"
+  ]
 }
