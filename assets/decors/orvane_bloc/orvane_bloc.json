@@ -89,7 +89,7 @@
       "emissif": true,
       "intensite_par_etat": {
         "nuit": 1.0,
-        "aube_naissante": 0.7,
+        "aube_naissante": 0.5,
         "aube": 0.08
       },
       "note": "aube 0,08 : soleil rasant sur le haut de la façade, trois fenêtres seulement restent allumées dans la peinture (TP3)"
@@ -104,7 +104,8 @@
         "nuit": 1.0,
         "aube_naissante": 1.0,
         "aube": 0.8
-      }
+      },
+      "note_lead": "gardé à l'aube : les tirs continuent pendant le compte à rebours du choix (bloc_choix)"
     },
     {
       "fichier": "calques/50_avant_plan.png",
@@ -129,10 +130,10 @@
         ],
         "aube": [
           "#E8B48A",
-          0.6
+          0.0
         ]
       },
-      "note": "nuit 0,1 : la margelle v2 porte déjà un liseré de lune peint (0,25 le doublait)"
+      "note": "nuit 0,1 (liseré de lune déjà peint) ; aube coupé : le soleil vient de l'autre côté"
     },
     {
       "fichier": "calques/90_particules.png",
@@ -149,9 +150,10 @@
       "energie_par_etat": {
         "nuit": 0.0,
         "aube_naissante": 0.6,
-        "aube": 1.2
+        "aube": 0.3
       },
-      "note": "l'horloge du choix : interpoler sur la durée du compte à rebours C7"
+      "note": "l'horloge du choix : interpoler sur la durée du compte à rebours C7",
+      "note_lead": "aube 0,3 (30/11) : le soleil rasant est peint dans 30_facade_aube, la lumière moteur ne fait qu'appoint (médiane du mur 0,193, planche 0,196)"
     },
     {
       "nom": "eclairs_tirs",
@@ -169,7 +171,7 @@
       "canvas_modulate": "#E8E4EA"
     },
     "aube": {
-      "canvas_modulate": "#F4F0EE"
+      "canvas_modulate": "#F6F8FA"
     }
   },
   "transition": "nuit → aube_naissante → aube pendant le compte à rebours du C7 (même mécanique que orvane_rues)",
@@ -180,5 +182,7 @@
   },
   "regles": "pas d'Œil d'Horus, aucun texte lisible, aucune image officielle",
   "source": "etude-heresie/cA2/or_bloc_calques.py [--4k]",
-  "etats_note": "Lead 29/11, règle DA : décor en méthode A, la nuit est dans la peinture ; ambiance moteur proche du neutre (0,9 à 1,0, teinte froide légère)."
+  "etats_note": "Lead 29/11, règle DA : décor en méthode A, la nuit est dans la peinture ; ambiance moteur proche du neutre (0,9 à 1,0, teinte froide légère).",
+  "pret_jeu": true,
+  "pret_jeu_note": "décor validé DA en jeu (30/11), trois états ; personnages en essai (5b de CA1)"
 }
