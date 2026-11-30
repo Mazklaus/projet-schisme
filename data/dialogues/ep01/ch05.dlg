@@ -36,6 +36,7 @@ VASKAR: Il reste de la place.
 -> FIN
 
 === poi_ilse_grave_scene
+@geste ilse graver
 > Ilse, assise contre le mur, grave sur une plaque neuve. Ce sont des noms d'Orvane.
 VASKAR: Ce ne sont pas les vôtres.
 ILSE: Si. Maintenant, si.
@@ -75,6 +76,7 @@ DREMM: Tu parles comme un vieux de Terra.
 ~ choix_ep01_nom = 3
 ~ trait_vaskar_doute += 1
 @plan serre:vaskar
+@geste vaskar tete_levee
 > Vaskar regarde la place vide au-dessus des noms.
 DREMM: Toujours ailleurs, toi.
 -> codicier
@@ -109,6 +111,7 @@ VARO: Merci. Les autres insistent toujours.
 @ambiance ep03_barge 2
 > Une annonce de bord.
 > Le détachement rejoint la flotte de la 63e expédition. Cap sur le système 63-19.
+@geste krenn tete_levee
 KRENN: La flotte du Maître de Guerre. On rentre à la maison.
 -> galerie_fin
 
@@ -141,6 +144,7 @@ VASKAR: Je l'ai juré.
 
 === galerie_fin_haute_suite
 DREMM (assurance): Où il ira, on ira. Lui devant, nous derrière.
+@geste dremm main_epaule
 > Dremm pose la main sur l'épaule de Vaskar. Comme dans le tunnel.
 -> archive_fin
 
