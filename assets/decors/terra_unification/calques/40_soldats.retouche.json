@@ -1,0 +1,10 @@
+{
+  "methode": "rendu Blender (soldats modelés) + post 2D CA1, sans img2img (« main »)",
+  "auteur": "CA1",
+  "sortie": "calques/40_soldats.png",
+  "date": "2026-11-27T15:34",
+  "note": "v2 CA1 modelé (albédo sans lumière cuite, éclairé par la Light2D mobile de l'Empereur) ; aucune passe img2img",
+  "force": 0,
+  "profondeur": "sans objet",
+  "base_blender": "cA1/terra_unification/rendu_terra40.py ; post : cA1/terra_unification/post_terra40.py"
+}

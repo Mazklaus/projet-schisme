@@ -456,6 +456,12 @@ static func depuis_guide(g: Dictionary, dossier: String) -> Dictionary:
 			push_warning("Décor %s : calque absent, ignoré : %s" % [g.get("plan", "?"), f])
 			continue
 		var c := {"fichier": f}
+		# « etats » / « etat » posés sur le calque (barge_galerie v3 : 20_baie_aube ["aube", "vs"]) :
+		# le calque n'est visible que dans ces états, avant la règle du suffixe <nom>_<etat>.
+		if typeof(k.get("etats")) == TYPE_ARRAY and not k.etats.is_empty():
+			c.etat = k.etats[0] if k.etats.size() == 1 else k.etats.duplicate()
+		elif typeof(k.get("etat")) == TYPE_STRING and String(k.etat) != "":
+			c.etat = k.etat
 		var base := f.get_basename()
 		if distance_guide(k.get("distance_m")) > 0.0:
 			var d := distance_guide(k.distance_m)
@@ -1426,7 +1432,7 @@ func _poser_tete(couche: Node, corps: Sprite2D, dossier: String, t: Dictionary) 
 
 
 ## Ombre portée en multiplication, dosée par son alpha comme dans assembler.py :
-## img × (1 − a·(1 − rvb)). Le mélange MUL de Godot ignore l'alpha : une ombre livrée en RVB noir
+## img × (1 − a·(1 − rvb)), a dosé en plus par l'alpha du modulate. Le mélange MUL de Godot ignore l'alpha : une ombre livrée en RVB noir
 ## sous un alpha partiel (Astartes des quartiers) noircissait tout le décor.
 const SHADER_OMBRE := """
 shader_type canvas_item;
@@ -1437,7 +1443,7 @@ void vertex() {
 }
 void fragment() {
 	vec4 t = texture(TEXTURE, UV);
-	COLOR = vec4(mix(vec3(1.0), t.rgb, t.a) * modulation.rgb, 1.0);
+	COLOR = vec4(mix(vec3(1.0), t.rgb, t.a * modulation.a) * modulation.rgb, 1.0);
 }
 """
 static var _shader_ombre: Shader

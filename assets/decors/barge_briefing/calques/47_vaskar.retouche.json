@@ -1,0 +1,38 @@
+{
+  "entree": "/mnt/project-files/etude-heresie/episode-01/barge_briefing/calques/4k/47_vaskar.png",
+  "sortie": "essais/bb/47.png",
+  "date": "2026-11-27T05:40:41",
+  "modeles": [
+    "Lykon/dreamshaper-xl-lightning",
+    "diffusers/controlnet-depth-sdxl-1.0-small",
+    "madebyollin/sdxl-vae-fp16-fix"
+  ],
+  "invite": ", oil painting, space marine in heavy mark II power armour seen from behind, dark silhouette in shadow, backpack power unit, ceramite plates, leather joints and cables, bareheaded, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+  "invite_negative": "rim light, dramatic lighting, strong shadows, specular highlights, glow, glowing eyes, text, letters, eye emblem, chaos symbols, helmet on head, lit from the front, bright, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+  "reglages": {
+    "modele": "xl",
+    "preset": "oil painting, space marine in heavy mark II power armour seen from behind, dark silhouette in shadow, backpack power unit, ceramite plates, leather joints and cables, bareheaded",
+    "invite": "",
+    "force": 0.6,
+    "pas": 8,
+    "cfg": 2.0,
+    "controle": 0.55,
+    "largeur": 1024,
+    "profondeur": "",
+    "fond": "3A3530",
+    "marge": 0.08,
+    "alpha_nouveau": false,
+    "lumiere": 10.0,
+    "couleur": 0.7,
+    "composantes": false,
+    "masque": "",
+    "proteger": "",
+    "negatif": "rim light, dramatic lighting, strong shadows, specular highlights, glow, glowing eyes, text, letters, eye emblem, chaos symbols, helmet on head, lit from the front, bright",
+    "identite": "",
+    "identite_force": 0.6,
+    "graines": "74"
+  },
+  "statut": "fige",
+  "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
+  "choix": "DA 27/11 05:45"
+}

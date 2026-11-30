@@ -1,0 +1,43 @@
+{
+ "statut": "fige",
+ "choix": "DA 27/11 06:56 (g62)",
+ "base": "calques/base_plate/40_personnages.png (+ 4k/base_plate/)",
+ "sources": "chaine-images/retouche/barge_quartiers_codicier/40_personnages_g62_{1080,4k}.png",
+ "retouche": {
+  "entree": "clair_40.png",
+  "sortie": "q40_g62.png",
+  "date": "2026-11-27T06:47:20",
+  "modeles": [
+   "Lykon/dreamshaper-xl-lightning",
+   "diffusers/controlnet-depth-sdxl-1.0-small",
+   "madebyollin/sdxl-vae-fp16-fix"
+  ],
+  "invite": ", oil painting, space marine in mark II power armour seen in profile, holding a helmet, worn cream ceramite plates, plate seams, rivets, scratched edges, backpack, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+  "invite_negative": "text, letters, eye emblem, glowing eyes, glowing lenses, glow, helmet, faceplate, chaos symbols, plastic toy, blue, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+  "reglages": {
+   "modele": "xl",
+   "preset": "oil painting, space marine in mark II power armour seen in profile, holding a helmet, worn cream ceramite plates, plate seams, rivets, scratched edges, backpack",
+   "invite": "",
+   "force": 0.55,
+   "pas": 8,
+   "cfg": 2.0,
+   "controle": 0.6,
+   "largeur": 1024,
+   "profondeur": "",
+   "fond": "4A4038",
+   "marge": 0.08,
+   "alpha_nouveau": false,
+   "lumiere": 10.0,
+   "couleur": 0.75,
+   "composantes": false,
+   "masque": "",
+   "proteger": "prot_40.png",
+   "negatif": "text, letters, eye emblem, glowing eyes, glowing lenses, glow, helmet, faceplate, chaos symbols, plastic toy, blue",
+   "identite": "",
+   "identite_force": 0.6,
+   "graines": "62"
+  },
+  "statut": "essai",
+  "note": "passer statut a 'fige' quand la DA a choisi et le GD valide"
+ }
+}

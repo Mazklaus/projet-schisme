@@ -1,0 +1,348 @@
+class_name IntegrationFigure
+extends Node
+## Fait tenir un rig de personnage (RigPersonnage) dans l'image d'un décor peint (retours GD 30/11) :
+## 1. échelle : taille réelle (1,70 m humain, 2,30 m Astartes) mise en perspective à la position
+##    des pieds, depuis la caméra du JSON du décor (hauteur_m, point_de_fuite_px) ;
+## 2. lumière : la figure prend la luminosité et la teinte du décor peint autour d'elle (carte
+##    d'ambiance du décor), compensée du CanvasModulate comme les calques peints, et reçoit les
+##    Light2D de la scène sur ses normales, avec un liseré du côté de la source ;
+## 3. ombres : ombre de contact (celle du rig.json, sinon une tache) et ombre portée allongée vers
+##    la caméra quand une source est derrière elle.
+## Nœud enfant du rig (« Integration ») ; le rig garde son signe d'échelle (miroir).
+
+const TAILLE_M := {"humain": 1.70, "astartes": 2.30}
+## Luminance de référence d'une pièce peinte en albédo (éclairage plat) : à cette luminance de
+## décor, la figure garde ses couleurs.
+const LUMA_REFERENCE := 0.30
+## Bornes de l'ambiance appliquée à la figure (jamais noire, jamais surexposée).
+const AMBIANCE_MIN := 0.18
+const AMBIANCE_MAX := 1.0
+const CARTE := Vector2i(192, 108)
+
+const SHADER_FIGURE := """
+shader_type canvas_item;
+// Ambiance locale (teinte et luminosité du décor peint autour de la figure) sur l'albédo ; les
+// Light2D éclairent l'albédo d'origine par les normales, avec un liseré rasant côté source.
+uniform vec3 ambiance = vec3(1.0);
+uniform float lisere = 2.5;
+uniform float gain_lumiere = 2.0;
+void fragment() {
+	COLOR = texture(TEXTURE, UV) * COLOR;
+	COLOR.rgb *= ambiance;
+}
+void light() {
+	vec3 albedo = COLOR.rgb / max(ambiance, vec3(0.02));
+	float ndl = max(dot(NORMAL, LIGHT_DIRECTION), 0.0);
+	vec2 n2 = NORMAL.xy;
+	float bord = pow(1.0 - clamp(NORMAL.z, 0.0, 1.0), 2.0);
+	float cote = length(n2) > 0.001 ? max(dot(normalize(n2), normalize(LIGHT_DIRECTION.xy + vec2(0.0001))), 0.0) : 0.0;
+	LIGHT = vec4(albedo * LIGHT_COLOR.rgb * LIGHT_ENERGY * gain_lumiere * (ndl + lisere * bord * cote), LIGHT_COLOR.a);
+}
+"""
+static var _shader: Shader
+static var _tache: Texture2D
+
+var rig: RigPersonnage
+var decor: Decor25D
+## Multiplicateur de l'échelle calculée (« echelle » d'un figurant posé par le LD).
+var facteur := 1.0
+var taille_m := 1.70
+var materiau: ShaderMaterial
+var ombre_portee: Sprite2D
+var _camera: Dictionary = {}
+var _ambiance_canvas: CanvasModulate
+var _lumieres: Array = []
+var _dernier_echantillon := Vector2(INF, INF)
+var _ambiance_locale := Color.WHITE
+
+
+## Intègre le rig au décor ; sans décor (ou décor sans caméra), seule la lumière s'applique.
+static func integrer(r: RigPersonnage, d: Decor25D) -> IntegrationFigure:
+	if r == null:
+		return null
+	var i := de(r)
+	if i == null:
+		i = IntegrationFigure.new()
+		i.name = "Integration"
+		i.rig = r
+		i.decor = d
+		r.add_child(i)
+	i.rig = r
+	i.decor = d
+	i._preparer()
+	return i
+
+
+static func de(r: Node) -> IntegrationFigure:
+	return r.get_node_or_null(^"Integration") as IntegrationFigure if r else null
+
+
+## Hauteur à l'écran (px du décor) d'un objet de hauteur_m posé au sol à y : caméra à hauteur_m
+## au-dessus du sol, horizon à la ligne du point de fuite. 0 sans caméra connue.
+static func hauteur_px(camera: Dictionary, y_sol: float, hauteur_m: float) -> float:
+	if camera.is_empty():
+		return 0.0
+	var dy := y_sol - float(camera.horizon)
+	return maxf(dy, 1.0) * hauteur_m / float(camera.hauteur_m)
+
+
+## Caméra du JSON brut d'un décor (bloc « camera » : hauteur_m, point_de_fuite_px), à l'échelle
+## des coordonnées du décor (le point de fuite est donné en 1080p). {} si absente.
+static func camera_du_decor(d: Decor25D) -> Dictionary:
+	if d == null:
+		return {}
+	if d.has_meta("camera_sol"):
+		return d.get_meta("camera_sol")
+	var cam := {}
+	var chemin := Decor25D.chemin_json(d.id_decor)
+	if FileAccess.file_exists(chemin):
+		var j = JSON.parse_string(FileAccess.get_file_as_string(chemin))
+		if typeof(j) == TYPE_DICTIONARY and typeof(j.get("camera")) == TYPE_DICTIONARY:
+			var c: Dictionary = j.camera
+			if c.has("hauteur_m") and typeof(c.get("point_de_fuite_px")) == TYPE_ARRAY:
+				var k := (d.taille.y / 1080.0) if d.taille.y > 0.0 else 1.0
+				cam = {"hauteur_m": float(c.hauteur_m), "horizon": float(c.point_de_fuite_px[1]) * k}
+	d.set_meta("camera_sol", cam)
+	return cam
+
+
+func _preparer() -> void:
+	taille_m = float(TAILLE_M.get(rig.type_rig, 1.70))
+	_camera = camera_du_decor(decor)
+	if _shader == null:
+		_shader = Shader.new()
+		_shader.code = SHADER_FIGURE
+	materiau = ShaderMaterial.new()
+	materiau.shader = _shader
+	for n in rig.pieces:
+		var s: Sprite2D = rig.pieces[n]
+		s.material = materiau
+		s.light_mask = Decor25D.MASQUE_LUMIERE | Decor25D.MASQUE_PERSONNAGES
+		for c in s.get_children():
+			if c is Sprite2D:
+				(c as Sprite2D).use_parent_material = true
+				(c as Sprite2D).light_mask = s.light_mask
+	if rig.ombre == null:
+		var o := Sprite2D.new()
+		o.name = "Ombre"
+		o.texture = tache()
+		o.material = Decor25D.materiau_ombre()
+		o.light_mask = 0
+		var w := rig.hauteur() * (0.42 if rig.type_rig == "astartes" else 0.36)
+		o.scale = Vector2(w, w * 0.2) / 256.0
+		rig.add_child(o)
+		rig.move_child(o, 1)
+		rig.ombre = o
+	if ombre_portee == null:
+		ombre_portee = Sprite2D.new()
+		ombre_portee.name = "OmbrePortee"
+		ombre_portee.texture = tache()
+		ombre_portee.material = Decor25D.materiau_ombre()
+		ombre_portee.light_mask = 0
+		ombre_portee.visible = false
+		rig.add_child(ombre_portee)
+		rig.move_child(ombre_portee, 1)
+	_lumieres.clear()
+	if decor:
+		for l in decor.find_children("*", "PointLight2D", true, false):
+			_lumieres.append(l)
+		if not decor.etat_change.is_connected(_sur_etat):
+			decor.etat_change.connect(_sur_etat)
+	_dernier_echantillon = Vector2(INF, INF)
+	if _ambiance_canvas == null:
+		_chercher_ambiance()
+	actualiser()
+
+
+func _ready() -> void:
+	_chercher_ambiance()
+
+
+func _chercher_ambiance() -> void:
+	if rig == null or not rig.is_inside_tree():
+		return
+	for c in get_tree().root.find_children("*", "CanvasModulate", true, false):
+		if (c as CanvasModulate).get_canvas() == rig.get_canvas():
+			_ambiance_canvas = c as CanvasModulate
+			break
+
+
+func _sur_etat(_nom: String, _duree: float) -> void:
+	if decor:
+		decor.remove_meta("carte_ambiance")
+		_lumieres = decor.find_children("*", "PointLight2D", true, false)
+	_dernier_echantillon = Vector2(INF, INF)
+
+
+func _process(_delta: float) -> void:
+	actualiser()
+
+
+## Position des pieds dans les coordonnées du décor.
+func pieds() -> Vector2:
+	if decor:
+		return decor.to_local(rig.global_position)
+	return rig.global_position
+
+
+## Échelle de perspective, ambiance locale (rééchantillonnée quand la figure bouge), ombres.
+func actualiser() -> void:
+	if rig == null:
+		return
+	var p := pieds()
+	var e := echelle_au_sol(p.y)
+	if e > 0.0:
+		var parent_echelle := absf(rig.get_parent().global_scale.y) if rig.get_parent() is Node2D else 1.0
+		var parent_decor := absf(decor.global_scale.y) if decor else 1.0
+		var k := e * facteur * parent_decor / maxf(parent_echelle, 0.001)
+		rig.scale = Vector2(k * signf(rig.scale.x if rig.scale.x != 0.0 else 1.0), k)
+	if p.distance_to(_dernier_echantillon) > 12.0:
+		_dernier_echantillon = p
+		_ambiance_locale = ambiance_locale(p)
+	var amb := _ambiance_locale
+	if is_instance_valid(_ambiance_canvas) and _ambiance_canvas.visible:
+		var c := _ambiance_canvas.color
+		amb = Color(amb.r / maxf(c.r, 0.05), amb.g / maxf(c.g, 0.05), amb.b / maxf(c.b, 0.05))
+	materiau.set_shader_parameter("ambiance", Vector3(amb.r, amb.g, amb.b))
+	_ombre_portee(p)
+
+
+## Échelle du rig (pièces peintes en px source) pour sa taille réelle à y. 0 sans caméra.
+func echelle_au_sol(y: float) -> float:
+	var h := hauteur_px(_camera, y, taille_m)
+	return h / rig.hauteur() if h > 0.0 and rig.hauteur() > 0.0 else 0.0
+
+
+## Couleur du décor peint derrière la figure (de ses pieds à sa tête), ramenée à la luminance de
+## référence d'une pièce en albédo : une ruelle sombre assombrit la figure, un plein jour non.
+func ambiance_locale(p: Vector2) -> Color:
+	var carte := carte_ambiance(decor)
+	if carte == null:
+		return Color.WHITE
+	var h := hauteur_px(_camera, p.y, taille_m)
+	if h <= 0.0:
+		h = rig.hauteur() * absf(rig.scale.y)
+	var t := decor.taille if decor.taille.x > 0.0 else Vector2(1920, 1080)
+	var somme := Vector3.ZERO
+	var n := 0.0
+	for j in 6:
+		for i in 3:
+			var q := p + Vector2((float(i) - 1.0) * h * 0.25, -h * (float(j) + 0.5) / 6.0)
+			var x := clampi(int(q.x / t.x * CARTE.x), 0, CARTE.x - 1)
+			var y := clampi(int(q.y / t.y * CARTE.y), 0, CARTE.y - 1)
+			var c := carte.get_pixel(x, y)
+			if c.a > 0.1:
+				somme += Vector3(c.r, c.g, c.b)
+				n += 1.0
+	if n == 0.0:
+		return Color.WHITE
+	var m := somme / n
+	var l := maxf(0.2126 * m.x + 0.7152 * m.y + 0.0722 * m.z, 0.001)
+	var force := clampf(l / LUMA_REFERENCE, AMBIANCE_MIN, AMBIANCE_MAX)
+	var teinte := m / maxf(m.x, maxf(m.y, m.z))
+	return Color(teinte.x * force, teinte.y * force, teinte.z * force)
+
+
+## Carte basse définition du décor peint tel qu'il est composé (calques visibles, du fond vers
+## l'avant, sans foules, additifs ni avant-plans) ; gardée en méta jusqu'au changement d'état.
+static func carte_ambiance(d: Decor25D) -> Image:
+	if d == null:
+		return null
+	if d.has_meta("carte_ambiance"):
+		return d.get_meta("carte_ambiance")
+	var carte := Image.create(CARTE.x, CARTE.y, false, Image.FORMAT_RGBA8)
+	carte.fill(Color(0, 0, 0, 0))
+	var t := d.taille if d.taille.x > 0.0 else Vector2(1920, 1080)
+	for c in d.calques:
+		if not c.visible:
+			continue
+		var nom := String(c.name).to_lower()
+		if nom.contains("avant_plan") or nom.contains("particule") or nom.contains("brume") \
+				or nom.contains("lisere") or nom.contains("personnage") or nom.contains("fenetres_allumees"):
+			continue
+		var spr := c.get_node_or_null(^"Image") as Sprite2D
+		if spr == null or not spr.visible or spr.texture == null:
+			continue
+		var mat := spr.material as CanvasItemMaterial
+		if mat and mat.blend_mode != CanvasItemMaterial.BLEND_MODE_MIX:
+			continue
+		var tex: Texture2D = spr.texture.diffuse_texture if spr.texture is CanvasTexture else spr.texture
+		if tex == null:
+			continue
+		var img := tex.get_image()
+		if img == null:
+			continue
+		img = img.duplicate()
+		if img.is_compressed():
+			img.decompress()
+		img.convert(Image.FORMAT_RGBA8)
+		# Le calque couvre sa zone du décor (position et échelle de l'image).
+		var zone := Rect2(spr.position, Vector2(tex.get_size()) * spr.scale)
+		if spr.centered:
+			zone.position -= zone.size / 2.0
+		var w := maxi(1, int(zone.size.x / t.x * CARTE.x))
+		var h := maxi(1, int(zone.size.y / t.y * CARTE.y))
+		img.resize(w, h, Image.INTERPOLATE_BILINEAR)
+		var origine := Vector2i(int(zone.position.x / t.x * CARTE.x), int(zone.position.y / t.y * CARTE.y))
+		carte.blend_rect(img, Rect2i(Vector2i.ZERO, Vector2i(w, h)), origine)
+	d.set_meta("carte_ambiance", carte)
+	return carte
+
+
+## Ombre portée : la source la plus forte derrière la figure (plus loin qu'elle, donc plus haut à
+## l'écran) et à portée allonge une tache vers la caméra, à l'opposé de la source.
+func _ombre_portee(p: Vector2) -> void:
+	var meilleure: Node2D = null
+	var force := 0.0
+	for l in _lumieres:
+		if not is_instance_valid(l):
+			continue
+		var lum := l as PointLight2D
+		if lum == null or not lum.enabled or not lum.is_visible_in_tree() or lum.energy <= 0.01:
+			continue
+		var lp := decor.to_local(lum.global_position) if decor else lum.global_position
+		if lp.y >= p.y - 10.0:
+			continue
+		var portee := (lum.texture.get_size().x * lum.texture_scale * 0.5) if lum.texture else 512.0
+		var dist := lp.distance_to(p)
+		if dist >= portee:
+			continue
+		var f := lum.energy * (1.0 - dist / portee)
+		if f > force:
+			force = f
+			meilleure = lum
+	if meilleure == null or force < 0.05:
+		ombre_portee.visible = false
+		return
+	var lp2 := decor.to_local(meilleure.global_position) if decor else meilleure.global_position
+	var dir := (p - lp2).normalized()
+	# Projetée au sol : l'axe de profondeur est écrasé à l'écran.
+	var d_sol := Vector2(dir.x, dir.y * 0.5).normalized()
+	var h := rig.hauteur()
+	var longueur := h * clampf(0.5 + force * 0.6, 0.5, 1.1)
+	var largeur := h * (0.30 if rig.type_rig == "astartes" else 0.24)
+	# Dans le repère du rig (miroir compris) : la tache de 256 px est mise à la taille voulue.
+	var d_loc := Vector2(d_sol.x * signf(rig.scale.x if rig.scale.x != 0.0 else 1.0), d_sol.y)
+	ombre_portee.rotation = d_loc.angle()
+	ombre_portee.scale = Vector2(longueur, largeur) / 256.0
+	ombre_portee.position = d_loc * longueur * 0.45
+	ombre_portee.modulate = Color(1, 1, 1, clampf(force * 0.7, 0.15, 0.6))
+	ombre_portee.self_modulate = rig.ombre.self_modulate if rig.ombre else Color.WHITE
+	ombre_portee.visible = true
+
+
+## Tache ronde dégradée (256 px) : ombre de contact de secours et ombre portée, en multiplication
+## (RVB = teinte de l'ombre, alpha = force), comme ombre_contact.png de Tools.
+static func tache() -> Texture2D:
+	if _tache == null:
+		var g := Gradient.new()
+		g.colors = PackedColorArray([Color(0.118, 0.106, 0.125, 0.75), Color(0.118, 0.106, 0.125, 0.0)])
+		var t := GradientTexture2D.new()
+		t.gradient = g
+		t.fill = GradientTexture2D.FILL_RADIAL
+		t.fill_from = Vector2(0.5, 0.5)
+		t.fill_to = Vector2(1.0, 0.5)
+		t.width = 256
+		t.height = 256
+		_tache = t
+	return _tache
