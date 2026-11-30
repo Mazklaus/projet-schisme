@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdyrtnmycrvwn"
-path="res://.godot/imported/30_mur_ombre.png-b2457046f5ae4a356209f82c13dd3663.ctex"
+uid="uid://rnlhml6o0300"
+path="res://.godot/imported/38_braseros_crepuscule.png-43c4edc0cfb8aada18faffb86ab45043.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/decors/orvane_soir/calques/30_mur_ombre.png"
-dest_files=["res://.godot/imported/30_mur_ombre.png-b2457046f5ae4a356209f82c13dd3663.ctex"]
+source_file="res://assets/decors/orvane_soir/calques/38_braseros_crepuscule.png"
+dest_files=["res://.godot/imported/38_braseros_crepuscule.png-43c4edc0cfb8aada18faffb86ab45043.ctex"]
 
 [params]
 
