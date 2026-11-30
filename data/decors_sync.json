@@ -57,7 +57,7 @@
  },
  "barge_galerie": {
   "fichiers": {
-   "barge_galerie.json": "31ce42aed006c97110add68d75ba915d",
+   "barge_galerie.json": "00109dde602651c1d0b2d38e4a518b1a",
    "calques/00_exterieur_aube.png": "fbaf3ad56c678b209e033e5ebf88fdfb",
    "calques/00_exterieur_nuit.png": "56d7e16b145ca5a0cee33e34efd20f4d",
    "calques/00_exterieur_vs.png": "2507724004582216a9feca25aad5463a",
@@ -299,9 +299,9 @@
    "calques/00_ciel_aube_naissante.png": "c44112090ede51f6fff9704e18fb4c99",
    "calques/00_ciel_nuit.png": "a088b0154e90faad87a87270dc5319df",
    "calques/10_fond.png": "b5797ec2133bce461fc7a6f2242b9bd4",
-   "calques/30_facade.png": "91c5a3fecd9c789eb797127ae0bd67ba",
-   "calques/30_facade_aube.png": "b3ce98c29d77cd8c6dae45184352f04c",
-   "calques/30_facade_aube_naissante.png": "3b25058ef9c123a7fbd8df6a16f7f595",
+   "calques/30_facade.png": "d825b1e983a00a7aa995bd8e97fbc54d",
+   "calques/30_facade_aube.png": "5a78261fc2fe0966df7e0fa2362e1b5e",
+   "calques/30_facade_aube_naissante.png": "28b657d528a7bff805311397b857eee1",
    "calques/30_facade_normal.png": "5ccf30ac529ff4a251725763f0f71de0",
    "calques/30_facade_ombre.png": "434b1f283cff62ba985cd2b1705462b8",
    "calques/40_personnages.png": "379ae2f467ecc5cfb5f3fc1c067e4192",
