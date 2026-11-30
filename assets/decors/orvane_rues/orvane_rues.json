@@ -299,12 +299,12 @@
     },
     "aube_naissante": {
       "ciel": "00_ciel_aube_naissante",
-      "canvas_modulate": "#9A90A8",
+      "canvas_modulate": "#8A8098",
       "canvas_modulate_avant_methode_a": "#4C4458"
     },
     "aube": {
       "ciel": "00_ciel_aube",
-      "canvas_modulate": "#C8B4A8",
+      "canvas_modulate": "#B4A296",
       "canvas_modulate_avant_methode_a": "#5E5664"
     },
     "matin": {
