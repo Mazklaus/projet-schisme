@@ -1469,6 +1469,63 @@
           "duree": 2.0
         }
       ]
+    },
+    "respiration_aube": {
+      "_note": "Lot C : plan muet entre la citadelle et la retombée. Pas de texte, pas de musique ; l'ambiance seule.",
+      "particules": [
+        {
+          "type": "fumee",
+          "zone_px": [
+            440,
+            640,
+            140,
+            60
+          ],
+          "densite": 0.9
+        },
+        {
+          "type": "fumee",
+          "zone_px": [
+            1080,
+            620,
+            160,
+            60
+          ],
+          "densite": 0.7,
+          "debut_s": 0.8
+        },
+        {
+          "type": "fumee",
+          "zone_px": [
+            1460,
+            680,
+            120,
+            60
+          ],
+          "densite": 0.6,
+          "debut_s": 1.6
+        },
+        {
+          "type": "cendres",
+          "zone_px": [
+            300,
+            300,
+            1400,
+            300
+          ],
+          "densite": 0.4
+        },
+        {
+          "type": "braises",
+          "zone_px": [
+            1080,
+            640,
+            160,
+            40
+          ],
+          "densite": 0.25
+        }
+      ]
     }
   }
 }
