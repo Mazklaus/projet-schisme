@@ -96,15 +96,15 @@
       "melange": "multiply",
       "contenu": "ombre portée de la navette 30K sur le pont (rapport rendu avec/sans navette, toutes lumières ; blanc = sans effet), sous 30_navette",
       "note": "calculée depuis la 3D de la navette 30K, raccord exact avec son alpha",
-      "distance_m": 11.0
+      "distance_m": 10.2
     },
     {
       "fichier": "calques/30_navette.png",
       "normal": "calques/30_navette_normal.png",
-      "auteur": "CA2 (navette 30K Blender) / TP2 (retouche méthode A, graine 82)",
-      "distance_m": 11.0,
-      "contenu": "navette 30K de Légion : coque épaisse à blindage en écailles, verrière en facettes, ailes courtes et nacelles, bloc réacteurs, quatre trains à vérins dorés, rampe abaissée à vérins et rivets avec bandes de danger, croissant os peint sur le flanc ; usure",
-      "note": "distance : 7,9 à 19,5 m (valeur représentative ci-dessus) ; essai TP2 en attente du choix DA",
+      "auteur": "CA2 (navette 30K v2 Blender) / TP2 (méthode A, graine 81)",
+      "distance_m": 10.2,
+      "contenu": "navette 30K de Légion v2 : coque octogonale à dos plat, étrave blindée en coin au-dessus de la rampe frontale (fente de pilotage à meneaux), grandes plaques de flanc, hublots ronds blindés, moignons d'aile, nacelles à grille, bloc réacteurs arrière, décalque croissant ivoire ; rampe à vérins et bandes de danger",
+      "note": "distance : 7,9 à 19,3 m (valeur représentative ci-dessus) ; essai v2 après refus DA de la v1, en attente du choix DA",
       "retouche": "calques/30_navette.retouche.json"
     },
     {
