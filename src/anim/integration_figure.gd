@@ -18,14 +18,26 @@ const LUMA_REFERENCE := 0.30
 const AMBIANCE_MIN := 0.18
 const AMBIANCE_MAX := 1.0
 const CARTE := Vector2i(192, 108)
+## Liseré de contre-jour (réglage du Lead sur la galerie, retour DA 30/11) : force et dureté.
+const LISERE_FORCE := 1.8
+const LISERE_DURETE := 2.2
+## Luminance du décor autour de la figure : sous la première, elle est dans l'ombre peinte et ne
+## reçoit pas le soleil (DirectionalLight2D) ; au-dessus de la seconde, elle le reçoit en plein.
+## Part de la teinte de scène prise par un humain (l'Astartes suit data/blanc_os.json).
+const ACCORD_HUMAIN := 0.75
+const SOLEIL_SEUILS := Vector2(0.28, 0.55)
 
 const SHADER_FIGURE := """
 shader_type canvas_item;
 // Ambiance locale (teinte et luminosité du décor peint autour de la figure) sur l'albédo ; les
 // Light2D éclairent l'albédo d'origine par les normales, avec un liseré rasant côté source.
 uniform vec3 ambiance = vec3(1.0);
-uniform float lisere = 2.5;
+uniform float lisere = 1.8;
+uniform float durete = 2.2;
 uniform float gain_lumiere = 2.0;
+// Part du soleil (DirectionalLight2D) qui atteint la figure : 0 dans l'ombre peinte du décor.
+uniform float soleil = 1.0;
+const float LISERE_OMBRE = 0.45;
 void fragment() {
 	COLOR = texture(TEXTURE, UV) * COLOR;
 	COLOR.rgb *= ambiance;
@@ -34,9 +46,12 @@ void light() {
 	vec3 albedo = COLOR.rgb / max(ambiance, vec3(0.02));
 	float ndl = max(dot(NORMAL, LIGHT_DIRECTION), 0.0);
 	vec2 n2 = NORMAL.xy;
-	float bord = pow(1.0 - clamp(NORMAL.z, 0.0, 1.0), 2.0);
+	float bord = pow(1.0 - clamp(NORMAL.z, 0.0, 1.0), durete);
 	float cote = length(n2) > 0.001 ? max(dot(normalize(n2), normalize(LIGHT_DIRECTION.xy + vec2(0.0001))), 0.0) : 0.0;
-	LIGHT = vec4(albedo * LIGHT_COLOR.rgb * LIGHT_ENERGY * gain_lumiere * (ndl + lisere * bord * cote), LIGHT_COLOR.a);
+	// Dans l'ombre peinte, le soleil ne garde que le liseré de contre-jour (silhouette, retour DA).
+	float part = LIGHT_IS_DIRECTIONAL ? soleil : 1.0;
+	float part_lisere = LIGHT_IS_DIRECTIONAL ? max(soleil, LISERE_OMBRE) : 1.0;
+	LIGHT = vec4(albedo * LIGHT_COLOR.rgb * LIGHT_ENERGY * gain_lumiere * (part * ndl + part_lisere * lisere * bord * cote), LIGHT_COLOR.a);
 }
 """
 static var _shader: Shader
@@ -54,6 +69,7 @@ var _ambiance_canvas: CanvasModulate
 var _lumieres: Array = []
 var _dernier_echantillon := Vector2(INF, INF)
 var _ambiance_locale := Color.WHITE
+var _soleil := 1.0
 
 
 ## Intègre le rig au décor ; sans décor (ou décor sans caméra), seule la lumière s'applique.
@@ -99,9 +115,14 @@ static func camera_du_decor(d: Decor25D) -> Dictionary:
 		var j = JSON.parse_string(FileAccess.get_file_as_string(chemin))
 		if typeof(j) == TYPE_DICTIONARY and typeof(j.get("camera")) == TYPE_DICTIONARY:
 			var c: Dictionary = j.camera
+			var k := (d.taille.y / 1080.0) if d.taille.y > 0.0 else 1.0
 			if c.has("hauteur_m") and typeof(c.get("point_de_fuite_px")) == TYPE_ARRAY:
-				var k := (d.taille.y / 1080.0) if d.taille.y > 0.0 else 1.0
 				cam = {"hauteur_m": float(c.hauteur_m), "horizon": float(c.point_de_fuite_px[1]) * k}
+			elif c.has("hauteur_m") and c.has("focale_px_1080p") and c.has("tangage_deg"):
+				# Caméra inclinée (orvane_bloc) : l'horizon passe à f·tan(tangage) sous le centre
+				# quand elle regarde vers le haut (tangage positif).
+				var h := 540.0 + float(c.focale_px_1080p) * tan(deg_to_rad(float(c.tangage_deg)))
+				cam = {"hauteur_m": float(c.hauteur_m), "horizon": h * k}
 	d.set_meta("camera_sol", cam)
 	return cam
 
@@ -114,6 +135,8 @@ func _preparer() -> void:
 		_shader.code = SHADER_FIGURE
 	materiau = ShaderMaterial.new()
 	materiau.shader = _shader
+	materiau.set_shader_parameter("lisere", LISERE_FORCE)
+	materiau.set_shader_parameter("durete", LISERE_DURETE)
 	for n in rig.pieces:
 		var s: Sprite2D = rig.pieces[n]
 		s.material = materiau
@@ -204,6 +227,7 @@ func actualiser() -> void:
 		var c := _ambiance_canvas.color
 		amb = Color(amb.r / maxf(c.r, 0.05), amb.g / maxf(c.g, 0.05), amb.b / maxf(c.b, 0.05))
 	materiau.set_shader_parameter("ambiance", Vector3(amb.r, amb.g, amb.b))
+	materiau.set_shader_parameter("soleil", _soleil)
 	_ombre_portee(p)
 
 
@@ -238,9 +262,26 @@ func ambiance_locale(p: Vector2) -> Color:
 		return Color.WHITE
 	var m := somme / n
 	var l := maxf(0.2126 * m.x + 0.7152 * m.y + 0.0722 * m.z, 0.001)
+	# Le soleil n'est reçu que là où le décor est peint au soleil (luminance haute).
+	_soleil = smoothstep(SOLEIL_SEUILS.x, SOLEIL_SEUILS.y, l)
 	var force := clampf(l / LUMA_REFERENCE, AMBIANCE_MIN, AMBIANCE_MAX)
-	var teinte := m / maxf(m.x, maxf(m.y, m.z))
+	var teinte := teinte_accordee(m / maxf(m.x, maxf(m.y, m.z)), rig.type_rig == "astartes")
 	return Color(teinte.x * force, teinte.y * force, teinte.z * force)
+
+
+## Teinte du décor appliquée à la figure. Astartes (retour DA 30/11) : l'ivoire « os et lune » ne
+## prend la teinte de scène qu'à « accord_force » (data/blanc_os.json, 50 %) et ne vire jamais au
+## kaki : le vert ne dépasse pas le plus fort du rouge et du bleu (une ombre bleue donne un gris
+## bleuté clair).
+static func teinte_accordee(teinte: Vector3, astartes: bool) -> Vector3:
+	if not astartes:
+		# Humain : une teinte de scène saturée (aube bleue) éteindrait les bruns ; 75 %.
+		var th := Vector3.ONE.lerp(teinte, ACCORD_HUMAIN)
+		return th / maxf(th.x, maxf(th.y, th.z))
+	var accord := float(Decor25D.blanc_os().get("accord_force", 0.5))
+	var t := Vector3.ONE.lerp(teinte, accord)
+	t.y = minf(t.y, maxf(t.x, t.z))
+	return t / maxf(t.x, maxf(t.y, t.z))
 
 
 ## Carte basse définition du décor peint tel qu'il est composé (calques visibles, du fond vers

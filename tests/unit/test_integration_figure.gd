@@ -63,3 +63,22 @@ func test_ombre_portee_source_derriere() -> void:
 	l.position = Vector2(950, 1060)
 	i.actualiser()
 	assert_false(i.ombre_portee.visible, "source devant : pas d'ombre portée vers la caméra")
+
+
+func test_teinte_astartes_jamais_kaki() -> void:
+	# Ombre verdâtre : l'humain la prend telle quelle, l'Astartes à 50 % et sans dominante verte.
+	var olive := Vector3(0.8, 1.0, 0.55)
+	var h := IntegrationFigure.teinte_accordee(olive, false)
+	assert_true(h.z > olive.z and h.z < 1.0, "humain : teinte de scène à 75 %% : %s" % h)
+	var t := IntegrationFigure.teinte_accordee(olive, true)
+	assert_true(t.y <= maxf(t.x, t.z) + 0.0001, "pas de vert dominant : %s" % t)
+	var bleu := IntegrationFigure.teinte_accordee(Vector3(0.6, 0.75, 1.0), true)
+	assert_true(bleu.z >= bleu.x and bleu.x > 0.75, "ombre bleue = gris bleuté clair : %s" % bleu)
+
+
+func test_camera_inclinee() -> void:
+	var d := Decor25D.new()
+	d.id_decor = "orvane_bloc"
+	add_child_autofree(d)
+	var c := IntegrationFigure.camera_du_decor(d)
+	assert_almost_eq(float(c.get("horizon", 0.0)) / d.taille.y * 1080.0, 540.0 + 1000.0 * tan(deg_to_rad(16.0)), 0.5)
