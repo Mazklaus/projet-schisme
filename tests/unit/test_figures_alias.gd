@@ -73,9 +73,6 @@ func test_regard_gauche() -> void:
 
 
 func test_doublure_provisoire() -> void:
-	# Vaskar sans pied peint : doublé par le rig de Dremm, sous son nom (DA 30/11).
-	if FileAccess.file_exists("res://assets/personnages/vaskar/pied/rig.json"):
-		pass_test("pied de Vaskar livré : doublure inutile")
-		return
-	assert_eq(CJ.doublure("vaskar"), "dremm")
+	# Sans entrée : pas de doublure (Vaskar a son pied depuis le 30/11).
 	assert_eq(CJ.doublure("sefa"), "")
+	assert_eq(CJ.doublure("vaskar"), "")
