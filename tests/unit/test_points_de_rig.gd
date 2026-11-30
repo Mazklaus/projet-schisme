@@ -37,3 +37,19 @@ func test_point_sans_rig_reste_vide_et_sprite_peint_pose() -> void:
 		"un point déjà en scène n'est pas doublé")
 	Jeu.etat = sauve[0]
 	Catalogue.episodes = sauve[1]
+
+
+func test_personnage_deja_peint_pas_double() -> void:
+	var sauve: Array = [Jeu.etat.duplicate(true), Catalogue.episodes.duplicate(true)]
+	var ch := await _chapitre()
+	var d := ch.decor_par_id(ch.decor_courant)
+	assert_true(ChapitreJouable.calque_peint_present(d, "46_feu"), "calque livré du décor")
+	var n := ch.poser_figures_de_plan([
+		{"id": "empereur_peint", "perso": "empereur", "de": [700, 900], "peint": "46_feu"},
+		{"id": "empereur_libre", "perso": "empereur", "de": [900, 900], "peint": "99_absent"},
+	], d)
+	assert_eq(n, 1, "seul le personnage absent de la peinture est posé")
+	assert_false(ch.props.has("empereur_peint"))
+	assert_true(ch.props.has("empereur_libre"))
+	Jeu.etat = sauve[0]
+	Catalogue.episodes = sauve[1]

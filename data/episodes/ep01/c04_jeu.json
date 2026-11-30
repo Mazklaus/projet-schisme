@@ -233,10 +233,11 @@
           "id": "horus",
           "perso": "horus",
           "de": [
-            760,
-            940
+            910,
+            585
           ],
-          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Horus est l'hololithe peint ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
+          "peint": "45_hololith"
         }
       ],
       "hologramme": [
@@ -372,7 +373,7 @@
             329,
             1076
           ],
-          "_point": "point de rig (GD 30/11) à la place du gabarit 48 retiré, actif à la livraison du sprite 5b",
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; place du gabarit 48 retiré, gardée (premier plan gauche, dans la soute ouverte)",
           "_hauteur_gabarit_px": 296
         }
       ]
@@ -1198,19 +1199,21 @@
           "id": "horus",
           "perso": "horus",
           "de": [
-            760,
-            940
+            1240,
+            660
           ],
-          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; hololithe du toit (A8, plan hololithe_horus) : à rendre par le shader hololithe, pas en rig opaque (Lead)"
         },
         {
           "id": "dremm",
           "perso": "dremm",
           "de": [
-            1160,
-            940
+            420,
+            1040
           ],
-          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; sur le toit du premier plan, tourné vers la citadelle ; plan large à 28 m : le toit est plus près que le sol de la caméra, d'où l'échelle ×6 (à vérifier sur capture)",
+          "echelle": 6.0,
+          "regard": "d"
         }
       ],
       "eclairs": [

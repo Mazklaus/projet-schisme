@@ -339,19 +339,21 @@
           "id": "dremm",
           "perso": "dremm",
           "de": [
-            760,
-            940
+            1010,
+            820
           ],
-          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
+          "peint": "40_personnages"
         },
         {
           "id": "vaskar",
           "perso": "vaskar",
           "de": [
-            1160,
-            940
+            816,
+            820
           ],
-          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
+          "peint": "40_personnages"
         }
       ]
     },
@@ -361,19 +363,21 @@
           "id": "vaskar",
           "perso": "vaskar",
           "de": [
-            760,
-            960
+            888,
+            684
           ],
-          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Vaskar debout en retrait ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
+          "peint": "40_personnages"
         },
         {
           "id": "dremm",
           "perso": "dremm",
           "de": [
-            1160,
-            960
+            1084,
+            724
           ],
-          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Dremm debout près du brasero ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
+          "peint": "40_personnages"
         }
       ]
     },
@@ -383,19 +387,21 @@
           "id": "dremm",
           "perso": "dremm",
           "de": [
-            760,
-            940
+            1180,
+            690
           ],
-          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Dremm debout, gobelet levé, côté lointain de la table ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
+          "peint": "25_personnages_fond"
         },
         {
           "id": "vaskar",
           "perso": "vaskar",
           "de": [
-            1160,
-            940
+            1438,
+            724
           ],
-          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Vaskar debout à la porte ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
+          "peint": "40_personnages"
         }
       ]
     },
@@ -405,10 +411,11 @@
           "id": "vaskar",
           "perso": "vaskar",
           "de": [
-            760,
-            940
+            1438,
+            724
           ],
-          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Vaskar à la porte ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
+          "peint": "40_personnages"
         }
       ]
     },
@@ -418,19 +425,21 @@
           "id": "dremm",
           "perso": "dremm",
           "de": [
-            760,
-            940
+            1010,
+            820
           ],
-          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
+          "peint": "40_personnages"
         },
         {
           "id": "vaskar",
           "perso": "vaskar",
           "de": [
-            1160,
-            940
+            816,
+            820
           ],
-          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
+          "peint": "40_personnages"
         }
       ]
     }

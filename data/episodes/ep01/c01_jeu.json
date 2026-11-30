@@ -116,12 +116,14 @@
       "figures": [
         {
           "id": "dremm",
-          "perso": "dremm",
+          "perso": "dremm_enfant",
           "de": [
-            760,
-            930
+            1300,
+            760
           ],
-          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Dremm enfant, accroupi derrière la lampe ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
+          "echelle": 0.55,
+          "peint": "40_personnages"
         }
       ]
     },
@@ -426,25 +428,26 @@
             760,
             940
           ],
-          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Vaskar du Triomphe ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
+          "peint": "45_vaskar"
         },
         {
           "id": "krenn",
           "perso": "krenn",
           "de": [
-            1160,
-            940
+            1250,
+            880
           ],
-          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; même place que le figurant de la tranche (poi_sergent), qui l'emporte"
         },
         {
           "id": "ilse",
           "perso": "ilse",
           "de": [
-            560,
-            940
+            2470,
+            905
           ],
-          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; même place que le prop de la tranche (poi_ilse), qui l'emporte"
         },
         {
           "id": "dremm",
@@ -453,7 +456,8 @@
             1360,
             940
           ],
-          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Dremm du Triomphe ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
+          "peint": "48_dremm"
         }
       ]
     },
@@ -486,10 +490,11 @@
           "id": "vaskar",
           "perso": "vaskar",
           "de": [
-            760,
-            940
+            700,
+            980
           ],
-          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; bord gauche de la voie, au premier plan, tourné vers la voie et la poutre ; décor sans bloc camera : échelle à régler (Lead)",
+          "regard": "d"
         }
       ]
     },
@@ -499,19 +504,21 @@
           "id": "dremm",
           "perso": "dremm",
           "de": [
-            760,
-            940
+            330,
+            930
           ],
-          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; près du feu de gauche ; décor sans bloc camera : échelle à régler (Lead)",
+          "regard": "d"
         },
         {
           "id": "vaskar",
           "perso": "vaskar",
           "de": [
-            1160,
-            940
+            540,
+            965
           ],
-          "_point": "point de rig (GD 30/11), actif à la livraison du rig ; position à caler (LD)"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; un pas devant Dremm, il regarde vers la voie (« Vers la poutre ») ; décor sans bloc camera",
+          "regard": "d"
         }
       ]
     }
