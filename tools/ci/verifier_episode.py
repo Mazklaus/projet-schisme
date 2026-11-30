@@ -464,11 +464,20 @@ def finition_decor(dossier, racine):
 
 
 def sprites(racine, nom):
-    """État du sprite d'un personnage en plan large : 'animé' (rig), 'fixe' (image) ou 'provisoire'."""
+    """État du sprite d'un personnage en plan large : 'animé' (rig), 'fixe' (image) ou 'provisoire'.
+
+    Rig (RigPersonnage) : assets/personnages/<nom>/pied/rig.json (vues pied_face, pied_dos), ou
+    un figurant inscrit dans data/anim/freres.json dont le kit est livré."""
     for motif in (f"assets/personnages/{nom}/*.tscn", f"assets/personnages/{nom}/pieces/*.png",
                   f"assets/personnages/{nom}/rig*", f"assets/tranche_ullanor/props/{nom}.tscn",
-                  f"assets/personnages/{nom}/sprite*.tres"):
+                  f"assets/personnages/{nom}/sprite*.tres", f"assets/personnages/{nom}/pied*/rig.json"):
         if glob.glob(os.path.join(racine, motif)):
+            return "animé"
+    freres = os.path.join(racine, "data", "anim", "freres.json")
+    if os.path.isfile(freres):
+        with open(freres, encoding="utf-8") as f:
+            kit = json.load(f).get("freres", {}).get(nom, {}).get("kit")
+        if kit and glob.glob(os.path.join(racine, "assets", "personnages", kit, "pied*", "rig.json")):
             return "animé"
     if os.path.isfile(os.path.join(racine, "assets", "tranche_ullanor", "props", nom + ".png")):
         return "fixe"

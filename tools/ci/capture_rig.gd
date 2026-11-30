@@ -1,0 +1,115 @@
+extends SceneTree
+## Rig d'un personnage posé dans un décor peint, rendu par le moteur du jeu, image par image :
+## pour vérifier un rig (respiration, clignement, gestes) dans sa scène sans jouer le chapitre.
+##   xvfb-run -a godot --rendering-driver opengl3 -s res://tools/ci/capture_rig.gd -- <travail.json>
+## travail.json : {"decor": "orvane_soir", "etat": "soir", "sortie": "/dossier/absolu",
+##   "figures": [{"nom": "ilse", "position": [1260, 910], "miroir": false, "vue": ""}],
+##   "gestes": [[0.8, "ilse", "graver"], [4.0, "ilse", "repos"]],
+##   "duree": 6.0, "ips": 12, "camera": {"position": [x, y], "zoom": z} | null}
+## Sortie : <sortie>/image_0000.png… (une image tous les 1/ips s de temps de jeu simulé).
+## Comme ChapitreJouable : ambiance du décor, rebond, PostSoleil, Monde y-trié, échelle des rigs.
+
+const AMBIANCE_CHAPITRE := Color(0.8, 0.76, 0.74, 1)
+const IMAGES_ATTENTE := 12
+
+var _t: Dictionary = {}
+var _figures: Dictionary = {}
+var _cj: GDScript
+var _attente := 0
+var _temps := 0.0
+var _n := 0
+var _pas := 1.0 / 12.0
+var _gestes: Array = []
+
+
+func _initialize() -> void:
+	var args := OS.get_cmdline_user_args()
+	if args.is_empty() or not FileAccess.file_exists(args[0]):
+		printerr("ECHEC : travail introuvable (%s)" % [args])
+		quit(2)
+		return
+	_t = JSON.parse_string(FileAccess.get_file_as_string(args[0]))
+	_cj = load("res://src/core/chapitre_jouable.gd")
+	_preparer.call_deferred()
+
+
+func _preparer() -> void:
+	var id := String(_t.get("decor", ""))
+	var decor := Decor25D.new()
+	decor.name = id
+	decor.id_decor = id
+	root.add_child(decor)
+	var etat := String(_t.get("etat", ""))
+	if not etat.is_empty():
+		decor.appliquer_etat(etat, 0.0)
+	var amb := CanvasModulate.new()
+	amb.color = _cj.ambiance_du_decor(decor, AMBIANCE_CHAPITRE)
+	root.add_child(amb)
+	var monde := decor.get_node_or_null("Monde") as Node2D
+	if monde == null:
+		monde = Node2D.new()
+		monde.name = "Monde"
+		monde.y_sort_enabled = true
+		monde.z_index = 10
+		decor.add_child(monde)
+	for f in _t.get("figures", []):
+		var nom := String(f.get("nom", ""))
+		var vue := String(f.get("vue", ""))
+		var rig: RigPersonnage = null
+		if not vue.is_empty():
+			rig = RigPersonnage.charger("res://assets/personnages/%s/pied_%s" % [nom, vue])
+		if rig == null:
+			rig = RigPersonnage.charger("res://assets/personnages/%s/pied" % nom)
+		if rig == null:
+			rig = RigPersonnage.charger_frere(nom, vue)
+		if rig == null:
+			printerr("ECHEC : pas de rig pour %s" % nom)
+			quit(3)
+			return
+		rig.scale = Vector2(-0.5 if f.get("miroir", false) else 0.5, 0.5)
+		rig.position = Vector2(f.position[0], f.position[1])
+		rig.process_mode = Node.PROCESS_MODE_DISABLED  # avancé à pas fixe ci-dessous
+		monde.add_child(rig)
+		_figures[nom] = rig
+	decor.appliquer_rebond(amb.color)
+	var soleil := PostSoleil.new()
+	root.add_child(soleil)
+	soleil.suivre(decor)
+	var cam := Camera2D.new()
+	var c = _t.get("camera")
+	if typeof(c) == TYPE_DICTIONARY:
+		cam.position = Vector2(c.position[0], c.position[1])
+		cam.zoom = Vector2.ONE * float(c.get("zoom", 1.0))
+	else:
+		cam.position = decor.taille / 2.0
+		cam.zoom = Vector2.ONE * (Decor25D.taille_ecran().x / maxf(decor.taille.x, 1.0))
+	root.add_child(cam)
+	cam.make_current()
+	_pas = 1.0 / float(_t.get("ips", 12))
+	_gestes = _t.get("gestes", []).duplicate()
+	DirAccess.make_dir_recursive_absolute(String(_t.sortie))
+
+
+func _process(_d: float) -> bool:
+	if _figures.is_empty():
+		return false
+	_attente += 1
+	if _attente < IMAGES_ATTENTE:
+		return false
+	if _attente > IMAGES_ATTENTE:
+		root.get_texture().get_image().save_png("%s/image_%04d.png" % [_t.sortie, _n])
+		_n += 1
+		if _temps >= float(_t.get("duree", 4.0)):
+			print("CAPTURE %d images dans %s" % [_n, _t.sortie])
+			quit()
+			return true
+	while not _gestes.is_empty() and float(_gestes[0][0]) <= _temps:
+		var g: Array = _gestes.pop_front()
+		var r: RigPersonnage = _figures.get(String(g[1]))
+		if r:
+			r.jouer_geste(String(g[2]))
+	for r in _figures.values():
+		(r as RigPersonnage).avancer(_pas)
+		(r as RigPersonnage).compenser_ambiance()
+	_temps += _pas
+	return false

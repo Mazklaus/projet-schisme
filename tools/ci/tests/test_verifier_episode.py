@@ -212,3 +212,19 @@ class TestFinition(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SpritesRig(unittest.TestCase):
+    """Un rig RigPersonnage (pied/rig.json, ou kit de data/anim/freres.json) compte comme animé."""
+
+    def test_rig_en_pied_et_frere_de_kit(self):
+        with tempfile.TemporaryDirectory() as r:
+            ecrire(f"{r}/assets/personnages/ilse/pied/rig.json", {"pieces": {}})
+            ecrire(f"{r}/assets/personnages/vaskar/pied_dos/rig.json", {"pieces": {}})
+            ecrire(f"{r}/data/anim/freres.json", {"freres": {"frere_1": {"kit": "kit_lw"}, "frere_2": {"kit": "absent"}}})
+            ecrire(f"{r}/assets/personnages/kit_lw/pied/rig.json", {"pieces": {}})
+            self.assertEqual(ve.sprites(r, "ilse"), "animé")
+            self.assertEqual(ve.sprites(r, "vaskar"), "animé")
+            self.assertEqual(ve.sprites(r, "frere_1"), "animé")
+            self.assertEqual(ve.sprites(r, "frere_2"), "provisoire", "kit pas encore livré")
+            self.assertEqual(ve.sprites(r, "dremm"), "provisoire")
