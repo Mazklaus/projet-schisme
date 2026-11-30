@@ -182,3 +182,4 @@ python3 tools/son/encoder_ogg.py /tmp/wav_cines assets/audio
 | `amb_ep04_respiration` | `amb_respiration` | 9590 | respiration_aube, le plan muet après l'assaut | Oreilles qui sifflent encore (s'éteint sur 7 s), puis le vent, la ville au loin, une sirène qui s'éteint, un oiseau vers 8 s. 30 s |
 | `sfx_hololithe_boucle` | `hololithe_boucle` | 9585 | tant qu'un hololithe est allumé (briefing) | Boucle de 6 s : bourdon de 110 Hz qui respire, grésillement de projection ; discret |
 | `sfx_hololithe_trace` | `hololithe_trace` | 9587 | briefing, 6e réplique : le trait tiré sur la carte | Sifflement fin qui glisse vers l'aigu, cliquetis de données, note de confirmation. 2 s |
+| `sfx_pas_titan` | `pas_titan` | 9596 | Ullanor, plan d'ouverture, à 2,0 et 6,0 s | Pas de Titan lointain : vérins qui gémissent, impact très grave, roulement sur le granit, gravats au pied. 3 s |

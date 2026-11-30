@@ -214,6 +214,28 @@ def hololithe_trace():
     return st_de(trait + clics + note, 0.8, 0.25, 9588, 7000, n)
 
 
+def pas_titan():
+    """Ullanor, plan d'ouverture (à 2,0 et 6,0 s) : le pas d'un Titan, loin et énorme. Les vérins
+    hydrauliques qui gémissent avant l'appui, l'impact très grave qui fait trembler la plaine, puis le
+    roulement qui revient du granit et les gravats qui retombent au pied. 1,5 s plus la queue."""
+    r = nouveau_hasard(9596)
+    n = mk(3.0)
+    t = np.arange(n) / SR
+    t0 = 0.25
+    vt = np.clip(t - t0, 0, None)
+    verin = filtre(np.sign(np.sin(2 * np.pi * np.cumsum(70 * (1 + 0.3 * t / t0)) / SR)), lo=60, hi=600) * np.clip(t / 0.15, 0, 1) * (t < t0 + 0.05) * 0.05
+    impact = np.sin(2 * np.pi * 24 * vt * (1 + 0.6 * np.exp(-vt * 6))) * np.exp(-vt * 2.2) * (t >= t0)
+    impact += filtre(bruit(r, n), lo=20, hi=200) * np.exp(-vt * 1.4) * (t >= t0) * 1.2
+    claque = filtre(bruit(r, n), lo=150, hi=2500) * np.exp(-vt * 18) * (t >= t0) * 0.7
+    gravats = np.zeros(n)
+    for _ in range(30):
+        kk = mk(0.04)
+        tt = np.arange(kk) / SR
+        place(gravats, filtre(bruit(r, kk), lo=500, hi=4000) * np.exp(-tt * 60) * r.uniform(0.02, 0.07), t0 + 0.2 + abs(r.normal(0, 0.5)))
+    y = verin + filtre(impact, hi=1500) + filtre(claque, hi=3000) + gravats
+    return st_de(y, 4.0, 0.6, 9597, 2000, n)
+
+
 def amb_respiration():
     """respiration_aube : le plan muet après l'assaut, où le son est seul (10 s, la musique coupée en
     2 s). Les oreilles sifflent encore des tirs (un sifflement aigu qui s'éteint sur 7 s, réaliste,
@@ -250,4 +272,5 @@ if __name__ == "__main__":
     sauver("sfx_hololithe_eteint", hololithe_eteint(), crete=0.35)
     sauver("sfx_hololithe_boucle", hololithe_boucle(), crete=0.12, finir=False)
     sauver("sfx_hololithe_trace", hololithe_trace(), crete=0.4)
+    sauver("sfx_pas_titan", pas_titan(), crete=0.85)
     sauver("amb_ep04_respiration", amb_respiration(), crete=0.5, rms_db=-30, finir=False)
