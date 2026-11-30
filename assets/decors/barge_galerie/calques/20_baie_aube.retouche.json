@@ -42,6 +42,8 @@
  "methode": "A (base Blender éclairée de CA2 + img2img ControlNet profondeur, sans peindre_plan, GD 29/11)",
  "force": 0.7,
  "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_galerie/base3d_v3/aube/profondeur.png",
- "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_galerie/base3d_v3b/aube/rendu.png",
- "alpha": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_galerie/base3d_v3b/aube/rendu_interieur.png"
+ "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_galerie/base3d_v3c/aube/rendu.png",
+ "alpha": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_galerie/base3d_v3b/aube/rendu_interieur.png",
+ "note_v3c": "zones masque_changements repeintes (DA 30/11 : cages sans croix, plus d orgue ni rosace, plaques sans motif)",
+ "zones_v3c": "/mnt/project-files/etude-heresie/chaine-images/retouche/barge_galerie/v3c/20_baie_aube.zones.retouche.json"
 }
