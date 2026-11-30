@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdyrtnmycrvwn"
-path="res://.godot/imported/30_mur_ombre.png-b2457046f5ae4a356209f82c13dd3663.ctex"
+uid="uid://ykllt7drn1ge"
+path="res://.godot/imported/45_braises_f05.png-b929f179c80bbe234711e1e366f643f5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/decors/orvane_soir/calques/30_mur_ombre.png"
-dest_files=["res://.godot/imported/30_mur_ombre.png-b2457046f5ae4a356209f82c13dd3663.ctex"]
+source_file="res://assets/decors/vs_quartiers_27/calques/45_braises_f05.png"
+dest_files=["res://.godot/imported/45_braises_f05.png-b929f179c80bbe234711e1e366f643f5.ctex"]
 
 [params]
 
