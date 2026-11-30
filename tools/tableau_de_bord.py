@@ -53,9 +53,28 @@ def maj_clone(clone):
         subprocess.run(["git", "clone", "-q", "--depth", "200", "--branch", "main", url, str(clone)], check=True)
     else:
         git(clone, "fetch", "-q", "--depth", "200", "origin", "main")
+        # qa/captures est versionné (captures gardées par la DA) : on retire nos liens vers les builds
+        # publiées et les fichiers non suivis qui bloqueraient le checkout (.import régénérés par Godot)
+        relier_builds(clone, None)
+        git(clone, "clean", "-q", "-f", "--", "qa/captures", "tests", "assets")
         git(clone, "checkout", "-q", "-B", "main", "origin/main")
         git(clone, "reset", "-q", "--hard", "origin/main")
     return git(clone, "rev-parse", "HEAD")
+
+
+def relier_builds(clone, captures):
+    """Relie chaque build publiée (captures/<build>/) dans <clone>/qa/captures/ ; captures=None retire les liens."""
+    qa = Path(clone) / "qa" / "captures"
+    if qa.is_symlink():                                   # ancien format : tout qa/captures était un lien
+        qa.unlink()
+    qa.mkdir(parents=True, exist_ok=True)
+    for p in qa.iterdir():
+        if p.is_symlink():
+            p.unlink()
+    if captures is not None:
+        for d in sorted(captures.iterdir()):
+            if d.is_dir() and not (qa / d.name).exists():
+                (qa / d.name).symlink_to(d.resolve(), target_is_directory=True)
 
 
 def touche_episode(clone, depuis, ep):
@@ -153,14 +172,10 @@ def main(argv=None):
     env = dict(os.environ, SCHISME_SANS_DEBUG="1", GODOT=trouver_godot(a.godot))
     captures = sortie / "captures"
     captures.mkdir(exist_ok=True)
-    # capturer_episode écrit dans <clone>/qa/captures : on y relie le dossier publié
-    lien = clone / "qa" / "captures"
-    if lien.is_symlink() or not lien.exists():
-        lien.unlink(missing_ok=True)
-    else:
-        shutil.rmtree(lien)
-    lien.symlink_to(captures.resolve(), target_is_directory=True)
     build = datetime.datetime.now().strftime("%Y%m%d-%H%M") + "_" + sha[:7]
+    (captures / build).mkdir(exist_ok=True)
+    # capturer_episode écrit dans <clone>/qa/captures/<build> : chaque build publiée y est reliée
+    relier_builds(clone, captures)
     code_capt = subprocess.run([sys.executable, str(clone / "tools" / "capturer_episode.py"), a.episode,
                                 "--racine", str(clone), "--build", build], env=env).returncode
     hist = sortie / f"historique_{a.episode}.csv"
