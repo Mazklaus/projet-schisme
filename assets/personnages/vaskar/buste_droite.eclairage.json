@@ -44,17 +44,18 @@
    "lumieres": {
     "cle": {
      "source": "le feu de bivouac le plus proche, hors champ en bas (au sol, à ~2 m)",
-     "couleur": "#FF9A48",
+     "couleur": "#E8B48C",
      "direction_camera": [
-      -0.35,
+      0.6,
       0.75,
       -0.55
      ],
-     "note": "chaude et BASSE : elle éclaire le dessous du menton, des arcades et des épaulières, et la face du personnage tournée vers le bas du cadre ; vacillement 0,15. Personnage à gauche : feu en bas à gauche ; à droite : feu en bas à droite (symétriser x)"
+     "note": "chaude et BASSE : elle éclaire le dessous du menton, des arcades et des épaulières, et la face du personnage tournée vers le bas du cadre ; vacillement 0,15. Personnage à gauche : feu en bas à gauche ; à droite : feu en bas à droite (symétriser x)",
+     "note_lead": "01/12 Lead (DA) : le feu du fond est en bas à GAUCHE du cadre, Vaskar à droite le reçoit sur ses bords gauches et du bas (pas de symétrie ici)."
     },
     "contre": {
      "source": "lune",
-     "couleur": "#8FA0C8",
+     "couleur": "#9AA3B4",
      "force": 0.3,
      "direction_camera": [
       0.4,
@@ -64,9 +65,10 @@
      "note": "froide, venue du haut et de derrière, côté opposé à la clé : liseré bleuté sur le haut du crâne et l'épaule, jamais plus fort que le feu"
     },
     "ambiance": {
-     "couleur": "#5A6A9A",
+     "couleur": "#646C7E",
      "gain": 0.34,
-     "note": "même ambiance que le décor large"
+     "note": "même ambiance que le décor large",
+     "note_lead": "01/12 Lead (DA) : gris-bleu neutre au lieu du lilas #5A6A9A (os ivoire dans l'ombre, pas rose)."
     }
    }
   }
