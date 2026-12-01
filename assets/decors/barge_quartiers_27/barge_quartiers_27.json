@@ -126,12 +126,13 @@
   "apercus": [
     "apercu.png"
   ],
-  "statut": "essai (méthode A)",
+  "statut": "fini (accord GD 30/11 : validé DA en jeu, toutes les figures en 5b ou en rig ; autorisation de l'utilisateur 01/12)",
   "sauvegarde_avant_base3d": "avant_base3d_2026-11-30/",
   "pret_jeu": true,
   "reserves_da": [
     "figures : kit brut non peint, passent devant le mobilier peint ; en attente des découpes TP2 (mobilier, avant-plan) et du 5b peint"
   ],
+  "statut_avant_fini": "essai (méthode A)",
   "boucles": [
     "lumen_boucle"
   ],
