@@ -411,6 +411,10 @@ func accrocher_boucle(p: Node, nom: String) -> void:
 	var son := _son()
 	if nom.is_empty() or son == null or _coupe or p.has_meta("son_boucle"):
 		return
+	# Le décor joue déjà cette boucle (ses « boucles ») : pas de doublon (relevé QA 01/12, deux
+	# brasero_boucle sur orvane_rues pendant l'assaut).
+	if decor is Decor25D and (decor as Decor25D).boucles.has(nom):
+		return
 	if not _boucles.has(nom) or not is_instance_valid(_boucles[nom][0]):
 		var lecteur: AudioStreamPlayer = son.boucle_bruitage(nom)
 		if lecteur == null:

@@ -46,6 +46,28 @@ func test_une_boucle_par_son_et_coupure() -> void:
 	son.actif = actif_avant
 
 
+func test_pas_de_doublon_avec_les_boucles_du_decor() -> void:
+	# Relevé QA 01/12 : sur orvane_rues, la boucle du décor et les braises de la mise en scène
+	# jouaient deux brasero_boucle. Celle du décor suffit ; la fumée garde la sienne.
+	var son := get_tree().root.get_node_or_null(^"Son")
+	if son == null:
+		pass_test("sans autoload Son : pas de boucle à compter")
+		return
+	var actif_avant: bool = son.actif
+	son.actif = true
+	var m := MiseEnScene.new()
+	add_child_autofree(m)
+	var d := Decor25D.new()
+	d.boucles = PackedStringArray(["brasero_boucle"])
+	add_child_autofree(d)
+	m.jouer({"particules": [
+		{"type": "braises", "zone_px": [0, 0, 10, 10]},
+		{"type": "fumee", "zone_px": [50, 0, 10, 10]}]}, d)
+	assert_false(m.boucles_actives().has("brasero_boucle"), "le brasero du décor suffit")
+	assert_eq(int(m.boucles_actives().get("fumee_boucle", 0)), 1, "la fumée sonne")
+	m.couper()
+	son.actif = actif_avant
+
 func test_trace_d_hololithe_muette() -> void:
 	assert_eq(MiseEnScene.son_du_tir({"type": "trace"}), "", "la trace d'hololithe ne sonne pas")
 	assert_eq(MiseEnScene.son_du_tir({"type": "bolter"}), "tir_bolter")
