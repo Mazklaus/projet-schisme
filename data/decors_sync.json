@@ -556,6 +556,9 @@
    "calques/38_braseros_crepuscule.png": "eeb4f76caf9fe3ba4fba74f68e3b8e60",
    "calques/38_braseros_crepuscule.retouche.json": "a40a0f54d315a134940325cba45c4946",
    "calques/38_braseros_normal.png": "dd7d6ea45dfa48b206a925f2c4a34d38",
+   "calques/40_personnages.png": "2524108eebe69283d0223da16da11f5f",
+   "calques/40_personnages.retouche.json": "8dc5c48a5ffdbc7f2e87fe84c97cf77b",
+   "calques/40_personnages_normal.png": "784508998d2977dab74f5b84717847d6",
    "calques/46_feu.png": "ae96fac83c7c97612174bc8900a5cb6f",
    "calques/46_feu.retouche.json": "e7ac134687d6fc5cbf5d8e80c6c96d44",
    "calques/46_feu_f01.png": "93b5836be956cd082e07049bdf21cabc",
@@ -573,7 +576,7 @@
    "calques/51_lisere.png": "915f8168cdeadda0c4f0bc2244d5ff3a",
    "calques/90_particules.png": "21d6c3bb49365de47e39f1dcc8eaec2d",
    "calques/gabarit_40_personnages.png": "c1e6231be826d268ca1b4fe157d72685",
-   "orvane_soir.json": "b27a2b662030d7b8a07b60ced9d64dd9"
+   "orvane_soir.json": "1283d9b2d75b63c5917728737f247b91"
   },
   "source": "episode-01/orvane_soir"
  },
