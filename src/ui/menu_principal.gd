@@ -65,8 +65,9 @@ func _ready() -> void:
 
 ## On quitte le menu (partie lancée ou chargée) : sa musique s'efface sous le noir du chapitre.
 func _exit_tree() -> void:
+	# Fondu court (relevé QA 01/12) : fini avant le carton du ch. 1.
 	if Son.en_cours("musique") == "mus_menu":
-		Son.musique("stop", 1.5)
+		Son.musique("stop", 0.8)
 
 
 # --------------------------------------------------------------------------- fond vivant

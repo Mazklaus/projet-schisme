@@ -309,6 +309,7 @@ def amb_triomphe():
         place(tambours, tambour_guerre(r, f * 0.6), k * noire + 0.09)                   # l'écho d'une autre colonne
     tambours = filtre(tambours, hi=700)
     vent = bruit(r, n, lo=200, hi=2500) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.07 * t)) * 0.15
+    vent = vent * 0.4  # moins de vent (retour de l'utilisateur, 01/12)
     m = masse * 0.9 + sol + armures + vent
     st = reverb_st(m, 2.5, 0.3, 2101)[:n] + reverb_st(tambours, 4.0, 0.6, 2111, sombre=1500)[:n] * 0.9
     return boucler(st, L, 4.0)
@@ -340,6 +341,7 @@ def amb_bivouac():
     t = np.arange(n) / SR
     rafales = 0.6 + 0.4 * np.sin(2 * np.pi * 0.04 * t) * np.sin(2 * np.pi * 0.11 * t + 2)
     vent = bruit(r, n, lo=150, hi=1500) * rafales * 0.3 + bruit(r, n, lo=3000, hi=8000) * rafales ** 2 * 0.03
+    vent = vent * 0.4  # moins de vent (retour de l'utilisateur, 01/12)
     feu = bruit(r, n, lo=200, hi=900) * 0.05
     for _ in range(900):                                                              # braises qui claquent
         k = mk(r.uniform(0.002, 0.008))

@@ -314,6 +314,7 @@ def amb_vs_galerie():
     verre = formants(r.standard_normal(n), (180.0, 410.0, 930.0), (4.0, 6.0, 9.0), (1.0, 0.6, 0.25)) * 0.14
     verre *= 0.8 + 0.2 * np.sin(2 * np.pi * t / 17.0)
     air = filtre(bruit(r, n), lo=300, hi=1600) * 0.1 * (0.85 + 0.15 * np.sin(2 * np.pi * t / 11.0))
+    air = air * 0.5  # moins de vent (retour de l'utilisateur, 01/12)
     loin = np.zeros(n)
     for _ in range(6):                                                                 # la coque qui travaille, très loin
         k = mk(2.5)
@@ -344,6 +345,7 @@ def amb_barge_galerie():
         f0 = r.uniform(400, 900)
         place(baie, sum(np.sin(2 * np.pi * f0 * h * tt) * np.exp(-tt * (8 + 3 * h)) / h for h in (1, 2.6)) * r.uniform(0.015, 0.03), r.uniform(0, 49))
     ventil = filtre(bruit(r, n), lo=300, hi=1800) * 0.06
+    ventil = ventil * 0.5  # moins de vent (retour de l'utilisateur, 01/12)
     dehors = np.zeros(n)
     for t0 in (6.0, 29.0):                                                             # une navette qui passe loin
         d = 12.0
