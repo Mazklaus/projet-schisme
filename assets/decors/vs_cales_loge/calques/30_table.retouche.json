@@ -1,0 +1,38 @@
+{
+ "entree": "/home/user/essais/loge/table/c_30_table.png",
+ "sortie": "30_table.png",
+ "date": "2026-12-01T10:51:01",
+ "modeles": [
+  "Lykon/dreamshaper-xl-lightning",
+  "diffusers/controlnet-depth-sdxl-1.0-small",
+  "madebyollin/sdxl-vae-fp16-fix"
+ ],
+ "invite": "weathered wooden supply crates with iron corners, small wooden barrel, low cast iron brazier on a short tripod with dark coal, clay jug and cups, grimdark oil painting, painterly brushstrokes, vast gothic imperial cathedral nave, stone columns, stained glass, banners, light shafts, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+ "invite_negative": "people, figures, text, letters, symbols, glyphs, runes, altar, skull, cross, crucifix, candles, flames, fire, glowing, emissive, lamps, watermark, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+ "reglages": {
+  "modele": "xl",
+  "preset": "nef",
+  "invite": "weathered wooden supply crates with iron corners, small wooden barrel, low cast iron brazier on a short tripod with dark coal, clay jug and cups, grimdark oil painting, painterly brushstrokes",
+  "force": 0.55,
+  "pas": 8,
+  "cfg": 2.0,
+  "controle": 0.65,
+  "largeur": 1536,
+  "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/vs_cales_loge/v2_brasero/plaques/30_table_profondeur.png",
+  "fond": "3C322A",
+  "marge": 0.08,
+  "alpha_nouveau": false,
+  "lumiere": 10.0,
+  "couleur": 0.7,
+  "composantes": false,
+  "masque": "",
+  "proteger": "/home/user/essais/loge/table/prot_30_table.png",
+  "negatif": "people, figures, text, letters, symbols, glyphs, runes, altar, skull, cross, crucifix, candles, flames, fire, glowing, emissive, lamps, watermark",
+  "identite": "",
+  "identite_force": 0.6,
+  "graines": "61"
+ },
+ "statut": "essai",
+ "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
+ "recolle_0112": "brasero (835,705)-(995,805) et cruche (420,605)-(535,675) recollés depuis la base CA2 : le modèle vidait le charbon et doublait la cruche"
+}
