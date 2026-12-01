@@ -264,44 +264,46 @@
     },
     {
       "fichier": "calques/45_vaskar.png",
-      "auteur": "Tools Programmer (kit Blender) ; gabarit CA1 dans calques/gabarits_ca1/",
+      "auteur": "CA1 (rendus 5b) / TP2 (méthode A, contre-jour chaud, 01/12)",
       "distance_m": 8,
       "contenu": "Vaskar Hol, premier plan droit, 8 m (~373 px/m), casque ôté, tourné vers Horus, profil perdu. Tête centrée en x ~1770, sommet du crâne ~y 360 : la tête se découpe en contre-jour sur le ciel clair, à droite du Warlord doré (qui s'arrête vers x 1650). Coupé vers les genoux par le bas du cadre ; le bord droit peut couper une cheminée.",
       "tete": {
         "corps": "calques/45_vaskar_corps.png",
-        "fichier": "calques/45_vaskar_tete_peinte.png",
+        "fichier": "calques/45_vaskar_tete.png",
         "avant": "calques/45_vaskar_avant.png",
         "pivot_px": [
-          1702.8,
-          499.9
+          1773.1,
+          479.1
         ],
         "ordre": [
           "corps",
           "tete",
           "avant"
         ],
-        "rotation_max_deg": 15
+        "rotation_max_deg": 15,
+        "plat": false
       }
     },
     {
       "fichier": "calques/48_dremm.png",
-      "auteur": "Tools Programmer (kit Blender) ; gabarit CA1 dans calques/gabarits_ca1/",
+      "auteur": "CA1 (rendus 5b) / TP2 (méthode A, contre-jour chaud, 01/12)",
       "distance_m": 6,
       "contenu": "Capitaine Dremm Asaro, premier plan gauche, 6 m (~498 px/m), plus près que Vaskar (c'est le capitaine), casque sous le bras, 3/4 dos vers Horus. Tête centrée en x ~200, sommet du crâne ~y 270 : contre le ciel, à gauche du Warlord doré (qui commence vers x 300). Coupé à mi-cuisse ; le bord gauche peut couper le dos.",
       "tete": {
         "corps": "calques/48_dremm_corps.png",
-        "fichier": "calques/48_dremm_tete_peinte.png",
+        "fichier": "calques/48_dremm_tete.png",
         "avant": "calques/48_dremm_avant.png",
         "pivot_px": [
-          186.4,
-          462.5
+          193.4,
+          434.0
         ],
         "ordre": [
           "corps",
           "tete",
           "avant"
         ],
-        "rotation_max_deg": 15
+        "rotation_max_deg": 15,
+        "plat": false
       }
     },
     {
