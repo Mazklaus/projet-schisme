@@ -47,5 +47,6 @@
  "verriere_v3": {
   "retouche": "pont3_f0.65_g81.png",
   "script": "etalon_pont3.py"
- }
+ },
+ "correction_2026-12-01_v3b_tp2": "TP2 01/12 (DA 15h58) : traverse horizontale de la baie retirée (y 546-604, alpha et normale) : montants verticaux et arcs seuls ; emblème de la caisse du haut remplacé par une plaque de serrure rectangulaire. Source : chaine-images/retouche/barge_pont_embarquement/v3b_0112/. Avant : calques/avant_pont_v3b_0112/."
 }
