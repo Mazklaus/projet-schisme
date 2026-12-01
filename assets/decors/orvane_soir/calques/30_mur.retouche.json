@@ -46,5 +46,6 @@
   "soir": "30_mur.png",
   "crepuscule": "30_mur_crepuscule.png"
  },
- "post_2026-12-01": "DA 01/12 (via Lead, règle des croix) : traverses horizontales de l'échafaudage (x 1222-1332, y 40-330) retirées (alpha 0 sur le ciel) ; restent montants, plateforme et contrefiche oblique ; soir, crépuscule, _normal et 4k ; sauvegarde ../avant_tp4_croix_2026-12-01/"
+ "post_2026-12-01": "DA 01/12 (via Lead, règle des croix) : traverses horizontales de l'échafaudage (x 1222-1332, y 40-330) retirées (alpha 0 sur le ciel) ; restent montants, plateforme et contrefiche oblique ; soir, crépuscule, _normal et 4k ; sauvegarde ../avant_tp4_croix_2026-12-01/",
+ "post_2026-12-01_b": "DA 01/12 (2e passe, via Lead) : grand poteau coupé à ras de la pièce du haut (plus de T, y < 116 vers x 1274-1296) ; poteau isolé de droite (x 1314-1316, y 111-189) supprimé ; soir, crépuscule, _normal et 4k ; sauvegarde ../avant_tp4_echafaudage2_2026-12-01/"
 }
