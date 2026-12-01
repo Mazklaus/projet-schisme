@@ -1,14 +1,80 @@
 {
- "calque": "00_exterieur_aube",
- "sortie": "00_exterieur_aube.png",
- "auteur": "CA2",
- "methode": "main",
- "force": "0 (aucune passe img2img)",
- "profondeur": "sans objet : plan à l'infini (distance_m 10000) ; profondeur de la scène : /mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_galerie/base3d/profondeur.png",
- "base_blender": "sans objet pour ce fond ; base Blender de la scène : /mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_galerie/base3d/rendu.png (baie vue au travers)",
- "contenu": "même cadre, limbe chaud et soleil qui point à droite",
- "statut": "pret_jeu",
- "note": "recadré 29/11 (+120 px, haut complété en miroir) pour le cadrage v2 ; source /mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_galerie/base3d/exterieurs_recadres/00_exterieur_aube.png ; 4k dans calques/4k/",
- "date": "2026-11-30",
- "methode_detail": "fond spatial à l'infini peint et composé par CA2, sans img2img ; posé derrière la baie (20_baie en méthode A)"
+  "calque": "00_exterieur_aube",
+  "sortie": "calques/00_exterieur_aube.png",
+  "auteur": "CA2",
+  "methode": "A (GD 29/11) : base 3D éclairée + img2img 0,7 / ControlNet 0,5 ; émissifs restitués ; détails recollés par ids",
+  "force": 0.65,
+  "profondeur": "sans objet : plan à l'infini (distance_m 10000) ; profondeur de la scène : /mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_galerie/base3d/profondeur.png",
+  "base_blender": "sans objet pour ce fond ; base Blender de la scène : /mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_galerie/base3d/rendu.png (baie vue au travers)",
+  "contenu": "même cadre, limbe chaud et soleil qui point à droite",
+  "statut": "fini_sans_peindre_plan",
+  "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
+  "date": "2026-11-30T20:09:30",
+  "methode_detail": "fond spatial à l'infini peint et composé par CA2, sans img2img ; posé derrière la baie (20_baie en méthode A)",
+  "entree": "terra_pre_s21.png",
+  "modeles": [
+    "Lykon/dreamshaper-xl-lightning",
+    "diffusers/controlnet-depth-sdxl-1.0-small",
+    "madebyollin/sdxl-vae-fp16-fix"
+  ],
+  "invite": "an earth-like human world seen from high orbit, deep blue oceans, dusty brown continents, white cloud systems in swirls and spirals, organic coastlines, inland seas, archipelagos, thin blue atmosphere glowing at the limb, sunrise at the terminator, black space, painterly brushstrokes, space marine, giant warrior in ornate white ceramite power armour with gold trim, huge rounded pauldrons, purity seals, scratched enamel, battle-worn, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+  "invite_negative": "hexagons, scales, cells, repeating pattern, tiles, gas giant, bands, stripes, space station, machinery, mechanical, metal, structures, craters, moon, nebula, text, flat colour, smooth gradient, airbrushed, blurry, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon, glowing visor",
+  "reglages": {
+    "modele": "xl",
+    "preset": "astartes",
+    "invite": "an earth-like human world seen from high orbit, deep blue oceans, dusty brown continents, white cloud systems in swirls and spirals, organic coastlines, inland seas, archipelagos, thin blue atmosphere glowing at the limb, sunrise at the terminator, black space, painterly brushstrokes",
+    "force": 0.65,
+    "pas": 8,
+    "cfg": 2.0,
+    "controle": 0.5,
+    "largeur": 1536,
+    "profondeur": "",
+    "fond": "3C322A",
+    "marge": 0.08,
+    "alpha_nouveau": false,
+    "lumiere": 10.0,
+    "couleur": 0.7,
+    "composantes": false,
+    "masque": "",
+    "proteger": "",
+    "origine": "",
+    "negatif": "hexagons, scales, cells, repeating pattern, tiles, gas giant, bands, stripes, space station, machinery, mechanical, metal, structures, craters, moon, nebula, text, flat colour, smooth gradient, airbrushed, blurry",
+    "identite": "",
+    "identite_force": 0.6,
+    "graines": "81"
+  },
+  "passe_locale_cote_sud": {
+    "demande": "DA 30/11 : casser la péninsule et le golfe (aucune courbe de golfe fermé), relief peint, mers vers l'acier",
+    "preremplissage": "terra6_pre.py (côte diagonale à fjords + chapelet d'îles)",
+    "img2img": {
+      "entree": "terra6_pre.png",
+      "invite": "planet seen from high orbit, deep steel-blue ocean, jagged fjord coastline, chain of small rocky islands, archipelago, dusty ochre brown land, painterly brushstrokes, space marine, giant warrior in ornate white ceramite power armour with gold trim, huge rounded pauldrons, purity seals, scratched enamel, battle-worn, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+      "invite_negative": "hexagons, scales, cells, repeating pattern, tiles, gas giant, bands, stripes, space station, machinery, mechanical, metal, structures, craters, moon, nebula, text, flat colour, smooth gradient, airbrushed, blurry, peninsula, gulf, bay, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon, glowing visor",
+      "force": 0.55,
+      "controle": 0.5,
+      "masque": "terra6_masque.png",
+      "graine": 82
+    },
+    "finition": "terra7.py (nuages d'origine rendus, relief ombré : chaînes, bassins brun-rouge, cendres ; mers acier)"
+  },
+  "controle": 0.5,
+  "pretraitement": "pretexture.py (amplitude 0,25-0,3), pour une matière qui reste visible en jeu",
+  "passe_aplats_2026-11-30": {
+    "par": "TP3",
+    "demande": "GD 30/11 : calques retouchés mais encore en aplats en jeu",
+    "passe_precedente": {
+      "force": "0 (aucune passe img2img)",
+      "date": "2026-11-30"
+    },
+    "mesure_en_jeu": {
+      "avant": 0.937,
+      "apres": 0.676,
+      "seuil": 0.86,
+      "outil": "tools/ci/verifier_episode.py (carte_aplats), captures capturer_episode"
+    },
+    "travail": "barge_galerie__00_exterieur_aube"
+  },
+  "choix": "DA 30/11 (monde tellurique : côte sud en fjords et îles, relief peint) (terra7_aube)",
+  "installe": "2026-11-30T20:24:17",
+  "note_4k": "4k = agrandissement provisoire, à refaire au lot 4k de fin"
 }
