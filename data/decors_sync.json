@@ -173,7 +173,7 @@
  },
  "barge_quartiers_civils": {
   "fichiers": {
-   "barge_quartiers_civils.json": "ee6c2e1dabf829cbf74dcd0c26df1fe6",
+   "barge_quartiers_civils.json": "5a4c33c6ed7e21e6df714e31ce8f3171",
    "calques/00_coque.peint.json": "aab9dbe53eafd09fd28096378014c9c0",
    "calques/00_coque.png": "b43023959cd7324f3542c1c7307843d0",
    "calques/00_coque.retouche.json": "3cfa9dd26f6239f687c9909233e2103e",
@@ -199,6 +199,10 @@
    "calques/40_personnages.retouche.json": "f9bcfed2930eeb46a556a7f6baf8165b",
    "calques/40_personnages_normal.png": "8b29c7231d96e30ab1f208b2e5fb0d22",
    "calques/40_personnages_ombre.png": "2822d12e8c2dbf13c4eba3379064df89",
+   "calques/41_figurant_peintre.png": "0a487a2f0e2d96f80f14d5c4ea7e7ca3",
+   "calques/41_figurant_peintre_normal.png": "a01a1145df77ba0a51e68968487f616e",
+   "calques/42_figurant_poete.png": "d9450053889217f25a01b724cfd5f9b6",
+   "calques/42_figurant_poete_normal.png": "bc700ef93888be38cffb5b8fee6f456e",
    "calques/45_lampe.peint.json": "55834c16865f4049ea31e80ef85c59cb",
    "calques/45_lampe.png": "66561fb720b0ade316381c9ba77072e7",
    "calques/45_lampe.retouche.json": "8060cd87e88425654bb98d447febde4b",
