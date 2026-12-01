@@ -10,6 +10,7 @@
 === archive_ep03_ch5
 @decor archive
 @ambiance archive 1.5
+@musique archive_coupe 1
 @plan archive_etagere_vide
 // MONTRER : rien de nouveau sur l'étagère (plan archive_etagere_vide).
 @carton 5 Je n'ai rien gardé de ce jour-là. Je ne voulais pas.
@@ -91,6 +92,9 @@
 @plan portes_aube
 > À l'aube du neuvième jour, un bruit de pierre.
 // MONTRER : les portes s'ouvrent, de l'intérieur ; toutes les torches se lèvent en même temps (plan portes_aube).
+@bruitage e3_clameur
+// La Légion une seule fois, ralentie, qui s'affaisse (20 s, une fois).
+@musique e3_legion_lente 1
 -> sortie
 
 // ================================================================ 2. Horus sort
@@ -288,6 +292,7 @@ DREMM: Mais il nous le dira.
 @musique stop 2
 @decor archive
 @ambiance archive 2
+@musique archive 1
 @plan archive_table
 @carton 4.5 Après Davin, la loge ne ferma plus ses portes.
 @sauver_episode ep03
