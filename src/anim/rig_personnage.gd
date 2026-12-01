@@ -69,6 +69,9 @@ var marche := 0.0
 var _marche_geste := 0.0
 ## Tête : rotation supplémentaire (degrés) et vue de face.
 var regard_deg := 0.0
+## Sens des angles : 1 pour une vue qui regarde à droite (contrat), -1 pour une vue pied_gauche
+## peinte (l'avant est à gauche : gestes, marche et regard tournent dans l'autre sens).
+var sens := 1.0
 
 var _gestes: Dictionary = {}
 var _entree := 0.35
@@ -209,6 +212,7 @@ func construire(d: Dictionary, dossier: String) -> void:
 	perso = StringName(d.get("perso", ""))
 	name = String(perso) if perso != &"" else "Rig"
 	type_rig = String(d.get("type", "humain"))
+	sens = -1.0 if String(d.get("vue", "")).ends_with("gauche") else 1.0
 	# Pièces peintes en x2 et réduites en jeu (une Astartes à 2,45 m fait environ 200 px) :
 	# sans mipmaps, le filtrage linéaire crénelait hanches et cuisses (DA 30/11). Les .import des
 	# pièces génèrent leurs mipmaps ; les enfants héritent du filtre.
@@ -566,16 +570,21 @@ func avancer(delta: float) -> void:
 	for n in _pose_geste:
 		angles[n] = float(angles.get(n, 0.0)) * (1.0 - _poids) + _pose_geste[n]
 	# Oscillation d'un geste (rire : épaules secouées), pondérée par la présence du geste.
+	# [amplitude, fréquence] ou plusieurs paires à la suite : des fréquences sans rapport simple
+	# donnent un mouvement irrégulier (graver à la main).
 	var osc: Dictionary = g.get("oscillation", {}) if actif else {}
 	for n in osc:
 		var o: Array = osc[n]
-		angles[n] = float(angles.get(n, 0.0)) + float(o[0]) * sin(TAU * float(o[1]) * _temps_geste) * _poids
+		var v := 0.0
+		for i in range(0, o.size() - 1, 2):
+			v += float(o[i]) * sin(TAU * float(o[i + 1]) * _temps_geste)
+		angles[n] = float(angles.get(n, 0.0)) + v * _poids
 	angles["tete"] = float(angles.get("tete", 0.0)) + regard_deg
 	for c in ["avant", "arriere"]:
 		angles["epauliere_" + c] = -float(angles.get("bras_" + c, 0.0)) * (1.0 - EPAULIERE_SUIT)
 	for n in os:
 		var base: String = VARIANTES.get(n, n)
-		os[n].rotation = deg_to_rad(float(angles.get(base, 0.0)))
+		os[n].rotation = deg_to_rad(float(angles.get(base, 0.0))) * sens
 		os[n].position = repos[n]
 	for racine in squelette.get_children():
 		racine.position = repos[String(racine.name)] + Vector2(0, bob + _bassin_y)

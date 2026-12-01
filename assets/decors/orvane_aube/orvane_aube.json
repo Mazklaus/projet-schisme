@@ -1,5 +1,7 @@
 {
   "sans_ombre": true,
+  "plein_air": 1.2,
+  "plein_air_note": "Lead 01/12 (retour DA) : plancher de force des rigs en plein jour, pas de régime pièce sombre ; Dremm sur le toit à p50 ~0,32, saturation 0,27. A garder dans la 4k.",
   "sans_ombre_raison": "ombres cuites par état, méthode A",
   "nom": "orvane_aube",
   "lieu": "Orvane, la citadelle prise, vue d'un toit (ép. 1 ch. 4 §6, @plan citadelle_tombe ; @plan hololithe_horus se superpose)",

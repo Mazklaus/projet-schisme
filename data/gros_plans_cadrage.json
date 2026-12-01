@@ -101,30 +101,42 @@
  "bustes": {
   "DREMM": {
    "gauche": {
-    "x": 513.0,
-    "crane": 148,
-    "largeur": 217,
-    "menton": 385
+    "x": 511.4,
+    "crane": 232,
+    "largeur": 221,
+    "menton": 515
    },
    "droite": {
-    "x": 510.0,
-    "crane": 148,
-    "largeur": 217,
-    "menton": 385
+    "x": 516.5,
+    "crane": 233,
+    "largeur": 322,
+    "menton": 515
+   }
+  },
+  "ILSE": {
+   "gauche": {
+    "x": 509.9,
+    "crane": 174,
+    "largeur": 207
+   },
+   "droite": {
+    "x": 509.0,
+    "crane": 174,
+    "largeur": 207
    }
   },
   "KRENN": {
    "gauche": {
-    "x": 513.3,
-    "crane": 100,
-    "largeur": 213,
-    "menton": 375
+    "x": 509.7,
+    "crane": 208,
+    "largeur": 221,
+    "menton": 505
    },
    "droite": {
-    "x": 508.6,
-    "crane": 102,
-    "largeur": 211,
-    "menton": 380
+    "x": 522.4,
+    "crane": 194,
+    "largeur": 329,
+    "menton": 500
    }
   },
   "SEFA": {
@@ -142,16 +154,16 @@
   },
   "VASKAR": {
    "gauche": {
-    "x": 510.9,
-    "crane": 102,
-    "largeur": 225,
-    "menton": 385
+    "x": 492.2,
+    "crane": 199,
+    "largeur": 349,
+    "menton": 505
    },
    "droite": {
-    "x": 509.1,
-    "crane": 115,
-    "largeur": 214,
-    "menton": 375
+    "x": 518.6,
+    "crane": 208,
+    "largeur": 322,
+    "menton": 500
    }
   }
  }

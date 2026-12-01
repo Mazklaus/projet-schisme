@@ -134,6 +134,9 @@ func noircir_sous_carton() -> void:
 ## Si le début du chapitre ne change pas de décor, on lève le noir sur le décor de la scène.
 func _lever_noir_initial() -> void:
 	await get_tree().process_frame
+	while carton_en_cours and is_inside_tree():
+		await get_tree().process_frame
+	await get_tree().process_frame
 	await get_tree().process_frame
 	if not _decor_demande and _voile_noir.modulate.a > 0.0:
 		_fondu_noir(0.0, 0.35)
@@ -151,7 +154,8 @@ func _avant_dialogue() -> void:
 	mise_en_scene.camera = camera
 	mise_en_scene.drapeaux = Jeu.etat.drapeaux
 	mise_en_scene.position_joueur = func(): return joueur.global_position if is_instance_valid(joueur) else Vector2(960, 900)
-	mise_en_scene.figurant = func(nom: String): return props.get(nom)
+	# « joueur » : le rig joué reste où l'exploration l'a laissé ; un plan peut le retirer (QA 01/12, Sefa seule).
+	mise_en_scene.figurant = func(nom: String): return joueur if nom == "joueur" else props.get(nom)
 	add_child(mise_en_scene)
 	_regie = RegieGrosPlans.charger("res://data/episodes/%s/gros_plans.json" % Jeu.etat.episode)
 	lecteur.noeud_entre.connect(_regie_entrer)
@@ -214,7 +218,7 @@ func _sur_evenement_dialogue(e: Dictionary) -> void:
 func _afficher_gros_plan(p: String) -> void:
 	if p == "large":
 		if _couche_gp and _couche_gp.visible:
-			var t := create_tween().set_parallel()
+			var t := _nouveau_fondu_gp()
 			t.tween_property(_racine_gp, "modulate:a", 0.0, FONDU_GROS_PLAN_S)
 			t.tween_property(_ecran_buste, "modulate:a", 0.0, FONDU_GROS_PLAN_S)
 			t.chain().tween_callback(func() -> void:
@@ -266,9 +270,22 @@ func _afficher_gros_plan(p: String) -> void:
 		_couche_gp.show()
 		_couche_buste.show()
 	_vue_buste.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	var t := create_tween().set_parallel()
+	var t := _nouveau_fondu_gp()
 	t.tween_property(_racine_gp, "modulate:a", 1.0, FONDU_GROS_PLAN_S)
 	t.tween_property(_ecran_buste, "modulate:a", 1.0, FONDU_GROS_PLAN_S)
+
+
+## Un seul fondu de gros plan à la fois (passe LD 01/12, capture 02) : un retour au plan large
+## suivi d'un gros plan avant la fin du fondu laissait deux tweens se disputer l'opacité, et la
+## fin du fondu de sortie masquait le nouveau gros plan (bustes et décor mêlés plus d'une seconde).
+var _fondu_gp: Tween
+
+
+func _nouveau_fondu_gp() -> Tween:
+	if _fondu_gp and _fondu_gp.is_valid():
+		_fondu_gp.kill()
+	_fondu_gp = create_tween().set_parallel()
+	return _fondu_gp
 
 
 ## Buste du personnage cadré, à l'expression de la régie, éclairé pour le fond. Un changement
@@ -278,20 +295,21 @@ func _poser_buste(p: String, enchaine := true) -> void:
 		return
 	var cote := _regie.cote_du_plan()
 	var id_fond := String(_regie.scene.get("decor", ""))
-	var cle_ecl := "%s|%s|%s|%s" % [p, cote, _fond_gp, id_fond]
+	var chemin := RegieGrosPlans.chemin_buste(p, cote, _regie.expression)
+	var peint := buste_peint(chemin)
+	var cle_ecl := "%s|%s|%s|%s|%s" % [p, cote, _fond_gp, id_fond, peint]
 	if cle_ecl != _cle_eclairage:
 		for n in _vue_buste.get_children():
 			if n != _racine_buste:
 				n.queue_free()
 		var etat := String(_fond_gp.get_slice("|", 1))
 		var tete_x := float(tete_du_fond(id_fond, cote, _racine_gp.get_meta("zones", {}) if _racine_gp else {}).x)
-		for n in construire_eclairage_buste(RegieGrosPlans.eclairage_buste(p, cote), id_fond, cote, etat, tete_x):
+		for n in noeuds_eclairage_buste(chemin, RegieGrosPlans.eclairage_buste(p, cote), id_fond, cote, etat, tete_x):
 			_vue_buste.add_child(n)
 		_cle_eclairage = cle_ecl
-	var chemin := RegieGrosPlans.chemin_buste(p, cote, _regie.expression)
 	var cle := "%s|%s" % [chemin, cote]
 	if _racine_gp:
-		appliquer_accord_buste(_ecran_buste.material as ShaderMaterial, _racine_gp.get_meta("accord", {}), p)
+		appliquer_accord_buste(_ecran_buste.material as ShaderMaterial, _racine_gp.get_meta("accord", {}), p, peint)
 	if cle == _cle_buste:
 		return
 	var ancien := _racine_buste.get_child(_racine_buste.get_child_count() - 1) as Sprite2D \
@@ -313,7 +331,8 @@ func _poser_buste(p: String, enchaine := true) -> void:
 	for n in _racine_buste.get_children():
 		if n != sp and not (meme_cadrage and n == ancien):
 			n.queue_free()
-	_accorder_visage(tete.x + float(_regie.scene.get("decalage_x", {}).get(p.to_upper(), 0.0)), cle)
+	_accorder_visage(tete.x + float(_regie.scene.get("decalage_x", {}).get(p.to_upper(), 0.0)), cle, peint,
+		sp.get_meta("tete_y", Vector2(CRANE_CIBLE, MENTON_CIBLE)))
 
 
 ## DA 27/11 : dans un gros plan, le visage porte. Sa médiane ne descend pas à plus de
@@ -323,16 +342,18 @@ const ECART_VISAGE := 0.08
 const GAIN_VISAGE_MAX := 3.0
 
 
-func _accorder_visage(tete_x: float, cle: String) -> void:
+func _accorder_visage(tete_x: float, cle: String, peint := false, tete_y := Vector2(CRANE_CIBLE, MENTON_CIBLE)) -> void:
 	var mat := _ecran_buste.material as ShaderMaterial
 	var h := float(_vue_buste.size.y)
 	var w := float(_vue_buste.size.x)
-	# Tête : crâne à CRANE_CIBLE, menton à MENTON_CIBLE (cadrage) ; on garde le centre du visage.
-	var cy := (CRANE_CIBLE + MENTON_CIBLE) * 0.5
-	var demi_h := (MENTON_CIBLE - CRANE_CIBLE) * 0.5
+	# Tête : du crâne au menton tels que posés par construire_sprite_buste ; centre du visage.
+	var cy := (tete_y.x + tete_y.y) * 0.5
+	var demi_h := (tete_y.y - tete_y.x) * 0.5
 	var demi_w := demi_h * h / w / RAPPORT_TETE * 0.8
 	mat.set_shader_parameter("visage", Vector4(tete_x / w, cy, demi_w, demi_h))
 	mat.set_shader_parameter("gain_visage", 1.0)
+	if peint:
+		return  # buste méthode A : lumière et valeurs peintes, ni exposition ni gain de visage
 	await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
 	if not is_instance_valid(_vue_buste) or cle != _cle_buste:
@@ -378,6 +399,9 @@ static func _mediane_zone(img: Image, r: Rect2) -> float:
 const CADRAGE := "res://data/gros_plans_cadrage.json"
 const CRANE_CIBLE := 0.15
 const MENTON_CIBLE := 0.45
+## Bas du buste hors cadre (fraction de la hauteur) et crâne le plus haut admis pour y arriver (DA 01/12).
+const COUPE_HORS_CADRE := 0.05
+const CRANE_MIN := 0.12
 const GABARIT_CRANE_YEUX := 117.0
 const GABARIT_HAUTEUR_TETE := 280.0
 ## Hauteur crâne-menton d'un buste de CA1 ≈ 1,08 largeur maximale de la silhouette de la tête
@@ -446,7 +470,9 @@ static func construire_sprite_buste(chemin: String, tete_fond: Dictionary, cote:
 	var m := ShaderMaterial.new()
 	m.shader = _shader_buste
 	var normale := chemin.get_basename() + "_normal.png"
-	if ResourceLoader.exists(normale):
+	# Buste méthode A (« _A_ ») : la lumière est peinte, pas de normales (sinon le corps tombe
+	# au noir en contre-jour, relevé QA/CA1 30/11 sur Ilse).
+	if ResourceLoader.exists(normale) and not chemin.get_file().contains("_A_"):
 		m.set_shader_parameter("normales", load(normale))
 		m.set_shader_parameter("a_normales", true)
 	m.set_shader_parameter("force_tete", FORCE_NORMALES_TETE)
@@ -464,11 +490,26 @@ static func construire_sprite_buste(chemin: String, tete_fond: Dictionary, cote:
 	var tete_h := float(tete_b.menton) - float(tete_b.crane) if tete_b.has("menton") \
 		else float(tete_b.largeur) * RAPPORT_TETE
 	var h := Decor25D.taille_ecran().y
+	var crane := float(tete_b.crane)
 	var ech := (MENTON_CIBLE - CRANE_CIBLE) * h / tete_h
+	var y_crane := CRANE_CIBLE * h
+	# DA 01/12 : la coupe du bas du buste sort du cadre d'au moins COUPE_HORS_CADRE (sinon buste de
+	# statue posé). On agrandit en gardant le menton à MENTON_CIBLE ; si le crâne passe alors
+	# au-dessus de CRANE_MIN, crâne à CRANE_MIN et le menton descend un peu.
+	var bas := (1.0 + COUPE_HORS_CADRE) * h
+	if y_crane + (taille.y - crane) * ech < bas:
+		var menton := crane + tete_h
+		ech = (bas - MENTON_CIBLE * h) / maxf(taille.y - menton, 1.0)
+		y_crane = MENTON_CIBLE * h - tete_h * ech
+		if y_crane < CRANE_MIN * h:
+			y_crane = CRANE_MIN * h
+			ech = (bas - y_crane) / (taille.y - crane)
 	# Cou : un peu sous le menton.
-	m.set_shader_parameter("y_cou", (float(tete_b.crane) + tete_h * 1.05) / taille.y)
+	m.set_shader_parameter("y_cou", (crane + tete_h * 1.05) / taille.y)
 	sp.scale = Vector2.ONE * ech
-	sp.position = Vector2(float(tete_fond.x) - float(tete_b.x) * ech, CRANE_CIBLE * h - float(tete_b.crane) * ech)
+	sp.position = Vector2(float(tete_fond.x) - float(tete_b.x) * ech, y_crane - crane * ech)
+	# Crâne et menton à l'écran (fractions de h) : l'ellipse du gain de visage les suit.
+	sp.set_meta("tete_y", Vector2(y_crane / h, (y_crane + tete_h * ech) / h))
 	return sp
 
 
@@ -476,6 +517,22 @@ static func construire_sprite_buste(chemin: String, tete_fond: Dictionary, cote:
 ## côté), sinon les « lumieres » du fond de CA2 (écrites pour la gauche, x symétrisé à droite) ;
 ## sans rien, une clé neutre de face. direction_camera = sens de la lumière (x à droite, y vers le
 ## haut, z vers la caméra : z > 0 vient de derrière, rasante ; z < 0 vient de face).
+## Buste méthode A de CA1 (buste_<côté>_A_<expr>.png) : lumière peinte.
+static func buste_peint(chemin: String) -> bool:
+	return chemin.get_file().contains("_A_")
+
+
+## Éclairage de la vue du buste : celui du fond, ou rien pour un buste peint (une ambiance
+## neutre, aucune lumière : sinon le contre-jour assombrissait les épaulettes d'Ilse).
+static func noeuds_eclairage_buste(chemin: String, ecl: Dictionary, id_fond: String, cote: String, etat := "", tete_x := -1.0) -> Array:
+	if buste_peint(chemin):
+		var cm := CanvasModulate.new()
+		cm.name = "Ambiance"
+		cm.color = Color.WHITE
+		return [cm]
+	return construire_eclairage_buste(ecl, id_fond, cote, etat, tete_x)
+
+
 static func construire_eclairage_buste(ecl: Dictionary, id_fond: String, cote: String, etat := "", tete_x := -1.0) -> Array:
 	var tete := tete_du_fond(id_fond, cote)
 	if tete_x < 0.0:
@@ -511,7 +568,7 @@ static func construire_eclairage_buste(ecl: Dictionary, id_fond: String, cote: S
 	cm.color = Color(couleur_amb.r * gain, couleur_amb.g * gain, couleur_amb.b * gain)
 	noeuds.append(cm)
 	var cle: Dictionary = L.get("cle", {"couleur": "#E0D8CC", "direction_camera": [0.3, -0.3, -0.9]})
-	noeuds.append(_lumiere_buste("Cle", cle, 1.0, miroir, null, tete_x))
+	noeuds.append(_lumiere_buste("Cle", cle, float(cle.get("force", 1.0)), miroir, null, tete_x))
 	if L.has("contre"):
 		var contre: Dictionary = L.contre
 		# Contre sans direction : du haut, côté opposé à la clé.
@@ -817,8 +874,16 @@ static func teinte_buste(accord: Dictionary, perso: String) -> Color:
 
 
 ## Réglages d'accord du buste sur le matériau de l'écran (jeu et banc de captures).
-static func appliquer_accord_buste(mat: ShaderMaterial, accord: Dictionary, perso: String) -> void:
+static func appliquer_accord_buste(mat: ShaderMaterial, accord: Dictionary, perso: String, peint := false) -> void:
 	if mat == null:
+		return
+	if peint:
+		# Buste méthode A (CA1 30/11) : déjà éclairé dans la peinture. Ni assombrissement ni liseré ;
+		# l'accord de teinte de scène reste (DA 30/11 : humain à 75 %, sinon froid et gris sur l'ambre).
+		mat.set_shader_parameter("teinte", teinte_buste(accord, perso))
+		mat.set_shader_parameter("plafond", 10.0)
+		mat.set_shader_parameter("exposition", 1.0)
+		mat.set_shader_parameter("lisere_force", 0.0)
 		return
 	mat.set_shader_parameter("teinte", teinte_buste(accord, perso))
 	mat.set_shader_parameter("plafond", float(accord.get("plafond", 10.0)))
@@ -874,7 +939,7 @@ static func accord_du_fond(racine: Node2D, cle: String) -> Dictionary:
 	var reg := reglage_du_fond(cle)
 	var t := Color(1, 1, 1).lerp(chroma, float(reg.get("force_teinte", FORCE_TEINTE_FOND)))
 	var lt := maxf(t.get_luminance(), 0.01)
-	var r := {"teinte": Color(t.r / lt, t.g / lt, t.b / lt), "plafond": maxf(lums[int(lums.size() * 0.995)], 0.12),
+	var r := {"teinte": Color(t.r / lt, t.g / lt, t.b / lt), "plafond": minf(maxf(lums[int(lums.size() * 0.995)], 0.12), float(reg.get("plafond_max", 10.0))),
 		"exposition": float(reg.get("exposition", 1.0)), "lisere": reg.get("lisere", {}),
 		"chroma": chroma, "force_teinte_reglee": reg.has("force_teinte")}
 	if reg.has("mediane_cible"):
@@ -1955,6 +2020,10 @@ func _quitter_jeu() -> void:
 
 
 func _process(delta: float) -> void:
+	# DA 01/12 : l'aide de déplacement ne reste pas sous une boîte de dialogue ni hors du jeu ;
+	# elle revient à la reprise de l'exploration tant que le joueur n'a pas bougé.
+	if _aide and _aide.visible and (boite.visible or phase != "jeu"):
+		_aide.hide()
 	if phase == "jeu":
 		_jeu(delta)
 
@@ -2098,8 +2167,9 @@ func _suivre_aide_deplacement() -> void:
 			var t := create_tween()
 			t.tween_property(_aide, "modulate:a", 0.0, 0.4)
 			t.tween_callback(_aide.hide)
-	elif not aide_vue and temps_jeu >= AIDE_DEPLACEMENT_S and not boite.visible:
+	elif not boite.visible and not _aide.visible and (aide_vue or temps_jeu >= AIDE_DEPLACEMENT_S):
 		aide_vue = true
+		_aide.modulate.a = 0.0
 		_aide.show()
 		create_tween().tween_property(_aide, "modulate:a", 1.0, 0.6)
 

@@ -1,0 +1,49 @@
+{
+ "statut": "fige",
+ "methode": "A",
+ "choix": "DA 01/12 (lot des figurants en méthode A)",
+ "auteur": "TP4",
+ "sortie": "calques/41_figurant_peintre.png",
+ "force": 0.7,
+ "profondeur": "/mnt/project-files/etude-heresie/chaine-images/retouche/figurants_ep01/methodeA/base_blender/peintre_profondeur_controlnet.png (ControlNet profondeur 0,5, estimée sur la base ; profondeur du rig : /mnt/project-files/etude-heresie/chaine-images/retouche/figurants_ep01/methodeA/base_blender/peintre_rig_prof.png)",
+ "base_blender": "/mnt/project-files/etude-heresie/chaine-images/retouche/figurants_ep01/methodeA/base_blender/peintre_rig_rgb.png (outils/figurant_A.py), collé sur le composite plat des calques : /mnt/project-files/etude-heresie/chaine-images/retouche/figurants_ep01/methodeA/base_blender/peintre_base_sur_fond_plat.png",
+ "post": "graine 22 ; alpha d'un rendu sans objet (pe_sans), RVB x0,74 ; calque_figurant.py (flou 0,6, contraste 0,9, ombre de contact)",
+ "outils": "/mnt/project-files/etude-heresie/chaine-images/retouche/figurants_ep01/outils/",
+ "passe": {
+  "entree": "base.png",
+  "sortie": "peintre_A_g22.png",
+  "date": "2026-12-01T10:04:07",
+  "modeles": [
+   "Lykon/dreamshaper-xl-lightning",
+   "diffusers/controlnet-depth-sdxl-1.0-small",
+   "madebyollin/sdxl-vae-fp16-fix"
+  ],
+  "invite": ", oil painting, a painter seen from three-quarter back, short dark hair, back of the head, long paint stained pale canvas smock with heavy folds, holding a plain wooden panel in one hand, dark trousers, worn boots, standing on a dark steel floor in a riveted steel ship cabin, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+  "invite_negative": "face, eyes, visible face, text, letters, symbols, emblem, insignia, cross, logo, blocky, mannequin, toy, plastic, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+  "reglages": {
+   "modele": "xl",
+   "preset": "oil painting, a painter seen from three-quarter back, short dark hair, back of the head, long paint stained pale canvas smock with heavy folds, holding a plain wooden panel in one hand, dark trousers, worn boots, standing on a dark steel floor in a riveted steel ship cabin",
+   "invite": "",
+   "force": 0.7,
+   "pas": 8,
+   "cfg": 2.0,
+   "controle": 0.5,
+   "largeur": 1024,
+   "profondeur": "",
+   "fond": "3C322A",
+   "marge": 0.08,
+   "alpha_nouveau": false,
+   "lumiere": 0,
+   "couleur": 0.5,
+   "composantes": false,
+   "masque": "masque.png",
+   "proteger": "",
+   "negatif": "face, eyes, visible face, text, letters, symbols, emblem, insignia, cross, logo, blocky, mannequin, toy, plastic",
+   "identite": "",
+   "identite_force": 0.6,
+   "graines": "22"
+  },
+  "statut": "essai",
+  "note": "passer statut a 'fige' quand la DA a choisi et le GD valide"
+ }
+}

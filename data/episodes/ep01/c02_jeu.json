@@ -344,7 +344,8 @@
             1010,
             820
           ],
-          "_point": "point de rig (GD 30/11) calé par le LD ; Lead 30/11 : Vaskar retiré de la peinture de vs_galerie (aval DA), le rig est posé"
+          "_point": "point de rig (GD 30/11) calé par le LD ; Lead 30/11 : Vaskar retiré de la peinture de vs_galerie (aval DA), le rig est posé",
+          "regard": "gauche"
         },
         {
           "id": "vaskar",
@@ -395,10 +396,10 @@
           "id": "vaskar",
           "perso": "vaskar",
           "de": [
-            1438,
-            724
+            1400,
+            716
           ],
-          "_point": "point de rig (GD 30/11) ; Lead 30/11 : variante peinte « Vaskar à la porte » retirée de vs_cales_loge (aval DA), le rig est posé"
+          "_point": "LD 01/12 : là où la marche d'entrée s'arrête (déclencheur x_max 1400), sur le seuil, face au cercle ; regard à gauche vers Dremm (pied_gauche, fiche 19)"
         }
       ]
     },
@@ -424,7 +425,8 @@
             1010,
             820
           ],
-          "_point": "point de rig (GD 30/11) calé par le LD ; Lead 30/11 : Vaskar retiré de la peinture de vs_galerie (aval DA), le rig est posé"
+          "_point": "point de rig (GD 30/11) calé par le LD ; Lead 30/11 : Vaskar retiré de la peinture de vs_galerie (aval DA), le rig est posé",
+          "regard": "gauche"
         },
         {
           "id": "vaskar",
@@ -524,17 +526,17 @@
     ]
   },
   "loge_entree": {
-    "_note": "Marche dirigée (revue Game Designer validée GD, 30/11) ; LD : Vaskar entre par la porte de droite et avance dans la pénombre jusqu'à la table. Demande que la DA retire Vaskar de 40_personnages.",
+    "_note": "Marche dirigée (revue Game Designer validée GD, 30/11) ; LD 01/12 (base brasero, PR #180) : Vaskar paraît au seuil de la porte du fond (x 1420-1500, sol y 705) et fait deux pas vers la veillée, derrière les caisses de 30_table (leur dessus est sous ses pieds à l'écran). L'ancien départ (1800, 860) tombait dans la silhouette de 50_avant_plan et derrière les caisses.",
     "decor": "vs_cales_loge",
     "depart": [
-      1800,
-      860
+      1475,
+      712
     ],
     "limites": [
-      1300,
-      820,
-      560,
-      100
+      1340,
+      700,
+      160,
+      36
     ],
     "declencheurs": [
       {
@@ -543,7 +545,7 @@
       },
       {
         "apres": [],
-        "max_s": 20,
+        "max_s": 10,
         "noeud": "loge_table"
       }
     ]

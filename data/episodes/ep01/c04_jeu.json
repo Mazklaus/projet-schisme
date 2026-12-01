@@ -910,7 +910,7 @@
         },
         {
           "id": "civil_1",
-          "perso": "civil",
+          "perso": "civile",
           "chemin": [
             [
               560,
@@ -973,7 +973,7 @@
         },
         {
           "id": "civil_4",
-          "perso": "civil",
+          "perso": "civile",
           "chemin": [
             [
               560,
@@ -1034,7 +1034,7 @@
         },
         {
           "id": "civil_7",
-          "perso": "civil",
+          "perso": "civile",
           "chemin": [
             [
               560,
@@ -1113,7 +1113,8 @@
           "debut_s": 11.0
         }
       ],
-      "tirs_cible": "vaskar"
+      "tirs_cible": "vaskar",
+      "_figurants_tp4": "01/12 Lead : civils, civiles et soldats peints en méthode A par TP4 (sprites 340 px, échelle 0,5 dans echelles.json) ; un adulte sur deux en civile (civil_6 est un enfant, remplacé par civil_7)"
     },
     "citadelle": {
       "calques": [

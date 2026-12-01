@@ -98,7 +98,8 @@ func test_bustes_finaux_de_ca1() -> void:
 	assert_eq(RegieGrosPlans.chemin_buste("DREMM", "droite", "assurance"), d + "dremm/buste_droite_assurance.png")
 	assert_eq(RegieGrosPlans.chemin_buste("SEFA", "gauche", "colere"), d + "sefa/buste_gauche_neutre.png",
 		"expression non peinte : neutre")
-	assert_eq(RegieGrosPlans.chemin_buste("ILSE", "gauche"), d + "ilse/buste_gauche_neutre.png")
+	assert_eq(RegieGrosPlans.chemin_buste("ILSE", "gauche"), d + "ilse/buste_gauche_A_neutre.png", "méthode A en priorité")
+	assert_eq(RegieGrosPlans.chemin_buste("ILSE", "droite", "inquiete"), d + "ilse/buste_droite_A_inquiete.png")
 	assert_true(RegieGrosPlans.new().buste_existe("ILSE", "gauche"))
 	assert_eq(RegieGrosPlans.chemin_buste("SERGENT", "gauche"), d + "sergent/buste.png")
 	assert_false(RegieGrosPlans.new().buste_existe("SERGENT", "gauche"))
@@ -134,8 +135,11 @@ func test_cadrage_tete_du_gabarit() -> void:
 	var b: Dictionary = CJ.cadrage().bustes.DREMM.gauche
 	var crane: float = sp.position.y + float(b.crane) * sp.scale.y
 	var menton: float = sp.position.y + float(b.menton) * sp.scale.y
-	assert_almost_eq(crane / 1080.0, 0.15, 0.005, "crâne à 15 % (DA)")
-	assert_almost_eq(menton / 1080.0, 0.45, 0.005, "menton à 45 % (DA)")
+	var bas: float = sp.position.y + 1024.0 * sp.scale.y
+	assert_true(bas >= 1080.0 * 1.05 - 0.5, "coupe du buste hors cadre d'au moins 5 % (DA 01/12)")
+	assert_between(crane / 1080.0, 0.12 - 0.002, 0.15 + 0.002, "crâne entre 12 et 15 % (DA)")
+	assert_between(menton / 1080.0, 0.45 - 0.002, 0.48, "menton vers 45 % (DA)")
+	assert_almost_eq((sp.get_meta("tete_y") as Vector2).distance_to(Vector2(crane, menton) / 1080.0), 0.0, 0.0005, "ellipse du visage sur la tête posée")
 	assert_almost_eq(sp.position.x + float(b.x) * sp.scale.x, float(tete.x), 0.5, "axe du gabarit")
 	assert_true(sp.material is ShaderMaterial, "normales dosées")
 	sp.free()

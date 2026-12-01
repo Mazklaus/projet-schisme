@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://7fgw3p70kvkd"
-path="res://.godot/imported/40_personnages_normal.png-fdaff093fe4702714b1b66aa13d87fbd.ctex"
+uid="uid://beoy5l0rstw3f"
+path="res://.godot/imported/tete_casque.png-c541c6ef335d7f77961d4c098ed9c55d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/decors/barge_quartiers_codicier/calques/40_personnages_normal.png"
-dest_files=["res://.godot/imported/40_personnages_normal.png-fdaff093fe4702714b1b66aa13d87fbd.ctex"]
+source_file="res://assets/personnages/dremm/pied_gauche/tete_casque.png"
+dest_files=["res://.godot/imported/tete_casque.png-c541c6ef335d7f77961d4c098ed9c55d.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

@@ -63,11 +63,16 @@ func test_spec_figure_vue() -> void:
 
 func test_regard_gauche() -> void:
 	# Sans vue pied_gauche livrée : miroir du trois-quarts. Avec : la vue gauche, sans miroir.
+	# Dremm a sa vue pied_gauche depuis le 01/12 ; Krenn pas encore.
 	var s := CJ.spec_figure({"nom": "dremm", "regard": "gauche"})
-	assert_true(s.miroir, "pas de pied_gauche : miroir")
-	assert_eq(s.vue, "")
+	assert_true(CJ.a_vue("dremm", "gauche"))
+	assert_false(s.miroir, "vue gauche livrée : jamais de miroir")
+	assert_eq(s.vue, "gauche")
 	assert_false(CJ.spec_figure({"nom": "dremm"}).miroir, "regard droite par défaut")
-	assert_false(CJ.a_vue("dremm", "gauche"))
+	assert_eq(CJ.spec_figure({"nom": "dremm"}).vue, "")
+	var k := CJ.spec_figure({"nom": "krenn", "regard": "gauche"})
+	assert_eq(k.vue, "gauche" if CJ.a_vue("krenn", "gauche") else "")
+	assert_eq(k.miroir, not CJ.a_vue("krenn", "gauche"), "sans vue gauche : miroir")
 	var spec := CJ.resoudre_regard({"nom": "ilse", "miroir": true, "vue": ""})
 	assert_eq(spec.vue, "gauche" if CJ.a_vue("ilse", "gauche") else "")
 
@@ -76,3 +81,16 @@ func test_doublure_provisoire() -> void:
 	# Sans entrée : pas de doublure (Vaskar a son pied depuis le 30/11).
 	assert_eq(CJ.doublure("sefa"), "")
 	assert_eq(CJ.doublure("vaskar"), "")
+
+
+func test_vue_gauche_inverse_les_angles() -> void:
+	# Vue pied_gauche peinte (Dremm, 01/12) : l'avant est à gauche, les angles tournent à l'envers.
+	var r := RigPersonnage.charger("res://assets/personnages/dremm/pied_gauche")
+	if r == null:
+		pass_test("vue gauche de Dremm absente")
+		return
+	assert_eq(r.sens, -1.0)
+	var d := RigPersonnage.charger("res://assets/personnages/dremm/pied")
+	assert_eq(d.sens, 1.0)
+	r.free()
+	d.free()

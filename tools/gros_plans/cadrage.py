@@ -28,9 +28,9 @@ def peau(a):
 
 # Menton (ligne du buste final neutre, 1024 px), relevé à l'œil sur une grille : la silhouette ne
 # le donne pas (cou et gorgerin des Astartes). Sans relevé, le jeu estime 1,08 largeur de tête.
-MENTON = {("dremm", "gauche"): 385, ("dremm", "droite"): 385, ("sefa", "gauche"): 455,
-          ("krenn", "gauche"): 375, ("krenn", "droite"): 380, ("vaskar", "gauche"): 385,
-          ("vaskar", "droite"): 375}
+MENTON = {("dremm", "gauche"): 515, ("dremm", "droite"): 515, ("sefa", "gauche"): 455,
+          ("krenn", "gauche"): 505, ("krenn", "droite"): 500, ("vaskar", "gauche"): 505,
+          ("vaskar", "droite"): 500}
 
 sortie = {"note": "généré par tools/gros_plans/cadrage.py (calcul de CA1) : ne pas éditer", "fonds": {}, "bustes": {}}
 for dossier in sorted(glob.glob(os.path.join(DEPOT, "assets/decors/*_gros_plan"))):

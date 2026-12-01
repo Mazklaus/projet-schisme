@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://xrk7evcutw17"
-path="res://.godot/imported/40_personnages_normal.png-90ab403f507794bd756fc7506b700939.ctex"
+uid="uid://cxocrdo53d1t1"
+path="res://.godot/imported/epauliere_arriere_normal.png-06ded7e406790dba1369ce8955c793ff.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/decors/barge_pont_embarquement/calques/40_personnages_normal.png"
-dest_files=["res://.godot/imported/40_personnages_normal.png-90ab403f507794bd756fc7506b700939.ctex"]
+source_file="res://assets/personnages/dremm/pied_gauche/epauliere_arriere_normal.png"
+dest_files=["res://.godot/imported/epauliere_arriere_normal.png-06ded7e406790dba1369ce8955c793ff.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

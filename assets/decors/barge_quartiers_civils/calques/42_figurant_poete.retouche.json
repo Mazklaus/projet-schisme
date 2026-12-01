@@ -1,0 +1,50 @@
+{
+ "statut": "fige",
+ "methode": "A",
+ "choix": "DA 01/12 (lot des figurants en méthode A)",
+ "auteur": "TP4",
+ "sortie": "calques/42_figurant_poete.png",
+ "force": 0.7,
+ "profondeur": "/mnt/project-files/etude-heresie/chaine-images/retouche/figurants_ep01/methodeA/base_blender/poete_profondeur_controlnet.png (ControlNet profondeur 0,5, estimée sur la base ; profondeur du rig : /mnt/project-files/etude-heresie/chaine-images/retouche/figurants_ep01/methodeA/base_blender/poete_rig_prof.png)",
+ "base_blender": "/mnt/project-files/etude-heresie/chaine-images/retouche/figurants_ep01/methodeA/base_blender/poete_rig_rgb.png (outils/figurant_A.py), collé sur le composite plat des calques : /mnt/project-files/etude-heresie/chaine-images/retouche/figurants_ep01/methodeA/base_blender/poete_base_sur_fond_plat.png",
+ "post": "graine 22 ; calque_figurant.py (flou 0,6, contraste 0,9, ombre de contact)",
+ "outils": "/mnt/project-files/etude-heresie/chaine-images/retouche/figurants_ep01/outils/",
+ "passe": {
+  "entree": "base.png",
+  "sortie": "poete_A.png",
+  "date": "2026-12-01T09:48:45",
+  "modeles": [
+   "Lykon/dreamshaper-xl-lightning",
+   "diffusers/controlnet-depth-sdxl-1.0-small",
+   "madebyollin/sdxl-vae-fp16-fix"
+  ],
+  "invite": ", oil painting, slender man seen from three-quarter back, short dark hair, back of the head, long slate blue-grey wool greatcoat falling in heavy folds to his calves, high collar, holding a closed brown leather book against his chest with one hand, dark trousers, worn boots, standing on a dark steel floor in a riveted steel ship cabin, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+  "invite_negative": "face, eyes, text, letters, symbols, emblem, cross, logo, blocky, mannequin, toy, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+  "reglages": {
+   "modele": "xl",
+   "preset": "oil painting, slender man seen from three-quarter back, short dark hair, back of the head, long slate blue-grey wool greatcoat falling in heavy folds to his calves, high collar, holding a closed brown leather book against his chest with one hand, dark trousers, worn boots, standing on a dark steel floor in a riveted steel ship cabin",
+   "invite": "",
+   "force": 0.7,
+   "pas": 8,
+   "cfg": 2.0,
+   "controle": 0.5,
+   "largeur": 1024,
+   "profondeur": "",
+   "fond": "3C322A",
+   "marge": 0.08,
+   "alpha_nouveau": false,
+   "lumiere": 0,
+   "couleur": 0.5,
+   "composantes": false,
+   "masque": "masque.png",
+   "proteger": "",
+   "negatif": "face, eyes, text, letters, symbols, emblem, cross, logo, blocky, mannequin, toy",
+   "identite": "",
+   "identite_force": 0.6,
+   "graines": "22"
+  },
+  "statut": "essai",
+  "note": "passer statut a 'fige' quand la DA a choisi et le GD valide"
+ },
+ "decalage_2026-12-01": "DA 01/12 : calque décalé de 75 px vers la gauche (pieds (445, 900)) pour laisser ≥ 25 px entre sa tête et le dormeur ; poi_poete à déplacer d'autant"
+}

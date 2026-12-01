@@ -119,13 +119,16 @@
     },
     {
       "fichier": "calques/25_personnages_fond.png",
-      "auteur": "CA1 / kit Blender",
+      "auteur": "CA1 (rendu 5b) / TP2 (5b, 01/12)",
       "distance_m": 6.85,
       "contenu": "Aun Varo assis derrière le pupitre, de trois quarts, penché, mains vers le livre ; capuchon psychique bleu à trois cristaux, liserés librarius bleus (coupé à la taille par le calque 35)",
       "ombre": "calques/25_personnages_fond_ombre.png",
       "note_lead": "placé après 30_bibliotheque le 30/11 : les rayonnages peints passaient devant Varo et le rendaient translucide (DA)",
       "normal": "calques/25_personnages_fond_normal.png",
-      "ombre_note": "TP4 30/11 (contrat §6, GD) : l'ombre de contact cuite dans le calque passe dans 25_personnages_fond_ombre (multiplication, rendu identique) ; normales tirées de la profondeur du rendu CA1 (varo_prof). Si le calque est réexporté : relancer chaine-images/retouche/couches_codicier.py. Ancienne note : calques/40_personnages_ombre.png (multiply, noir + alpha, À PLACER SOUS 25 : ombres de Varo et de Vaskar vers la gauche, depuis la lumen et le couloir)"
+      "ombre_note": "TP4 30/11 (contrat §6, GD) : l'ombre de contact cuite dans le calque passe dans 25_personnages_fond_ombre (multiplication, rendu identique) ; normales tirées de la profondeur du rendu CA1 (varo_prof). Si le calque est réexporté : relancer chaine-images/retouche/couches_codicier.py. Ancienne note : calques/40_personnages_ombre.png (multiply, noir + alpha, À PLACER SOUS 25 : ombres de Varo et de Vaskar vers la gauche, depuis la lumen et le couloir)",
+      "lumiere": false,
+      "ambiance": false,
+      "note_lumiere": "01/12 Lead : hors Light2D et hors ambiance, le jeu rend les valeurs du fichier (TP2 5b, p90 0,29)"
     },
     {
       "fichier": "calques/35_pupitre.png",
@@ -136,16 +139,12 @@
     },
     {
       "fichier": "calques/40_personnages.png",
-      "auteur": "CA1 / kit Blender",
+      "auteur": "CA1 (rendu 5b) / TP2 (5b, 01/12)",
       "distance_m": 6.6,
       "contenu": "Vaskar debout dans l'embrasure, de profil, tourné vers la pièce, casque à la main côté couloir ; v2 : côté pièce en pénombre (cuite dans l'albédo), seul un reflet chaud de la lumen sur le plastron ; contact net au sol dans 40_personnages_ombre",
-      "normal_avant_5b": "calques/40_personnages_normal.png"
-    },
-    {
-      "fichier": "calques/41_lisere_couloir.png",
-      "auteur": "CA1",
-      "distance_m": 6.6,
-      "contenu": "liseré froid #8FA0B0, net, sur le dos, l'arrière des jambes et l'arête des épaulières de Vaskar (lumière du couloir) ; mode ADD au-dessus de 40, PROTÉGÉ (pas de retouche TP2), à animer avec la PointLight2D du couloir"
+      "lumiere": false,
+      "ambiance": false,
+      "note_lumiere": "01/12 Lead : la lanterne et le rebond sont peints dans le fichier (TP2, accord ambre 50 %) ; hors Light2D et hors ambiance pour que le jeu rende les valeurs du fichier (sinon p90 0,36 au lieu de 0,24)"
     },
     {
       "fichier": "calques/45_lampe.png",
@@ -179,6 +178,15 @@
   "sauvegarde_avant_base3d": "avant_base3d_2026-11-30/",
   "pret_jeu": true,
   "pret_jeu_accord": "Validé DA sur capture en jeu, accord GD et autorisation de l'utilisateur, 2026-11-30 ; fini en attente des figures 5b",
+  "calques_retires": [
+    {
+      "fichier": "calques/41_lisere_couloir.png",
+      "auteur": "CA1",
+      "distance_m": 6.6,
+      "contenu": "liseré froid #8FA0B0, net, sur le dos, l'arrière des jambes et l'arête des épaulières de Vaskar (lumière du couloir) ; mode ADD au-dessus de 40, PROTÉGÉ (pas de retouche TP2), à animer avec la PointLight2D du couloir",
+      "retire": "01/12 Lead : liseré dessiné pour l'ancien Vaskar de profil, ne correspond plus au frère 5b (demande DA, TP2)"
+    }
+  ],
   "boucles": [
     "lumen_boucle"
   ],
