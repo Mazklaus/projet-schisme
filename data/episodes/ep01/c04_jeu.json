@@ -1262,6 +1262,17 @@
           "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; sur le toit du premier plan, tourné vers la citadelle ; plan large à 28 m : le toit est plus près que le sol de la caméra, d'où l'échelle ×6 (à vérifier sur capture)",
           "echelle": 6.0,
           "regard": "d"
+        },
+        {
+          "id": "vaskar",
+          "perso": "vaskar",
+          "de": [
+            600,
+            1060
+          ],
+          "_point": "fiche LD 26 (01/12) : sur le toit, à droite de Dremm, de trois quarts dos face à la citadelle ; même échelle que Dremm",
+          "echelle": 6.0,
+          "vue": "dos"
         }
       ],
       "eclairs": [
@@ -1280,8 +1291,8 @@
         {
           "image": "horus_holo",
           "position_px": [
-            1560,
-            760
+            890,
+            880
           ],
           "echelle": 0.11,
           "teinte": "#8CC8E0",
@@ -1304,8 +1315,8 @@
         {
           "image": "horus_holo",
           "position_px": [
-            1560,
-            760
+            890,
+            880
           ],
           "echelle": 0.11,
           "teinte": "#8CC8E0",
