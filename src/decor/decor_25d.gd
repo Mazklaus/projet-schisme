@@ -398,7 +398,7 @@ static func depuis_planche(g: Dictionary, dossier: String) -> Dictionary:
 			e.intensite = float(L.get("energie", 1.0))
 		if L.has("nom"):
 			e.nom = L.nom
-		for cle_l in ["suit_boucle", "derive_px", "ombres", "profil", "hauteur_px", "gain_porteurs", "hauteur_porteurs_px", "gain_taches"]:
+		for cle_l in ["suit_boucle", "derive_px", "ombres", "profil", "hauteur_px", "gain_porteurs", "hauteur_porteurs_px", "gain_taches", "ombres_bas_px", "ombres_haut_px", "taches_dy_px"]:
 			if L.has(cle_l):
 				e[cle_l] = L[cle_l]
 		if typeof(L.get("scintillement")) in [TYPE_FLOAT, TYPE_INT]:
@@ -1151,7 +1151,7 @@ func _poser_lumieres(liste: Array) -> void:
 			l.set_meta("derive_px", float(L.derive_px))
 			l.set_meta("position_base", l.position)
 		if typeof(L.get("ombres")) == TYPE_ARRAY and not L.ombres.is_empty():
-			_ombrer_lumiere(l, L.ombres, float(L.get("gain_porteurs", 1.0)), float(L.get("hauteur_porteurs_px", l.height)), float(L.get("gain_taches", 0.0)))
+			_ombrer_lumiere(l, L.ombres, float(L.get("gain_porteurs", 1.0)), float(L.get("hauteur_porteurs_px", l.height)), float(L.get("gain_taches", 0.0)), float(L.get("ombres_bas_px", 0.0)), float(L.get("ombres_haut_px", 0.0)), float(L.get("taches_dy_px", 0.0)))
 		# « calque » : la lumière suit la parallaxe du calque qui la peint (la lampe de bureau
 		# dans 45_lampe), sinon elle glisse hors de sa source dès que la caméra quitte le centre.
 		var parent: Node = self
@@ -1396,7 +1396,7 @@ func _process(_delta: float) -> void:
 			for j in l.get_meta("jumelles", []):
 				if is_instance_valid(j):
 					j.energy = l.energy * float(j.get_meta("gain", 1.0))
-					j.position = l.position
+					j.position = l.position + j.get_meta("decalage", Vector2.ZERO)
 			if l.has_meta("halo") and is_instance_valid(l.get_meta("halo")):
 				var h: Sprite2D = l.get_meta("halo")
 				var b: Color = h.get_meta("modulate_base")
@@ -1406,12 +1406,16 @@ func _process(_delta: float) -> void:
 ## Ombres portées d'un feu : occulteurs tirés de l'alpha des calques « ombres » (35_barricade),
 ## posés dans leur Parallax2D. La lumière ombrée n'éclaire plus que les calques receveurs ; une
 ## jumelle sans ombre éclaire les porteurs (leurs planches restent léchées par le feu).
-func _ombrer_lumiere(l: PointLight2D, porteurs: Array, gain := 1.0, hauteur := 40.0, taches := 0.0) -> void:
-	l.shadow_enabled = true
+func _ombrer_lumiere(l: PointLight2D, porteurs: Array, gain := 1.0, hauteur := 40.0, taches := 0.0, bas := 0.0, haut := 0.0, dy_taches := 0.0) -> void:
+	# Godot 4.7 : shadow_item_cull_mask doit croiser à la fois occluder_light_mask des occulteurs
+	# et light_mask des receveurs (diagnostic Gameplay 01/12) : tout passe par MASQUE_OMBRE_RECUE.
+	# Avec des taches, la lumière principale reste sans ombre (le pavé garde son éclairage) et
+	# seul le renfort « taches » est ombré.
+	l.shadow_enabled = taches <= 0.0
 	l.shadow_filter = Light2D.SHADOW_FILTER_PCF13
 	l.shadow_filter_smooth = 3.0
 	l.shadow_color = Color(0, 0, 0, 0.85)
-	l.shadow_item_cull_mask = MASQUE_OMBRE_PORTEUR
+	l.shadow_item_cull_mask = MASQUE_OMBRE_RECUE
 	var j := l.duplicate() as PointLight2D
 	j.name = String(l.name) + "_porteurs"
 	j.shadow_enabled = false
@@ -1435,7 +1439,14 @@ func _ombrer_lumiere(l: PointLight2D, porteurs: Array, gain := 1.0, hauteur := 4
 			if b.has_meta(m):
 				b.remove_meta(m)
 		b.texture = _texture_lumiere("bas")
+		b.shadow_enabled = true
+		b.shadow_color = Color(0, 0, 0, 1)
+		b.shadow_filter_smooth = 6.0
 		b.set_meta("gain", taches)
+		# Source des taches plus haute que le feu : ses rais passent par les jours des planches
+		# (rangs hauts, au-dessus du feu) et retombent sur le pavé devant la barricade.
+		b.set_meta("decalage", Vector2(0, dy_taches))
+		b.position = l.position + Vector2(0, dy_taches)
 		b.energy = l.energy * taches
 		add_child(b)
 		jumelles.append(b)
@@ -1449,18 +1460,18 @@ func _ombrer_lumiere(l: PointLight2D, porteurs: Array, gain := 1.0, hauteur := 4
 			img.light_mask |= MASQUE_OMBRE_PORTEUR
 			# Occulteurs posés une fois, sous la plus basse des lumières qui les éclairent : une
 			# lumière enfermée dans son occulteur (le feu derrière les planches) n'ombre plus rien.
-			var y_min := l.position.y + 12.0
+			var y_min := haut if haut > 0.0 else l.position.y + 12.0
 			if c.get_meta("occulte_y", -1.0) < y_min:
 				c.set_meta("occulte_y", y_min)
 				for o in get_children():
 					if o is LightOccluder2D and o.get_meta("calque", "") == String(c.name):
 						o.queue_free()
-				_poser_occulteurs(c, img, y_min)
+				_poser_occulteurs(c, img, y_min, bas)
 		else:
 			img.light_mask |= MASQUE_OMBRE_RECUE
 
 
-func _poser_occulteurs(couche: Node, img: Sprite2D, y_min := 0.0) -> void:
+func _poser_occulteurs(couche: Node, img: Sprite2D, y_min := 0.0, y_max := 0.0) -> void:
 	var tex: Texture2D = img.texture.diffuse_texture if img.texture is CanvasTexture else img.texture
 	var image := tex.get_image()
 	if image.is_compressed():
@@ -1470,6 +1481,11 @@ func _poser_occulteurs(couche: Node, img: Sprite2D, y_min := 0.0) -> void:
 	var haut := clampi(int(y_min - img.position.y), 0, bm.get_size().y)
 	if haut > 0:
 		bm.set_bit_rect(Rect2i(0, 0, bm.get_size().x, haut), false)
+	# Sous y_max (rang de sacs continu), rien n'occulte : les rais passés entre les planches
+	# descendent jusqu'au pavé.
+	var dessous := clampi(int(y_max - img.position.y), 0, bm.get_size().y) if y_max > 0.0 else bm.get_size().y
+	if dessous < bm.get_size().y:
+		bm.set_bit_rect(Rect2i(0, dessous, bm.get_size().x, bm.get_size().y - dessous), false)
 	for poly in bm.opaque_to_polygons(Rect2i(Vector2i.ZERO, bm.get_size()), 2.0):
 		if poly.size() < 3:
 			continue
@@ -1478,7 +1494,7 @@ func _poser_occulteurs(couche: Node, img: Sprite2D, y_min := 0.0) -> void:
 		oc.polygon = poly
 		oc.cull_mode = OccluderPolygon2D.CULL_DISABLED
 		o.occluder = oc
-		o.occluder_light_mask = MASQUE_OMBRE_PORTEUR
+		o.occluder_light_mask = MASQUE_OMBRE_RECUE
 		# Dans le décor (pas dans la Parallax2D : un occulteur sous Parallax2D n'ombre rien),
 		# au droit du calque ; les porteurs d'ombre sont proches de la profondeur de référence.
 		o.position = img.position + (couche as Node2D).position
