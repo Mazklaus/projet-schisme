@@ -101,3 +101,11 @@ func test_de_dos_donne_la_vue_dos() -> void:
 	assert_eq(CJ.spec_figure({"nom": "vaskar", "de_dos": true}).vue, "dos")
 	assert_eq(CJ.spec_figure({"nom": "vaskar", "de_dos": true, "vue": "face"}).vue, "face", "« vue » explicite d'abord")
 	assert_eq(CJ.spec_figure({"nom": "vaskar"}).vue, "")
+
+
+func test_de_dos_regard_droite_tourne_la_tete() -> void:
+	# Briefing (CA1 01/12) : de dos, « regard »: "d" = tete_face de la vue dos, en posture.
+	assert_eq(CJ.spec_figure({"nom": "vaskar", "de_dos": true, "regard": "d"}).posture, "tete_face")
+	assert_eq(CJ.spec_figure({"nom": "vaskar", "de_dos": true}).posture, "")
+	assert_eq(CJ.spec_figure({"nom": "vaskar", "regard": "d"}).posture, "", "trois-quarts : inchangé")
+	assert_eq(CJ.spec_figure({"nom": "vaskar", "de_dos": true, "regard": "d", "posture": "assis"}).posture, "assis")

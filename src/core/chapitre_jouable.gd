@@ -1600,6 +1600,10 @@ static func spec_figure(v) -> Dictionary:
 		"posture": String(o.get("posture", "")),
 		"boucle": o.get("boucle", []) if typeof(o.get("boucle")) == TYPE_ARRAY else [],
 	}
+	# De dos, « regard »: "d" (CA1 01/12, Vaskar au briefing) : la tête tournée vers sa droite,
+	# tete_face de la vue dos, tenue en posture de fond.
+	if spec.vue == "dos" and String(o.get("regard", "")) in ["d", "droite"] and spec.posture.is_empty():
+		spec.posture = "tete_face"
 	return resoudre_regard(spec)
 
 
