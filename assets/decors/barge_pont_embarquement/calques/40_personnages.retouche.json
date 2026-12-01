@@ -165,5 +165,24 @@
    "note": "passer statut a 'fige' quand la DA a choisi et le GD valide"
   },
   "sauvegarde": "avant_figurants_2026-12-01/"
+ },
+ "correction_2026-12-01_astartes_5b_tp2": {
+  "calque": "episode-01/barge_pont_embarquement/calques/40_personnages.png (+ 4k)",
+  "auteur": "CA1 (rendus, civils TP4) / TP2 (Astartes 5b, 01/12)",
+  "chaine": [
+   "scene_pont.py barge_pont_embarquement, ECHELLE=3 NEUTRE=1 (mêmes places et orientations que rendu_pe.py de CA1, kit 5b, évents dorsaux plats, casque v6 à la main)",
+   "peindre_5b IDENTITE=aucune (graines 13/21/34/8), efface_taches_or",
+   "têtes nues peintes à part (prep_tete_x.py, tete_nue, force 0,55 à 0,65, 4 visages distincts, sans point dans les yeux)",
+   "recolle_reduit.py (réduction par aire x3 -> 1080, 4k natif depuis x3)",
+   "grade_pont.py : 55 % propre + 45 % lum x couleur médiane du décor (acier froid), peau gardée, gamma 1,2, AO, côté opposé à la baie -35 %, liseré froid côté baie, pas de point dans les yeux",
+   "assemble_pont.py : civils de TP4 gardés, ordre ast_3, ast_pilier, civils, ast_2, ast_proche"
+  ],
+  "p90_figure_entiere": {
+   "ast_pilier": 0.339,
+   "ast_proche": 0.433,
+   "ast_2": 0.416,
+   "ast_3": 0.278
+  },
+  "mesure": "alpha>250, figure entière"
  }
 }
