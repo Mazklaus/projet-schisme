@@ -43,7 +43,8 @@
       },
       "poi_dremm": {
         "nom": "dremm",
-        "posture": "casque_sous_bras"
+        "posture": "casque_sous_bras",
+        "regard": "gauche"
       },
       "poi_titan": {
         "nom": "technaugure",

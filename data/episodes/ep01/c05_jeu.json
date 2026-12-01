@@ -77,7 +77,7 @@
           ],
           "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; place du gabarit retiré, la plus proche du mur : il passe le doigt dans un nom frais",
           "_hauteur_gabarit_px": 356,
-          "regard": "g"
+          "regard": "gauche"
         }
       ]
     },
@@ -140,7 +140,8 @@
             1066,
             915
           ],
-          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Dremm adossé au meneau ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Dremm adossé au meneau ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
+          "regard": "gauche"
         },
         {
           "id": "vaskar",
