@@ -104,10 +104,8 @@ func _ready() -> void:
 
 func _construire_bivouac() -> void:
 	var monde := monde_de(bivouac)
-	_prop(monde, "totem", POI.poi_etendard + Vector2(0, -10))
-	_prop(monde, "rhino", Vector2(1740, 830))
-	_prop(monde, "frere_1", Vector2(1580, 850))
-	_prop(monde, "frere_2", Vector2(1660, 846)).flip_h = true
+	# Plus de totem (symbole lisible, DA), de rhino ni de frere_1/frere_2 : les frères sont peints
+	# par TP4 dans 35_figurants (LD, 01/12) ; poi_etendard garde son texte.
 	_prop(monde, "poste", POSTE + Vector2(-60, 0))
 	_prop(monde, "carcasse", POSTE + Vector2(90, 0))
 	# Ilse grave sa plaque, assise contre les débris (DA 01/12) : son rig en pied, posture
