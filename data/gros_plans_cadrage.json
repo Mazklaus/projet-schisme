@@ -107,9 +107,9 @@
     "menton": 515
    },
    "droite": {
-    "x": 511.6,
+    "x": 516.5,
     "crane": 233,
-    "largeur": 221,
+    "largeur": 322,
     "menton": 515
    }
   },
@@ -127,9 +127,9 @@
   },
   "KRENN": {
    "gauche": {
-    "x": 489.9,
+    "x": 509.7,
     "crane": 208,
-    "largeur": 338,
+    "largeur": 221,
     "menton": 505
    },
    "droite": {
@@ -154,9 +154,9 @@
   },
   "VASKAR": {
    "gauche": {
-    "x": 491.8,
+    "x": 492.2,
     "crane": 199,
-    "largeur": 332,
+    "largeur": 349,
     "menton": 505
    },
    "droite": {
