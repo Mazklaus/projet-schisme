@@ -7,6 +7,14 @@ les mêmes .wav. Aucun échantillon, aucune banque de sons, aucune voix enregist
 Licence : produits par l'équipe pour le projet. Aucun son CC0 n'est utilisé pour l'instant ; s'il en
 entrait un, il serait listé ici avec son auteur, son URL et sa licence.
 
+**Vent adouci (retours de l'utilisateur, 01/12).** On n'entendait presque que le vent, et ce
+souffle n'était pas agréable. Dans 28 ambiances des ép. 1 et 2, le vent (et la ventilation des
+vaisseaux) passe par `adoucir()` (`generer_ullanor.py`) : plus rien au-dessus de 500 Hz, et
+environ 16 dB plus bas (ventilation : 10 dB) ; les sifflements de vent sont presque effacés.
+`amb_ullanor_vent` est refait de la même façon et 6 dB plus bas. Les intérieurs qui perdaient
+leur médium (galeries, barge, cabine) sont rééquilibrés par leurs autres couches. Règle pour la
+suite : le vent est un fond grave et discret, jamais au premier plan, jamais un souffle aigu.
+
 Régénérer :
 
 ```
@@ -71,9 +79,9 @@ python3 tools/son/encoder_ogg.py /tmp/wav_ch35 assets/audio
 | `amb_ep03_barge_pont` | `amb_barge_pont` | 6001 | ch. 3, pont d'embarquement (`barge_pont_embarquement`) | Boucle de 50 s : hangar immense, turbines de navette qui retombent, hydraulique, métal chaud qui cliquette, grue, serfs au loin (voix sans mots) |
 | `amb_ep03_barge` | `amb_barge` | 6002 | ch. 3 à 5, intérieur de la barge (`barge_quartiers_27`, `barge_briefing`) | Boucle de 50 s : moteurs proches, ventilation, relais toutes les 1,25 s, tuyaux qui travaillent, pas dans une coursive voisine |
 | `amb_ep03_quartiers_civils` | `amb_quartiers_civils` | 6003 | ch. 3, quartiers des remembrancers (`barge_quartiers_civils`) | Boucle de 45 s : conversations d'hommes et de femmes sans mots, plume, papier, tasses, rires, la barge assourdie |
-| `amb_ep03_cabine` | `amb_cabine` | 6004 | ch. 3 et 5, Sefa la nuit, quartiers du codicier (`barge_quartiers_codicier`) | Boucle de 40 s : cabine close, barge étouffée, aération ; rien d'étrange (le frisson du codicier passe par ses yeux) |
+| `amb_ep03_cabine` | `amb_cabine` | 6004 | ch. 3 et 5, Sefa la nuit, quartiers du codicier (`barge_quartiers_codicier`) | Contrôle de l'ép. 1 (01/12) : moins de grave, plus d'aération, pour qu'elle s'entende sous la voix. Boucle de 40 s : cabine close, barge étouffée, aération ; rien d'étrange (le frisson du codicier passe par ses yeux) |
 | `amb_ep04_orvane_nuit` | `amb_orvane_nuit` | 6005 | ch. 4, approche et émissaire (`orvane_nuit`) | Boucle de 50 s : cité-ruche humaine la nuit, grondement de la ville, sirène lointaine, vent, générateur, coups sourds |
-| `amb_ep04_orvane_rues` | `amb_orvane_rues` | 6006 | ch. 4, assaut (`orvane_rues`, `or-rue`, `orvane_barricade`) | Refaite le 30/11 (méthode A) : tirs proches, impacts, grenades et feu de barricade sont des effets visibles ; reste le combat des rues voisines étouffé, la sirène, la foule qui fuit. Boucle de 50 s : tirs laser et à projectiles à moyenne distance, ricochets, sirène, feu, gravats, foule qui fuit au loin (sans mots) |
+| `amb_ep04_orvane_rues` | `amb_orvane_rues` | 6006 | ch. 4, assaut (`orvane_rues`, `or-rue`, `orvane_barricade`) | Contrôle de l'ép. 1 (01/12) : 3 dB plus bas, c'était l'ambiance la plus forte de l'épisode. Refaite le 30/11 (méthode A) : tirs proches, impacts, grenades et feu de barricade sont des effets visibles ; reste le combat des rues voisines étouffé, la sirène, la foule qui fuit. Boucle de 50 s : tirs laser et à projectiles à moyenne distance, ricochets, sirène, feu, gravats, foule qui fuit au loin (sans mots) |
 | `amb_ep04_orvane_bloc` | `amb_orvane_bloc` | 6007 | ch. 4, le bloc d'habitation de la nuit à l'aube (`orvane_bloc`, crise C7) | Refaite le 30/11 pour la méthode A : les tirs et le verre visibles portent leur son. Boucle de 45 s : siège au loin (artillerie qui roule, salves laser étouffées), voix étouffées de civils (sans mots), vent dans la rue, quelques oiseaux |
 | `amb_ep04_orvane_bloc_treve` | `amb_orvane_bloc(avec_siege=False)` | 6007 | ch. 4, nœud « attendre » (la trêve) | Le même lit que `amb_ep04_orvane_bloc`, sans le siège : le cessez-le-feu s'entend |
 | `amb_ep04_orvane_matin` | `amb_orvane_matin` | 6008 | ch. 4, retombée (`orvane_aube`) | Méthode A (30/11) : feux réduits au lointain, les fumées et braises visibles portent leur son. Boucle de 45 s : feux qui finissent, conduite qui goutte, sirène qui s'éloigne, cendre dans le vent, quelques oiseaux ; identique pour toutes les branches |
@@ -127,7 +135,7 @@ python3 tools/son/encoder_ogg.py /tmp/wav_bruit assets/audio
 | `sfx_vitre_01`, `sfx_vitre_02` | `vitre` | 8080–8081 | vitre qui éclate | Choc, éclat, pluie d'éclats |
 | `sfx_vitre_fissure` | `vitre_fissure` | 8085 | vitre qui se fend | Craquement sec qui court sur la surface |
 
-### Finition de l'épisode 1 (`tools/son/generer_finition_ep01.py`, graines 9000 à 9313)
+### Finition de l'épisode 1 (`tools/son/generer_finition_ep01.py`, graines 9000 à 9342)
 
 Un bruitage par geste de `data/anim/gestes.json`, en armure (`sfx_geste_<nom>`) et en civil (`sfx_geste_<nom>_civil`) : le contact tombe à la fin de l'entrée du profil (0,85 s en armure, 0,6 s en civil). Les effets de scène qui n'avaient pas de son, et les ambiances des galeries en méthode A.
 
@@ -158,8 +166,11 @@ python3 tools/son/encoder_ogg.py /tmp/wav_fin assets/audio
 | `sfx_brasero_boucle` | `brasero_boucle` | 9260 | brasero ou feu visible | Boucle de 6 s : flamme qui vacille, charbon qui craque, braise qui éclate |
 | `sfx_lumen_boucle` | `lumen_boucle` | 9280 | globe-lumen visible (archive, codicier, servo-lampe des quartiers de la barge) | Boucle de 5 s : bourdonnement électrique très doux, filament qui grésille ; à peine audible |
 | `sfx_lampe_sodium_boucle` | `lampe_sodium_boucle` | 9270 | lampe au sodium visible | Boucle de 4 s : ballast à 100 Hz, grésillement qui va et vient |
-| `amb_ep02_vs_galerie` | `amb_vs_galerie` | 9300 | ch. 2, la galerie du Vengeful Spirit (`vs_galerie`) | Boucle de 60 s : verrière qui ronronne, cœur du vaisseau lointain, air qui glisse, coque qui travaille très loin ; ni escouade ni sas |
-| `amb_ep05_barge_galerie` | `amb_barge_galerie` | 9310 | ch. 5, la galerie de la barge (`barge_galerie`) | Boucle de 50 s : baie d'acier qui vibre avec les moteurs, rivets qui travaillent, ventilation basse, navettes de la flotte qui passent loin |
+| `amb_ep02_vs_galerie` | `amb_vs_galerie` | 9300 | ch. 2, la galerie du Vengeful Spirit (`vs_galerie`) | Contrôle de l'ép. 1 (01/12) : cœur du vaisseau moitié moins fort, verrière et air plus présents. Boucle de 60 s : verrière qui ronronne, cœur du vaisseau lointain, air qui glisse, coque qui travaille très loin ; ni escouade ni sas |
+| `amb_ep05_barge_galerie` | `amb_barge_galerie` | 9310 | ch. 5, la galerie de la barge (`barge_galerie`) | Contrôle de l'ép. 1 (01/12) : moteurs plus bas, ventilation plus présente. Boucle de 50 s : baie d'acier qui vibre avec les moteurs, rivets qui travaillent, ventilation basse, navettes de la flotte qui passent loin |
+| `sfx_graver_eclat_01` | `graver_eclat` | 9330 | bivouac d'Ullanor : Ilse grave une plaque au poinçon, avec l'éclat visuel (toutes les 3 à 7 s, -12 dB) | Tic de métal sec, la plaque qui sonne à peine, quelques grains de copeau. 0,3 s (variante 1) |
+| `sfx_graver_eclat_02` | `graver_eclat` | 9331 | bivouac d'Ullanor : Ilse grave une plaque au poinçon, avec l'éclat visuel (toutes les 3 à 7 s, -12 dB) | Tic de métal sec, la plaque qui sonne à peine, quelques grains de copeau. 0,3 s (variante 2) |
+| `sfx_graver_eclat_03` | `graver_eclat` | 9332 | bivouac d'Ullanor : Ilse grave une plaque au poinçon, avec l'éclat visuel (toutes les 3 à 7 s, -12 dB) | Tic de métal sec, la plaque qui sonne à peine, quelques grains de copeau. 0,3 s (variante 3) |
 
 ### Épisode 2, chapitres 3 à 6 (`tools/son/generer_episode02_ch3_6.py`, graines 7100 à 7271)
 
@@ -215,3 +226,13 @@ python3 tools/son/encoder_ogg.py /tmp/wav_cines assets/audio
 | `sfx_hololithe_boucle` | `hololithe_boucle` | 9585 | tant qu'un hololithe est allumé (briefing) | Boucle de 6 s : bourdon de 110 Hz qui respire, grésillement de projection ; discret |
 | `sfx_hololithe_trace` | `hololithe_trace` | 9587 | briefing, 6e réplique : le trait tiré sur la carte | Sifflement fin qui glisse vers l'aigu, cliquetis de données, note de confirmation. 2 s |
 | `sfx_pas_titan` | `pas_titan` | 9596 | Ullanor, plan d'ouverture, à 2,0 et 6,0 s | Pas de Titan lointain : vérins qui gémissent, impact très grave, roulement sur le granit, gravats au pied. 3 s |
+
+### Musique de cadre de l'épisode 1 et leitmotivs de la saga (`tools/son/generer_musique_ep01.py`, graines 9600 à 9621)
+
+Leitmotivs de la saga, définis dans `tools/son/leitmotivs.py` (demande du GD, 01/12) : **Légion** sol – ré – do – la (tête du thème des Luna Wolves, deux cors à l'unisson, un seul quand il manque un frère), **Horus** ré – la – ré – do# – ré (variante qui doute : do# glisse sur do naturel), **Archive** la – fa – sol – ré (la mémoire et l'archiviste ; harpe ou cordes seules, jamais de cuivre).
+
+| Fichier | Fonction | Graine | Où | Description |
+|---|---|---|---|---|
+| `mus_menu` | `mus_menu` | 9600 | menu principal | Boucle de 51 s à 56 : pédale ré–la grave aux cordes ; l'archive à la harpe, sa réponse aux cordes une octave plus bas, la Légion une fois à un cor lointain, le chœur qui respire, la harpe qui referme |
+| `sfx_carton_chapitre` | `sfx_carton_chapitre` | 9610 | chaque carton de chapitre | La page qu'on tourne : la, fa (les deux premières notes de l'archive) à la harpe sur un ré grave qui s'ouvre et se referme. 4,5 s |
+| `mus_ep01_fin` | `mus_ep01_fin` | 9620 | écran de fin « Ce que l'archive a gardé » | Boucle de 55 s à 52 : l'archive aux cordes, la Légion à un seul cor, Horus au cor grave avec sa note qui doute, l'archive à la harpe puis au chœur, le ré à vide qui tient, sans conclusion |

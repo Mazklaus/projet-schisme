@@ -66,8 +66,10 @@ const SAT_MAX_ASTARTES := 0.28
 const CANVAS_REFERENCE := 0.85
 const DOS_FORCE := 0.7
 const GAIN_SALLE_SOMBRE := 0.4
-## Part de la teinte de scène prise par un humain (l'Astartes suit data/blanc_os.json).
+## Part de la teinte de scène prise par un humain (l'Astartes suit data/blanc_os.json) :
+## 75 % dans l'ombre, 50 % sous une source chaude (DA 30/11, figurants peints).
 const ACCORD_HUMAIN := 0.75
+const ACCORD_HUMAIN_CHAUD := 0.5
 ## Luminance du décor autour de la figure : sous la première, elle est dans l'ombre peinte et ne
 ## reçoit pas le soleil (DirectionalLight2D) ; au-dessus de la seconde, elle le reçoit en plein.
 const SOLEIL_SEUILS := Vector2(0.28, 0.55)
@@ -569,8 +571,9 @@ static func froid_de(teinte: Vector3, chaleur: float) -> float:
 
 static func teinte_accordee(teinte: Vector3, astartes: bool, chaleur := 1.0, sombre := 0.0) -> Vector3:
 	if not astartes:
-		# Humain : une teinte de scène saturée (aube bleue) éteindrait les bruns ; 75 %.
-		var th := Vector3.ONE.lerp(teinte, ACCORD_HUMAIN)
+		# Humain : une teinte de scène saturée (aube bleue) éteindrait les bruns ; 75 %, et 50 %
+		# sous une source chaude (soleil peint, lampe chaude), qui éclaire déjà la figure.
+		var th := Vector3.ONE.lerp(teinte, lerpf(ACCORD_HUMAIN, ACCORD_HUMAIN_CHAUD, clampf(chaleur, 0.0, 1.0)))
 		return th / maxf(th.x, maxf(th.y, th.z))
 	var froid := froid_de(teinte, chaleur)
 	var accord_chaud := lerpf(float(Decor25D.blanc_os().get("accord_force", 0.5)) * ACCORD_ASTARTES_RIG,

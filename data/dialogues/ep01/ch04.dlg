@@ -98,6 +98,8 @@ DREMM: On s'en souviendra. Après.
 === assaut
 @decor orvane_rues
 @ambiance ep04_orvane_rues 1.5
+// Silence choisi (Sound Designer 01/12) : l'assaut sans musique, il n'a rien d'héroïque.
+@musique stop 2
 @jeu
 // Avancer, se couvrir, franchir des barricades. Pas de système de combat.
 DREMM (vox): La 27e avance. Personne ne traîne.

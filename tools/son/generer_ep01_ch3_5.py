@@ -7,7 +7,7 @@ Usage : python3 tools/son/generer_ep01_ch3_5.py <dossier_wav>   (puis encoder_og
 """
 import numpy as np
 
-from generer_ullanor import SR, mk, nouveau_hasard, filtre, formants, bruit, place, reverb_st, boucler, sauver, foule
+from generer_ullanor import adoucir, SR, mk, nouveau_hasard, filtre, formants, bruit, place, reverb_st, boucler, sauver, foule
 from generer_ep02 import coeur_du_vaisseau, voix_parlee, rire, gobelet
 
 
@@ -104,6 +104,7 @@ def amb_barge():
         moteur += a * np.sin(2 * np.pi * f * t + r.uniform(0, 6.3))
     moteur = moteur * 0.06 * (0.9 + 0.1 * np.sin(2 * np.pi * t / 25.0)) + bruit(r, n, lo=25, hi=120) * 0.1
     ventil = filtre(bruit(r, n), lo=300, hi=2500) * 0.05 + formants(r.standard_normal(n), (420.0,), (10.0,), (1.0,)) * 0.02
+    ventil = adoucir(ventil, 0.3)  # vent adouci (retour de l'utilisateur, 01/12)
     detail = np.zeros(n)
     for k in range(int(50 / 1.25) + 2):                                                # relais : 1 clic toutes les 1,25 s
         kk = mk(0.08)
@@ -172,13 +173,15 @@ def amb_cabine():
     r = nouveau_hasard(6004)
     L = mk(40.0)
     n = L + mk(3)
-    fond = filtre(coeur_du_vaisseau(r, n, 0.6), hi=100) * 0.4 + filtre(bruit(r, n), lo=150, hi=900) * 0.02
-    aeration = filtre(bruit(r, n), lo=600, hi=3000) * 0.012
+    # Contrôle ép. 1 (01/12) : moins de grave, plus d'air, pour que la cabine s'entende sous la voix.
+    fond = filtre(coeur_du_vaisseau(r, n, 0.6), hi=100) * 0.2 + filtre(bruit(r, n), lo=150, hi=900) * 0.05
+    aeration = filtre(bruit(r, n), lo=600, hi=3000) * 0.035
+    aeration = adoucir(aeration, 0.3)  # vent adouci (retour de l'utilisateur, 01/12)
     gestes = np.zeros(n)
     for t0 in (11.0, 29.0):                                                            # un meuble, un vêtement
         kk = mk(0.4)
         tt = np.arange(kk) / SR
-        place(gestes, filtre(bruit(r, kk), lo=300, hi=2000) * np.exp(-tt * 15) * 0.03, t0)
+        place(gestes, filtre(bruit(r, kk), lo=300, hi=2000) * np.exp(-tt * 15) * 0.06, t0)
     st = st_de(fond + aeration + gestes, 0.7, 0.25, 6113, 3500, n)
     return boucler(st, L, 2.0)
 
@@ -195,6 +198,7 @@ def amb_orvane_nuit():
     t = np.arange(n) / SR
     ville = bruit(r, n, lo=30, hi=400) * 0.3 * (0.9 + 0.1 * np.sin(2 * np.pi * t / 25.0))
     vent = filtre(bruit(r, n), lo=200, hi=2000) * (0.6 + 0.4 * np.sin(2 * np.pi * t / 12.5)) * 0.06
+    vent = adoucir(vent)  # vent adouci (retour de l'utilisateur, 01/12)
     gen = filtre(np.sign(np.sin(2 * np.pi * 50 * t)), lo=80, hi=600) * 0.006
     loin = sirene(r, n, 10.0, 420, 640, 0.05)
     for t0 in (17.0, 41.0):
@@ -259,6 +263,7 @@ def amb_orvane_bloc(avec_siege=True):
     n = L + mk(5)
     t = np.arange(n) / SR
     vent = filtre(bruit(r, n), lo=150, hi=2500) * (0.7 + 0.3 * np.sin(2 * np.pi * t / 15.0)) * 0.09 + bruit(r, n, lo=30, hi=200) * 0.08
+    vent = adoucir(vent)  # vent adouci (retour de l'utilisateur, 01/12)
     siege = np.zeros(n)
     for t0 in (3.0, 11.5, 19.0, 24.5, 33.0, 40.5):                                    # artillerie lointaine
         k = mk(4.0)
@@ -292,6 +297,7 @@ def amb_orvane_matin():
     n = L + mk(4)
     t = np.arange(n) / SR
     vent = filtre(bruit(r, n), lo=150, hi=1800) * (0.7 + 0.3 * np.sin(2 * np.pi * t / 15.0)) * 0.07 + bruit(r, n, lo=30, hi=150) * 0.08
+    vent = adoucir(vent)  # vent adouci (retour de l'utilisateur, 01/12)
     feu = filtre(bruit(r, n), lo=80, hi=500) * 0.04
     for _ in range(150):
         kk = mk(0.02)
@@ -319,7 +325,8 @@ def amb_orvane_soir():
     g = filtre(r.standard_normal(n), hi=0.25)
     rafale = 0.5 + 0.5 * np.tanh(1.6 * g / (np.std(g) + 1e-12))                      # 0 entre deux rafales, 1 au plus fort
     vent = filtre(bruit(r, n), lo=120, hi=1400) * (0.15 + rafale ** 1.5) * 0.08 + bruit(r, n, lo=30, hi=150) * (0.3 + 0.7 * rafale) * 0.07
-    creneaux = formants(r.standard_normal(n), (720.0, 1130.0), (25.0, 35.0), (1.0, 0.6)) * np.clip(rafale - 0.5, 0, 1) ** 1.5 * 0.8
+    vent = adoucir(vent)  # vent adouci (retour de l'utilisateur, 01/12)
+    creneaux = formants(r.standard_normal(n), (720.0, 1130.0), (25.0, 35.0), (1.0, 0.6)) * np.clip(rafale - 0.5, 0, 1) ** 1.5 * 0.8 * 0.25  # sifflement des créneaux plus discret (01/12)
     insectes = np.zeros(n)
     for f0, per in ((4300, 0.9), (5100, 1.3)):
         stri = (np.sin(2 * np.pi * t / per) > 0.3) * (0.5 + 0.5 * np.sin(2 * np.pi * 30 * t))
@@ -341,11 +348,11 @@ def amb_orvane_soir():
 
 if __name__ == "__main__":
     sauver("amb_ep03_barge_pont", amb_barge_pont(), crete=0.6, rms_db=-25, finir=False)
-    sauver("amb_ep03_barge", amb_barge(), crete=0.6, rms_db=-27, finir=False)
+    sauver("amb_ep03_barge", amb_barge(), crete=0.6, rms_db=-24, finir=False)
     sauver("amb_ep03_quartiers_civils", amb_quartiers_civils(), crete=0.5, rms_db=-29, finir=False)
-    sauver("amb_ep03_cabine", amb_cabine(), crete=0.4, rms_db=-34, finir=False)
+    sauver("amb_ep03_cabine", amb_cabine(), crete=0.4, rms_db=-31, finir=False)
     sauver("amb_ep04_orvane_nuit", amb_orvane_nuit(), crete=0.6, rms_db=-27, finir=False)
-    sauver("amb_ep04_orvane_rues", amb_orvane_rues(), crete=0.85, rms_db=-22, finir=False)
+    sauver("amb_ep04_orvane_rues", amb_orvane_rues(), crete=0.85, rms_db=-25, finir=False)
     sauver("amb_ep04_orvane_bloc", amb_orvane_bloc(), crete=0.8, rms_db=-26, finir=False)
     sauver("amb_ep04_orvane_bloc_treve", amb_orvane_bloc(avec_siege=False), crete=0.8, rms_db=-29, finir=False)
     sauver("amb_ep04_orvane_matin", amb_orvane_matin(), crete=0.6, rms_db=-28, finir=False)

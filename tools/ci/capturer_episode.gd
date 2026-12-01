@@ -173,13 +173,14 @@ func _poser_gros_plan(t: Dictionary) -> String:
 	ecran.material = _cj.materiau_premultiplie().duplicate()
 	# Même accord que le jeu (teinte, plafond, exposition, liseré) : sans lui, le buste sortait
 	# identique sur tous les fonds (retour DA 30/11).
-	_cj.appliquer_accord_buste(ecran.material, fond.get_meta("accord", {}), perso)
-	_gp = {"vue": vue, "mat": ecran.material, "accord": fond.get_meta("accord", {})}
+	var peint: bool = _cj.buste_peint(chemin)
+	_cj.appliquer_accord_buste(ecran.material, fond.get_meta("accord", {}), perso, peint)
+	_gp = {} if peint else {"vue": vue, "mat": ecran.material, "accord": fond.get_meta("accord", {})}
 	couche_buste.add_child(ecran)
 	var zones: Dictionary = fond.get_meta("zones", {})
 	var tete: Dictionary = _cj.tete_du_fond(id_fond, cote, zones)
 	var etat := String(scene_gp.get("etat", ""))
-	for n in _cj.construire_eclairage_buste(RegieGrosPlans.eclairage_buste(perso, cote), id_fond, cote, etat, float(tete.x)):
+	for n in _cj.noeuds_eclairage_buste(chemin, RegieGrosPlans.eclairage_buste(perso, cote), id_fond, cote, etat, float(tete.x)):
 		vue.add_child(n)
 	var sp: Sprite2D = _cj.construire_sprite_buste(chemin, tete, cote, perso)
 	sp.position.x += float(scene_gp.get("decalage_x", {}).get(perso.to_upper(), 0.0))

@@ -1,0 +1,57 @@
+{
+ "_doc": "Zone du chapitre 5 de l'ép. 3 (Game Designer, 01/12). Le retour (portes, sortie, regard, C3) reste une scène dirigée d'environ 4 min. Positions provisoires (cadre 1920, sol y 1000).",
+ "camp_leve": {
+  "_points": "Zone 5, le camp qu'on lève : Dremm assis au bord (obligatoire, au bout) lance la dernière scène ; filet 120 s.",
+  "decor": "davin_camp_nuit",
+  "depart": [
+   200,
+   1000
+  ],
+  "limites": [
+   140,
+   940,
+   1640,
+   110
+  ],
+  "pois": {
+   "poi_portes_ouvertes": [
+    300,
+    1000
+   ],
+   "poi_tentes": [
+    517,
+    1000
+   ],
+   "poi_frere_gueri": [
+    733,
+    1000
+   ],
+   "poi_krenn_nuit": [
+    950,
+    1000
+   ],
+   "poi_dixieme_depart": [
+    1167,
+    1000
+   ],
+   "poi_sefa_nuit": [
+    1383,
+    1000
+   ],
+   "poi_dremm_nuit": [
+    1600,
+    1000
+   ]
+  },
+  "obligatoires": [
+   "poi_dremm_nuit"
+  ],
+  "declencheurs": [
+   {
+    "apres": [],
+    "max_s": 120,
+    "noeud": "poi_dremm_nuit"
+   }
+  ]
+ }
+}

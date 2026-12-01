@@ -133,7 +133,7 @@ func test_hochement_de_dremm() -> void:
 	assert_not_null(tete)
 	# Essai 18 (DA) : tête peinte livrée à part (bloc « tete »), pivotée au cou.
 	assert_eq(tete.get_parent().name, &"Calque_48_dremm")
-	assert_almost_eq(tete.position, Vector2(186.4, 462.5), Vector2(1, 1), "pivot du cou")
+	assert_almost_eq(tete.position, Vector2(193.4, 434.0), Vector2(1, 1), "pivot du cou")
 	assert_true(tete.get_parent().has_node("Avant"), "le col passe devant la tête")
 	assert_false(tete.region_enabled, "rien à découper : la tête est un calque")
 

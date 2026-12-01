@@ -61,6 +61,13 @@ def bruit(r, n, lo=None, hi=None):
     return filtre(r.standard_normal(n), lo=lo, hi=hi)
 
 
+def adoucir(x, force=0.15):
+    """Vent adouci (retour de l'utilisateur, 01/12 : le vent prenait toute la place et n'était pas
+    agréable). On garde la même couche, mais sans son souffle large bande : rien au-dessus de
+    500 Hz, et environ 16 dB plus bas (force 0,15). Un fond discret, jamais au premier plan."""
+    return filtre(filtre(x, lo=60, hi=500), hi=500) * force
+
+
 def env_ar(n, a, rel):
     e = np.ones(n)
     a = max(1, min(n, mk(a)))
@@ -309,6 +316,7 @@ def amb_triomphe():
         place(tambours, tambour_guerre(r, f * 0.6), k * noire + 0.09)                   # l'écho d'une autre colonne
     tambours = filtre(tambours, hi=700)
     vent = bruit(r, n, lo=200, hi=2500) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.07 * t)) * 0.15
+    vent = adoucir(vent)  # vent adouci (retour de l'utilisateur, 01/12)
     m = masse * 0.9 + sol + armures + vent
     st = reverb_st(m, 2.5, 0.3, 2101)[:n] + reverb_st(tambours, 4.0, 0.6, 2111, sombre=1500)[:n] * 0.9
     return boucler(st, L, 4.0)
@@ -324,8 +332,10 @@ def amb_vent():
     vent = bruit(r, n, lo=150, hi=1800) * rafales * 0.4 + bruit(r, n, lo=40, hi=150) * 0.25
     poussiere = bruit(r, n, lo=3000, hi=9000) * rafales ** 2 * 0.05
     sifflement = formants(r.standard_normal(n), (820,), (12,), (1.0,)) * rafales ** 3 * 0.25
-    m = vent + poussiere + sifflement
-    st = np.stack([m, np.roll(m, mk(0.37)) * 0.95 + bruit(r, n, lo=150, hi=1800) * rafales * 0.08], 1)
+    # Vent adouci (retour de l'utilisateur, 01/12) : plus de souffle aigu ni de poussière, un
+    # sifflement à peine ; un fond grave et doux qui respire avec les rafales.
+    m = adoucir(vent, 1.0) + poussiere * 0.0 + sifflement * 0.1
+    st = np.stack([m, np.roll(m, mk(0.37)) * 0.95 + adoucir(bruit(r, n, lo=150, hi=1800), 1.0) * rafales * 0.08], 1)
     return boucler(st, L, 3.0)
 
 
@@ -340,6 +350,7 @@ def amb_bivouac():
     t = np.arange(n) / SR
     rafales = 0.6 + 0.4 * np.sin(2 * np.pi * 0.04 * t) * np.sin(2 * np.pi * 0.11 * t + 2)
     vent = bruit(r, n, lo=150, hi=1500) * rafales * 0.3 + bruit(r, n, lo=3000, hi=8000) * rafales ** 2 * 0.03
+    vent = adoucir(vent)  # vent adouci (retour de l'utilisateur, 01/12)
     feu = bruit(r, n, lo=200, hi=900) * 0.05
     for _ in range(900):                                                              # braises qui claquent
         k = mk(r.uniform(0.002, 0.008))
@@ -589,7 +600,7 @@ if __name__ == "__main__":
     sauver("mus_ullanor_attente", mus_attente(), crete=0.6, rms_db=-24, finir=False)
     sauver("mus_ullanor_horus", mus_horus(), crete=0.7, rms_db=-20, finir=False)
     sauver("amb_ullanor_triomphe", amb_triomphe(), crete=0.8, rms_db=-20, finir=False)
-    sauver("amb_ullanor_vent", amb_vent(), crete=0.6, rms_db=-27, finir=False)
+    sauver("amb_ullanor_vent", amb_vent(), crete=0.6, rms_db=-33, finir=False)
     sauver("amb_ullanor_bivouac", amb_bivouac(), crete=0.6, rms_db=-26, finir=False)
     sauver("sfx_clameur_maitre", sfx_clameur_maitre(), crete=0.89)
     sauver("sfx_clameur_lupercal", sfx_clameur_lupercal(), crete=0.89)

@@ -1,0 +1,128 @@
+{
+ "_doc": "Zones du chapitre 4 de l'ép. 3 (Game Designer, 01/12). Positions provisoires (cadre 1920, sol y 1000).",
+ "jours": {
+  "_points": "Zone 4a, le camp : dix points, sans obligatoire ; « fievre » (petit choix minuté) est un point. Le bord droit (les portes) ou 240 s lancent la veille. Venn au camp seulement s'il n'a pas été couvert (sinon il est aux portes, la nuit).",
+  "decor": "davin_temple_camp",
+  "depart": [
+   200,
+   1000
+  ],
+  "limites": [
+   140,
+   940,
+   1640,
+   110
+  ],
+  "pois": {
+   "poi_torches_jours": [
+    300,
+    1000
+   ],
+   "poi_prieres": [
+    428,
+    1000
+   ],
+   "poi_mortels": [
+    556,
+    1000
+   ],
+   "poi_sefa": [
+    683,
+    1000
+   ],
+   "fievre": [
+    811,
+    1000
+   ],
+   "poi_offrandes": [
+    939,
+    1000
+   ],
+   "poi_poeme": [
+    1067,
+    1000
+   ],
+   "poi_venn_camp": [
+    1194,
+    1000
+   ],
+   "poi_dixieme": [
+    1322,
+    1000
+   ],
+   "poi_frere_jours": [
+    1450,
+    1000
+   ]
+  },
+  "conditions": {
+   "poi_venn_camp": "choix_ep02_venn != 3"
+  },
+  "declencheurs": [
+   {
+    "x": 1600,
+    "apres": [],
+    "noeud": "veille_camp"
+   },
+   {
+    "apres": [],
+    "max_s": 240,
+    "noeud": "veille_camp"
+   }
+  ]
+ },
+ "veille_camp": {
+  "_points": "Zone 4b, la veille : Krenn (avec ou sans l'épaulière, même place), Venn aux portes s'il a été couvert ; le feu de la 27e (obligatoire) lance la veille et C2, puis le chapitre finit ; filet 120 s.",
+  "decor": "davin_temple_camp",
+  "depart": [
+   200,
+   1000
+  ],
+  "limites": [
+   140,
+   940,
+   1640,
+   110
+  ],
+  "pois": {
+   "krenn_epauliere_scene": [
+    300,
+    1000
+   ],
+   "poi_krenn_mains_vides": [
+    300,
+    1000
+   ],
+   "venn_portes_scene": [
+    950,
+    1000
+   ],
+   "poi_veille_feu": [
+    1600,
+    1000
+   ]
+  },
+  "obligatoires": [
+   "poi_veille_feu"
+  ],
+  "conditions": {
+   "krenn_epauliere_scene": "choix_ep02_epauliere == 1",
+   "poi_krenn_mains_vides": "choix_ep02_epauliere != 1",
+   "venn_portes_scene": "vivant_venn and choix_ep02_venn == 3"
+  },
+  "declencheurs": [
+   {
+    "apres": [
+     "poi_veille_feu"
+    ],
+    "max_s": 0.5,
+    "noeud": "FIN"
+   },
+   {
+    "apres": [],
+    "max_s": 120,
+    "noeud": "poi_veille_feu"
+   }
+  ]
+ }
+}

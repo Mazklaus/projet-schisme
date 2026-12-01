@@ -60,3 +60,25 @@ func test_decor_muet_tant_que_coupe() -> void:
 	await get_tree().process_frame
 	d._maj_boucles()
 	assert_true(d._lecteurs_boucles.is_empty(), "décor coupé : muet")
+
+
+func test_braises_muettes_si_le_decor_joue_deja_le_brasero() -> void:
+	# Relevé QA 01/12 : orvane_rues joue brasero_boucle, les braises de la mise en scène
+	# n'en ajoutent pas une seconde.
+	var son := get_tree().root.get_node_or_null(^"Son")
+	if son == null:
+		pass_test("sans autoload Son : pas de boucle à compter")
+		return
+	var actif_avant: bool = son.actif
+	son.actif = true
+	var m := MiseEnScene.new()
+	add_child_autofree(m)
+	var d := Decor25D.new()
+	d.boucles = PackedStringArray(["brasero_boucle"])
+	add_child_autofree(d)
+	m.jouer({"particules": [{"type": "braises", "zone_px": [0, 0, 10, 10]},
+		{"type": "fumee", "zone_px": [0, 0, 10, 10]}]}, d)
+	assert_false(m.boucles_actives().has("brasero_boucle"), "le décor la joue déjà")
+	assert_true(m.boucles_actives().has("fumee_boucle"), "les autres boucles restent")
+	m.couper()
+	son.actif = actif_avant

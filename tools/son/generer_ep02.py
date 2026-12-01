@@ -7,7 +7,7 @@ Usage : python3 tools/son/generer_ep02.py <dossier_wav>   (puis encoder_ogg.py)
 """
 import numpy as np
 
-from generer_ullanor import SR, mk, nouveau_hasard, filtre, formants, bruit, place, reverb_st, boucler, sauver
+from generer_ullanor import adoucir, SR, mk, nouveau_hasard, filtre, formants, bruit, place, reverb_st, boucler, sauver
 
 
 def coeur_du_vaisseau(r, n, force=1.0):
@@ -33,6 +33,7 @@ def amb_vengeful_spirit():
     t = np.arange(n) / SR
     coeur = coeur_du_vaisseau(r, n)
     air = filtre(bruit(r, n), lo=250, hi=1600) * 0.035 * (0.9 + 0.1 * np.sin(2 * np.pi * t / 12.0))
+    air = adoucir(air, 0.3)  # vent adouci (retour de l'utilisateur, 01/12)
     gaine = formants(r.standard_normal(n), (310.0, 620.0), (8.0, 12.0), (1.0, 0.4)) * 0.03   # sifflement tenu d'une gaine
     lointain = np.zeros(n)
     for k in range(int(60.0 / 2.5) + 2):                                               # relais : 2 clics doux toutes les 2,5 s

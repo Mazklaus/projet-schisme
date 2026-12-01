@@ -18,7 +18,7 @@ Usage : python3 tools/son/generer_finition_ep01.py <dossier_wav>   (puis encoder
 """
 import numpy as np
 
-from generer_ullanor import SR, mk, nouveau_hasard, filtre, formants, bruit, place, reverb_st, boucler, sauver
+from generer_ullanor import adoucir, SR, mk, nouveau_hasard, filtre, formants, bruit, place, reverb_st, boucler, sauver
 from generer_ep01_ch3_5 import st_de, coup_de_feu
 from generer_ep02 import coeur_du_vaisseau
 
@@ -310,10 +310,11 @@ def amb_vs_galerie():
     L = mk(60.0)
     n = L + mk(6)
     t = np.arange(n) / SR
-    coeur = coeur_du_vaisseau(r, n, 0.3)
-    verre = formants(r.standard_normal(n), (180.0, 410.0, 930.0), (4.0, 6.0, 9.0), (1.0, 0.6, 0.25)) * 0.12
+    coeur = coeur_du_vaisseau(r, n, 0.3) * 0.25                                      # contrôle ép. 1 (01/12) : moins de grave
+    verre = formants(r.standard_normal(n), (180.0, 410.0, 930.0), (4.0, 6.0, 9.0), (1.0, 0.6, 0.25)) * 0.14 * 2.0  # la verrière porte le lieu, plus l'air (01/12)
     verre *= 0.8 + 0.2 * np.sin(2 * np.pi * t / 17.0)
-    air = filtre(bruit(r, n), lo=300, hi=1600) * 0.07 * (0.85 + 0.15 * np.sin(2 * np.pi * t / 11.0))
+    air = filtre(bruit(r, n), lo=300, hi=1600) * 0.1 * (0.85 + 0.15 * np.sin(2 * np.pi * t / 11.0))
+    air = adoucir(air, 0.3)  # vent adouci (retour de l'utilisateur, 01/12)
     loin = np.zeros(n)
     for _ in range(6):                                                                 # la coque qui travaille, très loin
         k = mk(2.5)
@@ -336,14 +337,16 @@ def amb_barge_galerie():
     moteur = np.zeros(n)
     for f, a in ((40.0, 1.0), (60.0, 0.5), (80.0, 0.35), (120.0, 0.15)):
         moteur += a * np.sin(2 * np.pi * f * t + r.uniform(0, 6.3))
-    moteur = moteur * 0.05 * (0.9 + 0.1 * np.sin(2 * np.pi * t / 21.0)) + bruit(r, n, lo=25, hi=110) * 0.08
-    baie = formants(r.standard_normal(n), (240.0, 520.0), (5.0, 8.0), (1.0, 0.4)) * 0.06
+    moteur = moteur * 0.03 * (0.9 + 0.1 * np.sin(2 * np.pi * t / 21.0)) + bruit(r, n, lo=25, hi=110) * 0.045  # contrôle ép. 1 (01/12)
+    moteur = moteur * 0.6  # moins de grave une fois l'air adouci (01/12)
+    baie = formants(r.standard_normal(n), (240.0, 520.0), (5.0, 8.0), (1.0, 0.4)) * 0.06 * 2.0  # la baie porte le lieu (01/12)
     for _ in range(9):                                                                 # un rivet qui travaille dans la baie
         k = mk(0.5)
         tt = np.arange(k) / SR
         f0 = r.uniform(400, 900)
         place(baie, sum(np.sin(2 * np.pi * f0 * h * tt) * np.exp(-tt * (8 + 3 * h)) / h for h in (1, 2.6)) * r.uniform(0.015, 0.03), r.uniform(0, 49))
-    ventil = filtre(bruit(r, n), lo=300, hi=1800) * 0.04
+    ventil = filtre(bruit(r, n), lo=300, hi=1800) * 0.06
+    ventil = adoucir(ventil, 0.3)  # vent adouci (retour de l'utilisateur, 01/12)
     dehors = np.zeros(n)
     for t0 in (6.0, 29.0):                                                             # une navette qui passe loin
         d = 12.0
@@ -354,6 +357,22 @@ def amb_barge_galerie():
         place(dehors, c * 0.12, t0)
     st = st_de(moteur + ventil + baie, 2.0, 0.35, 9311, 3000, n) + st_de(dehors, 4.0, 0.8, 9313, 2000, n)
     return boucler(st, L, 4.0)
+
+
+def graver_eclat(i):
+    """Ilse grave une plaque au poinçon (bivouac d'Ullanor) : un tic de métal sec et discret, la
+    plaque qui sonne à peine, un grésillement très léger de copeau. 0,25 s. Trois variantes."""
+    r = nouveau_hasard(9330 + i)
+    n = mk(0.25)
+    tt = np.arange(n) / SR
+    f0 = (2650.0, 2900.0, 3150.0)[i] * r.uniform(0.98, 1.02)
+    tic = filtre(bruit(r, n), lo=2500, hi=9000) * np.exp(-tt * 260) * 0.8
+    plaque = sum(a * np.sin(2 * np.pi * f0 * h * tt + r.uniform(0, 6)) * np.exp(-tt * (55 + 30 * h))
+                 for h, a in ((1, 0.35), (2.31, 0.18), (3.9, 0.08)))
+    gresil = filtre(bruit(r, n), lo=4000, hi=10000) * np.clip((tt - 0.01) / 0.01, 0, 1) * np.exp(-tt * 28) * 0.05
+    gresil *= (r.random(n) < 0.08)                                                     # quelques grains, pas un souffle
+    st = mono(tic + plaque + gresil, 0.2, 0.1, 9340 + i)[:mk(0.3)]
+    return st * np.clip((mk(0.3) - np.arange(len(st))) / mk(0.05), 0, 1)[:, None]      # 0,3 s au plus
 
 
 if __name__ == "__main__":
@@ -369,5 +388,7 @@ if __name__ == "__main__":
     sauver("sfx_brasero_boucle", brasero_boucle(), crete=0.7, finir=False)
     sauver("sfx_lampe_sodium_boucle", lampe_sodium_boucle(), crete=0.12, finir=False)
     sauver("sfx_lumen_boucle", lumen_boucle(), crete=0.06, finir=False)
-    sauver("amb_ep02_vs_galerie", amb_vs_galerie(), crete=0.5, rms_db=-29, finir=False)
-    sauver("amb_ep05_barge_galerie", amb_barge_galerie(), crete=0.6, rms_db=-28, finir=False)
+    sauver("amb_ep02_vs_galerie", amb_vs_galerie(), crete=0.5, rms_db=-26, finir=False)
+    sauver("amb_ep05_barge_galerie", amb_barge_galerie(), crete=0.6, rms_db=-25, finir=False)
+    for i in range(3):
+        sauver(f"sfx_graver_eclat_{i + 1:02d}", graver_eclat(i), crete=0.5)

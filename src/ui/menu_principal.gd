@@ -45,6 +45,9 @@ func _ready() -> void:
 				Jeu.nouvelle_partie(ep)
 			return
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Musique du menu : le motif de l'archive (Sound Designer 01/12). Plus d'ambiance de chapitre.
+	Son.couper("ambiance", 2.0)
+	Son.musique("menu", 2.5)
 	_construire_fond()
 	_ui = CanvasLayer.new()
 	_ui.name = "UI"
@@ -58,6 +61,13 @@ func _ready() -> void:
 	_archives.hide()
 	_ui.add_child(_archives)
 	_premier_bouton(_menu).grab_focus.call_deferred()
+
+
+## On quitte le menu (partie lancée ou chargée) : sa musique s'efface sous le noir du chapitre.
+func _exit_tree() -> void:
+	# Fondu court (relevé QA 01/12) : fini avant le carton du ch. 1.
+	if Son.en_cours("musique") == "mus_menu":
+		Son.musique("stop", 0.8)
 
 
 # --------------------------------------------------------------------------- fond vivant
