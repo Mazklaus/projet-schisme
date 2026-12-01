@@ -362,6 +362,12 @@ static func depuis_planche(g: Dictionary, dossier: String) -> Dictionary:
 			c.ombre = k.ombre
 		if String(k.get("fusion", "")).contains("additif"):
 			c.melange = "addition"
+		if k.get("ambiance", true) == false:
+			c.hors_ambiance = true
+		if k.get("suit_feux", false):
+			# Lumière peinte des feux (36_taches de la barricade, GD 01/12) : suit le scintillement
+			# moyen des lumières qui scintillent.
+			c.suit_feux = true
 		for cle in ["etat", "intensite_par_etat", "couleur_intensite_par_etat", "modulate_par_etat", "boucle"]:
 			if k.has(cle):
 				c[cle] = k[cle]
@@ -840,7 +846,7 @@ func construire() -> void:
 	set_meta("rebond", d.get("rebond", {}))
 	peint_sans_ambiance = bool(d.get("peint_sans_ambiance", false))
 	for i in mini(calques.size(), d.calques.size()):
-		for cle_c in ["rebond", "hors_ambiance"]:
+		for cle_c in ["rebond", "hors_ambiance", "suit_feux"]:
 			if d.calques[i].get(cle_c, false):
 				calques[i].set_meta(cle_c, true)
 	set_meta("rais_force", float(d.get("rais_force", 1.0)))
@@ -1368,6 +1374,8 @@ static func _tache(taille: int, coeur: float) -> GradientTexture2D:
 func _process(_delta: float) -> void:
 	# Scintillement des feux : bruit lent et propre à chaque lumière.
 	var t := Time.get_ticks_msec() / 1000.0
+	var somme_f := 0.0
+	var n_f := 0
 	for l in lumieres():
 		if l is PointLight2D and l.has_meta("scintillement"):
 			var e: float = l.get_meta("energie")
@@ -1382,6 +1390,8 @@ func _process(_delta: float) -> void:
 				var dv: float = l.get_meta("derive_px")
 				l.position = l.get_meta("position_base") + Vector2(sin(t * 2.3 + ph), sin(t * 3.1 + ph * 1.3)) * dv
 			l.energy = e * f
+			somme_f += f
+			n_f += 1
 			if l.has_meta("jumelle") and is_instance_valid(l.get_meta("jumelle")):
 				var j: PointLight2D = l.get_meta("jumelle")
 				j.energy = l.energy * float(j.get_meta("gain", 1.0))
@@ -1390,6 +1400,13 @@ func _process(_delta: float) -> void:
 				var h: Sprite2D = l.get_meta("halo")
 				var b: Color = h.get_meta("modulate_base")
 				h.modulate = Color(b.r * f, b.g * f, b.b * f, 1.0)
+	if n_f > 0:
+		var fm := somme_f / n_f
+		for c in calques:
+			if c.has_meta("suit_feux"):
+				var img := c.get_node_or_null(^"Image") as CanvasItem
+				if img:
+					img.self_modulate = Color(fm, fm, fm, img.self_modulate.a)
 
 
 ## Ombres portées d'un feu : occulteurs tirés de l'alpha des calques « ombres » (35_barricade),

@@ -87,6 +87,16 @@
       "note": "meubles, porte, roue, sacs, drapeau du gouverneur (pourpre, bande blanche) ; à animer : le drapeau ondule"
     },
     {
+      "fichier": "calques/36_taches.png",
+      "ordre": 36,
+      "fusion": "additif",
+      "ambiance": false,
+      "suit_feux": true,
+      "intensite": 0.75,
+      "auteur": "TP3 (01/12), projection des jours de 35_barricade sur le pavé",
+      "note_lead": "01/12 Lead (décision GD) : additif hors ambiance, modulé par le scintillement moyen des braseros ; les ombres du moteur restent inactives"
+    },
+    {
       "fichier": "calques/45_fenetres_allumees.png",
       "ordre": 45,
       "fusion": "additif",
