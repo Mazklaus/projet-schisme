@@ -44,5 +44,25 @@
  "casque_v6_0112": {
   "rendu": "cA1/scenes_5b/barge_quartiers_codicier/casque_porte_* (casque v6, 01/12 10h50)",
   "chaine": "peindre_5b CASQUE=1 IDENTITE=aucune graine 13 ; casque_recolle_v6.py part 1,0 (la peinture refaisait un casque à fentes verticales : casque du rendu ramené à l ivoire, grain synthétique, lentilles vert-gris mat) ; alpha coupé au rendu ; accord_salle.py 1383 615 0.24"
+ },
+ "v7_0112": {
+  "demande": "DA via Lead 01/12 : silhouette sombre loin de la lanterne",
+  "commande": "LIS=1.3 accord_salle.py cp_v6/cp_corps.png 20_salle.png cp_v7a.png 1383 615 0.115 ; sat_cap.py cp_v7a.png cp_v7.png 0.28 0.115",
+  "mesures": {
+   "p90": 0.114,
+   "saturation_max": 0.28,
+   "R/B": 1.39
+  },
+  "regle": "lumiere false / ambiance false : valeurs du fichier = valeurs en jeu"
+ },
+ "v8_0112": {
+  "demande": "Lead 01/12 : v7 mesurée sur le seul rim (237 px) ; viser p90 0,11-0,12 sur la figure entière",
+  "commande": "LIS=1.3 accord_salle.py cp_v6/cp_corps.png 20_salle.png cp_v8a.png 1383 615 0.30 ; ALL=1 RIMMAX=0.25 sat_cap.py cp_v8a.png cp_v8.png 0.28 0.115",
+  "mesures": {
+   "p90_figure_entiere": 0.115,
+   "p50": 0.066,
+   "p99.9": 0.211,
+   "saturation_max": 0.28
+  }
  }
 }
