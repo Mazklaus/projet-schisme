@@ -144,6 +144,8 @@
       "contenu": "Vaskar debout dans l'embrasure, de profil, tourné vers la pièce, casque à la main côté couloir ; v2 : côté pièce en pénombre (cuite dans l'albédo), seul un reflet chaud de la lumen sur le plastron ; contact net au sol dans 40_personnages_ombre",
       "lumiere": false,
       "ambiance": false,
+      "exposition": 0.5,
+      "exposition_note": "01/12 Lead (DA) : attente de la v7 de TP2 (silhouette sombre, rim gauche) ; p90 0,117 mesuré en jeu. A retirer à la v7.",
       "note_lumiere": "01/12 Lead : la lanterne et le rebond sont peints dans le fichier (TP2, accord ambre 50 %) ; hors Light2D et hors ambiance pour que le jeu rende les valeurs du fichier (sinon p90 0,36 au lieu de 0,24)"
     },
     {
