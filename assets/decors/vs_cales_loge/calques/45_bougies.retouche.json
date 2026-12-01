@@ -1,6 +1,0 @@
-{
- "calque": "45_bougies",
- "statut": "fini",
- "methode": "peindre_bougies.py (cire ivoire coulée, hauteurs inégales, mèche, flamme et halo émissifs, flaques) puis retoucher.py 0,5 sous masque des bougies (flammes protégées), graine 45, recollé sur la cire seulement",
- "positions": "inchangées (bougies.json)"
-}

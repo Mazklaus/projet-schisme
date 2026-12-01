@@ -5,7 +5,7 @@
     2
   ],
   "etat": "pur",
-  "description": "Vengeful Spirit, salle de la loge dans les cales basses : une VEILLÉE autour d'une caisse retournée, jamais un autel (aucun symbole, aucune capuche, bougies en désordre, frères pas alignés). Générateur : cA2/vs_cales_loge_calques.py [--4k], kit partagé cA2/kit_voute.py (même kit que vs_quartiers_27, version basse).",
+  "description": "Vengeful Spirit, salle de la loge dans les cales basses : une VEILLÉE en fer à cheval autour d'un brasero bas, jamais un autel ni une Cène (DA 01/12 : plus de table face caméra, plus de rangée de bougies). Aucun symbole, aucune capuche. Générateur 3D : cA2/finition/loge_blender.py (v2 brasero) ; calques 30 et 45 refaits le 01/12, ancienne version dans calques/avant_brasero_2026-12-01/.",
   "cadre_px": [
     1920,
     1080
@@ -17,144 +17,39 @@
       900,
       560
     ],
-    "note": "caméra assise : on est À la table avec eux"
+    "note": "caméra assise : on est dans le cercle de la veillée avec eux"
   },
-  "regle_palette": "pierre plus sombre et brute que les quartiers, or terni sur les nervures ; chaud des bougies contre froid du couloir ; vert d'eau dans les ombres seulement",
+  "regle_palette": "pierre plus sombre et brute que les quartiers, or terni sur les nervures ; chaud du brasero contre froid du couloir ; vert d'eau dans les ombres seulement",
   "echelle": {
     "nef_m": "10 de large, naissance des arcs à 3,6, clé à 7, travées de 4",
-    "table_m": "caisse 4,4 x 1,4, plateau à 0,75",
-    "astartes_m": 2.45
+    "astartes_m": 2.45,
+    "brasero_m": "coupe de fonte de 0,94 de diamètre, bord à 0,42, trépied court sans montant ni traverse ; sièges bas (0,4-0,5) en fer à cheval de rayon ~1,85 autour du brasero, ouvert vers la caméra"
   },
   "eclairage": "calques en ALBÉDO (matière + occlusion), aucune lumière cuite ; éclairage en Light2D",
   "cle": {
-    "type": "groupe de bougies (une Light2D point par bougie, ou une seule au barycentre)",
-    "barycentre_m": [
-      -0.27,
-      0.95,
-      5.48
+    "type": "brasero bas au centre (Light2D point), contre-jour chaud : les frères de dos au premier plan sont découpés par lui",
+    "position_m": [
+      0.1,
+      0.6699999999999999,
+      6.3
     ],
-    "barycentre_px": [
-      851,
-      651
+    "position_px": [
+      915.9,
+      683.8
     ],
-    "bougies_px": [
-      [
-        688,
-        644
-      ],
-      [
-        769,
-        655
-      ],
-      [
-        717,
-        655
-      ],
-      [
-        947,
-        670
-      ],
-      [
-        620,
-        660
-      ],
-      [
-        654,
-        647
-      ],
-      [
-        850,
-        647
-      ],
-      [
-        878,
-        633
-      ],
-      [
-        1214,
-        641
-      ],
-      [
-        988,
-        666
-      ],
-      [
-        1061,
-        650
-      ]
-    ],
-    "bougies_m": [
-      [
-        -1.16,
-        0.99,
-        5.47
-      ],
-      [
-        -0.69,
-        0.95,
-        5.26
-      ],
-      [
-        -0.98,
-        0.94,
-        5.36
-      ],
-      [
-        0.25,
-        0.87,
-        5.27
-      ],
-      [
-        -1.54,
-        0.9,
-        5.5
-      ],
-      [
-        -1.44,
-        0.94,
-        5.85
-      ],
-      [
-        -0.29,
-        0.95,
-        5.77
-      ],
-      [
-        -0.13,
-        1.02,
-        5.88
-      ],
-      [
-        1.75,
-        1.0,
-        5.58
-      ],
-      [
-        0.45,
-        0.91,
-        5.11
-      ],
-      [
-        0.84,
-        0.98,
-        5.22
-      ]
-    ],
-    "couleur": "#FFB060",
-    "energie_totale": 1.4,
-    "portee_px": 420,
+    "couleur": "#FF9A48",
+    "energie": 1.6,
+    "portee_px": 700,
+    "hauteur_px_normales": 300,
     "scintillement": {
-      "amplitude": 0.12,
+      "amplitude": 0.15,
       "frequence_hz": [
-        3,
-        7
+        2,
+        6
       ],
-      "note": "désynchronisé par bougie"
+      "note": "feu de charbon, lent et irrégulier"
     },
-    "couleur_groupe": "#E89A50",
-    "portee_bougie_px": 120,
-    "energie_bougie": 0.05,
-    "lumiere_groupe": "au barycentre, texture radiale à longue traîne ~1100 px, hauteur 500 px pour les normal maps (réglage en jeu du Lead, PR #13)"
+    "note": "remplace l'ancienne clé « groupe de bougies » (barycentre 851,651) ; réglages d'énergie et de portée à caler en jeu par le Lead"
   },
   "appoints": [
     {
@@ -176,7 +71,51 @@
     {
       "type": "CanvasModulate",
       "couleur": "#121010",
-      "note": "la salle reste sombre hors des bougies"
+      "note": "la salle reste sombre hors du halo du brasero"
+    },
+    {
+      "type": "veilleuse au sol 1 (Light2D point)",
+      "position_px": [
+        660.4,
+        831.3
+      ],
+      "couleur": "#FFC070",
+      "energie": 0.08,
+      "portee_px": 90,
+      "note": "01/12 Lead : copiée de « veilleuses » pour que le moteur la lise (il ne lit que cle et appoints)"
+    },
+    {
+      "type": "veilleuse au sol 2 (Light2D point)",
+      "position_px": [
+        1173.4,
+        811.4
+      ],
+      "couleur": "#FFC070",
+      "energie": 0.08,
+      "portee_px": 90,
+      "note": "01/12 Lead : copiée de « veilleuses » pour que le moteur la lise (il ne lit que cle et appoints)"
+    },
+    {
+      "type": "veilleuse au sol 3 (Light2D point)",
+      "position_px": [
+        838.9,
+        724.1
+      ],
+      "couleur": "#FFC070",
+      "energie": 0.08,
+      "portee_px": 90,
+      "note": "01/12 Lead : copiée de « veilleuses » pour que le moteur la lise (il ne lit que cle et appoints)"
+    },
+    {
+      "type": "veilleuse au sol 4 (Light2D point)",
+      "position_px": [
+        1216.6,
+        741.5
+      ],
+      "couleur": "#FFC070",
+      "energie": 0.08,
+      "portee_px": 90,
+      "note": "01/12 Lead : copiée de « veilleuses » pour que le moteur la lise (il ne lit que cle et appoints)"
     }
   ],
   "calques": [
@@ -201,7 +140,7 @@
       "auteur": "CA2",
       "distance_m": 12.25,
       "contenu": "sol, murs, colonnes engagées, porte du couloir au mur droit (z 9), caisses",
-      "note": "distance : 2,5 à 22 m (valeur représentative ci-dessus)"
+      "note": "distance : 2,5 à 22 m (valeur représentative ci-dessus) ; ombre 20_cale_ombre refaite le 01/12 depuis le brasero"
     },
     {
       "fichier": "calques/25_personnages_fond.png",
@@ -215,9 +154,9 @@
       "fichier": "calques/30_table.png",
       "normal": "calques/30_table_normal.png",
       "auteur": "CA2",
-      "distance_m": 5.5,
-      "contenu": "caisse retournée en table, bancs bas, gobelets (certains renversés), cruche, miche",
-      "note": "distance : 4 à 7 m (valeur représentative ci-dessus)"
+      "distance_m": 6.3,
+      "contenu": "brasero bas en fonte sur trépied court (sans montant ni traverse) et son charbon ; sièges bas (caisses, un fût) en fer à cheval ; petite caisse-table de biais à gauche (cruche, gobelets d'étain, miche) ; deux gobelets au sol",
+      "note": "distance : 4,5 à 8,5 m (valeur représentative au brasero). Albédo x occlusion du rendu Blender du 01/12, PAS encore retouché (img2img à faire, force 0,55)."
     },
     {
       "fichier": "calques/40_personnages.png",
@@ -231,25 +170,26 @@
     {
       "fichier": "calques/45_bougies.png",
       "auteur": "CA2",
-      "distance_m": 5.4,
-      "contenu": "11 bougies de hauteurs différentes, en désordre (émissif) ; positions dans bougies.json"
+      "distance_m": 6.3,
+      "contenu": "feu du brasero (flammes basses penchées, lit de braises) et 4 veilleuses au sol (émissif) ; positions dans cle et veilleuses",
+      "note": "DA 01/12 : les flammes 3D se lisent comme de petites pyramides ; à repeindre en langues de feu souples et dissymétriques, braises qui débordent de la coupe"
     },
     {
       "fichier": "calques/50_avant_plan.png",
       "normal": "calques/50_avant_plan_normal.png",
       "auteur": "CA2",
       "distance_m": 1.3,
-      "contenu": "pilier presque noir à gauche, liseré côté bougies"
+      "contenu": "pilier presque noir à gauche, liseré côté feu"
     },
     {
       "fichier": "calques/90_particules.png",
       "auteur": "CA2",
-      "distance_m": 5.4,
-      "contenu": "fumée de bougies et poussière ; à animer"
+      "distance_m": 6.3,
+      "contenu": "fumée qui monte du brasero, escarbilles, poussière dans son halo (cA2/finition/loge_particules.py) ; à animer"
     }
   ],
   "normales": "convention OpenGL (Y+), alpha = alpha du calque",
-  "4k": "calques/4k/ (mêmes noms, positions px x2, bougies_4k.json)",
+  "4k": "calques/4k/ (mêmes noms, positions px x2). 30_table, 45_bougies et 20_cale_ombre en 4k : agrandis du 1080 en attendant le rendu 4k de CA2 (01/12).",
   "apercus": [
     "apercu.png"
   ],
@@ -272,6 +212,140 @@
       "retire": "Lead 30/11, aval DA : Vaskar joue en rig (marches dirigées), la variante peinte le doublait"
     }
   ],
+  "veilleuses": {
+    "type": "4 veilleuses de terre au sol (Light2D point chacune), irrégulières, pas en ligne",
+    "positions_m": [
+      [
+        -1.21,
+        0.08,
+        5.05
+      ],
+      [
+        1.49,
+        0.08,
+        5.45
+      ],
+      [
+        -0.51,
+        0.08,
+        8.35
+      ],
+      [
+        2.39,
+        0.08,
+        7.55
+      ]
+    ],
+    "positions_px": [
+      [
+        660.4,
+        831.3
+      ],
+      [
+        1173.4,
+        811.4
+      ],
+      [
+        838.9,
+        724.1
+      ],
+      [
+        1216.6,
+        741.5
+      ]
+    ],
+    "couleur": "#FFC070",
+    "energie": 0.08,
+    "portee_px": 90,
+    "scintillement": {
+      "amplitude": 0.1,
+      "frequence_hz": [
+        3,
+        7
+      ],
+      "note": "désynchronisé par veilleuse"
+    }
+  },
+  "sieges_veillee": {
+    "note": "sièges bas pour placer les figures (TP2) : 6 en fer à cheval derrière et sur les côtés du brasero, 2 aux bouts côté caméra (frères de dos)",
+    "positions_m": [
+      [
+        -1.55,
+        0.45,
+        7.01
+      ],
+      [
+        -0.75,
+        0.45,
+        7.71
+      ],
+      [
+        0.3,
+        0.45,
+        8.17
+      ],
+      [
+        1.38,
+        0.45,
+        7.69
+      ],
+      [
+        2.03,
+        0.45,
+        6.91
+      ],
+      [
+        1.93,
+        0.45,
+        5.81
+      ],
+      [
+        -1.75,
+        0.44,
+        4.55
+      ],
+      [
+        2.05,
+        0.44,
+        4.75
+      ]
+    ],
+    "positions_px": [
+      [
+        678.9,
+        702.7
+      ],
+      [
+        802.7,
+        689.7
+      ],
+      [
+        936.7,
+        682.4
+      ],
+      [
+        1079.5,
+        690.0
+      ],
+      [
+        1193.8,
+        704.7
+      ],
+      [
+        1232.2,
+        732.1
+      ],
+      [
+        515.4,
+        782.0
+      ],
+      [
+        1331.6,
+        772.6
+      ]
+    ]
+  },
+  "statut_loge_v2": "base brasero validée DA (01/12, 10:15) ; à la retouche : flammes en langues souples et dissymétriques (pas de pyramides), braises qui débordent de la coupe",
   "boucles": [
     "bougie_boucle"
   ],
