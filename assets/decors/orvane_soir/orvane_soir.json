@@ -1,4 +1,6 @@
 {
+  "sans_ombre": true,
+  "sans_ombre_raison": "ombres cuites par état, méthode A",
   "nom": "orvane_soir",
   "lieu": "Orvane, cour de la citadelle : la 27e grave ses morts (ép. 1 ch. 5 §1, jouable, POI poi_mur)",
   "statut": "essai (méthode A, TP4)",
