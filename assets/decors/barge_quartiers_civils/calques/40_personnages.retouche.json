@@ -76,5 +76,89 @@
   "note": "passer statut a 'fige' quand la DA a choisi et le GD valide"
  },
  "post": "coin extérieur du bassin rogné (alpha), bloc prérempli en drap + sangle puis img2img masqué g75",
- "correction_2026-11-30": "cube-tabouret retiré (DA via Lead et CA2 ; vrai tabouret dans 30_mobilier) : pixels du cube effacés, zone cachée comblée depuis les passes sans cube, ombre recalculée ; scripts cA1/barge_quartiers_civils/retirer_tabouret.py et combler_tabouret.py ; sauvegarde avant_tabouret_2026-11-30/"
+ "correction_2026-11-30": "cube-tabouret retiré (DA via Lead et CA2 ; vrai tabouret dans 30_mobilier) : pixels du cube effacés, zone cachée comblée depuis les passes sans cube, ombre recalculée ; scripts cA1/barge_quartiers_civils/retirer_tabouret.py et combler_tabouret.py ; sauvegarde avant_tabouret_2026-11-30/",
+ "correction_2026-12-01_dormeur": {
+  "auteur": "TP4",
+  "methode": "A",
+  "choix": "DA 01/12 (dormeur C validé, ombre basse et halo corrigés)",
+  "quoi": "dormeur de la couchette du haut repeint en méthode A : rig sur le flanc, dos à la caméra (figurant_A.py, FIG_POSE), couverture modelée (prep_dormeur.py), img2img force 0,7 ControlNet 0,5 masqué g22 ; tête repeinte force 0,8 puis avant-bras devant le visage ; masque érodé 2 px ; ombre portée basse vers la gauche (lampe basse à droite), sous la traverse ; normales régénérées",
+  "force": 0.7,
+  "profondeur": "estimée (ControlNet profondeur 0,5) : chaine-images/retouche/figurants_ep01/methodeA/dormeur_C/dormeur_C_profondeur.png",
+  "base_blender": "chaine-images/retouche/figurants_ep01/methodeA/dormeur_C/rig_couche_rgb.png sur base.png",
+  "passe": {
+   "entree": "base.png",
+   "sortie": "dormeur_C_g22.png",
+   "date": "2026-12-01T14:22:42",
+   "modeles": [
+    "Lykon/dreamshaper-xl-lightning",
+    "diffusers/controlnet-depth-sdxl-1.0-small",
+    "madebyollin/sdxl-vae-fp16-fix"
+   ],
+   "invite": ", oil painting, a man asleep on a narrow bunk, lying on his side with his back to the viewer, curled up facing the wall, his head resting in the crook of his bent arm on a red pillow, only dark messy hair and one ear visible, sleeve of a dark green wool coat, a heavy rough brown wool blanket pulled up to his shoulder, draped in deep soft folds over his hip and bent legs, hanging over the edge of the thin mattress, riveted steel ship cabin in dim light, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+   "invite_negative": "face, eyes, nose, visible face, profile face, text, letters, symbols, emblem, cross, logo, blocky, mannequin, toy, plastic, bare feet, boots sticking out, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+   "reglages": {
+    "modele": "xl",
+    "preset": "oil painting, a man asleep on a narrow bunk, lying on his side with his back to the viewer, curled up facing the wall, his head resting in the crook of his bent arm on a red pillow, only dark messy hair and one ear visible, sleeve of a dark green wool coat, a heavy rough brown wool blanket pulled up to his shoulder, draped in deep soft folds over his hip and bent legs, hanging over the edge of the thin mattress, riveted steel ship cabin in dim light",
+    "invite": "",
+    "force": 0.7,
+    "pas": 8,
+    "cfg": 2.0,
+    "controle": 0.5,
+    "largeur": 1024,
+    "profondeur": "",
+    "fond": "3C322A",
+    "marge": 0.08,
+    "alpha_nouveau": false,
+    "lumiere": 0,
+    "couleur": 0.5,
+    "composantes": false,
+    "masque": "masque.png",
+    "proteger": "",
+    "negatif": "face, eyes, nose, visible face, profile face, text, letters, symbols, emblem, cross, logo, blocky, mannequin, toy, plastic, bare feet, boots sticking out",
+    "identite": "",
+    "identite_force": 0.6,
+    "graines": "22"
+   },
+   "statut": "essai",
+   "note": "passer statut a 'fige' quand la DA a choisi et le GD valide"
+  },
+  "passe_tete": {
+   "entree": "tete_base.png",
+   "sortie": "tete_C_g22.png",
+   "date": "2026-12-01T14:31:12",
+   "modeles": [
+    "Lykon/dreamshaper-xl-lightning",
+    "diffusers/controlnet-depth-sdxl-1.0-small",
+    "madebyollin/sdxl-vae-fp16-fix"
+   ],
+   "invite": ", oil painting, the back of a sleeping man's head seen from behind, thick dark messy curly hair covering the head, one ear, nape of the neck, head buried in the crook of his bent arm, dark green wool sleeve, resting on a red pillow, dim cabin light, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+   "invite_negative": "face, eyes, nose, mouth, beard, visible face, profile face, cheek, text, letters, symbols, cross, logo, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+   "reglages": {
+    "modele": "xl",
+    "preset": "oil painting, the back of a sleeping man's head seen from behind, thick dark messy curly hair covering the head, one ear, nape of the neck, head buried in the crook of his bent arm, dark green wool sleeve, resting on a red pillow, dim cabin light",
+    "invite": "",
+    "force": 0.8,
+    "pas": 8,
+    "cfg": 2.0,
+    "controle": 0.4,
+    "largeur": 768,
+    "profondeur": "",
+    "fond": "3C322A",
+    "marge": 0.08,
+    "alpha_nouveau": false,
+    "lumiere": 0,
+    "couleur": 0.5,
+    "composantes": false,
+    "masque": "tete_masque.png",
+    "proteger": "",
+    "negatif": "face, eyes, nose, mouth, beard, visible face, profile face, cheek, text, letters, symbols, cross, logo",
+    "identite": "",
+    "identite_force": 0.6,
+    "graines": "22"
+   },
+   "statut": "essai",
+   "note": "passer statut a 'fige' quand la DA a choisi et le GD valide"
+  },
+  "sauvegarde": "avant_dormeur_2026-12-01/"
+ }
 }

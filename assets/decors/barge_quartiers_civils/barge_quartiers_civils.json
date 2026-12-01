@@ -125,7 +125,7 @@
       "fichier": "calques/40_personnages.png",
       "auteur": "CA1 / kit Blender",
       "distance_m": 3.45,
-      "contenu": "Sefa Morn assise de profil (trois-quarts dos) à sa table, sur un tabouret, avant-bras droit posé sur le plateau, tête penchée sur ses feuillets ; un poète allongé sur le dos sur la couchette du haut, tête à gauche, bras sous la nuque",
+      "contenu": "Sefa Morn assise de profil (trois-quarts dos) à sa table, sur un tabouret, avant-bras droit posé sur le plateau, tête penchée sur ses feuillets ; un dormeur couché sur le flanc sur la couchette du haut, dos à la caméra, tête à gauche dans le bras replié, couverture jusqu'à l'épaule (TP4 méthode A, 01/12)",
       "normal": "calques/40_personnages_normal.png",
       "ombre": "calques/40_personnages_ombre.png (multiply, noir + alpha, sous 40)",
       "generateur": "cA1/barge_quartiers_civils/rendu_qc.py + post_qc.py (kit_civil, Tools)",
@@ -152,7 +152,7 @@
       "normal": "calques/42_figurant_poete_normal.png",
       "auteur": "TP4 (méthode A)",
       "distance_m": 2.7,
-      "contenu": "figurant : poète de trois quarts dos, livre tenu contre la poitrine, pieds en (520, 900) ; ombre de contact peinte",
+      "contenu": "figurant : poète de trois quarts dos, livre tenu contre la poitrine, pieds en (445, 900) ; ombre de contact peinte",
       "note": "validé DA 01/12 ; à masquer dans la mise en scène sefa_seule (c03)"
     },
     {
