@@ -1,13 +1,26 @@
 {
  "methode": "A",
  "auteur": "TP4",
- "date": "2026-12-01T20:20:00",
+ "date": "2026-12-01T20:30:00",
  "sortie": "35_figurants.png (+ 35_figurants_normal.png)",
  "force": 0.7,
  "profondeur": "passes Blender complet_prof de chaque figure, collées plein cadre (blanc = près)",
- "base_blender": "technaugure : figurant_A.py technaugure rot -125, FIG_POSE tete=-22,epaule_d=-12,coude_d=-50 ; frères : astartes_A.py (kit 5b v4c générique, tête « courts ») f1 à genoux cie_1 rot -40, f2 casqué de dos rot 150, f3 de profil vers le feu cie_2 rot 75 ; composés sur le plat du décor par poser.py, valeur x0,55",
- "reglages": {"technaugure": {"force": 0.7, "controle": 0.5, "graine": 21}, "freres": {"force": 0.55, "controle": 0.6, "graine": 8, "note": "0,7 inventait des heaumes de chevalier dorés"}},
+ "base_blender": "technaugure : figurant_A.py technaugure rot -125, FIG_POSE tete=-22,epaule_d=-12,coude_d=-50 ; frères : astartes_A.py (kit 5b v4c générique, tête « courts ») f1 à genoux cie_1 rot 60 (FIG_POSE torse=6,hanche_g=-88,genou_g=86,hanche_d=8,genou_d=92,epaule_g=-18,coude_g=-50 : genou au sol, main sur le genou levé), f2 casqué de dos rot 150, f3 de profil vers le feu cie_2 rot 75 ; composés sur le plat du décor par poser.py, valeur x0,55",
+ "reglages": {
+  "technaugure": {
+   "force": 0.7,
+   "controle": 0.5,
+   "graine": 21
+  },
+  "freres": {
+   "force": 0.55,
+   "controle": 0.6,
+   "graine": 8,
+   "note": "0,7 inventait des heaumes de chevalier dorés"
+  }
+ },
  "post": "visages des frères repeints en aplats (peindre_peau.py, ocre B07A58) ; calque_figurant.py ; alpha érodé de 1 px ; frères x0,78 (valeur du crépuscule) ; ombre de contact sous chaque figure",
  "outils": "chaine-images/retouche/ullanor_bivouac/methode_A/figures_tp4/outils/",
- "statut": "à valider DA"
+ "statut": "à valider DA",
+ "reprises": "DA 01/12 : frère à genoux re-rendu et repeint sous masque (force 0,55, graine 8) ; armures des frères ramenées à l'os chaud (teinte 38°, saturation x0,7 bornée 0,12-0,26, visages gardés) : mesuré sur le calque seul, teinte 37,8°, sat médiane 0,258, p99 0,455"
 }
