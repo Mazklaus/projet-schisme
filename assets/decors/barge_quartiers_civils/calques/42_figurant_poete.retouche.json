@@ -45,5 +45,6 @@
   },
   "statut": "essai",
   "note": "passer statut a 'fige' quand la DA a choisi et le GD valide"
- }
+ },
+ "decalage_2026-12-01": "DA 01/12 : calque décalé de 75 px vers la gauche (pieds (445, 900)) pour laisser ≥ 25 px entre sa tête et le dormeur ; poi_poete à déplacer d'autant"
 }
