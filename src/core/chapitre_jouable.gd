@@ -134,6 +134,9 @@ func noircir_sous_carton() -> void:
 ## Si le début du chapitre ne change pas de décor, on lève le noir sur le décor de la scène.
 func _lever_noir_initial() -> void:
 	await get_tree().process_frame
+	while carton_en_cours and is_inside_tree():
+		await get_tree().process_frame
+	await get_tree().process_frame
 	await get_tree().process_frame
 	if not _decor_demande and _voile_noir.modulate.a > 0.0:
 		_fondu_noir(0.0, 0.35)
