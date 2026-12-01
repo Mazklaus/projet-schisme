@@ -236,3 +236,28 @@ Leitmotivs de la saga, définis dans `tools/son/leitmotivs.py` (demande du GD, 0
 | `mus_menu` | `mus_menu` | 9600 | menu principal | Boucle de 51 s à 56 : pédale ré–la grave aux cordes ; l'archive à la harpe, sa réponse aux cordes une octave plus bas, la Légion une fois à un cor lointain, le chœur qui respire, la harpe qui referme |
 | `sfx_carton_chapitre` | `sfx_carton_chapitre` | 9610 | chaque carton de chapitre | La page qu'on tourne : la, fa (les deux premières notes de l'archive) à la harpe sur un ré grave qui s'ouvre et se referme. 4,5 s |
 | `mus_ep01_fin` | `mus_ep01_fin` | 9620 | écran de fin « Ce que l'archive a gardé » | Boucle de 55 s à 52 : l'archive aux cordes, la Légion à un seul cor, Horus au cor grave avec sa note qui doute, l'archive à la harpe puis au chœur, le ré à vide qui tient, sans conclusion |
+
+### Épisode 3, Davin (`tools/son/generer_episode03.py`, graines 7400 à 7595)
+
+Les 12 ambiances `e3_*` posées par le Narrative Designer (§5 de `episode-03/mise-en-scene/01-gestes-regards-coupes.md`), deux bruitages d'événement et la musique de l'épisode. Rien d'occulte ; les malades sont des malades (toux, pas qui traînent). Le marais n'a ni insecte ni oiseau. Le vent passe par `adoucir()`.
+
+| Fichier | Fonction | Graine | Où | Description |
+|---|---|---|---|---|
+| `amb_e3_salle_conseil` | `amb_salle_conseil` | 7400 | conseil_guerre | Boucle de 45 s : grande salle pleine, murmures de géants sans mots, céramite qui bouge, cœur du vaisseau |
+| `sfx_e3_salle_se_leve` | `sfx_salle_se_leve` | 7410 | quand Horus se lève et la salle avec lui | Des dizaines d'Astartes qui se dressent : servos, sièges qui raclent, pieds qui se posent. 4,5 s |
+| `amb_e3_marais` | `amb_marais` | 7420 | debarquement, malades | Boucle de 50 s : eau stagnante, bulles, clapot, pas dans la vase ; aucun insecte ni oiseau |
+| `amb_e3_epave` | `amb_epave` | 7430 | perimetre | Boucle de 50 s : le marais, la coque échouée qui grince, deux appels brefs au vox de la compagnie |
+| `amb_e3_epave_assaut` | `amb_epave_assaut` | 7440 | assaut_malades | Boucle de 45 s : bolters à moyenne distance, cris d'hommes lointains sans mots, pas qui traînent dans l'eau |
+| `amb_e3_epave_silence` | `amb_epave_silence` | 7450 | chute, horus_porte | Boucle de 30 s : presque rien, l'eau, une goutte, une respiration lente et proche |
+| `amb_e3_apothicairion` | `amb_apothicairion` | 7460 | apothicairion_couloir | Boucle de 45 s : pompe médicale lente, signaux doux, goutte-à-goutte, blessés qui murmurent, une toux |
+| `amb_e3_temple_scelle` | `amb_temple_scelle` | 7470 | trop_tard | Boucle de 45 s : plaine au crépuscule, pas qui courent, poings sur la porte de pierre, vent grave et discret |
+| `amb_e3_temple_torches` | `amb_temple_torches` | 7480 | premiere_nuit, jours, veille_camp | Boucle de 50 s : des milliers de torches au loin, prières basses sans mots, foule qui attend |
+| `amb_e3_temple_jour` | `amb_temple_jour` | 7490 | jours (ellipse) | Boucle de 45 s : toiles qui battent, serfs au travail, toux de fièvre, le camp qui vit au loin |
+| `amb_e3_temple_aube` | `amb_temple_aube` | 7500 | portes, sortie, regard | Boucle de 40 s : une foule immense qui retient son souffle |
+| `amb_e3_temple_aube_silence` | `amb_temple_aube_silence` | 7500 | regard_froid | La même foule, étouffée, comme sous l'eau (filtrée à 380 Hz). 40 s |
+| `sfx_e3_clameur` | `sfx_clameur` | 7510 | quand les portes s'ouvrent | Une foule immense qui crie d'une seule voix, sans un mot. 6 s |
+| `amb_e3_camp_leve` | `amb_camp_leve` | 7520 | camp_leve | Boucle de 45 s : toiles qu'on plie, torches éteintes dans la boue, navettes qui décollent au loin |
+| `mus_e3_torches` | `mus_e3_torches` | 7590 | jours (ch. 4) | Boucle de 40 s : une note basse tenue (la 1), orgue fermé et cordes, qui enfle et retombe ; pas de mélodie |
+| `mus_e3_legion_lente` | `mus_e3_legion_lente` | 7592 | les portes du temple | La Légion une seule fois, ralentie de moitié, un cor seul dont la dernière note s'affaisse. 20 s |
+| `mus_archive` | `mus_archive` | 7594 | les archives des chapitres | Le motif de l'archive à la harpe puis aux cordes, sur le ré grave. 16 s |
+| `mus_archive_coupe` | `mus_archive` (coupé) | 7594 | ch. 5, « Je n'ai rien gardé » | Le même, arrêté net avant la dernière note. 5,4 s |
