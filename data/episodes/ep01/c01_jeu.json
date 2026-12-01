@@ -123,7 +123,7 @@
             760
           ],
           "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Dremm enfant, accroupi derrière la lampe ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
-          "echelle": 0.55,
+          "echelle": 0.75,
           "peint": "40_personnages"
         }
       ]
@@ -138,7 +138,7 @@
             1300,
             760
           ],
-          "echelle": 0.55,
+          "echelle": 0.75,
           "geste": "tendre_main",
           "regard": "g"
         }
@@ -167,7 +167,7 @@
           ],
           "duree": 1.2,
           "courbe": "sortie",
-          "echelle": 0.55
+          "echelle": 0.75
         },
         {
           "id": "dremm_enfant",
@@ -176,7 +176,7 @@
             1300,
             760
           ],
-          "echelle": 0.55,
+          "echelle": 0.75,
           "geste": "rire",
           "debut_s": 1.2
         }
@@ -212,7 +212,7 @@
           ],
           "duree": 3.0,
           "courbe": "lineaire",
-          "echelle": 0.55
+          "echelle": 0.75
         },
         {
           "id": "dremm_enfant",
@@ -221,7 +221,7 @@
             1360,
             760
           ],
-          "echelle": 0.55,
+          "echelle": 0.75,
           "geste": "croiser_bras",
           "debut_s": 3.0
         }
@@ -258,7 +258,7 @@
             1300,
             800
           ],
-          "echelle": 0.55,
+          "echelle": 0.75,
           "regard": "haut"
         },
         {
@@ -268,7 +268,7 @@
             1360,
             760
           ],
-          "echelle": 0.55,
+          "echelle": 0.75,
           "regard": "haut"
         }
       ],
