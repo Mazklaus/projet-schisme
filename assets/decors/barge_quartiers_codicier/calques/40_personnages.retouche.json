@@ -1,49 +1,48 @@
 {
-  "methode": "A",
-  "source": "chaine-images/retouche/figures_scene_5b (TP2, rendus CA1)",
-  "date": "2026-11-30",
-  "note": "Figures 5b peintes avec la lumière du décor : pas de normale (le moteur ne les rééclaire pas).",
-  "figures": [
-    {
-      "fichier": "casque_porte.png",
-      "reglages": {
-        "modele": "xl",
-        "preset": "astartes",
-        "invite": "standing warrior in profile, closed Mk V helmet with beaked muzzle, small dark almond lenses, ivory bone-white ceramite power armour, matte weathered ceramite, heavy wear, scratched dull plates, gold trim only on rims, chipped beveled edges, low ceramite gorget ring, oil painting",
-        "force": 0.5,
-        "pas": 8,
-        "cfg": 2.0,
-        "controle": 0.65,
-        "largeur": 1024,
-        "profondeur": "/home/user/essais/fig_varo6/codi/casque_porte_prof.png",
-        "fond": "3C322A",
-        "marge": 0.08,
-        "alpha_nouveau": false,
-        "lumiere": 10.0,
-        "couleur": 0.7,
-        "composantes": false,
-        "masque": "",
-        "proteger": "",
-        "negatif": "face, grimace, eyebrows, mouth, teeth, glossy, shiny, plastic, toy, figurine, glowing eyes, cross, skull, gear, glyphs, letters, runes, emblem, robot, mannequin, pendant, necklace, trousers, hood, high collar, rust, speckles, new light sources, glow",
-        "identite": "",
-        "identite_force": 0.6,
-        "graines": "13"
-      },
-      "modeles": [
-        "Lykon/dreamshaper-xl-lightning",
-        "diffusers/controlnet-depth-sdxl-1.0-small",
-        "madebyollin/sdxl-vae-fp16-fix"
-      ],
-      "statut": "essai"
-    }
-  ],
-  "statut": "essai",
-  "force": 0.5,
-  "controle": 0.65,
-  "profondeur": [
-    "/home/user/essais/fig_codi3/rendu/casque_porte_prof.png"
-  ],
-  "base_blender": "cA1/scenes_5b/barge_quartiers_codicier/ (caméra du base3d de CA2)",
-  "version": "v7 (TP2, Astartes à 2,45 m, accord ambre, 30/11)",
-  "post_lead": "30/11 retour DA : valeur baissée d'environ 20 % (×0,88 côté lanterne → ×0,72 côté opposé), original TP2 dans figures_scene_5b"
+ "entree": "/home/user/essais/codi5b/casque_porte/cp_entree.png",
+ "sortie": "/home/user/essais/codi5b/casque_porte/cp_corps.png",
+ "date": "2026-12-01T09:57:52",
+ "modeles": [
+  "Lykon/dreamshaper-xl-lightning",
+  "diffusers/controlnet-depth-sdxl-1.0-small",
+  "madebyollin/sdxl-vae-fp16-fix"
+ ],
+ "invite": "ivory bone-white ceramite power armour, matte weathered ceramite, worn plates, gold trim only on rims, chipped beveled edges, few rivets at the joints, soft grime at the bottom of the plates, oil painting, closed Mk II helmet, dark lenses, vox grille, space marine, giant warrior in ornate white ceramite power armour with gold trim, huge rounded pauldrons, purity seals, scratched enamel, battle-worn, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+ "invite_negative": "cross, skull, gear, cog, glyphs, letters, runes, glossy plastic, face on the backpack, flat box backpack, robot, toy, mannequin, clean plastic, grey, khaki, beige, rust, orange streaks, corrosion, blue, cyan, speckles, dots, spotted, freckles, gold breastplate, glossy, shiny, moulded plastic, cross, crucifix, skull, emblem, icon, symbol, insignia, face on the backpack, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon, glowing visor",
+ "reglages": {
+  "modele": "xl",
+  "preset": "astartes",
+  "invite": "ivory bone-white ceramite power armour, matte weathered ceramite, worn plates, gold trim only on rims, chipped beveled edges, few rivets at the joints, soft grime at the bottom of the plates, oil painting, closed Mk II helmet, dark lenses, vox grille",
+  "force": 0.68,
+  "pas": 8,
+  "cfg": 2.0,
+  "controle": 0.6,
+  "largeur": 1024,
+  "profondeur": "/home/user/essais/codi5b/casque_porte/cp_prof.png",
+  "fond": "3C322A",
+  "marge": 0.08,
+  "alpha_nouveau": true,
+  "lumiere": 0,
+  "couleur": 0.5,
+  "composantes": false,
+  "masque": "",
+  "proteger": "/home/user/essais/codi5b/casque_porte/cp_proteger.png",
+  "negatif": "cross, skull, gear, cog, glyphs, letters, runes, glossy plastic, face on the backpack, flat box backpack, robot, toy, mannequin, clean plastic, grey, khaki, beige, rust, orange streaks, corrosion, blue, cyan, speckles, dots, spotted, freckles, gold breastplate, glossy, shiny, moulded plastic, cross, crucifix, skull, emblem, icon, symbol, insignia, face on the backpack",
+  "identite": "",
+  "identite_force": 0.6,
+  "graines": "13"
+ },
+ "statut": "essai",
+ "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
+ "accord_v4_0112": {
+  "commande": "accord_salle.py casque_porte_5b.png 20_salle.png OUT 1383 615 0.24",
+  "teinte": "50 % propre + 50 % lum x couleur médiane du décor autour de la figure",
+  "dos": "-35 %",
+  "liseré": "chaud franc côté lanterne (1383,615)",
+  "mesure": "alpha>250, lum>25"
+ },
+ "casque_v6_0112": {
+  "rendu": "cA1/scenes_5b/barge_quartiers_codicier/casque_porte_* (casque v6, 01/12 10h50)",
+  "chaine": "peindre_5b CASQUE=1 IDENTITE=aucune graine 13 ; casque_recolle_v6.py part 1,0 (la peinture refaisait un casque à fentes verticales : casque du rendu ramené à l ivoire, grain synthétique, lentilles vert-gris mat) ; alpha coupé au rendu ; accord_salle.py 1383 615 0.24"
+ }
 }
