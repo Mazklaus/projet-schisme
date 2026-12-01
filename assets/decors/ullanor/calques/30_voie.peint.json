@@ -3,5 +3,6 @@
  "sortie": "30_voie.png",
  "date": "2026-11-18T00:00:00",
  "note": "marqueur posé après coup par le Tools Programmer (27/11) : calque issu de la passe peindre_plan de la tranche, avant que l'outil écrive ce fichier",
- "post_tp4_croix": "TP4 30/11 (DA) : traverses des poteaux d'étendard retirées et bras d'ombre effacé dans 30_voie_ombre (aucune croix) : chaine-images/retouche/sans_croix_ullanor.py"
+ "post_tp4_croix": "TP4 30/11 (DA) : traverses des poteaux d'étendard retirées et bras d'ombre effacé dans 30_voie_ombre (aucune croix) : chaine-images/retouche/sans_croix_ullanor.py",
+ "post_tp4_poteau": "TP4 01/12 (DA) : poteau penché à tête en boîte près du technaugure retiré (il formait un T), fond recopié le long de la ligne de crânes, et son ombre de mât effacée dans 30_voie_ombre : chaine-images/retouche/sans_poteau_ullanor.py"
 }
