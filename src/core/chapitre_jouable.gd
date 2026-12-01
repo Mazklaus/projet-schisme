@@ -548,7 +548,7 @@ static func construire_eclairage_buste(ecl: Dictionary, id_fond: String, cote: S
 	cm.color = Color(couleur_amb.r * gain, couleur_amb.g * gain, couleur_amb.b * gain)
 	noeuds.append(cm)
 	var cle: Dictionary = L.get("cle", {"couleur": "#E0D8CC", "direction_camera": [0.3, -0.3, -0.9]})
-	noeuds.append(_lumiere_buste("Cle", cle, 1.0, miroir, null, tete_x))
+	noeuds.append(_lumiere_buste("Cle", cle, float(cle.get("force", 1.0)), miroir, null, tete_x))
 	if L.has("contre"):
 		var contre: Dictionary = L.contre
 		# Contre sans direction : du haut, côté opposé à la clé.
