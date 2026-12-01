@@ -217,7 +217,7 @@ func _sur_evenement_dialogue(e: Dictionary) -> void:
 func _afficher_gros_plan(p: String) -> void:
 	if p == "large":
 		if _couche_gp and _couche_gp.visible:
-			var t := create_tween().set_parallel()
+			var t := _nouveau_fondu_gp()
 			t.tween_property(_racine_gp, "modulate:a", 0.0, FONDU_GROS_PLAN_S)
 			t.tween_property(_ecran_buste, "modulate:a", 0.0, FONDU_GROS_PLAN_S)
 			t.chain().tween_callback(func() -> void:
@@ -269,9 +269,22 @@ func _afficher_gros_plan(p: String) -> void:
 		_couche_gp.show()
 		_couche_buste.show()
 	_vue_buste.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	var t := create_tween().set_parallel()
+	var t := _nouveau_fondu_gp()
 	t.tween_property(_racine_gp, "modulate:a", 1.0, FONDU_GROS_PLAN_S)
 	t.tween_property(_ecran_buste, "modulate:a", 1.0, FONDU_GROS_PLAN_S)
+
+
+## Un seul fondu de gros plan à la fois (passe LD 01/12, capture 02) : un retour au plan large
+## suivi d'un gros plan avant la fin du fondu laissait deux tweens se disputer l'opacité, et la
+## fin du fondu de sortie masquait le nouveau gros plan (bustes et décor mêlés plus d'une seconde).
+var _fondu_gp: Tween
+
+
+func _nouveau_fondu_gp() -> Tween:
+	if _fondu_gp and _fondu_gp.is_valid():
+		_fondu_gp.kill()
+	_fondu_gp = create_tween().set_parallel()
+	return _fondu_gp
 
 
 ## Buste du personnage cadré, à l'expression de la régie, éclairé pour le fond. Un changement
