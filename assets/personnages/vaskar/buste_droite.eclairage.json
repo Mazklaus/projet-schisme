@@ -44,17 +44,19 @@
    "lumieres": {
     "cle": {
      "source": "le feu de bivouac le plus proche, hors champ en bas (au sol, à ~2 m)",
-     "couleur": "#FF9A48",
+     "couleur": "#E8B48C",
      "direction_camera": [
-      -0.35,
+      0.6,
       0.75,
       -0.55
      ],
-     "note": "chaude et BASSE : elle éclaire le dessous du menton, des arcades et des épaulières, et la face du personnage tournée vers le bas du cadre ; vacillement 0,15. Personnage à gauche : feu en bas à gauche ; à droite : feu en bas à droite (symétriser x)"
+     "note": "chaude et BASSE : elle éclaire le dessous du menton, des arcades et des épaulières, et la face du personnage tournée vers le bas du cadre ; vacillement 0,15. Personnage à gauche : feu en bas à gauche ; à droite : feu en bas à droite (symétriser x)",
+     "note_lead": "01/12 Lead (DA) : le feu du fond est en bas à GAUCHE du cadre, Vaskar à droite le reçoit sur ses bords gauches et du bas (pas de symétrie ici). Force 1,2 (DA 01/12 : +20 % sur le bord gauche de l'épaulière et la mâchoire ; la clé basse à gauche ne touche que ces bords).",
+     "force": 1.2
     },
     "contre": {
      "source": "lune",
-     "couleur": "#8FA0C8",
+     "couleur": "#9AA3B4",
      "force": 0.3,
      "direction_camera": [
       0.4,
@@ -64,9 +66,33 @@
      "note": "froide, venue du haut et de derrière, côté opposé à la clé : liseré bleuté sur le haut du crâne et l'épaule, jamais plus fort que le feu"
     },
     "ambiance": {
-     "couleur": "#5A6A9A",
+     "couleur": "#646C7E",
      "gain": 0.34,
-     "note": "même ambiance que le décor large"
+     "note": "même ambiance que le décor large",
+     "note_lead": "01/12 Lead (DA) : gris-bleu neutre au lieu du lilas #5A6A9A (os ivoire dans l'ombre, pas rose)."
+    }
+   }
+  },
+  "barge_galerie_gros_plan": {
+   "source": "episode-01/barge_galerie_gros_plan/barge_galerie_gros_plan.json",
+   "note_lead": "01/12 Lead (DA, source réelle sans symétrie) : la planète et la baie sont à GAUCHE du cadre et en bas ; Vaskar à droite reçoit le contre-jour froid sur ses contours gauches. La lampe de bord reste une touche chaude sur la joue tournée vers la caméra.",
+   "lumieres": {
+    "cle": {
+     "source": "Orvane par la baie, derrière et à gauche de Vaskar",
+     "couleur": "#B8C8E0",
+     "direction_camera": [
+      0.55,
+      0.05,
+      0.83
+     ],
+     "note": "contre-jour froid : liseré bleuté sur le contour gauche de la tête et de l'épaulière gauche",
+     "force": 1.6
+    },
+    "contre": {
+     "source": "lampe de bord, intérieur",
+     "couleur": "#E8B060",
+     "force": 0.12,
+     "note": "presque rien : une touche chaude sur la joue tournée vers la caméra"
     }
    }
   }

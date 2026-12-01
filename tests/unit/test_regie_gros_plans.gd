@@ -135,8 +135,11 @@ func test_cadrage_tete_du_gabarit() -> void:
 	var b: Dictionary = CJ.cadrage().bustes.DREMM.gauche
 	var crane: float = sp.position.y + float(b.crane) * sp.scale.y
 	var menton: float = sp.position.y + float(b.menton) * sp.scale.y
-	assert_almost_eq(crane / 1080.0, 0.15, 0.005, "crâne à 15 % (DA)")
-	assert_almost_eq(menton / 1080.0, 0.45, 0.005, "menton à 45 % (DA)")
+	var bas: float = sp.position.y + 1024.0 * sp.scale.y
+	assert_true(bas >= 1080.0 * 1.05 - 0.5, "coupe du buste hors cadre d'au moins 5 % (DA 01/12)")
+	assert_between(crane / 1080.0, 0.12 - 0.002, 0.15 + 0.002, "crâne entre 12 et 15 % (DA)")
+	assert_between(menton / 1080.0, 0.45 - 0.002, 0.48, "menton vers 45 % (DA)")
+	assert_almost_eq((sp.get_meta("tete_y") as Vector2).distance_to(Vector2(crane, menton) / 1080.0), 0.0, 0.0005, "ellipse du visage sur la tête posée")
 	assert_almost_eq(sp.position.x + float(b.x) * sp.scale.x, float(tete.x), 0.5, "axe du gabarit")
 	assert_true(sp.material is ShaderMaterial, "normales dosées")
 	sp.free()
