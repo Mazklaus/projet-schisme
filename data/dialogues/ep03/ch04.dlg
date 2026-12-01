@@ -197,9 +197,10 @@ FRÈRE: Du blanc. Je ne pensais plus en revoir.
 -> veille_choix
 
 === veille_choix
-* Prier devant les portes -> veille_prier
+// Le défaut (1, prier) est la dernière option (spec, demande du Game Designer du 01/12).
 * Monter la garde avec Krenn -> veille_krenn
 * Aller voir Sefa -> veille_sefa
+* Prier devant les portes -> veille_prier
 
 === veille_prier
 ~ choix_ep03_veille = 1
