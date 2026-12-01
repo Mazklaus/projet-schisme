@@ -94,3 +94,17 @@ func test_vue_gauche_inverse_les_angles() -> void:
 	assert_eq(d.sens, 1.0)
 	r.free()
 	d.free()
+
+
+func test_main_epaule_vue_gauche_prend_le_bras_arriere() -> void:
+	# Galerie de fin (DA 01/12) : en vue gauche, le bras vers Vaskar est bras_arriere.
+	var r := RigPersonnage.charger("res://assets/personnages/dremm/pied_gauche")
+	var d := RigPersonnage.charger("res://assets/personnages/dremm/pied")
+	if r == null or d == null:
+		pass_test("vues de Dremm absentes")
+		return
+	var g: Dictionary = r._gestes.gestes.main_epaule
+	assert_true(r.os_du_geste(g).has("bras_arriere"), "vue gauche : bloc astartes_gauche")
+	assert_false(d.os_du_geste(g).has("bras_arriere"), "vue droite : geste habituel")
+	r.free()
+	d.free()

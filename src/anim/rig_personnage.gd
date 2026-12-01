@@ -668,6 +668,12 @@ func _appui() -> void:
 ## (« astartes »: {"os": …}) s'il existe, sinon réduits par l'ampleur du profil.
 func os_du_geste(g: Dictionary) -> Dictionary:
 	var propre: Dictionary = g.get(type_rig, {})
+	# Vue gauche : bloc « <type>_gauche » (main_epaule : le bras vers le voisin est bras_arriere,
+	# celui de devant passe derrière le torse). Angles dans la convention des autres vues.
+	if sens < 0.0:
+		var gauche: Dictionary = g.get(type_rig + "_gauche", {})
+		if gauche.has("os"):
+			return gauche.os
 	if propre.has("os"):
 		return propre.os
 	var k := float(profil.gestes)
