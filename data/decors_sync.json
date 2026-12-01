@@ -279,9 +279,9 @@
    "calques/20_galerie_normal.png": "06a24e06e30e772b4caf08953d092b78",
    "calques/20_galerie_ombre.png": "91bd78721b2033524a792cd8f44d3167",
    "calques/30_gravats.peint.json": "7287db3973bab36eadb1e4c9051697df",
-   "calques/30_gravats.png": "5b6b139205438c48ac5dca6ddffe10aa",
+   "calques/30_gravats.png": "85b2a1a97418b50df764d51dcf2ed083",
    "calques/30_gravats.retouche.json": "f74aabe19802f9e85bcd9ac28de72183",
-   "calques/30_gravats_normal.png": "b892e1ac989d812b7ef5801c2b687411",
+   "calques/30_gravats_normal.png": "775d91e52a0f588d866ddb8047de3e8a",
    "calques/40_personnages.png": "323f3e3eab9eed431ba858fd7c0aa3cc",
    "calques/40_personnages.retouche.json": "784f4d11e9a60e2b988316b9490a5320",
    "calques/40_personnages_normal.png": "6c8d3fdccbe3b81b4d5e6286e637501d",
@@ -301,7 +301,7 @@
    "calques/50_avant_plan_normal.png": "c0eddd20b971843ba12d3d2a3c0e0786",
    "calques/90_poussiere.png": "0f9b688a7cd523fefd4d0e6abc50fd43",
    "calques/gabarit_40_personnages.png": "4e134eb35d1f6462a897c519b4bda241",
-   "cthonia_tunnel.json": "0fcec09fc5e3a12cad9a4627b861c248"
+   "cthonia_tunnel.json": "d5188e81aeec22f22e490f3e11ff5a90"
   },
   "source": "episode-01/cthonia_tunnel"
  },
@@ -356,8 +356,8 @@
    "calques/33_feux_f05.png": "e2c47f883bd3a08d416d15780b7cc135",
    "calques/33_feux_f06.png": "a0a09e2babbefcb1de3f988b1482f3d9",
    "calques/33_feux_f07.png": "16e49268dba84a1fbe9fccd66b365a8f",
-   "calques/35_barricade.png": "86677274cc5b68849b27fda3311ecde6",
-   "calques/35_barricade.retouche.json": "684c172d666b7dcb32bb6e247b6c1755",
+   "calques/35_barricade.png": "c7872e0e19f6757fcedfc78a23d13eb2",
+   "calques/35_barricade.retouche.json": "d1af2037683206e12ea64687035bffba",
    "calques/35_barricade_normal.png": "10cecbe194ccb1ff6b07d73dc8fbda8f",
    "calques/35_barricade_ombre.png": "46230c6bd5307a2239c4e9d702882b3b",
    "calques/45_fenetres_allumees.png": "f0a47f340800d787595d6cce6cf65588",
