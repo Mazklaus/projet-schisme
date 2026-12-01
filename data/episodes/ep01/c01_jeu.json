@@ -38,7 +38,8 @@
     },
     "figurants": {
       "poi_sergent": {
-        "attendu": "krenn assis (sprite krenn_assis, CA1) : remettre {\"nom\": \"krenn\", \"posture\": \"assis\"} à la livraison ; sans rig, le point reste vide plutôt qu'un provisoire"
+        "nom": "krenn_assis",
+        "_note": "01/12 Lead : sprite peint krenn_assis v4 de CA1 (demande DA), échelle dans props/echelles.json"
       },
       "poi_dremm": {
         "nom": "dremm",

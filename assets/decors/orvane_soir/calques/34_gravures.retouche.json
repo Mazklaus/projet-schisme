@@ -14,5 +14,13 @@
   "soir": "34_gravures.png",
   "crepuscule": "34_gravures_crepuscule.png"
  },
- "v4_2026-12-01": "DA 01/12 (via Lead) : les encoches de décompte se lisaient comme des bâtons (chiffres) -> noms en RAINURES illisibles et irrégulières : bandes de petits sillons presque horizontaux (±16°), rainures usées discontinues, cupules ; aucun trait vertical ni croisement en + ; même zone, même gravure (parois, lèvre, normale) ; 1080 soir et crépuscule + 4k : chaine-images/retouche/rainures_soir.py ; sauvegarde ../avant_tp4_croix_2026-12-01/"
+ "v4_2026-12-01": "DA 01/12 (via Lead) : les encoches de décompte se lisaient comme des bâtons (chiffres) -> noms en RAINURES illisibles et irrégulières : bandes de petits sillons presque horizontaux (±16°), rainures usées discontinues, cupules ; aucun trait vertical ni croisement en + ; même zone, même gravure (parois, lèvre, normale) ; 1080 soir et crépuscule + 4k : chaine-images/retouche/rainures_soir.py ; sauvegarde ../avant_tp4_croix_2026-12-01/",
+ "deplacement_2026-12-01": {
+  "auteur": "TP4",
+  "demande": "LD 01/12 (fiche 22 v3) : entailles cachées derrière le graveur du calque 40",
+  "operation": "translation (-55, -212) en 1080 (x2 en 4k), soir, crépuscule, normale et 4k ; groupe ajouté à droite (808 à 860 × 400 à 436, là où Dremm passe le doigt) : copie retournée du 3e groupe de la 1re rangée, normale x inversée",
+  "emprise": "entailles entre (629, 325) et (860, 436), pierre libre au-dessus jusqu'à y 200",
+  "outil": "avant_tp4_gravures_hautes_2026-12-01/deplacer_gravures.py",
+  "sauvegarde": "avant_tp4_gravures_hautes_2026-12-01/"
+ }
 }
