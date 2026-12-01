@@ -291,7 +291,6 @@
             1020,
             900
           ],
-          "echelle": 0.8,
           "geste": "repos",
           "duree": 2.0
         }
@@ -307,7 +306,6 @@
             1020,
             900
           ],
-          "echelle": 0.8,
           "geste": "agenouiller"
         }
       ]
