@@ -836,6 +836,20 @@ func _animer_calque(e: Dictionary) -> void:
 			m.set_shader_parameter("cadence", float(e.get("cadence", 3.0)))
 			m.set_shader_parameter("part", float(e.get("part", 0.12)))
 			img.material = m
+		"onduler":
+			# Fumées qui montent de sources fixes (TP3 01/12) : l'image ne bouge pas en bloc,
+			# une ondulation horizontale remonte dans les colonnes (déformation d'UV), plus forte
+			# en haut des panaches qu'à leur pied.
+			t.kill()
+			if not img.has_meta("materiau_mes"):
+				img.set_meta("materiau_mes", img.material)
+			var m := ShaderMaterial.new()
+			m.shader = shader_onduler()
+			var tex_o := (img as Sprite2D).texture if img is Sprite2D else null
+			var taille_o := tex_o.get_size() if tex_o else Vector2(1920, 1080)
+			m.set_shader_parameter("amplitude", Vector2(amp, amp * 0.5) / taille_o)
+			m.set_shader_parameter("periode", periode)
+			img.material = m
 		"hololithe":
 			# Calque d'hololithe peint (additif) animé sans nouvel asset (DA 30/11) : scintillement,
 			# balayage vertical des lignes, glitch horizontal bref toutes les 3 à 6 s, alpha ±10 %.
@@ -851,6 +865,27 @@ func _animer_calque(e: Dictionary) -> void:
 
 
 static var _shader_holo_calque: Shader
+
+
+static var _shader_ond: Shader
+
+
+static func shader_onduler() -> Shader:
+	if _shader_ond == null:
+		_shader_ond = Shader.new()
+		_shader_ond.code = """
+shader_type canvas_item;
+uniform vec2 amplitude = vec2(0.002, 0.001);
+uniform float periode = 4.0;
+void fragment() {
+	float t = TIME * 6.2832 / max(periode, 0.1);
+	float haut = mix(1.0, 0.35, UV.y);
+	float dx = sin(UV.y * 23.0 + t) * 0.7 + sin(UV.y * 41.0 + t * 1.7 + UV.x * 9.0) * 0.3;
+	float dy = sin(UV.y * 17.0 + t * 0.8 + UV.x * 5.0);
+	COLOR = texture(TEXTURE, UV + vec2(dx * amplitude.x, dy * amplitude.y) * haut);
+}
+"""
+	return _shader_ond
 
 
 static func shader_hololithe_calque() -> Shader:

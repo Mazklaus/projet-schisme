@@ -222,6 +222,21 @@ func test_calque_hololithe_anime_puis_rendu() -> void:
 	assert_eq(img.material, add, "matériau additif d'origine rendu")
 
 
+func test_fumees_ondulent_sur_place_sans_bouger_en_bloc() -> void:
+	var couche := Node2D.new()
+	couche.name = "Calque_70_fumees"
+	var img := Sprite2D.new()
+	img.name = "Image"
+	couche.add_child(img)
+	decor.add_child(couche)
+	mes.jouer({"calques": [{"calque": "Calque_70_fumees", "anim": "onduler", "amplitude_px": 3, "periode_s": 3}]}, decor)
+	assert_eq((img.material as ShaderMaterial).shader, MiseEnScene.shader_onduler())
+	await wait_seconds(0.3)
+	assert_eq(img.position, Vector2.ZERO, "l'image ne se déplace pas en bloc")
+	mes.nettoyer()
+	assert_null(img.material, "matériau d'origine rendu")
+
+
 func test_etat_decor_sans_decor_25d_ne_plante_pas() -> void:
 	mes.jouer({"etat_decor": [{"depuis": "avant_aube", "etat": "aube", "duree_s": 1}]}, decor)
 	assert_true(true, "décor sans états : ignoré")
