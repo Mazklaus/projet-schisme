@@ -1,0 +1,133 @@
+{
+ "_doc": "Zones du chapitre 2 de l'ép. 3 (Game Designer, 01/12). Positions provisoires (cadre 1920, sol y 1000).",
+ "assaut_malades": {
+  "_points": "L'assaut : tenir le périmètre, deux points ; le bord droit (ou 120 s) lance la chute. La zone ne finit pas sur « tout vu » (déclencheur de position).",
+  "decor": "davin_epave_exterieur",
+  "depart": [
+   200,
+   1000
+  ],
+  "limites": [
+   140,
+   940,
+   1640,
+   110
+  ],
+  "pois": {
+   "poi_frere_blesse": [
+    300,
+    1000
+   ],
+   "poi_portes_epave": [
+    1450,
+    1000
+   ]
+  },
+  "declencheurs": [
+   {
+    "x": 1600,
+    "apres": [],
+    "noeud": "chute"
+   },
+   {
+    "apres": [],
+    "max_s": 120,
+    "noeud": "chute"
+   }
+  ]
+ },
+ "chute": {
+  "_points": "Zone 2a, après la chute : le corps (petit choix) est sur le chemin ; le bord droit, après lui, lance Horus porté ; filet 120 s.",
+  "decor": "davin_epave_exterieur",
+  "depart": [
+   200,
+   1000
+  ],
+  "limites": [
+   140,
+   940,
+   1640,
+   110
+  ],
+  "pois": {
+   "poi_malade_debout": [
+    300,
+    1000
+   ],
+   "corps_tombes": [
+    683,
+    1000
+   ],
+   "poi_pict": [
+    1067,
+    1000
+   ],
+   "poi_vox_lune": [
+    1450,
+    1000
+   ]
+  },
+  "declencheurs": [
+   {
+    "x": 1600,
+    "apres": [
+     "corps_tombes"
+    ],
+    "noeud": "horus_porte"
+   },
+   {
+    "apres": [],
+    "max_s": 120,
+    "noeud": "horus_porte"
+   }
+  ]
+ },
+ "quartiers_rumeur": {
+  "_points": "Zone 2b, la nuit de la rumeur : les Dixièmes au fond (obligatoire) lancent la rumeur et son choix, puis le chapitre finit ; filet 90 s.",
+  "decor": "vs_quartiers_27_nuit",
+  "depart": [
+   200,
+   1000
+  ],
+  "limites": [
+   140,
+   940,
+   1640,
+   110
+  ],
+  "pois": {
+   "poi_boue": [
+    300,
+    1000
+   ],
+   "poi_sefa_recit": [
+    950,
+    1000
+   ],
+   "poi_dixiemes": [
+    1600,
+    1000
+   ]
+  },
+  "obligatoires": [
+   "poi_dixiemes"
+  ],
+  "conditions": {
+   "poi_sefa_recit": "choix_ep01_recit >= 1 and choix_ep01_recit <= 2"
+  },
+  "declencheurs": [
+   {
+    "apres": [
+     "poi_dixiemes"
+    ],
+    "max_s": 0.5,
+    "noeud": "FIN"
+   },
+   {
+    "apres": [],
+    "max_s": 90,
+    "noeud": "poi_dixiemes"
+   }
+  ]
+ }
+}

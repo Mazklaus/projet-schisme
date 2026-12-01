@@ -1,0 +1,186 @@
+{
+ "_doc": "Zones du chapitre 3 de l'ép. 3 (Game Designer, 01/12). Positions provisoires (cadre 1920, sol y 1000).",
+ "apothicairion_couloir": {
+  "_points": "Zone 3a : la vitre (obligatoire, au bout) lance l'apothicairion (scène dirigée) puis la nuit de la décision ; filet 90 s.",
+  "decor": "vs_apothicairion",
+  "depart": [
+   200,
+   1000
+  ],
+  "limites": [
+   140,
+   940,
+   1640,
+   110
+  ],
+  "pois": {
+   "poi_freres_couloir": [
+    300,
+    1000
+   ],
+   "poi_bassines": [
+    733,
+    1000
+   ],
+   "poi_apothicaire_jeune": [
+    1167,
+    1000
+   ],
+   "poi_vitre": [
+    1600,
+    1000
+   ]
+  },
+  "obligatoires": [
+   "poi_vitre"
+  ],
+  "declencheurs": [
+   {
+    "apres": [],
+    "max_s": 90,
+    "noeud": "poi_vitre"
+   }
+  ]
+ },
+ "cales_loge": {
+  "_points": "Zone 3b dedans (choix_ep01_loge == 1) : s'asseoir près de Dremm (obligatoire) lance le vote (C1) ; filet 90 s.",
+  "decor": "vs_cales_loge_pleine",
+  "depart": [
+   200,
+   1000
+  ],
+  "limites": [
+   140,
+   940,
+   1640,
+   110
+  ],
+  "pois": {
+   "poi_bougies": [
+    300,
+    1000
+   ],
+   "poi_serment": [
+    950,
+    1000
+   ],
+   "poi_dremm_cercle": [
+    1600,
+    1000
+   ]
+  },
+  "obligatoires": [
+   "poi_dremm_cercle"
+  ],
+  "declencheurs": [
+   {
+    "apres": [],
+    "max_s": 90,
+    "noeud": "poi_dremm_cercle"
+   }
+  ]
+ },
+ "galerie_navettes": {
+  "_points": "Zone 3b dehors (défaut) : Krenn au bout de la galerie (obligatoire) lance C1 bis ; filet 90 s.",
+  "decor": "vs_galerie",
+  "depart": [
+   200,
+   1000
+  ],
+  "limites": [
+   140,
+   940,
+   1640,
+   110
+  ],
+  "pois": {
+   "poi_hublot": [
+    300,
+    1000
+   ],
+   "poi_navettes": [
+    950,
+    1000
+   ],
+   "poi_krenn_galerie": [
+    1600,
+    1000
+   ]
+  },
+  "obligatoires": [
+   "poi_krenn_galerie"
+  ],
+  "declencheurs": [
+   {
+    "apres": [],
+    "max_s": 90,
+    "noeud": "poi_krenn_galerie"
+   }
+  ]
+ },
+ "premiere_nuit": {
+  "_points": "Zone 3c, la première nuit : Dremm au premier rang ou le premier rang sans lui partagent la même place (un seul des deux existe). Les portes (obligatoires, au bout) finissent le chapitre ; filet 120 s.",
+  "decor": "davin_temple_exterieur",
+  "depart": [
+   200,
+   1000
+  ],
+  "limites": [
+   140,
+   940,
+   1640,
+   110
+  ],
+  "pois": {
+   "poi_torches": [
+    300,
+    1000
+   ],
+   "poi_sculptures": [
+    560,
+    1000
+   ],
+   "premiere_nuit_dremm": [
+    820,
+    1000
+   ],
+   "poi_premier_rang": [
+    820,
+    1000
+   ],
+   "poi_krenn_premiere_nuit": [
+    1080,
+    1000
+   ],
+   "poi_frere_portes": [
+    1340,
+    1000
+   ],
+   "poi_portes": [
+    1600,
+    1000
+   ]
+  },
+  "obligatoires": [
+   "poi_portes"
+  ],
+  "conditions": {
+   "premiere_nuit_dremm": "choix_ep01_loge == 1",
+   "poi_premier_rang": "choix_ep01_loge != 1"
+  },
+  "declencheurs": [
+   {
+    "apres": [
+     "poi_portes"
+    ],
+    "max_s": 0.5,
+    "noeud": "FIN"
+   },
+   {
+    "apres": [],
+    "max_s": 120,
+    "noeud": "poi_portes"
+   }
+  ]
+ }
+}
