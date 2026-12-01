@@ -250,8 +250,14 @@ def amb_murder_ciel():
     pointes = formants(r.standard_normal(n), (820.0, 1300.0), (30.0, 40.0), (1.0, 0.6)) * raf * 0.25 * 0.2  # sifflement presque effacé (01/12)
     orage = filtre(bruit(r, n), lo=20, hi=80) * 0.08
     moteurs = sum(a * np.sin(2 * np.pi * f * t + r.uniform(0, 6)) for f, a in ((41.2, 1.0), (61.7, 0.6), (82.4, 0.35), (123.5, 0.2)))
-    moteurs = filtre(moteurs, hi=300) * 0.05 * (0.8 + 0.2 * np.sin(2 * np.pi * t / 22.5))
-    st = st_de(v + pointes + orage, 1.5, 0.4, 7141, 6000, n) + st_de(moteurs, 5.0, 0.85, 7143, 1500, n)
+    moteurs = filtre(moteurs, hi=300) * 0.025 * (0.8 + 0.2 * np.sin(2 * np.pi * t / 22.5))
+    gouttes = np.zeros(n)                                                              # les épines qui s'égouttent (relevé QA 01/12 : ciel vide)
+    for _ in range(70):
+        kk = mk(0.08)
+        tt = np.arange(kk) / SR
+        place(gouttes, np.sin(2 * np.pi * r.uniform(900, 2200) * tt) * np.exp(-tt * 70) * r.uniform(0.04, 0.16), r.uniform(0, 44.0))
+    st = (st_de(v + pointes + orage, 1.5, 0.4, 7141, 6000, n) + st_de(moteurs, 5.0, 0.85, 7143, 1500, n)
+          + st_de(gouttes, 2.0, 0.5, 7145, 5000, n))
     return boucler(st, L, 4.0)
 
 

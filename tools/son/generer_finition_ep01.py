@@ -310,8 +310,8 @@ def amb_vs_galerie():
     L = mk(60.0)
     n = L + mk(6)
     t = np.arange(n) / SR
-    coeur = coeur_du_vaisseau(r, n, 0.3) * 0.25                                      # contrôle ép. 1 (01/12) : moins de grave
-    verre = formants(r.standard_normal(n), (180.0, 410.0, 930.0), (4.0, 6.0, 9.0), (1.0, 0.6, 0.25)) * 0.14 * 2.0  # la verrière porte le lieu, plus l'air (01/12)
+    coeur = coeur_du_vaisseau(r, n, 0.3) * 0.12                                      # contrôle ép. 1 (01/12) : moins de grave
+    verre = formants(r.standard_normal(n), (180.0, 410.0, 930.0), (4.0, 6.0, 9.0), (1.0, 0.6, 0.25)) * 0.14 * 3.0  # la verrière porte le lieu, plus l'air (01/12)
     verre *= 0.8 + 0.2 * np.sin(2 * np.pi * t / 17.0)
     air = filtre(bruit(r, n), lo=300, hi=1600) * 0.1 * (0.85 + 0.15 * np.sin(2 * np.pi * t / 11.0))
     air = adoucir(air, 0.3)  # vent adouci (retour de l'utilisateur, 01/12)
@@ -338,8 +338,8 @@ def amb_barge_galerie():
     for f, a in ((40.0, 1.0), (60.0, 0.5), (80.0, 0.35), (120.0, 0.15)):
         moteur += a * np.sin(2 * np.pi * f * t + r.uniform(0, 6.3))
     moteur = moteur * 0.03 * (0.9 + 0.1 * np.sin(2 * np.pi * t / 21.0)) + bruit(r, n, lo=25, hi=110) * 0.045  # contrôle ép. 1 (01/12)
-    moteur = moteur * 0.6  # moins de grave une fois l'air adouci (01/12)
-    baie = formants(r.standard_normal(n), (240.0, 520.0), (5.0, 8.0), (1.0, 0.4)) * 0.06 * 2.0  # la baie porte le lieu (01/12)
+    moteur = moteur * 0.3  # moins de grave une fois l'air adouci (01/12)
+    baie = formants(r.standard_normal(n), (240.0, 520.0), (5.0, 8.0), (1.0, 0.4)) * 0.06 * 3.0  # la baie porte le lieu (01/12)
     for _ in range(9):                                                                 # un rivet qui travaille dans la baie
         k = mk(0.5)
         tt = np.arange(k) / SR
@@ -388,7 +388,7 @@ if __name__ == "__main__":
     sauver("sfx_brasero_boucle", brasero_boucle(), crete=0.7, finir=False)
     sauver("sfx_lampe_sodium_boucle", lampe_sodium_boucle(), crete=0.12, finir=False)
     sauver("sfx_lumen_boucle", lumen_boucle(), crete=0.06, finir=False)
-    sauver("amb_ep02_vs_galerie", amb_vs_galerie(), crete=0.5, rms_db=-26, finir=False)
-    sauver("amb_ep05_barge_galerie", amb_barge_galerie(), crete=0.6, rms_db=-25, finir=False)
+    sauver("amb_ep02_vs_galerie", amb_vs_galerie(), crete=0.5, rms_db=-29, finir=False)
+    sauver("amb_ep05_barge_galerie", amb_barge_galerie(), crete=0.6, rms_db=-28, finir=False)
     for i in range(3):
         sauver(f"sfx_graver_eclat_{i + 1:02d}", graver_eclat(i), crete=0.5)
