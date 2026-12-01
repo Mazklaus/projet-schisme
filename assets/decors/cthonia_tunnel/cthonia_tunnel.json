@@ -94,11 +94,11 @@
       "fichier": "calques/40_personnages.png",
       "auteur": "CA1 / kit Blender",
       "distance_m": 2.75,
-      "contenu": "Vaskar enfant : seule la main dépasse, intersection basse gauche (639, 722) ; Dremm enfant accroupi derrière la lampe levée, en contre-jour de sa propre lampe ; gabarit : calques/gabarit_40_personnages.png (pas un asset)",
+      "contenu": "Vaskar enfant : seule la main dépasse, intersection basse gauche (639, 722) ; Dremm enfant en élan derrière la lampe levée (poing sur l'anse), écharpe rouge à part (42) ; gabarit : calques/gabarit_40_personnages.png (pas un asset)",
       "normal": "calques/40_personnages_normal.png",
       "ombre": "calques/40_personnages_ombre.png",
       "generateur": "cA1/cthonia_tunnel/rendu_enfants.py (Blender, -- 1920|3840) puis post_cthonia.py",
-      "statut": "validé DA (27/11) : retouche TP2 g41 haillons + finition CA1 (lambeaux, écharpe)",
+      "statut": "Dremm enfant repeint en méthode A par TP4 (exception GD 01/12), à valider DA ; main de Vaskar inchangée (TP2 g63, validée 27/11)",
       "note": "distance : 1,6 (main) et 3,9 (Dremm) m (valeur représentative ci-dessus)"
     },
     {
@@ -109,10 +109,24 @@
       "contenu": "liseré chaud peint sur le bout des doigts et les phalanges de Vaskar tournés vers la lampe (demande DA : trouver la main dans le noir) ; peut suivre le scintillement de la lampe"
     },
     {
+      "fichier": "calques/42_echarpe_dremm.png",
+      "normal": "calques/42_echarpe_dremm_normal.png",
+      "auteur": "TP4 (méthode A)",
+      "distance_m": 3.85,
+      "contenu": "écharpe rouge de Dremm enfant, calque à part pour la boucle d'ondulation (GD 01/12) ; sous elle, le corps (40) garde un drap sombre"
+    },
+    {
       "fichier": "calques/45_lampe.png",
       "auteur": "CA2",
       "distance_m": 3.6,
       "contenu": "la lampe elle-même (verre et flamme, émissif) ; la lumière est la Light2D"
+    },
+    {
+      "fichier": "calques/46_halo_lampe.png",
+      "auteur": "TP4",
+      "distance_m": 3.6,
+      "mode": "additif",
+      "contenu": "halo chaud de la lampe autour de la flamme (GD 01/12 : flamme et halo à part) ; à faire scintiller avec la Light2D (amplitude et fréquences de cle.scintillement)"
     },
     {
       "fichier": "calques/50_avant_plan.png",
