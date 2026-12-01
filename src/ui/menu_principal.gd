@@ -63,6 +63,15 @@ func _ready() -> void:
 	_premier_bouton(_menu).grab_focus.call_deferred()
 
 
+## Lancer une partie : la musique du menu part en fondu dès l'appui, pas à la sortie du menu, qui
+## reste affiché pendant le chargement (relevé QA 01/12 : elle chevauchait le carton du ch. 1).
+func _lancer(action: Callable) -> Callable:
+	return func():
+		if Son.en_cours("musique") == "mus_menu":
+			Son.musique("stop", 1.2)
+		action.call()
+
+
 ## On quitte le menu (partie lancée ou chargée) : sa musique s'efface sous le noir du chapitre.
 func _exit_tree() -> void:
 	# Fondu court (relevé QA 01/12) : fini avant le carton du ch. 1.
@@ -190,13 +199,13 @@ func _construire_menu() -> void:
 		var precision := ""
 		if not c.is_empty():
 			precision = "Ch. %s · %s" % [StyleSchisme.romain(_numero_chapitre(d.episode, d.chapitre)), c.get("titre", "")]
-		_entree(_menu, "Continuer", func(): Jeu.charger(0), precision)
-	_entree(_menu, "Nouvelle partie", func(): Jeu.nouvelle_partie())
+		_entree(_menu, "Continuer", _lancer(func(): Jeu.charger(0)), precision)
+	_entree(_menu, "Nouvelle partie", _lancer(func(): Jeu.nouvelle_partie()))
 	# Plusieurs épisodes : chacun peut se lancer depuis le menu (QA, épisodes suivants).
 	if Catalogue.ordre.size() > 1:
 		for id in Catalogue.ordre:
 			var ep := Catalogue.episode(id)
-			_entree(_menu, "Épisode %d" % ep.numero, func(): Jeu.nouvelle_partie(id), ep.titre)
+			_entree(_menu, "Épisode %d" % ep.numero, _lancer(func(): Jeu.nouvelle_partie(id)), ep.titre)
 	_entree(_menu, "Archives", _ouvrir_archives)
 	_entree(_menu, "Quitter", func(): get_tree().quit())
 
@@ -396,7 +405,7 @@ func _emplacement(i: int) -> Button:
 			var mois := ["JANV.", "FÉVR.", "MARS", "AVR.", "MAI", "JUIN", "JUIL.", "AOÛT", "SEPT.", "OCT.", "NOV.", "DÉC."]
 			col.add_child(StyleSchisme.label("%d %s · %02d:%02d" % [dt.day, mois[dt.month - 1], dt.hour, dt.minute],
 				StyleSchisme.titre(500), 15, StyleSchisme.OR_TERNI, 0.2))
-		b.pressed.connect(func(): Jeu.charger(i))
+		b.pressed.connect(_lancer(func(): Jeu.charger(i)))
 	return b
 
 
