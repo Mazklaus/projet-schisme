@@ -125,7 +125,11 @@
       "ombre": "calques/25_personnages_fond_ombre.png",
       "note_lead": "placé après 30_bibliotheque le 30/11 : les rayonnages peints passaient devant Varo et le rendaient translucide (DA)",
       "normal": "calques/25_personnages_fond_normal.png",
-      "ombre_note": "TP4 30/11 (contrat §6, GD) : l'ombre de contact cuite dans le calque passe dans 25_personnages_fond_ombre (multiplication, rendu identique) ; normales tirées de la profondeur du rendu CA1 (varo_prof). Si le calque est réexporté : relancer chaine-images/retouche/couches_codicier.py. Ancienne note : calques/40_personnages_ombre.png (multiply, noir + alpha, À PLACER SOUS 25 : ombres de Varo et de Vaskar vers la gauche, depuis la lumen et le couloir)"
+      "ombre_note": "TP4 30/11 (contrat §6, GD) : l'ombre de contact cuite dans le calque passe dans 25_personnages_fond_ombre (multiplication, rendu identique) ; normales tirées de la profondeur du rendu CA1 (varo_prof). Si le calque est réexporté : relancer chaine-images/retouche/couches_codicier.py. Ancienne note : calques/40_personnages_ombre.png (multiply, noir + alpha, À PLACER SOUS 25 : ombres de Varo et de Vaskar vers la gauche, depuis la lumen et le couloir)",
+      "lumiere": false,
+      "ambiance": false,
+      "exposition": 0.8,
+      "note_lumiere": "01/12 Lead : Varo plafonné à p90 0,30 (DA) : hors Light2D et hors ambiance, gain 0,8 en attendant une version repeinte de TP2 (alors retirer le gain)"
     },
     {
       "fichier": "calques/35_pupitre.png",
