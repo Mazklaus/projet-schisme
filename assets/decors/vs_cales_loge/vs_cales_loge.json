@@ -195,7 +195,7 @@
     }
   ],
   "normales": "convention OpenGL (Y+), alpha = alpha du calque",
-  "4k": "calques/4k/ (mêmes noms, positions px x2). 30_table, 45_bougies et 20_cale_ombre en 4k : agrandis du 1080 en attendant le rendu 4k de CA2 (01/12).",
+  "4k": "calques/4k/ (mêmes noms, positions px x2). 30_table, 45_bougies, 20_cale_ombre rendus en 4k et 20_cale réparé en 4k le 01/12 (CA2).",
   "apercus": [
     "apercu.png"
   ],
