@@ -1,5 +1,5 @@
 {
-  "_doc": "Gestes des rigs de personnages (RigPersonnage). Angles en degrés, ajoutés à la pose de repos ; négatif = vers l'avant (le personnage regarde à droite). « main » : variante de main_avant (pointe, poing). « tete » : « face » montre la tête de face. « bassin_y » : descente du bassin en px source. « duree » : temps tenu (un bloc de type peut porter la sienne). « entree_s » : entrée propre au geste (geste lent, ex. graver), à la place de celle du profil. « tenir » : le geste reste posé jusqu'au suivant (ou @geste <perso> repos). « son » : ample ou fin (bruitage choisi selon le type du rig). Transitions avec anticipation et dépassement (RigPersonnage.courbe_geste). « montre » / « cache » : pièces dédiées affichées ou masquées pendant le geste (bras_croises, mains_graver). « profils » : mouvement par type de rig (pas_rad_s, marche = amplitude, poids_px = descente du bassin au contact, entree_s / sortie_s, gestes = ampleur, souffle_s / souffle). Un geste peut porter un bloc propre à un type (« astartes »: {\"os\": …}). « casque »: \"main\" : casque tenu (tete_casque cachée, casque_main montrée). Règle Astartes (GD) : tout geste qui doit dégager la silhouette de l'armure a sa pièce de remplacement (bras_croises, bras_tendu, plus tard arme_levee) ; le rig bascule au milieu du geste, au moment le plus rapide. Postures et boucles (figurants, GD 30/11) : RigPersonnage.prendre_posture (assis, nettoyer_arme…) garde la posture sous les gestes passagers ; boucler() rejoue rarement des gestes passagers (des_cthonia, parler, hocher).",
+  "_doc": "Gestes des rigs de personnages (RigPersonnage). Angles en degrés, ajoutés à la pose de repos ; négatif = vers l'avant (le personnage regarde à droite). « main » : variante de main_avant (pointe, poing). « tete » : « face » montre la tête de face. « bassin_y » : descente du bassin en px source. « duree » : temps tenu (un bloc de type peut porter la sienne). « entree_s » : entrée propre au geste (geste lent, ex. graver), à la place de celle du profil. « tenir » : le geste reste posé jusqu'au suivant (ou @geste <perso> repos). « son » : ample ou fin (bruitage choisi selon le type du rig). Transitions avec anticipation et dépassement (RigPersonnage.courbe_geste). « montre » / « cache » : pièces dédiées affichées ou masquées pendant le geste (bras_croises, mains_graver). « profils » : mouvement par type de rig (pas_rad_s, marche = amplitude, poids_px = descente du bassin au contact, entree_s / sortie_s, gestes = ampleur, souffle_s / souffle). Un geste peut porter un bloc propre à un type (« astartes »: {\"os\": …}). « casque »: \"main\" : casque tenu (tete_casque cachée, casque_main montrée). Règle Astartes (GD) : tout geste qui doit dégager la silhouette de l'armure a sa pièce de remplacement (bras_croises, bras_tendu, plus tard arme_levee) ; le rig bascule au milieu du geste, au moment le plus rapide. Postures et boucles (figurants, GD 30/11) : RigPersonnage.prendre_posture (assis, nettoyer_arme…) garde la posture sous les gestes passagers ; boucler() rejoue rarement des gestes passagers (des_cthonia, parler, hocher). « oscillation » : os -> [amplitude °, fréquence Hz] ajoutée pendant le geste (rire). « marche » : vitesse de marche imposée au rig pendant le geste (courir).",
   "gestes": {
     "montrer": {
       "duree": 1.6,
@@ -309,6 +309,66 @@
         "main_avant": -10,
         "torse": -2,
         "tete": -4
+      }
+    },
+    "rire": {
+      "_doc": "Rire : tête rejetée, torse en arrière, épaules secouées (« oscillation » : os -> [amplitude en degrés, fréquence en Hz], pondérée par le geste).",
+      "duree": 1.4,
+      "son": "fin",
+      "os": {
+        "tete": -12,
+        "torse": 5,
+        "bras_avant": -8,
+        "avant_bras_avant": -20
+      },
+      "oscillation": {
+        "torse": [
+          2.0,
+          5.0
+        ],
+        "tete": [
+          2.5,
+          5.0
+        ]
+      }
+    },
+    "tendre_main": {
+      "_doc": "Main tendue vers l'autre (enfant qui appelle, aide offerte) : bras avant levé devant, main ouverte ; tenu.",
+      "duree": 1.6,
+      "son": "fin",
+      "tenir": true,
+      "os": {
+        "bras_avant": -62,
+        "avant_bras_avant": -12,
+        "main_avant": -6,
+        "torse": -4,
+        "tete": -3
+      }
+    },
+    "donner": {
+      "_doc": "Donner un objet : le bras avant porte la main à hauteur de poitrine vers l'autre, buste incliné ; passager.",
+      "duree": 1.8,
+      "son": "fin",
+      "os": {
+        "bras_avant": -48,
+        "avant_bras_avant": -38,
+        "main_avant": 8,
+        "torse": -7,
+        "tete": 6
+      }
+    },
+    "courir": {
+      "_doc": "Course : posture penchée, avant-bras repliés, foulée rapide (« marche » : vitesse de marche imposée au rig tant que le geste dure, 1 = pas normal). Pour une figure qui se déplace (chemin, suit_joueur).",
+      "duree": 1.0,
+      "son": "fin",
+      "tenir": true,
+      "marche": 1.6,
+      "entree_s": 0.25,
+      "os": {
+        "torse": -9,
+        "tete": -5,
+        "avant_bras_avant": -62,
+        "avant_bras_arriere": -62
       }
     },
     "repos": {
