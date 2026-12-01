@@ -211,6 +211,7 @@ KRENN: Quelqu'un doit rester où on peut encore voir.
 // MONTRER : deux capitaines arrivent en courant ; l'un frappe les portes du poing ; elles ne bougent pas.
 @plan mournival_loin
 // MONTRER : plus loin, deux autres capitaines leur tournent le dos et s'éloignent ; on n'entend rien de ce qu'ils se disent.
+@plan portes_loin
 -> premiere_nuit
 
 // ================================================================ 4. La première nuit (zone 3c)

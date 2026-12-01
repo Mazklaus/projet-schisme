@@ -89,8 +89,10 @@
 @decor davin_temple_aube
 @ambiance e3_temple_aube 2
 @musique stop 2
-@plan portes_aube
+@plan aube_attente
+@plan vaskar_foule
 > À l'aube du neuvième jour, un bruit de pierre.
+@plan portes_aube
 // MONTRER : les portes s'ouvrent, de l'intérieur ; toutes les torches se lèvent en même temps (plan portes_aube).
 @bruitage e3_clameur
 // La Légion une seule fois, ralentie, qui s'affaisse (20 s, une fois).
@@ -103,6 +105,8 @@
 @plan horus_sortie
 // MONTRER : il est debout, guéri, l'épaule fermée ; le même visage ; il sourit (plan horus_sortie).
 // MONTRER : les torches l'éclairent d'en bas ; le ciel, derrière lui, ne l'éclaire pas (règle de la DA).
+@plan horus_visage
+@plan foule_lupercal
 @clameur 2.5 LUPERCAL !
 -> regard
 
@@ -110,6 +114,7 @@
 === regard
 @plan horus_regard
 // MONTRER : ses yeux parcourent la foule ; ils s'arrêtent sur Vaskar une seconde, une seconde de trop (plan horus_regard).
+@plan foule_balayage
 -> regard_froid [si ep03_pente <= -2]
 -> regard_chaleureux
 

@@ -52,6 +52,7 @@ DREMM: Qu'on les écrase. La 27e marche la première.
 === conseil_chapelain
 ~ trait_vaskar_orgueil += 0
 ~ trait_vaskar_doute += 1
+@plan serre:chapelain
 > Vaskar ne regarde pas Horus. Il regarde le chapelain. Le chapelain sourit à quelqu'un, dans la salle.
 -> conseil_suite
 
