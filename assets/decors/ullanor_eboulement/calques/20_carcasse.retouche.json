@@ -1,0 +1,16 @@
+{
+ "statut": "fini_sans_peindre_plan",
+ "methode": "A (GD 29/11) : base 3D éclairée + img2img 0,7 / ControlNet 0,5 ; lumière basse fréquence du rendu reprise (rayon 8) ; liseré des membrures, puits de soleil et crête sous la main recollés depuis le rendu (75 %, 80 %)",
+ "sortie": "calques/20_carcasse.png",
+ "force": 0.7,
+ "controle": 0.5,
+ "graine": 41,
+ "profondeur": "base3d_v2b/profondeur.png (log)",
+ "base_blender": "chaine-images/finition-ep01/ullanor_eboulement/base3d_v2b/rendu.png",
+ "alpha": "base3d_v2b/calques/20_carcasse_eclaire_a_l_heure.png (vrais alphas CA2) ; le fond déborde sous la carcasse",
+ "source": "une seule image retouchée (eboulement_retouche.png), découpes par alpha",
+ "4k": "agrandissement + hautes fréquences du rendu 4k (0,6)",
+ "auteur": "TP3",
+ "installe": "2026-12-01T19:09:54",
+ "post": "taches sombres du sable (DA 01/12) remplies par convolution normalisée + rides + grain ; 5 cailloux réels de la retouche réduits et reposés (taches.py) ; plus de chevrons"
+}
