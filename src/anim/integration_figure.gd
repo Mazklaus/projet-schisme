@@ -136,6 +136,7 @@ varying float monde_x;
 uniform float cle_ombre = 0.0;
 // Valeur vue maximale du liseré au point le plus clair (DA 01/12 : 0,30).
 uniform float cle_pic = 0.30;
+const float TETE_RELEVE = 0.04;
 // Liseré de la clé, ajouté au fragment : la passe light() ne doit pas le rééclairer (pic doré).
 varying vec3 v_rim;
 uniform float cle_rim = 0.0;
@@ -151,6 +152,9 @@ uniform float peau_force = 1.0;
 // plus saturé de la vue gauche de Dremm passait pour de la peau : ni plafond, ni accord, teinte
 // chaude du visage (DA 01/12, galerie de fin).
 instance uniform float peut_peau = 1.0;
+// Pièce de tête : le liseré de la clé prend tout son profil côté source (DA 01/12, Vaskar de dos :
+// la tête étroite tombait sous le seuil de position dans la figure).
+instance uniform float piece_tete = 0.0;
 // Saturation minimale de la peau : plus haute pour un Astartes (l'ivoire teinté n'est pas de la peau).
 uniform float peau_sat_min = 0.18;
 const float PEAU_ACCORD = 0.3;
@@ -223,7 +227,10 @@ void fragment() {
 		vec2 pas = vec2(cle_cote * miroir_x * TEXTURE_PIXEL_SIZE.x, 0.0);
 		float vide = 1.0 - texture(TEXTURE, UV + pas * 2.0).a;
 		float troncon = step(0.35, fract(sin(floor(UV.y / max(TEXTURE_PIXEL_SIZE.y, 1e-5) / 7.0) * 12.9898) * 43758.5453));
-		float rim = cle_rim * smoothstep(0.15, 0.6, cx) * vide * troncon;
+		float cote_rim = max(smoothstep(0.15, 0.6, cx), piece_tete * smoothstep(-0.1, 0.15, cx));
+		float rim = cle_rim * cote_rim * vide * troncon;
+		// Tête côté source relevée de TETE_RELEVE (valeur vue), pour que le profil se lise.
+		COLOR.rgb += comp_canvas * TETE_RELEVE * piece_tete * smoothstep(-0.3, 0.3, cx) * step(0.001, cle_rim) * COLOR.a;
 		// Compensé du CanvasModulate comme l'ambiance (sinon le liseré disparaît dans le noir) ;
 		// valeur vue plafonnée à cle_pic au point le plus clair.
 		vec3 ajout = cle_couleur * comp_canvas * rim * COLOR.a;
@@ -427,6 +434,7 @@ func _preparer() -> void:
 		s.light_mask = Decor25D.MASQUE_LUMIERE | Decor25D.MASQUE_PERSONNAGES
 		var pp := 1.0 if peut_porter_peau(rig.type_rig, String(n)) else 0.0
 		s.set_instance_shader_parameter("peut_peau", pp)
+		s.set_instance_shader_parameter("piece_tete", 1.0 if String(n).begins_with("tete") else 0.0)
 		for c in s.get_children():
 			if c is Sprite2D:
 				(c as Sprite2D).use_parent_material = true
