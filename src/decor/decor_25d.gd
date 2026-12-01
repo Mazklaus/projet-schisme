@@ -362,6 +362,8 @@ static func depuis_planche(g: Dictionary, dossier: String) -> Dictionary:
 			c.ombre = k.ombre
 		if String(k.get("fusion", "")).contains("additif"):
 			c.melange = "addition"
+		if k.get("derriere_figures", false):
+			c.derriere_figures = true
 		for cle in ["etat", "intensite_par_etat", "couleur_intensite_par_etat", "modulate_par_etat", "boucle"]:
 			if k.has(cle):
 				c[cle] = k[cle]
@@ -1488,6 +1490,9 @@ static func _masse_flamme(tex: Texture2D, centre: Vector2) -> float:
 	return somme
 
 
+const Z_MONDE_FIGURES := 10
+
+
 func _creer_calque(dossier: String, k: Dictionary, index: int) -> Parallax2D:
 	# Une échelle nulle rend la transformée de Parallax2D non inversible : plancher minuscule.
 	var p := maxf(float(k.get("profondeur", 1.0)), 0.0001)
@@ -1502,6 +1507,11 @@ func _creer_calque(dossier: String, k: Dictionary, index: int) -> Parallax2D:
 	# c'est le « cadre de référence » de la chaîne d'images.
 	couche.scroll_offset = -(1.0 - p) * (taille / 2.0 - taille_ecran() / 2.0)
 	couche.z_index = index
+	# Le Monde des figures est à z 10 (chapitre_jouable.monde_de) : au-delà de 10 calques, les
+	# suivants passeraient devant les rigs. « derriere_figures » les garde derrière (toit du
+	# premier plan d'orvane_aube, sur lequel se tiennent Dremm et Vaskar, LD 01/12).
+	if k.get("derriere_figures", false):
+		couche.z_index = mini(index, Z_MONDE_FIGURES - 1)
 
 	var tex := CanvasTexture.new()
 	tex.diffuse_texture = load(dossier.path_join(k.fichier))

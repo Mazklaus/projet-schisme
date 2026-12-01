@@ -1752,7 +1752,7 @@ func monde_de(d: Node2D) -> Node2D:
 		m = Node2D.new()
 		m.name = "Monde"
 		m.y_sort_enabled = true
-		m.z_index = 10
+		m.z_index = Decor25D.Z_MONDE_FIGURES
 		d.add_child(m)
 	return m
 
