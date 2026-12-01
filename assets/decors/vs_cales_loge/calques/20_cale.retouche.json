@@ -36,5 +36,6 @@
  "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
  "choix": "DA 29/11 : g61",
  "pretraitement": "clair.py k=0,45 (÷ puis ×)",
- "4k": "agrandissement Lanczos de la retouche"
+ "4k": "agrandissement Lanczos de la retouche",
+ "post_tp4": "TP4 30/11 (GD, calques en aplats en jeu) : relief_jeu.py --k 2.0 --grain 0.05 (bande 1,5-12 px en luminance, teinte et alpha inchangés), 4k avec --ech 2 ; aplats en jeu 0.872 -> 0.699 (capture locale Godot 4.7.2, vs_cales_loge__sans_vaskar). Sauvegarde : avant_relief_2026-11-30/"
 }

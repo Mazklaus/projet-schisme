@@ -105,15 +105,19 @@
       "normal": "calques/20_verriere_normal.png",
       "auteur": "CA2",
       "distance_m": 30,
-      "contenu": "verrière gothique : 7 baies en arcs brisés, oculus de remplage, traverse, meneaux or sombre avec liseré de clé, vitrage teinté à 8 %"
+      "contenu": "verrière : barres verticales seules (sans traverse, DA 30/11), arcs brisés, oculus, or sombre ; vitres transparentes",
+      "retouche": "calques/20_verriere.retouche.json",
+      "methode": "A (base Blender galerie_blender.py v2 + img2img TP4)"
     },
     {
       "fichier": "calques/30_galerie.png",
       "normal": "calques/30_galerie_normal.png",
-      "ombre": "calques/30_galerie_ombre.png",
       "auteur": "CA2",
       "distance_m": 22,
-      "contenu": "murs latéraux en marbre sombre, statues dans des niches (6 m), rambarde d'or, sol de marbre crème chaud avec joints et losanges d'or incrustés, reflet net de la verrière, rebond azur faible à droite ; ombre portée des meneaux en diagonale (soleil hors champ, multiplication)"
+      "contenu": "murs latéraux en marbre sombre, statues dans des niches (6 m), rambarde d'or, sol de marbre crème chaud avec joints et losanges d'or incrustés, reflet net de la verrière, rebond azur faible à droite ; ombre portée des meneaux en diagonale (soleil hors champ, multiplication)",
+      "retouche": "calques/30_galerie.retouche.json",
+      "methode": "A (base Blender galerie_blender.py v2 + img2img TP4)",
+      "note_ombre": "méthode A : l'ombre des meneaux est peinte dans le calque éclairé ; 30_galerie_ombre retiré (sauvegarde avant_methodeA_2026-11-30)"
     },
     {
       "fichier": "calques/40_personnages.png",
@@ -141,7 +145,9 @@
       "normal": "calques/50_avant_plan_normal.png",
       "auteur": "CA2",
       "distance_m": 6,
-      "contenu": "pilier presque noir (#15130F) coupé par le bord gauche, liseré or et clé, bagues d'or sombre ; coin de bannière Luna Wolves en contre-jour en haut à droite (motif à définir avec CA1)"
+      "contenu": "pilier presque noir (#15130F) coupé par le bord gauche, liseré or et clé, bagues d'or sombre ; coin de bannière Luna Wolves en contre-jour en haut à droite (motif à définir avec CA1)",
+      "retouche": "calques/50_avant_plan.retouche.json",
+      "methode": "A (base Blender galerie_blender.py v2 + img2img TP4)"
     },
     {
       "fichier": "calques/90_particules.png",
@@ -171,6 +177,7 @@
       "note": "la flotte change de cap, toute ensemble, comme un seul animal : même inclinaison de 13° pour tous, traînées de réacteurs qui courbent de l'ancien cap vers le nouveau ; animer en tournant lentement 10_flotte_detour (pivot au centre du cadre)"
     }
   },
+  "methode": "A",
   "camera": {
     "hauteur_m": 3.65,
     "point_de_fuite_px": [
