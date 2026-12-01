@@ -40,7 +40,8 @@
     240,
     280
    ],
-   "_note": "DA 01/12 (pont fini en jeu) : armure os 35–42°, sat 0,16–0,28, p99 ≤ 0,675. Les Astartes du pont sont peints dans 40_personnages (TP2), blancs vers 0,3 avant l'éclairage du décor : seuil abaissé ; accord à la scène coupé (la moyenne du hangar est bleue)."
+   "sat_max": 0.24,
+   "_note": "DA 01/12 (pont fini en jeu) : armure os 35–42°, sat 0,16–0,28, p99 ≤ 0,675. Les Astartes du pont sont peints dans 40_personnages (TP2), blancs vers 0,3 avant l'éclairage du décor : seuil abaissé ; accord à la scène coupé (la moyenne du hangar est bleue). DA 01/12 (2) : saturation plafonnée (sat_max 0,24 : p99 0,29 sur l'armure traitée, p50 inchangé)."
   }
  }
 }

@@ -68,6 +68,7 @@ func test_blanc_os_par_decor_recouvre_les_reglages_communs() -> void:
 	assert_lt(float(b.seuil_blanc[1]), 0.65)
 	assert_eq(float(b.accord_force), 0.0)
 	assert_eq((b.exclure_px as Array).size(), 4)
+	assert_lte(float(b.sat_max), 0.30, "DA : sat p99 ≤ 0,30 sur l'armure")
 	var commun := Decor25D.blanc_os_du_decor("decor_sans_bloc")
 	assert_false(commun.has("decor"))
 	assert_eq(float(commun.accord_force), float(Decor25D.blanc_os().accord_force))
