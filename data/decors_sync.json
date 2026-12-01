@@ -307,15 +307,15 @@
  },
  "orvane_aube": {
   "fichiers": {
-   "calques/00_ciel_a_l_heure.png": "c0d04c8997675dd290712a12db54a1ef",
-   "calques/00_ciel_en_retard.png": "ed277917253691aedc0fd42ba7f27c80",
+   "calques/00_ciel_a_l_heure.png": "2ede359f857d7b3448b49ce8a2360b1e",
+   "calques/00_ciel_en_retard.png": "9f2f23025016c24bd5093307d2206fad",
    "calques/10_citadelle.png": "216e20c04d15bc41cc90844ba1f63c36",
    "calques/10_citadelle_a_l_heure.png": "5cf62867d0ecafa378d6a0eefc8341a9",
    "calques/10_citadelle_a_l_heure.retouche.json": "20cc8f5f3cad068592ddf0b7737a0183",
    "calques/10_citadelle_en_retard.png": "cffabfafa63c4a761cac386181a6ddff",
    "calques/10_citadelle_en_retard.retouche.json": "c119dccb2685ed303ea60f8d4c43fa24",
    "calques/10_citadelle_normal.png": "e07ffa3196e76d3e5d797a89abab7333",
-   "calques/12_brume.png": "6d5cfb4a9df762dd23af0a857dc38d55",
+   "calques/12_brume.png": "4c40db7f7a6f5cd14c6227b48085d82c",
    "calques/20_ville.png": "665b979a368426fc0f3ae67b39c952b3",
    "calques/20_ville_a_l_heure.png": "ba7ed6c87cb1d7194bbd3778584234d7",
    "calques/20_ville_a_l_heure.retouche.json": "dbbec0de22260e25870cded3768dd021",
