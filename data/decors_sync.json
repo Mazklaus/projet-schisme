@@ -226,7 +226,7 @@
  },
  "barge_quartiers_codicier": {
   "fichiers": {
-   "barge_quartiers_codicier.json": "14042cf5fa8c588893c36c2d57213534",
+   "barge_quartiers_codicier.json": "4aa98d9b7ae2fe86f14837e70e586e80",
    "calques/10_voute.png": "6c152c9ed43e52d33a7d17b4924cd905",
    "calques/10_voute_normal.png": "08a4221254f8de95230ac23d454e51d0",
    "calques/20_salle.png": "d3c6b04f415de35513d9668492e3f02d",
@@ -243,9 +243,8 @@
    "calques/35_pupitre.png": "078dc3e2ff71e9c4e230b6bb5ed5dd44",
    "calques/35_pupitre.retouche.json": "cc228f7117eee25949a5ae65006d2331",
    "calques/35_pupitre_normal.png": "72772c16dbb2d12f96e969fd58cd7bc3",
-   "calques/40_personnages.png": "005a61ef552e2f2bb8df36739650848a",
+   "calques/40_personnages.png": "f20e7c705dadb5e96580c2f953436bbf",
    "calques/40_personnages.retouche.json": "8f041fd2428bea4e145153f4875bc743",
-   "calques/40_personnages_normal.png": "50ef01f083bf3f2d1c3e0841ade930b8",
    "calques/40_personnages_ombre.png": "68167a60bd186d657a68001ed319db59",
    "calques/41_lisere_couloir.png": "2e8bdf39f6bb50337d80ce1e57a16757",
    "calques/45_lampe.png": "59560f05dc39f0cdc23420121adabf4a",
