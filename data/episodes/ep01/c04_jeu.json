@@ -1120,9 +1120,9 @@
       "calques": [
         {
           "calque": "Calque_70_fumees",
-          "anim": "defiler",
-          "amplitude_px": 5,
-          "periode_s": 1
+          "anim": "onduler",
+          "amplitude_px": 3,
+          "periode_s": 3
         },
         {
           "calque": "Calque_35_drapeau_gouverneur",
