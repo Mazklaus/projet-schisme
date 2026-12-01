@@ -780,6 +780,9 @@ func image_du_calque(nom: String) -> Node2D:
 	if c == null:
 		return null
 	var img := c.get_node_or_null(^"Image") as Node2D
+	# Calque à fenêtre de découpe : les anims visent l'image peinte, pas la fenêtre fixe.
+	if img and img.get_node_or_null(^"Drapeau"):
+		return img.get_node(^"Drapeau") as Node2D
 	return img if img else c as Node2D
 
 
@@ -816,6 +819,10 @@ func _animer_calque(e: Dictionary) -> void:
 				t.tween_property(img, "modulate:a", 0.0, 0.4)
 			elif e.get("puis") == "osciller":
 				t.tween_callback(_animer_calque.bind({"calque": e.calque, "anim": "osciller", "amplitude_px": 3, "periode_s": 1.6}))
+		"placer":
+			# Position de départ immédiate (étendard caché derrière la fenêtre avant de monter).
+			t.kill()
+			img.position = depart + Vector2(float(e.get("dx_px", 0.0)), float(e.get("dy_px", 0.0)))
 		"apparaitre":
 			img.modulate.a = 0.0
 			t.tween_property(img, "modulate:a", 1.0, maxf(duree, 0.01))

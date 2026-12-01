@@ -364,6 +364,8 @@ static func depuis_planche(g: Dictionary, dossier: String) -> Dictionary:
 			c.melange = "addition"
 		if k.get("derriere_figures", false):
 			c.derriere_figures = true
+		if typeof(k.get("fenetre")) == TYPE_STRING and ResourceLoader.exists(dossier.path_join(k.fenetre)):
+			c.fenetre = k.fenetre
 		for cle in ["etat", "intensite_par_etat", "couleur_intensite_par_etat", "modulate_par_etat", "boucle"]:
 			if k.has(cle):
 				c[cle] = k[cle]
@@ -1590,8 +1592,36 @@ func _creer_calque(dossier: String, k: Dictionary, index: int) -> Parallax2D:
 		ombre.position = sprite.position
 		ombre.material = materiau_ombre()
 		couche.add_child(ombre)
+	if k.has("fenetre"):
+		_poser_fenetre(couche, sprite, dossier.path_join(k.fenetre))
 	add_child(couche)
 	return couche
+
+
+## Fenêtre de découpe fixe (étendards d'orvane_aube, CA2 01/12) : alpha = 1 - décor devant.
+## Le nœud « Image » devient la fenêtre (clip_children), l'image peinte son enfant « Drapeau » :
+## les états (modulate de « Image ») s'appliquent aux deux, les anims de la mise en scène ne
+## déplacent que le drapeau, qui passe derrière les créneaux quelle que soit sa hauteur.
+func _poser_fenetre(couche: Node, sprite: Sprite2D, chemin: String) -> void:
+	var f := Sprite2D.new()
+	# CanvasTexture comme les autres « Image » (budget, alignement : diffuse_texture).
+	var tex := CanvasTexture.new()
+	tex.diffuse_texture = load(chemin)
+	f.texture = tex
+	f.centered = false
+	f.position = sprite.position
+	f.scale = sprite.scale
+	f.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
+	f.light_mask = sprite.light_mask
+	var i := sprite.get_index()
+	couche.remove_child(sprite)
+	sprite.name = "Drapeau"
+	sprite.position = Vector2.ZERO
+	sprite.scale = Vector2.ONE
+	f.add_child(sprite)
+	f.name = "Image"
+	couche.add_child(f)
+	couche.move_child(f, i)
 
 
 ## Boucle d'images peintes (feux de la barricade : 33_feux + 33_feux_f01…f07) :

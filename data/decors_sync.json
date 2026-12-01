@@ -322,8 +322,13 @@
    "calques/20_ville_en_retard.png": "28725a1a08e3e3d26f300c182be284ad",
    "calques/20_ville_en_retard.retouche.json": "7981f975c8559516e4cf52992d31aa7b",
    "calques/20_ville_normal.png": "2a7ed44488b8877abbd2bad660be5328",
-   "calques/35_drapeau_gouverneur.png": "13c76a051f681a4bb8c7f237dcd5468c",
-   "calques/36_etendard_croissant.png": "e6f283f7db3d6da9dcb542aa27d18237",
+   "calques/34_mat_drisse_a_l_heure.png": "b74a1d389398e93b5bc205b402ae89d5",
+   "calques/34_mat_drisse_en_retard.png": "05eca3fa0c228a05407986d2d48e2b53",
+   "calques/35_drapeau_gouverneur_a_l_heure.png": "c1af782ca511f9f748850d732aec2fa1",
+   "calques/35_drapeau_gouverneur_en_retard.png": "732fe1f25b6433db358c62e9fce8d174",
+   "calques/36_etendard_croissant_a_l_heure.png": "8043f8ce9d481801a68f5944840dddd7",
+   "calques/36_etendard_croissant_en_retard.png": "710a21e8e7c412554b937439d6197e44",
+   "calques/37_fenetre_drapeaux.png": "cc8da0dbb70243a8f788b9df0e5c959b",
    "calques/46_feux.png": "4f8fcdb838e109a8a165ad43e4229793",
    "calques/50_toit.png": "2b2f3e786080c439c99a680248c09c32",
    "calques/50_toit_a_l_heure.png": "5d2771593745dd725b8bc4f8e89c02d1",
@@ -338,7 +343,7 @@
    "calques/70_fumees_a_l_heure.png": "2aa067afc968dc49d5d76d4ea6a51a42",
    "calques/70_fumees_en_retard.png": "3f8f12c655f7001eb9b6d63301cba9e6",
    "calques/90_particules.png": "4bef41d1ab55ad7309f3feaf42eed720",
-   "orvane_aube.json": "8e4b308950a489791ff78b96f28bbc98"
+   "orvane_aube.json": "e009937c477b26d75a26bb31728cf099"
   },
   "source": "episode-01/orvane_aube"
  },
