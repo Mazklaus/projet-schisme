@@ -123,6 +123,10 @@ varying float monde_x;
 // Lumière clé latérale d'un décor (data/cle_figures.json, DA 01/12 : Vaskar enfant à cthonia,
 // lanterne à droite) : liseré chaud côté source, côté opposé assombri. 0 = inactif.
 uniform float cle_ombre = 0.0;
+// Valeur vue maximale du liseré au point le plus clair (DA 01/12 : 0,30).
+uniform float cle_pic = 0.30;
+// Liseré de la clé, ajouté au fragment : la passe light() ne doit pas le rééclairer (pic doré).
+varying vec3 v_rim;
 uniform float cle_rim = 0.0;
 uniform vec3 cle_couleur = vec3(1.0, 0.82, 0.54);
 // Côté de la source (+1 : à droite de la figure à l'écran, -1 : à gauche).
@@ -142,6 +146,7 @@ void vertex() {
 	monde_x = mv.x;
 }
 void fragment() {
+	v_rim = vec3(0.0);
 	COLOR = texture(TEXTURE, UV) * COLOR;
 	if (os_force > 0.0) {
 		float lh = dot(COLOR.rgb, vec3(0.2126, 0.7152, 0.0722));
@@ -190,16 +195,24 @@ void fragment() {
 		COLOR.rgb *= 1.0 - cle_ombre * smoothstep(-0.15, 0.75, -cx);
 		// Liseré : bord de la pièce tourné vers la source (alpha voisin vide de ce côté), sur la
 		// moitié de la figure côté source seulement. Les normales peintes des rigs humains sont
-		// trop faibles et de signe variable pour ça (mesuré sur vaskar_enfant v4).
+		// trop faibles et de signe variable pour ça (mesuré sur vaskar_enfant v4). DA 01/12 : 2 px
+		// au plus, interrompu, et un pic borné (pas de halo sur un coude).
 		vec2 pas = vec2(cle_cote * miroir_x * TEXTURE_PIXEL_SIZE.x, 0.0);
-		float vide = 1.0 - 0.5 * (texture(TEXTURE, UV + pas * 3.0).a + texture(TEXTURE, UV + pas * 7.0).a);
-		float rim = cle_rim * smoothstep(0.35, 0.85, cx) * vide;
-		// Compensé du CanvasModulate comme l'ambiance (sinon le liseré disparaît dans le noir).
-		COLOR.rgb += cle_couleur * comp_canvas * rim * COLOR.a;
+		float vide = 1.0 - texture(TEXTURE, UV + pas * 2.0).a;
+		float troncon = step(0.35, fract(sin(floor(UV.y / max(TEXTURE_PIXEL_SIZE.y, 1e-5) / 7.0) * 12.9898) * 43758.5453));
+		float rim = cle_rim * smoothstep(0.35, 0.85, cx) * vide * troncon;
+		// Compensé du CanvasModulate comme l'ambiance (sinon le liseré disparaît dans le noir) ;
+		// valeur vue plafonnée à cle_pic au point le plus clair.
+		vec3 ajout = cle_couleur * comp_canvas * rim * COLOR.a;
+		float l_vue = dot((COLOR.rgb + ajout) / comp_canvas, vec3(0.2126, 0.7152, 0.0722));
+		float l_base = dot(COLOR.rgb / comp_canvas, vec3(0.2126, 0.7152, 0.0722));
+		float marge = max(cle_pic - l_base, 0.0) / max(l_vue - l_base, 1e-4);
+		v_rim = ajout * min(marge, 1.0);
+		COLOR.rgb += v_rim;
 	}
 }
 void light() {
-	vec3 albedo = COLOR.rgb / max(ambiance, vec3(0.02));
+	vec3 albedo = max(COLOR.rgb - v_rim, vec3(0.0)) / max(ambiance, vec3(0.02));
 	float ndl = max(dot(NORMAL, LIGHT_DIRECTION), 0.0);
 	vec2 n2 = NORMAL.xy;
 	float bord = pow(1.0 - clamp(NORMAL.z, 0.0, 1.0), durete);
@@ -331,6 +344,7 @@ static func cle_figures(d: Decor25D) -> Dictionary:
 				"rim": float(f.get("rim", 0.0)),
 				"couleur": Color(String(f.get("couleur", c.get("couleur", "#FFD08A")))),
 				"ombre_contact": float(f.get("ombre_contact", 1.0)),
+				"pic": float(f.get("pic", 0.30)),
 			}
 	d.set_meta("cle_figures", res)
 	return res
@@ -398,6 +412,7 @@ func _preparer() -> void:
 		var cc: Color = _cle.couleur
 		materiau.set_shader_parameter("cle_ombre", _cle.ombre)
 		materiau.set_shader_parameter("cle_rim", _cle.rim)
+		materiau.set_shader_parameter("cle_pic", _cle.pic)
 		materiau.set_shader_parameter("cle_couleur", Vector3(cc.r, cc.g, cc.b))
 		_serrer_ombre_contact(float(_cle.ombre_contact))
 	if ombre_portee == null:
