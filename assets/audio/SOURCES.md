@@ -190,3 +190,28 @@ python3 tools/son/encoder_ogg.py /tmp/wav_e2b assets/audio
 | `sfx_champ_boucle` | `champ_boucle` | 7250 | champ de force visible de la bouche du hangar | Boucle de 6 s : bourdonnement profond qui respire, grésillement fin |
 | `amb_e2_ateliers` | `amb_ateliers` | 7260 | ch. 6, les ateliers (`vs_ateliers`) | Compresseurs, pistolets à peinture lointains, outils sur la céramite, serfs qui s'appellent sans mots. 50 s |
 | `sfx_peinture_boucle` | `peinture_boucle` | 7270 | cabine de peinture visible | Boucle de 5 s : pistolet qui souffle, compresseur |
+
+### Cinématiques du ch. 4 de l'épisode 1 (`tools/son/generer_cines_ep01.py`, graines 9500 à 9594)
+
+Calés sur la feuille de temps du Level Designer (30/11). Chaque son est porté par l'élément de mise en scène qui le déclenche (clé « son »), sauf `amb_ep04_respiration` (`@ambiance` du nœud).
+
+```
+python3 tools/son/generer_cines_ep01.py /tmp/wav_cines
+python3 tools/son/encoder_ogg.py /tmp/wav_cines assets/audio
+```
+
+| Fichier | Fonction du générateur | Graine | Où il sonne | Ce que c'est |
+|---|---|---|---|---|
+| `sfx_e1_stormbirds_approche` | `stormbirds_approche` | 9500 | approche, plan stormbirds (0 à 6 s) | Soute du Stormbird : réacteurs, carlingue qui vibre, sangles ; respire sur 3 s avec la coque. 7 s |
+| `sfx_e1_breche_souffle` | `breche_souffle` | 9510 | percer_suite, à 1,8 s (éclair blanc) | Souffle qui traverse l'immeuble, masses et gravats qui retombent, poutre qui ploie, jusqu'au carton de 4,0 s. 4 s |
+| `sfx_e1_civils_sortent_01`, `sfx_e1_civils_sortent_02`, `sfx_e1_civils_sortent_03` | `civils_sortent` | 9520–9522 | evacuer, à 1,5 ; 2,4 ; 3,3 s | Un groupe qui sort en 4 s : pas pressés sur les gravats, étoffes, souffle court, sans mots |
+| `sfx_explosion_lointaine` | `explosion_lointaine` | 9530 | citadelle, à 5,0 s | Explosion de l'autre côté de la ville, sourde, qui roule entre les tours. 6 s |
+| `sfx_e1_drapeau_descend` | `drapeau_descend` | 9540 | citadelle (à l'heure), 1,5 à 4,5 s | Poulie qui grince par tirées, drisse, étoffe qui claque puis retombe. 3,3 s |
+| `sfx_e1_etendard_monte` | `etendard_monte` | 9550 | citadelle (à l'heure), 4,5 à 7 s | Drisse tirée d'un geste ample, tissu lourd qui se déploie et prend le vent. 2,9 s |
+| `sfx_stormbirds_boucle` | `stormbirds_boucle` | 9560 | citadelle, trois Stormbirds en boucle de 20 s | Boucle de 20 s : trois passages, chacun s'approche puis s'éloigne |
+| `sfx_hololithe_allume` | `hololithe_allume` | 9570 | hologramme allumé (hololithe_horus, briefing) | Claquement électrique, bourdon qui monte et se stabilise, grésillement. 4 s |
+| `sfx_hololithe_eteint` | `hololithe_eteint` | 9580 | hologramme éteint | Bourdon qui tombe et se coupe, dernier clic. 1 s |
+| `amb_ep04_respiration` | `amb_respiration` | 9590 | respiration_aube, le plan muet après l'assaut | Oreilles qui sifflent encore (s'éteint sur 7 s), puis le vent, la ville au loin, une sirène qui s'éteint, un oiseau vers 8 s. 30 s |
+| `sfx_hololithe_boucle` | `hololithe_boucle` | 9585 | tant qu'un hololithe est allumé (briefing) | Boucle de 6 s : bourdon de 110 Hz qui respire, grésillement de projection ; discret |
+| `sfx_hololithe_trace` | `hololithe_trace` | 9587 | briefing, 6e réplique : le trait tiré sur la carte | Sifflement fin qui glisse vers l'aigu, cliquetis de données, note de confirmation. 2 s |
+| `sfx_pas_titan` | `pas_titan` | 9596 | Ullanor, plan d'ouverture, à 2,0 et 6,0 s | Pas de Titan lointain : vérins qui gémissent, impact très grave, roulement sur le granit, gravats au pied. 3 s |

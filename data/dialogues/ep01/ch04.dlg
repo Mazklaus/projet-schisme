@@ -225,6 +225,7 @@ DREMM: Tu l'as entendu ? SA coupe.
 === respiration_aube
 @plan orvane_fumees
 @musique stop 2
+@ambiance ep04_respiration 1.5
 -> retombee_rues
 
 // ================================================================ 7. Retombée
