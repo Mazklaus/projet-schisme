@@ -495,6 +495,10 @@ static func depuis_guide(g: Dictionary, dossier: String) -> Dictionary:
 				for cle_l in ["force", "durete"]:
 					if k.has(cle_l):
 						c[cle_l] = float(k[cle_l])
+			elif String(k.get("fusion", "")).contains("additif"):
+				# « fusion »: « additif » du format guide (feu, fenêtres, liserés) : jusqu'ici ignoré,
+				# le calque sortait en mélange alpha.
+				c.melange = "addition"
 		else:
 			var ciel := f.get_file().begins_with("00_")
 			c.profondeur = 0.0 if ciel else 1.0
@@ -1427,6 +1431,11 @@ func _creer_calque(dossier: String, k: Dictionary, index: int) -> Parallax2D:
 		var add := CanvasItemMaterial.new()
 		add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 		sprite.material = add
+	if k.get("hors_ambiance", false) and k.get("melange", "") == "addition":
+		# Additif émissif hors ambiance (46_feu_brasero de la loge) : sa compensation (×1/ambiant,
+		# ~×15 sous #121010) amplifierait aussi les halos Light2D et écrêterait la flamme en
+		# jaune-vert ; hors de toute lumière, le jeu rend les couleurs du fichier.
+		sprite.light_mask = 0
 	if typeof(k.get("boucle")) == TYPE_DICTIONARY:
 		_boucler(sprite, dossier, k.boucle, String(couche.name))
 	if k.has("teinte"):
