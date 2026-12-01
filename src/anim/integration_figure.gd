@@ -200,7 +200,7 @@ void fragment() {
 		vec2 pas = vec2(cle_cote * miroir_x * TEXTURE_PIXEL_SIZE.x, 0.0);
 		float vide = 1.0 - texture(TEXTURE, UV + pas * 2.0).a;
 		float troncon = step(0.35, fract(sin(floor(UV.y / max(TEXTURE_PIXEL_SIZE.y, 1e-5) / 7.0) * 12.9898) * 43758.5453));
-		float rim = cle_rim * smoothstep(0.35, 0.85, cx) * vide * troncon;
+		float rim = cle_rim * smoothstep(0.15, 0.6, cx) * vide * troncon;
 		// Compensé du CanvasModulate comme l'ambiance (sinon le liseré disparaît dans le noir) ;
 		// valeur vue plafonnée à cle_pic au point le plus clair.
 		vec3 ajout = cle_couleur * comp_canvas * rim * COLOR.a;
