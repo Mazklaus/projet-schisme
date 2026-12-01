@@ -1,7 +1,7 @@
 {
  "methode": "A",
  "auteur": "TP4",
- "date": "2026-12-01T19:10:23",
+ "date": "2026-12-01T19:39:06",
  "sortie": "calques/42_echarpe_dremm.png",
  "force": 0.7,
  "profondeur": "passe Blender (complet_prof), même passe que 40_personnages",
@@ -19,5 +19,6 @@
  },
  "post": "separer_echarpe.py : teinte rouge à hystérésis, visage exclu ; normales reprises de la passe Blender (42_echarpe_dremm_normal.png)",
  "jeu": "calque à part pour une boucle d'ondulation (GD 01/12) ; à caler par Gameplay",
- "statut": "à valider DA"
+ "statut": "à valider DA",
+ "reprises": "alpha érodé de 1 px (frange, DA 01/12)"
 }

@@ -12,5 +12,6 @@
  "4k": "agrandissement + hautes fréquences du rendu 4k (0,6)",
  "auteur": "TP3",
  "installe": "2026-12-01T19:09:54",
- "post": "taches sombres du sable (DA 01/12) remplies par convolution normalisée + rides + grain ; 5 cailloux réels de la retouche réduits et reposés (taches.py) ; plus de chevrons"
+ "post": "taches sombres du sable (DA 01/12) remplies par convolution normalisée + rides + grain ; 5 cailloux réels de la retouche réduits et reposés (taches.py) ; plus de chevrons",
+ "post_monticule": "DA 01/12 (capture en jeu) : monticule de la main sans facettes (sable lissé + rides + grain, contact de la main gardé sur 5 px) ; trait clair ondulé de l'arête enfouie effacé (monticule.py)"
 }
