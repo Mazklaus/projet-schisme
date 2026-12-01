@@ -94,6 +94,16 @@
         "main_avant": 40,
         "torse": -6,
         "tete": 8
+      },
+      "astartes_gauche": {
+        "_doc": "Vue gauche (DA 01/12, galerie de fin) : le bras vers le voisin est bras_arriere ; la main se pose sur l'épaulière de Vaskar à 136 px.",
+        "os": {
+          "bras_arriere": -80,
+          "avant_bras_arriere": -35,
+          "main_arriere": 30,
+          "torse": -6,
+          "tete": 8
+        }
       }
     },
     "saluer": {

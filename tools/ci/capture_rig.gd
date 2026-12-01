@@ -110,9 +110,10 @@ func _process(_d: float) -> bool:
 			for nom in _figures:
 				var i := IntegrationFigure.de(_figures[nom])
 				if i:
-					print("INTEGRATION %s : échelle %.3f, ambiance %s, soleil %.2f, ombre portée %s" % [nom,
+					print("INTEGRATION %s : échelle %.3f, ambiance %s, soleil %.2f, ombre portée %s, contre-jour %.2f, accord cj %.2f" % [nom,
 						absf(_figures[nom].scale.y), i.materiau.get_shader_parameter("ambiance"), float(i.materiau.get_shader_parameter("soleil")),
-						i.ombre_portee.visible])
+						i.ombre_portee.visible, float(i.materiau.get_shader_parameter("contre_jour")),
+						float(i.materiau.get_shader_parameter("cj_accord")) if i.materiau.get_shader_parameter("cj_accord") != null else 0.0])
 			print("CAPTURE %d images dans %s" % [_n, _t.sortie])
 			quit()
 			return true

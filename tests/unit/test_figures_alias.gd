@@ -109,3 +109,17 @@ func test_de_dos_regard_droite_tourne_la_tete() -> void:
 	assert_eq(CJ.spec_figure({"nom": "vaskar", "de_dos": true}).posture, "")
 	assert_eq(CJ.spec_figure({"nom": "vaskar", "regard": "d"}).posture, "", "trois-quarts : inchangé")
 	assert_eq(CJ.spec_figure({"nom": "vaskar", "de_dos": true, "regard": "d", "posture": "assis"}).posture, "assis")
+
+
+func test_main_epaule_vue_gauche_prend_le_bras_arriere() -> void:
+	# Galerie de fin (DA 01/12) : en vue gauche, le bras vers Vaskar est bras_arriere.
+	var r := RigPersonnage.charger("res://assets/personnages/dremm/pied_gauche")
+	var d := RigPersonnage.charger("res://assets/personnages/dremm/pied")
+	if r == null or d == null:
+		pass_test("vues de Dremm absentes")
+		return
+	var g: Dictionary = r._gestes.gestes.main_epaule
+	assert_true(r.os_du_geste(g).has("bras_arriere"), "vue gauche : bloc astartes_gauche")
+	assert_false(d.os_du_geste(g).has("bras_arriere"), "vue droite : geste habituel")
+	r.free()
+	d.free()

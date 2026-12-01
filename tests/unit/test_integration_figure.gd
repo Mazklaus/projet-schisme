@@ -161,3 +161,15 @@ func test_cle_figures_lue_du_decor() -> void:
 	d2.id_decor = "orvane_rues"
 	add_child_autofree(d2)
 	assert_true(IntegrationFigure.cle_figures(d2).is_empty(), "absent de data/cle_figures.json, rien ne change")
+
+
+func test_cle_figures_accord_os_sans_source() -> void:
+	# orvane_barricade n'a pas de « cle.position_px » : accord d'armure oui, liseré non (DA 01/12).
+	var d := Decor25D.new()
+	d.id_decor = "orvane_barricade"
+	add_child_autofree(d)
+	var c := IntegrationFigure.cle_figures(d)
+	assert_false(c.is_empty())
+	assert_gt(float(c.accord), 0.0)
+	assert_lte(float(c.sat_max), 0.28)
+	assert_eq(float(c.rim), 0.0, "sans source, pas de liseré")
