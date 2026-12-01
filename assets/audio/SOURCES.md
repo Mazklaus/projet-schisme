@@ -85,7 +85,7 @@ python3 tools/son/encoder_ogg.py /tmp/wav_ch35 assets/audio
 | `amb_ep04_orvane_bloc` | `amb_orvane_bloc` | 6007 | ch. 4, le bloc d'habitation de la nuit à l'aube (`orvane_bloc`, crise C7) | Refaite le 30/11 pour la méthode A : les tirs et le verre visibles portent leur son. Boucle de 45 s : siège au loin (artillerie qui roule, salves laser étouffées), voix étouffées de civils (sans mots), vent dans la rue, quelques oiseaux |
 | `amb_ep04_orvane_bloc_treve` | `amb_orvane_bloc(avec_siege=False)` | 6007 | ch. 4, nœud « attendre » (la trêve) | Le même lit que `amb_ep04_orvane_bloc`, sans le siège : le cessez-le-feu s'entend |
 | `amb_ep04_orvane_matin` | `amb_orvane_matin` | 6008 | ch. 4, retombée (`orvane_aube`) | Méthode A (30/11) : feux réduits au lointain, les fumées et braises visibles portent leur son. Boucle de 45 s : feux qui finissent, conduite qui goutte, sirène qui s'éloigne, cendre dans le vent, quelques oiseaux ; identique pour toutes les branches |
-| `amb_ep05_orvane_soir` | `amb_orvane_soir` | 6009 | ch. 5, graver les morts (`orvane_soir`) | Refaite le 30/11 pour la méthode A : les braseros sont des lumières qui portent `sfx_brasero_boucle`. Boucle de 45 s : vent sur le rempart par rafales, qui siffle dans les créneaux, générateur, insectes du soir, et loin deux ciseaux qui frappent la pierre (on grave des noms) |
+| `amb_ep05_orvane_soir` | `amb_orvane_soir` | 6009 | ch. 5, graver les morts (`orvane_soir`) | Refaite le 30/11 pour la méthode A : les braseros sont des lumières qui portent `sfx_brasero_boucle`. Boucle de 45 s : vent sur le rempart par rafales, qui siffle dans les créneaux, générateur, insectes du soir, et loin deux ciseaux qui frappent la pierre (on grave des noms). 01/12 : le frère qui grave au premier plan porte son ciseau (`sfx_e1_ciseau_boucle`) ; dans l'ambiance, la gravure n'est plus que celle d'un autre frère, plus loin (×0,35). |
 
 ### Épisode 2 (`tools/son/generer_episode02.py`, préfixe `e2_`, mêmes outils)
 
@@ -226,6 +226,7 @@ python3 tools/son/encoder_ogg.py /tmp/wav_cines assets/audio
 | `sfx_hololithe_boucle` | `hololithe_boucle` | 9585 | tant qu'un hololithe est allumé (briefing) | Boucle de 6 s : bourdon de 110 Hz qui respire, grésillement de projection ; discret |
 | `sfx_hololithe_trace` | `hololithe_trace` | 9587 | briefing, 6e réplique : le trait tiré sur la carte | Sifflement fin qui glisse vers l'aigu, cliquetis de données, note de confirmation. 2 s |
 | `sfx_pas_titan` | `pas_titan` | 9596 | Ullanor, plan d'ouverture, à 2,0 et 6,0 s | Pas de Titan lointain : vérins qui gémissent, impact très grave, roulement sur le granit, gravats au pied. 3 s |
+| `sfx_e1_ciseau_boucle` | `ciseau_boucle` | 9598 | ch. 5, orvane_soir, zone graver : porté par les particules du ciseau (clé « son ») | Boucle de 12 s : maillet sur le ciseau dans la pierre, un coup toutes les 1,2 s environ, irrégulier, quelques éclats ; plus lourd que le poinçon d'Ilse, discret |
 
 ### Musique de cadre de l'épisode 1 et leitmotivs de la saga (`tools/son/generer_musique_ep01.py`, graines 9600 à 9621)
 
