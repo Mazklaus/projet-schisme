@@ -446,6 +446,8 @@ func afficher_carton_chapitre(numero: int, titre_chapitre: String, ligne_episode
 	var contenu := Chapitre.contenu_chapitre(numero, titre_chapitre, ligne_episode)
 	fond.add_child(contenu)
 	add_child(couche)
+	# La page qu'on tourne : les deux premières notes du motif de l'archive (Sound Designer 01/12).
+	Son.bruitage("carton_chapitre")
 	contenu.modulate.a = 0.0
 	var t := create_tween()
 	t.tween_property(contenu, "modulate:a", 1.0, 0.6)

@@ -2118,7 +2118,10 @@ func _finir() -> void:
 		return
 	phase = "ecran_fin"
 	joueur.actif = false
-	Son.musique("stop", 1.5)
+	# « Ce que l'archive a gardé » : la musique de fin de l'épisode (mus_<épisode>_fin), sinon le
+	# silence (Sound Designer 01/12).
+	var fin_musique := "%s_fin" % Jeu.etat.episode
+	Son.musique(fin_musique if Son.existe("mus_%s" % fin_musique) else "stop", 2.0)
 	Son.couper("ambiance", 2.5)
 	# Le dernier carton est resté noir : on passe sous le voile sans revoir la scène.
 	if is_instance_valid(carton_final):

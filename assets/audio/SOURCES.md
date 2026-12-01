@@ -215,3 +215,13 @@ python3 tools/son/encoder_ogg.py /tmp/wav_cines assets/audio
 | `sfx_hololithe_boucle` | `hololithe_boucle` | 9585 | tant qu'un hololithe est allumé (briefing) | Boucle de 6 s : bourdon de 110 Hz qui respire, grésillement de projection ; discret |
 | `sfx_hololithe_trace` | `hololithe_trace` | 9587 | briefing, 6e réplique : le trait tiré sur la carte | Sifflement fin qui glisse vers l'aigu, cliquetis de données, note de confirmation. 2 s |
 | `sfx_pas_titan` | `pas_titan` | 9596 | Ullanor, plan d'ouverture, à 2,0 et 6,0 s | Pas de Titan lointain : vérins qui gémissent, impact très grave, roulement sur le granit, gravats au pied. 3 s |
+
+### Musique de cadre de l'épisode 1 et leitmotivs de la saga (`tools/son/generer_musique_ep01.py`, graines 9600 à 9621)
+
+Leitmotivs de la saga, définis dans `tools/son/leitmotivs.py` (demande du GD, 01/12) : **Légion** sol – ré – do – la (tête du thème des Luna Wolves, deux cors à l'unisson, un seul quand il manque un frère), **Horus** ré – la – ré – do# – ré (variante qui doute : do# glisse sur do naturel), **Archive** la – fa – sol – ré (la mémoire et l'archiviste ; harpe ou cordes seules, jamais de cuivre).
+
+| Fichier | Fonction | Graine | Où | Description |
+|---|---|---|---|---|
+| `mus_menu` | `mus_menu` | 9600 | menu principal | Boucle de 51 s à 56 : pédale ré–la grave aux cordes ; l'archive à la harpe, sa réponse aux cordes une octave plus bas, la Légion une fois à un cor lointain, le chœur qui respire, la harpe qui referme |
+| `sfx_carton_chapitre` | `sfx_carton_chapitre` | 9610 | chaque carton de chapitre | La page qu'on tourne : la, fa (les deux premières notes de l'archive) à la harpe sur un ré grave qui s'ouvre et se referme. 4,5 s |
+| `mus_ep01_fin` | `mus_ep01_fin` | 9620 | écran de fin « Ce que l'archive a gardé » | Boucle de 55 s à 52 : l'archive aux cordes, la Légion à un seul cor, Horus au cor grave avec sa note qui doute, l'archive à la harpe puis au chœur, le ré à vide qui tient, sans conclusion |
