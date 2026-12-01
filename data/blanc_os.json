@@ -1,5 +1,5 @@
 {
- "_doc": "Blanc os des Astartes en essai (décision GD 30/11, en attendant l'armure 5b de CA1) : les blancs peu saturés des figurines de kit sont multipliés vers l'ivoire chaud, légèrement désaturés, et salis vers les pieds. S'applique aux calques « personnages » (shader de foule), aux calques dont le nom contient un motif de « calques » (sans vie), et aux figurants en sprite listés. « actif »: false le coupe partout. Voir src/decor/decor_25d.gd (SHADER_FOULE, SHADER_OS_SPRITE). Accord à la scène (retour DA 30/11) : teinte moyenne du décor à « accord_force », luminance plafonnée au centile « plafond_centile » du calque peint principal, liseré « lisere » venant de la clé (cle.position_px, cle.couleur).",
+ "_doc": "Blanc os des Astartes en essai (décision GD 30/11, en attendant l'armure 5b de CA1) : les blancs peu saturés des figurines de kit sont multipliés vers l'ivoire chaud, légèrement désaturés, et salis vers les pieds. S'applique aux calques « personnages » (shader de foule), aux calques dont le nom contient un motif de « calques » (sans vie), et aux figurants en sprite listés. « actif »: false le coupe partout. Voir src/decor/decor_25d.gd (SHADER_FOULE, SHADER_OS_SPRITE). Accord à la scène (retour DA 30/11) : teinte moyenne du décor à « accord_force », luminance plafonnée au centile « plafond_centile » du calque peint principal, liseré « lisere » venant de la clé (cle.position_px, cle.couleur). Bloc « decors » : réglages propres à un décor (seuil_blanc, teinte, desaturation, accord_force, exclure_px…), par-dessus les communs.",
  "actif": true,
  "teinte": "#DCD5C6",
  "force": 1.0,
@@ -24,5 +24,23 @@
  "accord_force": 0.5,
  "plafond_centile": 0.97,
  "plafond_marge": 1.15,
- "lisere": 0.25
+ "lisere": 0.25,
+ "decors": {
+  "barge_pont_embarquement": {
+   "seuil_blanc": [
+    0.08,
+    0.28
+   ],
+   "teinte": "#FFE6C4",
+   "desaturation": 0.65,
+   "accord_force": 0.0,
+   "exclure_px": [
+    740,
+    600,
+    240,
+    280
+   ],
+   "_note": "DA 01/12 (pont fini en jeu) : armure os 35–42°, sat 0,16–0,28, p99 ≤ 0,675. Les Astartes du pont sont peints dans 40_personnages (TP2), blancs vers 0,3 avant l'éclairage du décor : seuil abaissé ; accord à la scène coupé (la moyenne du hangar est bleue)."
+  }
+ }
 }
