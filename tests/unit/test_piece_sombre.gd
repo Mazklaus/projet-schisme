@@ -18,3 +18,8 @@ func test_salle_claire_inchangee() -> void:
 	var t := Vector3(1.0, 0.8, 0.55)
 	assert_eq(IntegrationFigure.teinte_accordee(t, true, 1.0), IntegrationFigure.teinte_accordee(t, true, 1.0, 0.0),
 		"sans régime sombre, l'accord validé (bq27) ne bouge pas")
+
+
+func test_plafond_saturation_armure() -> void:
+	assert_almost_eq(IntegrationFigure.sat_max_armure(0.0), 0.28, 0.001, "salle claire : os et lune, jamais kaki")
+	assert_eq(IntegrationFigure.sat_max_armure(1.0), 1.0, "pièce sombre : l'ambre de la lampe reste libre")

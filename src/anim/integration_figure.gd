@@ -58,6 +58,10 @@ const SOMBRE_LAMPE_CHROMA := 0.7
 ## seuil de compression des hautes lumières peintes (p90 de la figure vers 0,22, DA 01/12).
 const SOMBRE_GAIN := 0.45
 const SOMBRE_SPEC_SEUIL := 0.42
+## Saturation plafond de l'armure des rigs Astartes hors pièce sombre (DA 01/12 : Dremm à 0,42
+## tirait vers le kaki olive dans barge_quartiers_27). En pièce sombre, le plafond se lève pour
+## garder l'ambre de la lampe (codicier).
+const SAT_MAX_ASTARTES := 0.28
 ## CanvasModulate de référence (salle claire) : au-dessus, la carte peinte vaut la valeur vue.
 const CANVAS_REFERENCE := 0.85
 const DOS_FORCE := 0.7
@@ -88,6 +92,9 @@ uniform float contre_jour = 0.0;
 uniform vec3 comp_canvas = vec3(1.0);
 // Céramite mate (kit 5b : spéculaire -40 %) : les hautes lumières peintes sont comprimées.
 uniform float spec_seuil = 0.62;
+// Saturation maximale de l'armure après l'accord de scène (DA 01/12 : « os et lune, jamais kaki ») ;
+// 1 = libre (humains, pièce sombre où la lampe ambre colore la figure).
+uniform float sat_max = 1.0;
 const float SPEC_GARDE = 0.6;
 const float SPEC_GENOU = 0.16;
 // Blanc os des Astartes (data/blanc_os.json) : ivoire chaud un peu désaturé sur les blancs, et
@@ -146,6 +153,15 @@ void fragment() {
 	float la = dot(a0, vec3(0.2126, 0.7152, 0.0722));
 	vec3 amb_peau = min(mix(vec3(la), a0, PEAU_ACCORD) * PEAU_VALEUR, vec3(1.0)) * comp_canvas;
 	COLOR.rgb *= mix(ambiance, amb_peau, peau * peau_force);
+	if (sat_max < 1.0) {
+		vec3 c3 = COLOR.rgb;
+		float mx3 = max(c3.r, max(c3.g, c3.b));
+		float s3 = (mx3 - min(c3.r, min(c3.g, c3.b))) / max(mx3, 0.001);
+		if (s3 > sat_max) {
+			float l3 = dot(c3, vec3(0.2126, 0.7152, 0.0722));
+			COLOR.rgb = mix(c3, mix(vec3(l3), c3, sat_max / s3), 1.0 - peau);
+		}
+	}
 }
 void light() {
 	vec3 albedo = COLOR.rgb / max(ambiance, vec3(0.02));
@@ -432,6 +448,7 @@ func actualiser() -> void:
 	if rig.type_rig == "astartes":
 		materiau.set_shader_parameter("spec_seuil", lerpf(0.62, SOMBRE_SPEC_SEUIL, _sombre))
 		materiau.set_shader_parameter("lampe_chroma", lerpf(LAMPE_CHROMA_ASTARTES, SOMBRE_LAMPE_CHROMA, _sombre * (1.0 - _dos)))
+		materiau.set_shader_parameter("sat_max", sat_max_armure(_sombre * (1.0 - _dos)))
 	# Les ombres en multiplication suivent la compensation du CanvasModulate (sinon rectangle noir).
 	var noyau := rig.get_node_or_null(^"OmbreNoyau") as CanvasItem
 	if noyau and rig.ombre:
@@ -538,6 +555,12 @@ static func contre_jour_du_decor(d: Decor25D) -> float:
 			v = clampf(float(j.contre_jour_force), 0.05, 1.0)
 	d.set_meta("contre_jour_force", v)
 	return v
+
+
+## Plafond de saturation de l'armure d'un rig Astartes : SAT_MAX_ASTARTES en salle claire, levé
+## en pièce sombre (« sombre » côté lampe, 0 à 1) pour garder l'ambre de la lampe.
+static func sat_max_armure(sombre: float) -> float:
+	return lerpf(SAT_MAX_ASTARTES, 1.0, clampf(sombre, 0.0, 1.0))
 
 
 static func froid_de(teinte: Vector3, chaleur: float) -> float:
