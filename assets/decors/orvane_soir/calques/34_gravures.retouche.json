@@ -1,17 +1,18 @@
 {
-  "entree": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/orvane_soir/base3d_v4/34_gravures_neutre.png",
-  "note": "v3 (DA 30/11 18:56) : les rangées se lisaient comme des lettres latines -> encoches de décompte (groupes de 4 traits barrés, traits isolés), même zone, même gravure (profondeur, lumière rasante) ; aucun texte ni signe",
-  "statut": "a_capturer",
-  "calque": "34_gravures",
-  "methode": "main (encoches procédurales encoches_soir.py) + gravure peinte gravure_soir.py sur la pierre du 30 (méthode A)",
-  "force": 0.0,
-  "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/orvane_soir/base3d_v4/34_gravures_profondeur.png",
-  "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/orvane_soir/base3d_v4/34_gravures_neutre.png",
-  "auteur": "TP4",
-  "choix": "base v2 validée DA 30/11 03:47 (direction), réglages v3/v4 appliqués (g81)",
-  "post": "fin_soir.py : recollage ids impacts 70 % (30), fer et laiton 85 % (38), suie peinte au-dessus du brasero proche (30) ; états = calque x lumière état/neutre (rendus Blender par calque, flou 2,5 px) ; v2 (DA 30/11) : gravure peinte (gravure_soir.py) : teinte de la pierre, paroi éclairée côté lumière, paroi d'ombre, rebord clair, usure ; tracé illisible de la base 3D ; v3 : tracé = encoches_soir.py (graine 7) au lieu du tracé 3D ; normale recalculée depuis la gravure (espace caméra OpenGL, mur n0 = 0,92/0/0,39)",
-  "variantes": {
-    "soir": "34_gravures.png",
-    "crepuscule": "34_gravures_crepuscule.png"
-  }
+ "entree": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/orvane_soir/base3d_v4/34_gravures_neutre.png",
+ "note": "v3 (DA 30/11 18:56) : les rangées se lisaient comme des lettres latines -> encoches de décompte (groupes de 4 traits barrés, traits isolés), même zone, même gravure (profondeur, lumière rasante) ; aucun texte ni signe",
+ "statut": "a_capturer",
+ "calque": "34_gravures",
+ "methode": "main (encoches procédurales encoches_soir.py) + gravure peinte gravure_soir.py sur la pierre du 30 (méthode A)",
+ "force": 0.0,
+ "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/orvane_soir/base3d_v4/34_gravures_profondeur.png",
+ "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/orvane_soir/base3d_v4/34_gravures_neutre.png",
+ "auteur": "TP4",
+ "choix": "base v2 validée DA 30/11 03:47 (direction), réglages v3/v4 appliqués (g81)",
+ "post": "fin_soir.py : recollage ids impacts 70 % (30), fer et laiton 85 % (38), suie peinte au-dessus du brasero proche (30) ; états = calque x lumière état/neutre (rendus Blender par calque, flou 2,5 px) ; v2 (DA 30/11) : gravure peinte (gravure_soir.py) : teinte de la pierre, paroi éclairée côté lumière, paroi d'ombre, rebord clair, usure ; tracé illisible de la base 3D ; v3 : tracé = encoches_soir.py (graine 7) au lieu du tracé 3D ; normale recalculée depuis la gravure (espace caméra OpenGL, mur n0 = 0,92/0/0,39)",
+ "variantes": {
+  "soir": "34_gravures.png",
+  "crepuscule": "34_gravures_crepuscule.png"
+ },
+ "v4_2026-12-01": "DA 01/12 (via Lead) : les encoches de décompte se lisaient comme des bâtons (chiffres) -> noms en RAINURES illisibles et irrégulières : bandes de petits sillons presque horizontaux (±16°), rainures usées discontinues, cupules ; aucun trait vertical ni croisement en + ; même zone, même gravure (parois, lèvre, normale) ; 1080 soir et crépuscule + 4k : chaine-images/retouche/rainures_soir.py ; sauvegarde ../avant_tp4_croix_2026-12-01/"
 }
