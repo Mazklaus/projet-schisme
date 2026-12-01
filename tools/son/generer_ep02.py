@@ -33,6 +33,7 @@ def amb_vengeful_spirit():
     t = np.arange(n) / SR
     coeur = coeur_du_vaisseau(r, n)
     air = filtre(bruit(r, n), lo=250, hi=1600) * 0.035 * (0.9 + 0.1 * np.sin(2 * np.pi * t / 12.0))
+    air = air * 0.5  # moins de vent (retour de l'utilisateur, 01/12)
     gaine = formants(r.standard_normal(n), (310.0, 620.0), (8.0, 12.0), (1.0, 0.4)) * 0.03   # sifflement tenu d'une gaine
     lointain = np.zeros(n)
     for k in range(int(60.0 / 2.5) + 2):                                               # relais : 2 clics doux toutes les 2,5 s

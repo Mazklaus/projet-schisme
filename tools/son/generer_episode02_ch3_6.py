@@ -35,12 +35,13 @@ def vent(r, n, lo=150, hi=1500, force=0.06, periode=13.0, profondeur=0.6):
     g = filtre(r.standard_normal(n), hi=1.0 / periode)
     raf = 0.5 + 0.5 * np.tanh(1.5 * g / (np.std(g) + 1e-12))
     raf = 1 - profondeur + profondeur * raf
+    force *= 0.4                                                                       # moins de vent (retour de l'utilisateur, 01/12)
     return filtre(bruit(r, n), lo=lo, hi=hi) * raf * force + bruit(r, n, lo=30, hi=160) * raf * force * 1.2, raf
 
 
 def pluie(r, n, force=0.04, gouttes=600):
     """Pluie fine sur la boue et la chitine : un souffle large et des impacts épars."""
-    y = filtre(bruit(r, n), lo=800, hi=7000) * force
+    y = filtre(bruit(r, n), lo=800, hi=7000) * force * 0.5                           # le souffle de la pluie plus bas, les gouttes restent (01/12)
     for _ in range(gouttes):
         k = mk(0.01)
         place(y, filtre(bruit(r, k), lo=2000, hi=8000) * np.hanning(k) * r.uniform(0.02, 0.08), r.uniform(0, n / SR))
@@ -284,6 +285,7 @@ def lit_xenobia(r, n):
     t = np.arange(n) / SR
     v, _ = vent(r, n, 200, 2500, 0.05, 15.0, 0.4)
     eau = filtre(bruit(r, n), lo=900, hi=6000) * 0.02 * (0.85 + 0.15 * np.sin(2 * np.pi * t / 7.0))
+    eau = eau * 0.5  # moins de souffle (retour de l'utilisateur, 01/12)
     cloches = np.zeros(n)
     base = ton(-5) * 4
     for _ in range(9):

@@ -53,8 +53,11 @@ def amb_cour_or():
     n = L + mk(5)
     t = np.arange(n) / SR
     vent = filtre(bruit(r, n), lo=200, hi=1800) * (0.7 + 0.3 * np.sin(2 * np.pi * t / 20.0)) * 0.05 + bruit(r, n, lo=30, hi=150) * 0.06
+    vent = vent * 0.4  # moins de vent (retour de l'utilisateur, 01/12)
     bannieres = filtre(bruit(r, n), lo=600, hi=3000) * (0.5 + 0.5 * np.sin(2 * np.pi * t / 10.0)) ** 3 * 0.025
+    bannieres = bannieres * 0.6  # moins de souffle (retour de l'utilisateur, 01/12)
     fontaine = filtre(bruit(r, n), lo=900, hi=6000) * 0.012 + filtre(bruit(r, n), lo=200, hi=800) * 0.01
+    fontaine = fontaine * 0.5  # moins de souffle (retour de l'utilisateur, 01/12)
     loin = np.zeros(n)
     for t0 in (2.0, 22.0):                                                             # une fanfare toutes les 20 s
         place(loin, fanfare(r) * 0.25, t0)
@@ -77,6 +80,7 @@ def amb_cour_or_assaut():
     n = L + mk(5)
     t = np.arange(n) / SR
     fond = bruit(r, n, lo=30, hi=200) * 0.15 + filtre(bruit(r, n), lo=200, hi=1500) * 0.04
+    fond = fond * 0.6  # moins de vent (retour de l'utilisateur, 01/12)
     tirs = np.zeros(n)
     tc = 0.3
     while tc < 44.0:
@@ -112,6 +116,7 @@ def amb_tour():
     n = L + mk(5)
     t = np.arange(n) / SR
     vent = filtre(bruit(r, n), lo=150, hi=2000) * (0.6 + 0.4 * np.sin(2 * np.pi * t / 13.333)) * 0.08 + bruit(r, n, lo=30, hi=200) * 0.1
+    vent = vent * 0.4  # moins de vent (retour de l'utilisateur, 01/12)
     loin = np.zeros(n)
     for _ in range(14):
         place(loin, bolter(r, r.uniform(0.2, 0.5)) if r.random() < 0.5 else coup_de_feu(r, 0.3, True), r.uniform(0, 39.0))
@@ -252,11 +257,14 @@ def amb_whisperheads():
     t = np.arange(n) / SR
     rafales = 0.5 + 0.5 * np.sin(2 * np.pi * t / 12.5) * np.sin(2 * np.pi * t / 25.0 + 1)
     vent = filtre(bruit(r, n), lo=200, hi=2500) * rafales * 0.12 + bruit(r, n, lo=30, hi=150) * 0.15
+    vent = vent * 0.45  # moins de vent (retour de l'utilisateur, 01/12)
     sifflet = formants(r.standard_normal(n), (740.0,), (10.0,), (1.0,)) * rafales ** 3 * 0.12
+    sifflet = sifflet * 0.6  # moins de vent (retour de l'utilisateur, 01/12)
     pluie = filtre(bruit(r, n), lo=2000, hi=10000) * 0.03
     for _ in range(900):
         kk = mk(0.01)
         place(pluie, filtre(bruit(r, kk), lo=2500, hi=9000) * np.hanning(kk) * r.uniform(0.01, 0.05), r.uniform(0, 50.0))
+    pluie = pluie * 0.6  # moins de souffle (retour de l'utilisateur, 01/12)
     pierres = np.zeros(n)
     for _ in range(5):
         for k in range(int(r.integers(3, 7))):

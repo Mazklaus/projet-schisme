@@ -185,6 +185,7 @@ def amb_unification():
     n = L + mk(5)
     t = np.arange(n) / SR
     vent = filtre(bruit(r, n), lo=100, hi=1200) * (0.6 + 0.4 * np.sin(2 * np.pi * t / 15.0)) * 0.12
+    vent = vent * 0.4  # moins de vent (retour de l'utilisateur, 01/12)
     feu = np.zeros(n)
     for _ in range(500):
         kk = mk(0.02)
