@@ -1,4 +1,8 @@
 {
- "statut": "essai",
- "note": "DA 29/11 : non validés (figurines de kit), installés pour la capture seulement ; passeront par la chaîne 5b de CA1"
+ "fichier": "40_personnages_vaskar.png",
+ "auteur": "TP2 01/12",
+ "contenu": "40_personnages + Vaskar dans la porte (repris de l'ancienne variante, en silhouette, p90 0,16, teinte froide).",
+ "chaine": "scene_loge.py (copie de scene_5b de CA1, scène vs_cales_loge_veillee) : passe éclairée brasero pour la composition, passe NEUTRE=1 pour la peinture ; peindre_5b IDENTITE=aucune, graines 13/21/34/55/8 ; têtes s0, s3, s5 repeintes à part (retoucher preset tete_nue, x6, force 0,62) ; alpha coupé au rendu ; grade_veillee.py (accord brasero #FF9A48 60 %, gamma 1,25, occlusion du rendu, face au feu : clé basse p90 0,34 ; dos au feu : x0,38 + liseré chaud, p90 0,15-0,17 ; points clairs des yeux retirés)",
+ "lumiere_conseillee": false,
+ "4k": "agrandissement Lanczos du 1080"
 }
