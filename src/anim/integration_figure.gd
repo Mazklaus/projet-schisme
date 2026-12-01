@@ -47,6 +47,19 @@ const GAIN_LUMIERE := 2.0
 ## Force d'ambiance gardée par une figure dont la lampe principale est dans son dos.
 ## Chroma gardée des lampes (PointLight) sur l'armure des Astartes : os chaud, pas d'or.
 const LAMPE_CHROMA_ASTARTES := 0.25
+## Pièce sombre et colorée (GD/DA 30/11 : vs_quartiers_27, briefing, loge, codicier) : la valeur
+## du décor « vue » (carte × CanvasModulate) sous SOMBRE_SEUILS fait passer la figure en régime
+## sombre (0 à 1) : ombre −35 %, accord à 50 % vers la source, hautes lumières teintées par elle.
+const SOMBRE_SEUILS := Vector2(0.10, 0.20)
+const SOMBRE_OMBRE := 0.35
+const SOMBRE_ACCORD := 0.5
+const SOMBRE_LAMPE_CHROMA := 0.7
+## Pièce sombre : part des lampes gardée (seul le côté tourné vers la source garde un liseré) et
+## seuil de compression des hautes lumières peintes (p90 de la figure vers 0,22, DA 01/12).
+const SOMBRE_GAIN := 0.45
+const SOMBRE_SPEC_SEUIL := 0.42
+## CanvasModulate de référence (salle claire) : au-dessus, la carte peinte vaut la valeur vue.
+const CANVAS_REFERENCE := 0.85
 const DOS_FORCE := 0.7
 const GAIN_SALLE_SOMBRE := 0.4
 ## Part de la teinte de scène prise par un humain (l'Astartes suit data/blanc_os.json) :
@@ -76,8 +89,9 @@ uniform float contre_jour = 0.0;
 // Compensation du CanvasModulate (1 / sa couleur) déjà comprise dans « ambiance ».
 uniform vec3 comp_canvas = vec3(1.0);
 // Céramite mate (kit 5b : spéculaire -40 %) : les hautes lumières peintes sont comprimées.
-const float SPEC_SEUIL = 0.62;
+uniform float spec_seuil = 0.62;
 const float SPEC_GARDE = 0.6;
+const float SPEC_GENOU = 0.16;
 // Blanc os des Astartes (data/blanc_os.json) : ivoire chaud un peu désaturé sur les blancs, et
 // crasse qui monte depuis les pieds (pieds_y, hauteur : figure en coordonnées du canvas).
 uniform float os_force = 0.0;
@@ -104,8 +118,13 @@ void fragment() {
 	COLOR = texture(TEXTURE, UV) * COLOR;
 	if (os_force > 0.0) {
 		float lh = dot(COLOR.rgb, vec3(0.2126, 0.7152, 0.0722));
-		if (lh > SPEC_SEUIL) {
-			COLOR.rgb *= (SPEC_SEUIL + (lh - SPEC_SEUIL) * SPEC_GARDE) / lh;
+		// Genou doux (DA 30/11 : la compression linéaire faisait une marche visible) : la pente
+		// passe de 1 à SPEC_GARDE sur SPEC_GENOU au-dessus du seuil, sans cassure.
+		float au_dessus = max(lh - spec_seuil + 0.5 * SPEC_GENOU, 0.0);
+		float comp = au_dessus < SPEC_GENOU ? au_dessus * au_dessus / (2.0 * SPEC_GENOU) : au_dessus - 0.5 * SPEC_GENOU;
+		float lh2 = lh - (1.0 - SPEC_GARDE) * comp;
+		if (lh > 0.001) {
+			COLOR.rgb *= lh2 / lh;
 		}
 		vec3 c = COLOR.rgb;
 		float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
@@ -168,6 +187,9 @@ var _dos := 0.0
 var _dos_echantillon := 0.0
 ## Luminance moyenne des pièces peintes (albédo) : référence de l'accord de valeur.
 var _albedo := LUMA_REFERENCE
+## Régime « pièce sombre » au dernier échantillon (0 à 1), et teinte de la lampe chaude dominante.
+var _sombre := 0.0
+var _teinte_lampe := Vector3.ZERO
 
 
 ## Intègre le rig au décor ; sans décor (ou décor sans caméra), seule la lumière s'applique.
@@ -407,7 +429,11 @@ func actualiser() -> void:
 		# Salle très sombre éclairée de lampes (vs_cales_loge, CanvasModulate #121010) : à gain
 		# plein, les lampes chromaient l'armure (DA 30/11) ; l'os doit rester mat.
 		gain *= lerpf(GAIN_SALLE_SOMBRE, 1.0, smoothstep(0.05, 0.4, c.get_luminance()))
+	gain *= lerpf(1.0, SOMBRE_GAIN, _sombre)
 	materiau.set_shader_parameter("gain_lumiere", gain)
+	if rig.type_rig == "astartes":
+		materiau.set_shader_parameter("spec_seuil", lerpf(0.62, SOMBRE_SPEC_SEUIL, _sombre))
+		materiau.set_shader_parameter("lampe_chroma", lerpf(LAMPE_CHROMA_ASTARTES, SOMBRE_LAMPE_CHROMA, _sombre * (1.0 - _dos)))
 	# Les ombres en multiplication suivent la compensation du CanvasModulate (sinon rectangle noir).
 	var noyau := rig.get_node_or_null(^"OmbreNoyau") as CanvasItem
 	if noyau and rig.ombre:
@@ -460,7 +486,12 @@ func ambiance_locale(p: Vector2) -> Color:
 	var l := maxf(0.2126 * m.x + 0.7152 * m.y + 0.0722 * m.z, 0.001)
 	# Le soleil n'est reçu que là où le décor est peint au soleil (luminance haute).
 	_soleil = smoothstep(SOLEIL_SEUILS.x, SOLEIL_SEUILS.y, l)
-	var force := clampf(l * ACCORD_VALEUR / maxf(_albedo, 0.05), AMBIANCE_MIN, AMBIANCE_MAX)
+	# Valeur vue du décor : la carte est peinte avant le CanvasModulate ; une salle assombrie
+	# (loge #121010) ne doit pas donner à l'armure la clarté de la peinture brute.
+	var lv := l * facteur_canvas()
+	_sombre = 1.0 - smoothstep(SOMBRE_SEUILS.x, SOMBRE_SEUILS.y, lv)
+	var force := clampf(lv * ACCORD_VALEUR / maxf(_albedo, 0.05), AMBIANCE_MIN * (1.0 - SOMBRE_OMBRE * _sombre), AMBIANCE_MAX)
+	force *= 1.0 - SOMBRE_OMBRE * _sombre
 	# Contre-jour : la part de ciel derrière la figure l'assombrit (DA 30/11, galeries à baie).
 	_contre_jour = ciel / n
 	# Lampe dans le dos (porte) : la face est dans l'ombre, la figure se découpe en silhouette.
@@ -476,8 +507,13 @@ func ambiance_locale(p: Vector2) -> Color:
 	force = maxf(force * cj, AMBIANCE_MIN * cj)
 	var chaleur := maxf(_soleil, chaleur_lumieres(p - Vector2(0.0, h * 0.5)))
 	var tn := m / maxf(m.x, maxf(m.y, m.z))
+	# Pièce sombre éclairée d'une lampe chaude : la teinte vue est celle de la lampe (feu, ambre).
+	if _sombre > 0.0 and _teinte_lampe != Vector3.ZERO:
+		# (pas en silhouette devant une lampe froide : la porte de la loge garde son liseré froid)
+		tn = tn.lerp(_teinte_lampe, 0.5 * _sombre * chaleur * (1.0 - _dos))
+		tn /= maxf(tn.x, maxf(tn.y, tn.z))
 	_froid = froid_de(tn, chaleur) if rig.type_rig == "astartes" else 0.0
-	var teinte := teinte_accordee(tn, rig.type_rig == "astartes", chaleur)
+	var teinte := teinte_accordee(tn, rig.type_rig == "astartes", chaleur, _sombre * (1.0 - _dos))
 	return Color(teinte.x * force, teinte.y * force, teinte.z * force)
 
 
@@ -510,14 +546,15 @@ static func froid_de(teinte: Vector3, chaleur: float) -> float:
 	return clampf((teinte.z - teinte.x) * 10.0, 0.0, 1.0) * (1.0 - clampf(chaleur, 0.0, 1.0))
 
 
-static func teinte_accordee(teinte: Vector3, astartes: bool, chaleur := 1.0) -> Vector3:
+static func teinte_accordee(teinte: Vector3, astartes: bool, chaleur := 1.0, sombre := 0.0) -> Vector3:
 	if not astartes:
 		# Humain : une teinte de scène saturée (aube bleue) éteindrait les bruns ; 75 %, et 50 %
 		# sous une source chaude (soleil peint, lampe chaude), qui éclaire déjà la figure.
 		var th := Vector3.ONE.lerp(teinte, lerpf(ACCORD_HUMAIN, ACCORD_HUMAIN_CHAUD, clampf(chaleur, 0.0, 1.0)))
 		return th / maxf(th.x, maxf(th.y, th.z))
 	var froid := froid_de(teinte, chaleur)
-	var accord_chaud := float(Decor25D.blanc_os().get("accord_force", 0.5)) * ACCORD_ASTARTES_RIG
+	var accord_chaud := lerpf(float(Decor25D.blanc_os().get("accord_force", 0.5)) * ACCORD_ASTARTES_RIG,
+		SOMBRE_ACCORD, sombre)
 	var accord := lerpf(accord_chaud, ACCORD_ASTARTES_FROID, froid)
 	var t := Vector3.ONE.lerp(teinte, accord) * CHAUD_ASTARTES.lerp(Vector3.ONE, froid)
 	t.y = minf(t.y, t.x)  # jamais plus vert que rouge : sur l'ivoire, ça vire au kaki
@@ -536,10 +573,19 @@ static func teinte_accordee(teinte: Vector3, astartes: bool, chaleur := 1.0) -> 
 	return t / maxf(t.x, maxf(t.y, t.z))
 
 
+## Part de la peinture vue à travers le CanvasModulate (1 en salle claire, ~0,28 sous #121010).
+func facteur_canvas() -> float:
+	if not is_instance_valid(_ambiance_canvas) or not _ambiance_canvas.visible:
+		return 1.0
+	return sqrt(clampf(_ambiance_canvas.color.get_luminance() / CANVAS_REFERENCE, 0.0, 1.0))
+
+
 ## Chaleur reçue des lampes chaudes du décor (PointLight2D à dominante rouge) au point p (mi-hauteur
 ## de la figure) : 0 à 1. Une lampe qui touche la figure, même faible (liseré sodium), compte pleinement.
 func chaleur_lumieres(p: Vector2) -> float:
 	var c := 0.0
+	var meilleure := 0.0
+	_teinte_lampe = Vector3.ZERO
 	for l in _lumieres:
 		if not is_instance_valid(l):
 			continue
@@ -552,7 +598,12 @@ func chaleur_lumieres(p: Vector2) -> float:
 		var portee := (lum.texture.get_size().x * lum.texture_scale * 0.5) if lum.texture else 512.0
 		var dist := lp.distance_to(p)
 		if dist < portee:
-			c = maxf(c, smoothstep(0.02, 0.1, lum.energy * (1.0 - dist / portee)))
+			var k := lum.energy * (1.0 - dist / portee)
+			c = maxf(c, smoothstep(0.02, 0.1, k))
+			if k > meilleure:
+				meilleure = k
+				var lc := Vector3(lum.color.r, lum.color.g, lum.color.b)
+				_teinte_lampe = lc / maxf(lc.x, maxf(lc.y, lc.z))
 	return c
 
 
