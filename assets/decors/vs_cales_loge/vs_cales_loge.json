@@ -177,8 +177,29 @@
       "fichier": "calques/45_bougies.png",
       "auteur": "CA2",
       "distance_m": 6.3,
-      "contenu": "feu du brasero (flammes basses penchées, lit de braises) et 4 veilleuses au sol (émissif) ; positions dans cle et veilleuses",
-      "note": "DA 01/12 : les flammes 3D se lisent comme de petites pyramides ; à repeindre en langues de feu souples et dissymétriques, braises qui débordent de la coupe"
+      "contenu": "braises peintes du brasero (fentes rougeoyantes entre les morceaux de charbon du calque 30) et 4 veilleuses au sol (émissif) ; le feu du brasero est dans 46 (animé)"
+    },
+    {
+      "fichier": "calques/46_feu_brasero_f01.png",
+      "auteur": "CA2",
+      "distance_m": 6.3,
+      "ordre": 46,
+      "fusion": "additif",
+      "emissif": true,
+      "anim": "flammes du brasero 6-9 Hz",
+      "boucle": {
+        "images": [
+          "calques/46_feu_brasero_f01.png",
+          "calques/46_feu_brasero_f02.png",
+          "calques/46_feu_brasero_f03.png",
+          "calques/46_feu_brasero_f04.png",
+          "calques/46_feu_brasero_f05.png",
+          "calques/46_feu_brasero_f06.png",
+          "calques/46_feu_brasero_f07.png"
+        ],
+        "ips": 10
+      },
+      "contenu": "feu du brasero en 7 images en boucle (DA 01/12) : flammes basses et irrégulières, cœur jaune pâle, bords orange qui virent au rouge sombre, voile de fumée chaude ; généré par cA2/finition/loge_feu_brasero.py (1080 et 4k)"
     },
     {
       "fichier": "calques/50_avant_plan.png",
@@ -351,7 +372,6 @@
       ]
     ]
   },
-  "statut_loge_v2": "base brasero validée DA (01/12, 10:15) ; à la retouche : flammes en langues souples et dissymétriques (pas de pyramides), braises qui débordent de la coupe",
   "boucles": [
     "bougie_boucle"
   ],

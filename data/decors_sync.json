@@ -710,14 +710,21 @@
    "calques/40_personnages_vaskar.retouche.json": "03bfb76f4f78f50933e200729f0d7b48",
    "calques/40_personnages_vaskar_normal.png": "dbef616c7b9282c5e024c45d757ed342",
    "calques/40_personnages_vaskar_ombre.png": "cefd51c61e7cc2a776764db88616df44",
-   "calques/45_bougies.png": "123e86cdd824b35dc4620564b004852f",
+   "calques/45_bougies.png": "0f7d0e17267143038587cab0483e2991",
+   "calques/46_feu_brasero_f01.png": "8dd7dae6c444b99feb2eaa6d9383991d",
+   "calques/46_feu_brasero_f02.png": "db21b70e2df8d2918975019b3d6ff538",
+   "calques/46_feu_brasero_f03.png": "d0055dbebb33827ad84164c15e6e4610",
+   "calques/46_feu_brasero_f04.png": "39b0ae9ee6df963c048c1a86087fa9dd",
+   "calques/46_feu_brasero_f05.png": "c5a5cd11060a04584becb88221c38e42",
+   "calques/46_feu_brasero_f06.png": "78da10d33ea403ec6a6d26c23961db4e",
+   "calques/46_feu_brasero_f07.png": "57a1e29e655984464a122d6e91157515",
    "calques/50_avant_plan.png": "8c1a5a06823e67aff3158ffd1e28b842",
    "calques/50_avant_plan.retouche.json": "9ce09a1634905819b838348f9b3cf6fb",
    "calques/50_avant_plan_normal.png": "ef0432a27dca92ad10a73704995f3370",
    "calques/90_particules.png": "76b52c95b70cbc9de092f69ff75801d5",
    "calques/gabarit_25_personnages_fond.png": "7cee6ed9312dcadd76a5f137488754a4",
    "calques/gabarit_40_personnages.png": "c102b78237d3cd5a8ba2000930950b6c",
-   "vs_cales_loge.json": "6ef7c97de7a3b612e8c1fac27d511b36"
+   "vs_cales_loge.json": "a03210f5e430cc951dbb99e8ae7c8046"
   },
   "source": "episode-01/vs_cales_loge"
  },
