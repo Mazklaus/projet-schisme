@@ -64,6 +64,9 @@ const SOMBRE_SPEC_SEUIL := 0.42
 const SAT_MAX_ASTARTES := 0.28
 ## CanvasModulate de référence (salle claire) : au-dessus, la carte peinte vaut la valeur vue.
 const CANVAS_REFERENCE := 0.85
+## Plancher de force d'ambiance des figures dans un décor « plein_air » (DA 01/12).
+const PLEIN_AIR_FORCE := 1.0
+const PLEIN_AIR_FORCE_MAX := 1.5
 const DOS_FORCE := 0.7
 const GAIN_SALLE_SOMBRE := 0.4
 ## Part de la teinte de scène prise par un humain (l'Astartes suit data/blanc_os.json) :
@@ -476,7 +479,9 @@ func ambiance_locale(p: Vector2) -> Color:
 	var carte := carte_ambiance(decor)
 	if carte == null:
 		return Color.WHITE
-	var h := hauteur_px(_camera, p.y, taille_m)
+	# Hauteur vue, échelle du point comprise (« echelle » ×6 du toit d'orvane_aube) : sans elle,
+	# la fenêtre ne couvre que le sol sous les pieds et la figure passe en pièce sombre (DA 01/12).
+	var h := hauteur_px(_camera, p.y, taille_m) * facteur
 	if h <= 0.0:
 		h = rig.hauteur() * absf(rig.scale.y)
 	var t := decor.taille if decor.taille.x > 0.0 else Vector2(1920, 1080)
@@ -508,6 +513,13 @@ func ambiance_locale(p: Vector2) -> Color:
 	var lv := l * facteur_canvas()
 	_sombre = 1.0 - smoothstep(SOMBRE_SEUILS.x, SOMBRE_SEUILS.y, lv)
 	var force := clampf(lv * ACCORD_VALEUR / maxf(_albedo, 0.05), AMBIANCE_MIN * (1.0 - SOMBRE_OMBRE * _sombre), AMBIANCE_MAX)
+	# Plein air (« plein_air » du JSON du décor, DA 01/12 : la citadelle de jour) : jamais de régime
+	# de pièce sombre, et un plancher de valeur pour que l'armure se lise os clair sur un toit peint
+	# sombre (la figure vise p50 0,35–0,45).
+	var pa := plein_air_du_decor(decor)
+	if pa > 0.0:
+		_sombre = 0.0
+		force = maxf(force, pa)
 	force *= 1.0 - SOMBRE_OMBRE * _sombre
 	# Contre-jour : la part de ciel derrière la figure l'assombrit (DA 30/11, galeries à baie).
 	_contre_jour = ciel / n
@@ -556,6 +568,27 @@ static func contre_jour_du_decor(d: Decor25D) -> float:
 		if typeof(j) == TYPE_DICTIONARY and typeof(j.get("contre_jour_force")) in [TYPE_FLOAT, TYPE_INT]:
 			v = clampf(float(j.contre_jour_force), 0.05, 1.0)
 	d.set_meta("contre_jour_force", v)
+	return v
+
+
+## Plancher de force des figures d'un décor de plein jour : « plein_air » du JSON (true vaut
+## PLEIN_AIR_FORCE, un nombre donne le plancher), 0 si absent.
+static func plein_air_du_decor(d: Decor25D) -> float:
+	if d == null:
+		return 0.0
+	if d.has_meta("plein_air"):
+		return d.get_meta("plein_air")
+	var v := 0.0
+	var chemin := Decor25D.chemin_json(d.id_decor)
+	if FileAccess.file_exists(chemin):
+		var j = JSON.parse_string(FileAccess.get_file_as_string(chemin))
+		if typeof(j) == TYPE_DICTIONARY:
+			var x = j.get("plein_air")
+			if typeof(x) == TYPE_BOOL and x:
+				v = PLEIN_AIR_FORCE
+			elif typeof(x) in [TYPE_FLOAT, TYPE_INT]:
+				v = clampf(float(x), 0.0, PLEIN_AIR_FORCE_MAX)
+	d.set_meta("plein_air", v)
 	return v
 
 

@@ -2,5 +2,8 @@
   "_doc": "Échelle en jeu des accessoires peints au double (contrat v1 de CA1 : humain de 340 px en source, 170 px en jeu). Absent : 1.",
   "ilse": 0.5,
   "ilse_plaque": 0.5,
-  "ilse_main": 0.5
+  "ilse_main": 0.5,
+  "civil": 0.5,
+  "civile": 0.5,
+  "soldat_armee": 0.5
 }

@@ -998,7 +998,10 @@ func appliquer_rebond(amb: Color) -> void:
 			continue
 		var m := Color.WHITE
 		if amb.a > 0.0:
-			m = Color(1.0 / maxf(amb.r, 0.2), 1.0 / maxf(amb.g, 0.2), 1.0 / maxf(amb.b, 0.2))
+			# « hors_ambiance » : compensation complète (une figure peinte rend les valeurs de son
+			# fichier même sous un ambiant très sombre, loge #121010) ; le rebond seul reste plafonné.
+			var plancher := 0.05 if c.has_meta("hors_ambiance") else 0.2
+			m = Color(1.0 / maxf(amb.r, plancher), 1.0 / maxf(amb.g, plancher), 1.0 / maxf(amb.b, plancher))
 		if c.has_meta("rebond"):
 			m = Color(m.r * (1.0 + force * rc.r), m.g * (1.0 + force * rc.g), m.b * (1.0 + force * rc.b))
 		c.modulate = Color(m.r, m.g, m.b, c.modulate.a)

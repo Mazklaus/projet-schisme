@@ -701,7 +701,10 @@ def analyser(ep, racine, dossier_dlg=None, sequencier=None, decors_ext=()):
             if zone.get("personnage"):
                 larges.setdefault(zone["personnage"], set()).add(cid)
             for f in (zone.get("figurants") or {}).values():
-                larges.setdefault(f, set()).add(cid)
+                # un nom, ou un objet {nom, posture, …} (ChapitreJouable.spec_figure)
+                nom = f.get("nom") if isinstance(f, dict) else f
+                if nom:
+                    larges.setdefault(nom, set()).add(cid)
     for n in noeuds:
         for loc in n["locuteurs"]:
             if loc.lower() in registre:

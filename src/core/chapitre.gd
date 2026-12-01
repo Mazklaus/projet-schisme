@@ -58,6 +58,11 @@ func _ready() -> void:
 static var cartons_chapitre := true
 
 
+## Vrai pendant le carton de début de chapitre : le noir initial de la scène attend la fin du carton
+## (et le premier @decor) avant de se lever (QA 01/12 : Ullanor entrevu entre le carton et l'archive).
+var carton_en_cours := false
+
+
 static var _cartons := {}
 
 
@@ -93,7 +98,9 @@ func _lancer_apres_carton(depart: String) -> void:
 	for ch in c.get("chapitres", []):
 		if int(ch.get("numero", 0)) == numero:
 			titre = String(ch.get("titre", titre))
+	carton_en_cours = true
 	await afficher_carton_chapitre(numero, titre, ligne)
+	carton_en_cours = false
 	if is_inside_tree():
 		boite.lancer(lecteur, depart)
 
