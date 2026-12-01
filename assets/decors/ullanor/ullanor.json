@@ -282,7 +282,8 @@
         ],
         "rotation_max_deg": 15,
         "plat": false
-      }
+      },
+      "exposition": 0.42
     },
     {
       "fichier": "calques/48_dremm.png",
@@ -304,7 +305,8 @@
         ],
         "rotation_max_deg": 15,
         "plat": false
-      }
+      },
+      "exposition": 0.42
     },
     {
       "fichier": "calques/50_avant_plan.png",
