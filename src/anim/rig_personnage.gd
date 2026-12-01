@@ -69,6 +69,9 @@ var marche := 0.0
 var _marche_geste := 0.0
 ## Tête : rotation supplémentaire (degrés) et vue de face.
 var regard_deg := 0.0
+## Sens des angles : 1 pour une vue qui regarde à droite (contrat), -1 pour une vue pied_gauche
+## peinte (l'avant est à gauche : gestes, marche et regard tournent dans l'autre sens).
+var sens := 1.0
 
 var _gestes: Dictionary = {}
 var _entree := 0.35
@@ -209,6 +212,7 @@ func construire(d: Dictionary, dossier: String) -> void:
 	perso = StringName(d.get("perso", ""))
 	name = String(perso) if perso != &"" else "Rig"
 	type_rig = String(d.get("type", "humain"))
+	sens = -1.0 if String(d.get("vue", "")).ends_with("gauche") else 1.0
 	# Pièces peintes en x2 et réduites en jeu (une Astartes à 2,45 m fait environ 200 px) :
 	# sans mipmaps, le filtrage linéaire crénelait hanches et cuisses (DA 30/11). Les .import des
 	# pièces génèrent leurs mipmaps ; les enfants héritent du filtre.
@@ -580,7 +584,7 @@ func avancer(delta: float) -> void:
 		angles["epauliere_" + c] = -float(angles.get("bras_" + c, 0.0)) * (1.0 - EPAULIERE_SUIT)
 	for n in os:
 		var base: String = VARIANTES.get(n, n)
-		os[n].rotation = deg_to_rad(float(angles.get(base, 0.0)))
+		os[n].rotation = deg_to_rad(float(angles.get(base, 0.0))) * sens
 		os[n].position = repos[n]
 	for racine in squelette.get_children():
 		racine.position = repos[String(racine.name)] + Vector2(0, bob + _bassin_y)

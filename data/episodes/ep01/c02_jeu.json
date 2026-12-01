@@ -344,7 +344,8 @@
             1010,
             820
           ],
-          "_point": "point de rig (GD 30/11) calé par le LD ; Lead 30/11 : Vaskar retiré de la peinture de vs_galerie (aval DA), le rig est posé"
+          "_point": "point de rig (GD 30/11) calé par le LD ; Lead 30/11 : Vaskar retiré de la peinture de vs_galerie (aval DA), le rig est posé",
+          "regard": "gauche"
         },
         {
           "id": "vaskar",
@@ -424,7 +425,8 @@
             1010,
             820
           ],
-          "_point": "point de rig (GD 30/11) calé par le LD ; Lead 30/11 : Vaskar retiré de la peinture de vs_galerie (aval DA), le rig est posé"
+          "_point": "point de rig (GD 30/11) calé par le LD ; Lead 30/11 : Vaskar retiré de la peinture de vs_galerie (aval DA), le rig est posé",
+          "regard": "gauche"
         },
         {
           "id": "vaskar",
