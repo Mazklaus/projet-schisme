@@ -330,7 +330,8 @@ func _poser_buste(p: String, enchaine := true) -> void:
 	for n in _racine_buste.get_children():
 		if n != sp and not (meme_cadrage and n == ancien):
 			n.queue_free()
-	_accorder_visage(tete.x + float(_regie.scene.get("decalage_x", {}).get(p.to_upper(), 0.0)), cle, peint)
+	_accorder_visage(tete.x + float(_regie.scene.get("decalage_x", {}).get(p.to_upper(), 0.0)), cle, peint,
+		sp.get_meta("tete_y", Vector2(CRANE_CIBLE, MENTON_CIBLE)))
 
 
 ## DA 27/11 : dans un gros plan, le visage porte. Sa médiane ne descend pas à plus de
@@ -340,13 +341,13 @@ const ECART_VISAGE := 0.08
 const GAIN_VISAGE_MAX := 3.0
 
 
-func _accorder_visage(tete_x: float, cle: String, peint := false) -> void:
+func _accorder_visage(tete_x: float, cle: String, peint := false, tete_y := Vector2(CRANE_CIBLE, MENTON_CIBLE)) -> void:
 	var mat := _ecran_buste.material as ShaderMaterial
 	var h := float(_vue_buste.size.y)
 	var w := float(_vue_buste.size.x)
-	# Tête : crâne à CRANE_CIBLE, menton à MENTON_CIBLE (cadrage) ; on garde le centre du visage.
-	var cy := (CRANE_CIBLE + MENTON_CIBLE) * 0.5
-	var demi_h := (MENTON_CIBLE - CRANE_CIBLE) * 0.5
+	# Tête : du crâne au menton tels que posés par construire_sprite_buste ; centre du visage.
+	var cy := (tete_y.x + tete_y.y) * 0.5
+	var demi_h := (tete_y.y - tete_y.x) * 0.5
 	var demi_w := demi_h * h / w / RAPPORT_TETE * 0.8
 	mat.set_shader_parameter("visage", Vector4(tete_x / w, cy, demi_w, demi_h))
 	mat.set_shader_parameter("gain_visage", 1.0)
@@ -397,6 +398,9 @@ static func _mediane_zone(img: Image, r: Rect2) -> float:
 const CADRAGE := "res://data/gros_plans_cadrage.json"
 const CRANE_CIBLE := 0.15
 const MENTON_CIBLE := 0.45
+## Bas du buste hors cadre (fraction de la hauteur) et crâne le plus haut admis pour y arriver (DA 01/12).
+const COUPE_HORS_CADRE := 0.05
+const CRANE_MIN := 0.12
 const GABARIT_CRANE_YEUX := 117.0
 const GABARIT_HAUTEUR_TETE := 280.0
 ## Hauteur crâne-menton d'un buste de CA1 ≈ 1,08 largeur maximale de la silhouette de la tête
@@ -485,11 +489,26 @@ static func construire_sprite_buste(chemin: String, tete_fond: Dictionary, cote:
 	var tete_h := float(tete_b.menton) - float(tete_b.crane) if tete_b.has("menton") \
 		else float(tete_b.largeur) * RAPPORT_TETE
 	var h := Decor25D.taille_ecran().y
+	var crane := float(tete_b.crane)
 	var ech := (MENTON_CIBLE - CRANE_CIBLE) * h / tete_h
+	var y_crane := CRANE_CIBLE * h
+	# DA 01/12 : la coupe du bas du buste sort du cadre d'au moins COUPE_HORS_CADRE (sinon buste de
+	# statue posé). On agrandit en gardant le menton à MENTON_CIBLE ; si le crâne passe alors
+	# au-dessus de CRANE_MIN, crâne à CRANE_MIN et le menton descend un peu.
+	var bas := (1.0 + COUPE_HORS_CADRE) * h
+	if y_crane + (taille.y - crane) * ech < bas:
+		var menton := crane + tete_h
+		ech = (bas - MENTON_CIBLE * h) / maxf(taille.y - menton, 1.0)
+		y_crane = MENTON_CIBLE * h - tete_h * ech
+		if y_crane < CRANE_MIN * h:
+			y_crane = CRANE_MIN * h
+			ech = (bas - y_crane) / (taille.y - crane)
 	# Cou : un peu sous le menton.
-	m.set_shader_parameter("y_cou", (float(tete_b.crane) + tete_h * 1.05) / taille.y)
+	m.set_shader_parameter("y_cou", (crane + tete_h * 1.05) / taille.y)
 	sp.scale = Vector2.ONE * ech
-	sp.position = Vector2(float(tete_fond.x) - float(tete_b.x) * ech, CRANE_CIBLE * h - float(tete_b.crane) * ech)
+	sp.position = Vector2(float(tete_fond.x) - float(tete_b.x) * ech, y_crane - crane * ech)
+	# Crâne et menton à l'écran (fractions de h) : l'ellipse du gain de visage les suit.
+	sp.set_meta("tete_y", Vector2(y_crane / h, (y_crane + tete_h * ech) / h))
 	return sp
 
 
@@ -919,7 +938,7 @@ static func accord_du_fond(racine: Node2D, cle: String) -> Dictionary:
 	var reg := reglage_du_fond(cle)
 	var t := Color(1, 1, 1).lerp(chroma, float(reg.get("force_teinte", FORCE_TEINTE_FOND)))
 	var lt := maxf(t.get_luminance(), 0.01)
-	var r := {"teinte": Color(t.r / lt, t.g / lt, t.b / lt), "plafond": maxf(lums[int(lums.size() * 0.995)], 0.12),
+	var r := {"teinte": Color(t.r / lt, t.g / lt, t.b / lt), "plafond": minf(maxf(lums[int(lums.size() * 0.995)], 0.12), float(reg.get("plafond_max", 10.0))),
 		"exposition": float(reg.get("exposition", 1.0)), "lisere": reg.get("lisere", {}),
 		"chroma": chroma, "force_teinte_reglee": reg.has("force_teinte")}
 	if reg.has("mediane_cible"):
