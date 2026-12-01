@@ -202,6 +202,7 @@
    "ast_2": 0.289,
    "ast_3": 0.218
   },
-  "pose_lead": "01/12 Lead : posé (DA 15h55). Civils TP4 : liseré blanc sous les pieds et entre les jambes (reste d'alpha clair) repassé en ombre sombre (22,20,18) dans la zone x 740-960, y 790-885 (x2 en 4k). Avant : calques/avant_pont_v2_0112/."
+  "pose_lead": "01/12 Lead : posé (DA 15h55). Civils TP4 : liseré blanc sous les pieds et entre les jambes (reste d'alpha clair) repassé en ombre sombre (22,20,18) dans la zone x 740-960, y 790-885 (x2 en 4k). Avant : calques/avant_pont_v2_0112/.",
+  "ombre_pilier_lead": "01/12 Lead (DA 15h58) : ombre longue du frère de gauche coupée au bord du pilier de premier plan (x < 388, fondu 8 px, y 700-950), elle tombait sur le pilier."
  }
 }
