@@ -111,7 +111,7 @@
       "fichier": "calques/40_personnages.png",
       "auteur": "CA1 / kit Blender",
       "distance_m": 8.3,
-      "contenu": "PAS alignés : Sefa et les deux autres civils au pied de la rampe (minuscules), 4 Astartes dont un plus près de nous que les civils (choc d'échelle). Chaque personnage porte son ombre longue vers la gauche. Gabarit : calques/gabarit_40_personnages.png",
+      "contenu": "PAS alignés : deux civils au pied de la rampe, peints en méthode A (TP4 01/12 : homme âgé en manteau bleu-gris avec valise, femme en capuche et manteau ocre avec baluchon) ; Sefa n'est plus dans le calque (rig de la mise en scène), 4 Astartes dont un plus près de nous que les civils (choc d'échelle). Chaque personnage porte son ombre longue vers la gauche. Gabarit : calques/gabarit_40_personnages.png",
       "normal": "calques/40_personnages_normal.png",
       "ombre": "calques/40_personnages_ombre.png",
       "generateur": "cA1/barge_pont_embarquement/rendu_pe.py (kit Astartes + kit_civil, -- 1920|3840) puis post_pe.py",

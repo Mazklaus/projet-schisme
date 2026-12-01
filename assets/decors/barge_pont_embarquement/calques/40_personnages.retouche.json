@@ -1,85 +1,169 @@
 {
-  "statut": "fige",
-  "choix": "DA, message du 27/11 05:34 UTC",
-  "passes": {
-    "astartes": {
-      "entree": "/mnt/project-files/etude-heresie/episode-01/barge_pont_embarquement/calques/4k/40_personnages.png",
-      "sortie": "essais/pe/A.png",
-      "date": "2026-11-27T05:27:18",
-      "modeles": [
-        "Lykon/dreamshaper-xl-lightning",
-        "diffusers/controlnet-depth-sdxl-1.0-small",
-        "madebyollin/sdxl-vae-fp16-fix"
-      ],
-      "invite": ", oil painting, flat even diffuse lighting, space marine in heavy mark II power armour, bareheaded, weathered cream ceramite plates, tarnished gold trim, leather joints and cables under the plates, armoured gauntlets, helmet held in hand, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
-      "invite_negative": "rim light, dramatic lighting, strong shadows, specular highlights, glow, glowing eyes, text, letters, eye emblem, chaos symbols, helmet on head, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
-      "reglages": {
-        "modele": "xl",
-        "preset": "oil painting, flat even diffuse lighting, space marine in heavy mark II power armour, bareheaded, weathered cream ceramite plates, tarnished gold trim, leather joints and cables under the plates, armoured gauntlets, helmet held in hand",
-        "invite": "",
-        "force": 0.65,
-        "pas": 8,
-        "cfg": 2.0,
-        "controle": 0.5,
-        "largeur": 1024,
-        "profondeur": "",
-        "fond": "6A625A",
-        "marge": 0.08,
-        "alpha_nouveau": false,
-        "lumiere": 10.0,
-        "couleur": 0.7,
-        "composantes": true,
-        "masque": "",
-        "proteger": "essais/pe/proteger.png",
-        "negatif": "rim light, dramatic lighting, strong shadows, specular highlights, glow, glowing eyes, text, letters, eye emblem, chaos symbols, helmet on head",
-        "identite": "",
-        "identite_force": 0.6,
-        "graines": "74"
-      },
-      "statut": "essai",
-      "note": "passer statut a 'fige' quand la DA a choisi et le GD valide"
-    },
-    "civils (x 1500-1900 en 4k)": {
-      "entree": "/mnt/project-files/etude-heresie/episode-01/barge_pont_embarquement/calques/4k/40_personnages.png",
-      "sortie": "essais/pe/C.png",
-      "date": "2026-11-27T05:29:41",
-      "modeles": [
-        "Lykon/dreamshaper-xl-lightning",
-        "diffusers/controlnet-depth-sdxl-1.0-small",
-        "madebyollin/sdxl-vae-fp16-fix"
-      ],
-      "invite": ", oil painting, flat even diffuse lighting, imperial civilian remembrancer in a long heavy wool coat with soft folds, leather belt and boots, small human figure, painted face, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
-      "invite_negative": "rim light, dramatic lighting, strong shadows, specular highlights, glow, glowing eyes, text, letters, eye emblem, chaos symbols, armour, helmet, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
-      "reglages": {
-        "modele": "xl",
-        "preset": "oil painting, flat even diffuse lighting, imperial civilian remembrancer in a long heavy wool coat with soft folds, leather belt and boots, small human figure, painted face",
-        "invite": "",
-        "force": 0.6,
-        "pas": 8,
-        "cfg": 2.0,
-        "controle": 0.5,
-        "largeur": 1024,
-        "profondeur": "",
-        "fond": "6A625A",
-        "marge": 0.08,
-        "alpha_nouveau": false,
-        "lumiere": 10.0,
-        "couleur": 0.7,
-        "composantes": true,
-        "masque": "",
-        "proteger": "",
-        "negatif": "rim light, dramatic lighting, strong shadows, specular highlights, glow, glowing eyes, text, letters, eye emblem, chaos symbols, armour, helmet",
-        "identite": "",
-        "identite_force": 0.6,
-        "graines": "74"
-      },
-      "statut": "essai",
-      "note": "passer statut a 'fige' quand la DA a choisi et le GD valide"
-    }
+ "statut": "fige",
+ "choix": "DA, message du 27/11 05:34 UTC",
+ "passes": {
+  "astartes": {
+   "entree": "/mnt/project-files/etude-heresie/episode-01/barge_pont_embarquement/calques/4k/40_personnages.png",
+   "sortie": "essais/pe/A.png",
+   "date": "2026-11-27T05:27:18",
+   "modeles": [
+    "Lykon/dreamshaper-xl-lightning",
+    "diffusers/controlnet-depth-sdxl-1.0-small",
+    "madebyollin/sdxl-vae-fp16-fix"
+   ],
+   "invite": ", oil painting, flat even diffuse lighting, space marine in heavy mark II power armour, bareheaded, weathered cream ceramite plates, tarnished gold trim, leather joints and cables under the plates, armoured gauntlets, helmet held in hand, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+   "invite_negative": "rim light, dramatic lighting, strong shadows, specular highlights, glow, glowing eyes, text, letters, eye emblem, chaos symbols, helmet on head, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+   "reglages": {
+    "modele": "xl",
+    "preset": "oil painting, flat even diffuse lighting, space marine in heavy mark II power armour, bareheaded, weathered cream ceramite plates, tarnished gold trim, leather joints and cables under the plates, armoured gauntlets, helmet held in hand",
+    "invite": "",
+    "force": 0.65,
+    "pas": 8,
+    "cfg": 2.0,
+    "controle": 0.5,
+    "largeur": 1024,
+    "profondeur": "",
+    "fond": "6A625A",
+    "marge": 0.08,
+    "alpha_nouveau": false,
+    "lumiere": 10.0,
+    "couleur": 0.7,
+    "composantes": true,
+    "masque": "",
+    "proteger": "essais/pe/proteger.png",
+    "negatif": "rim light, dramatic lighting, strong shadows, specular highlights, glow, glowing eyes, text, letters, eye emblem, chaos symbols, helmet on head",
+    "identite": "",
+    "identite_force": 0.6,
+    "graines": "74"
+   },
+   "statut": "essai",
+   "note": "passer statut a 'fige' quand la DA a choisi et le GD valide"
   },
-  "post_traitement": "plastron du frère du milieu remis depuis la base (masque teinte jaune pâle, x 2240-2460, y 1180-1330 en 4k)",
-  "sorties": [
-    "4k/40_personnages.png",
-    "40_personnages.png (réduction Lanczos)"
-  ]
+  "civils (x 1500-1900 en 4k)": {
+   "entree": "/mnt/project-files/etude-heresie/episode-01/barge_pont_embarquement/calques/4k/40_personnages.png",
+   "sortie": "essais/pe/C.png",
+   "date": "2026-11-27T05:29:41",
+   "modeles": [
+    "Lykon/dreamshaper-xl-lightning",
+    "diffusers/controlnet-depth-sdxl-1.0-small",
+    "madebyollin/sdxl-vae-fp16-fix"
+   ],
+   "invite": ", oil painting, flat even diffuse lighting, imperial civilian remembrancer in a long heavy wool coat with soft folds, leather belt and boots, small human figure, painted face, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+   "invite_negative": "rim light, dramatic lighting, strong shadows, specular highlights, glow, glowing eyes, text, letters, eye emblem, chaos symbols, armour, helmet, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+   "reglages": {
+    "modele": "xl",
+    "preset": "oil painting, flat even diffuse lighting, imperial civilian remembrancer in a long heavy wool coat with soft folds, leather belt and boots, small human figure, painted face",
+    "invite": "",
+    "force": 0.6,
+    "pas": 8,
+    "cfg": 2.0,
+    "controle": 0.5,
+    "largeur": 1024,
+    "profondeur": "",
+    "fond": "6A625A",
+    "marge": 0.08,
+    "alpha_nouveau": false,
+    "lumiere": 10.0,
+    "couleur": 0.7,
+    "composantes": true,
+    "masque": "",
+    "proteger": "",
+    "negatif": "rim light, dramatic lighting, strong shadows, specular highlights, glow, glowing eyes, text, letters, eye emblem, chaos symbols, armour, helmet",
+    "identite": "",
+    "identite_force": 0.6,
+    "graines": "74"
+   },
+   "statut": "essai",
+   "note": "passer statut a 'fige' quand la DA a choisi et le GD valide"
+  }
+ },
+ "post_traitement": "plastron du frère du milieu remis depuis la base (masque teinte jaune pâle, x 2240-2460, y 1180-1330 en 4k)",
+ "sorties": [
+  "4k/40_personnages.png",
+  "40_personnages.png (réduction Lanczos)"
+ ],
+ "correction_2026-12-01_figurants": {
+  "auteur": "TP4",
+  "methode": "A",
+  "choix": "DA 01/12 (civil_a et civil_b validés en jeu)",
+  "quoi": "Sefa cuite retirée (le rig sefa la pose en (844, 840)) ; civil_a (789, 842) et civil_b (915, 834) repeints en méthode A depuis des rigs (figurant_A.py, FIG_POSE/FIG_MANTEAU/FIG_OBJET), img2img force 0,7 ControlNet 0,5 masqué g23 ; alpha érodé 2 px ; accord froid (45 % vers gris froid, x0,82) ; ombres longues refaites ; normales issues de la profondeur du rig",
+  "force": 0.7,
+  "profondeur": "/mnt/project-files/etude-heresie/chaine-images/retouche/figurants_ep01/methodeA/pont/civil_a_profondeur.png ; /mnt/project-files/etude-heresie/chaine-images/retouche/figurants_ep01/methodeA/pont/civil_b_profondeur.png",
+  "base_blender": "/mnt/project-files/etude-heresie/chaine-images/retouche/figurants_ep01/methodeA/pont/civil_a_rig_rgb.png ; /mnt/project-files/etude-heresie/chaine-images/retouche/figurants_ep01/methodeA/pont/civil_b_rig_rgb.png (sur /mnt/project-files/etude-heresie/chaine-images/retouche/figurants_ep01/methodeA/pont/civil_a_base.png, civil_b_base.png)",
+  "passe_civil_a": {
+   "entree": "base.png",
+   "sortie": "civil_a_g23.png",
+   "date": "2026-12-01T14:58:33",
+   "modeles": [
+    "Lykon/dreamshaper-xl-lightning",
+    "diffusers/controlnet-depth-sdxl-1.0-small",
+    "madebyollin/sdxl-vae-fp16-fix"
+   ],
+   "invite": ", oil painting, an old grey-haired man seen from three-quarter back, head tilted up looking at towering giants, short grey hair, back of the head, long worn blue-grey wool greatcoat falling in heavy folds to his calves, high collar, holding a small battered leather suitcase in one hand, dark trousers, worn boots, standing on a pale steel hangar deck in cold blue light, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+   "invite_negative": "face, eyes, visible face, text, letters, symbols, emblem, insignia, cross, logo, blocky, mannequin, toy, plastic, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+   "reglages": {
+    "modele": "xl",
+    "preset": "oil painting, an old grey-haired man seen from three-quarter back, head tilted up looking at towering giants, short grey hair, back of the head, long worn blue-grey wool greatcoat falling in heavy folds to his calves, high collar, holding a small battered leather suitcase in one hand, dark trousers, worn boots, standing on a pale steel hangar deck in cold blue light",
+    "invite": "",
+    "force": 0.7,
+    "pas": 8,
+    "cfg": 2.0,
+    "controle": 0.5,
+    "largeur": 1024,
+    "profondeur": "",
+    "fond": "3C322A",
+    "marge": 0.08,
+    "alpha_nouveau": false,
+    "lumiere": 0,
+    "couleur": 0.5,
+    "composantes": false,
+    "masque": "masque.png",
+    "proteger": "",
+    "negatif": "face, eyes, visible face, text, letters, symbols, emblem, insignia, cross, logo, blocky, mannequin, toy, plastic",
+    "identite": "",
+    "identite_force": 0.6,
+    "graines": "23"
+   },
+   "statut": "essai",
+   "note": "passer statut a 'fige' quand la DA a choisi et le GD valide"
+  },
+  "passe_civil_b": {
+   "entree": "base.png",
+   "sortie": "civil_b_g23.png",
+   "date": "2026-12-01T15:09:04",
+   "modeles": [
+    "Lykon/dreamshaper-xl-lightning",
+    "diffusers/controlnet-depth-sdxl-1.0-small",
+    "madebyollin/sdxl-vae-fp16-fix"
+   ],
+   "invite": ", oil painting, a woman seen from three-quarter back, head tilted up looking at towering giants, ochre wool hood up hiding her head, long worn ochre brown wool coat falling in heavy folds to her ankles, clutching a tied canvas bundle against her chest with both hands, worn boots, standing on a pale steel hangar deck in cold blue light, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+   "invite_negative": "face, eyes, visible face, text, letters, symbols, emblem, insignia, cross, logo, blocky, mannequin, toy, plastic, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+   "reglages": {
+    "modele": "xl",
+    "preset": "oil painting, a woman seen from three-quarter back, head tilted up looking at towering giants, ochre wool hood up hiding her head, long worn ochre brown wool coat falling in heavy folds to her ankles, clutching a tied canvas bundle against her chest with both hands, worn boots, standing on a pale steel hangar deck in cold blue light",
+    "invite": "",
+    "force": 0.7,
+    "pas": 8,
+    "cfg": 2.0,
+    "controle": 0.5,
+    "largeur": 1024,
+    "profondeur": "",
+    "fond": "3C322A",
+    "marge": 0.08,
+    "alpha_nouveau": false,
+    "lumiere": 0,
+    "couleur": 0.5,
+    "composantes": false,
+    "masque": "masque.png",
+    "proteger": "",
+    "negatif": "face, eyes, visible face, text, letters, symbols, emblem, insignia, cross, logo, blocky, mannequin, toy, plastic",
+    "identite": "",
+    "identite_force": 0.6,
+    "graines": "23"
+   },
+   "statut": "essai",
+   "note": "passer statut a 'fige' quand la DA a choisi et le GD valide"
+  },
+  "sauvegarde": "avant_figurants_2026-12-01/"
+ }
 }
