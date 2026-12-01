@@ -792,7 +792,7 @@ static func buste_astartes(perso: String) -> bool:
 
 ## Teinte du buste sur son fond (retour DA 30/11) : l'accord des figures en pied, pas un dosage
 ## fixe. Astartes : 50 % de la teinte du fond si le fond a une source chaude (dominante rouge),
-## jusqu'à 68 % dans une ombre froide ; humain : 75 % (IntegrationFigure.teinte_accordee).
+## jusqu'à 68 % dans une ombre froide ; humain : 75 %, 50 % sous source chaude (IntegrationFigure.teinte_accordee).
 ## Un « force_teinte » réglé dans gros_plans_accord.json garde le dosage fixe de la DA.
 ## Ramenée à une luminance de 1 : « exposition » règle la valeur.
 static func teinte_buste(accord: Dictionary, perso: String) -> Color:
