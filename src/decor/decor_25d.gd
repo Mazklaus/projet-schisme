@@ -495,8 +495,8 @@ static func depuis_guide(g: Dictionary, dossier: String) -> Dictionary:
 				for cle_l in ["force", "durete"]:
 					if k.has(cle_l):
 						c[cle_l] = float(k[cle_l])
-			elif String(k.get("fusion", "")).contains("additif"):
-				# « fusion »: « additif » du format guide (feu, fenêtres, liserés) : jusqu'ici ignoré,
+			elif String(k.get("fusion", k.get("mode", ""))).contains("additif"):
+				# « fusion » (ou « mode ») : « additif » du format guide (feu, fenêtres, liserés, halos) : jusqu'ici ignoré,
 				# le calque sortait en mélange alpha.
 				c.melange = "addition"
 		else:
