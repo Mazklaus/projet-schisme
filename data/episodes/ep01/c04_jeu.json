@@ -923,7 +923,8 @@
           ],
           "duree": 4.0,
           "debut_s": 1.5,
-          "echelle": 0.6
+          "echelle": 0.6,
+          "son": "e1_civils_sortent"
         },
         {
           "id": "civil_1",
@@ -944,7 +945,8 @@
           ],
           "duree": 4.0,
           "debut_s": 2.4,
-          "echelle": 0.6
+          "echelle": 0.6,
+          "son": "e1_civils_sortent"
         },
         {
           "id": "civil_2",
@@ -965,7 +967,8 @@
           ],
           "duree": 4.0,
           "debut_s": 3.3,
-          "echelle": 0.6
+          "echelle": 0.6,
+          "son": "e1_civils_sortent"
         },
         {
           "id": "civil_3",
@@ -1237,7 +1240,8 @@
             ]
           ],
           "duree": 20,
-          "boucle": true
+          "boucle": true,
+          "son_boucle": "stormbirds_boucle"
         },
         {
           "id": "stormbird_2",
@@ -1253,7 +1257,8 @@
             ]
           ],
           "duree": 20,
-          "boucle": true
+          "boucle": true,
+          "son_boucle": "stormbirds_boucle"
         },
         {
           "id": "stormbird_3",
@@ -1269,7 +1274,8 @@
             ]
           ],
           "duree": 20,
-          "boucle": true
+          "boucle": true,
+          "son_boucle": "stormbirds_boucle"
         },
         {
           "id": "dremm",
