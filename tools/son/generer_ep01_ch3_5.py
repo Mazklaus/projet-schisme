@@ -105,6 +105,7 @@ def amb_barge():
     moteur = moteur * 0.06 * (0.9 + 0.1 * np.sin(2 * np.pi * t / 25.0)) + bruit(r, n, lo=25, hi=120) * 0.1
     ventil = filtre(bruit(r, n), lo=300, hi=2500) * 0.05 + formants(r.standard_normal(n), (420.0,), (10.0,), (1.0,)) * 0.02
     ventil = adoucir(ventil, 0.3)  # vent adouci (retour de l'utilisateur, 01/12)
+    moteur = moteur * 0.25  # le ronflement ne passe pas devant (relevé QA 01/12)
     detail = np.zeros(n)
     for k in range(int(50 / 1.25) + 2):                                                # relais : 1 clic toutes les 1,25 s
         kk = mk(0.08)
@@ -174,7 +175,7 @@ def amb_cabine():
     L = mk(40.0)
     n = L + mk(3)
     # Contrôle ép. 1 (01/12) : moins de grave, plus d'air, pour que la cabine s'entende sous la voix.
-    fond = filtre(coeur_du_vaisseau(r, n, 0.6), hi=100) * 0.2 + filtre(bruit(r, n), lo=150, hi=900) * 0.05
+    fond = filtre(coeur_du_vaisseau(r, n, 0.6), hi=100) * 0.1 + filtre(bruit(r, n), lo=150, hi=900) * 0.05  # grave réduit (QA 01/12)
     aeration = filtre(bruit(r, n), lo=600, hi=3000) * 0.035
     aeration = adoucir(aeration, 0.3)  # vent adouci (retour de l'utilisateur, 01/12)
     gestes = np.zeros(n)
@@ -348,9 +349,9 @@ def amb_orvane_soir():
 
 if __name__ == "__main__":
     sauver("amb_ep03_barge_pont", amb_barge_pont(), crete=0.6, rms_db=-25, finir=False)
-    sauver("amb_ep03_barge", amb_barge(), crete=0.6, rms_db=-24, finir=False)
+    sauver("amb_ep03_barge", amb_barge(), crete=0.6, rms_db=-27, finir=False)
     sauver("amb_ep03_quartiers_civils", amb_quartiers_civils(), crete=0.5, rms_db=-29, finir=False)
-    sauver("amb_ep03_cabine", amb_cabine(), crete=0.4, rms_db=-31, finir=False)
+    sauver("amb_ep03_cabine", amb_cabine(), crete=0.4, rms_db=-34, finir=False)
     sauver("amb_ep04_orvane_nuit", amb_orvane_nuit(), crete=0.6, rms_db=-27, finir=False)
     sauver("amb_ep04_orvane_rues", amb_orvane_rues(), crete=0.85, rms_db=-25, finir=False)
     sauver("amb_ep04_orvane_bloc", amb_orvane_bloc(), crete=0.8, rms_db=-26, finir=False)

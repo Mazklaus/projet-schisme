@@ -335,6 +335,11 @@ def amb_vent():
     # Vent adouci (retour de l'utilisateur, 01/12) : plus de souffle aigu ni de poussière, un
     # sifflement à peine ; un fond grave et doux qui respire avec les rafales.
     m = adoucir(vent, 1.0) + poussiere * 0.0 + sifflement * 0.1
+    grains = np.zeros(n)                                                               # du sable sur le granit et la céramite, grain à grain (QA 01/12)
+    for _ in range(int(n / SR * 6)):
+        k = mk(0.006)
+        place(grains, bruit(r, k + 64, lo=1500, hi=6000)[:k] * np.hanning(k) * r.uniform(0.02, 0.08), r.uniform(0, n / SR))
+    m = m + grains * rafales
     st = np.stack([m, np.roll(m, mk(0.37)) * 0.95 + adoucir(bruit(r, n, lo=150, hi=1800), 1.0) * rafales * 0.08], 1)
     return boucler(st, L, 3.0)
 
@@ -600,7 +605,7 @@ if __name__ == "__main__":
     sauver("mus_ullanor_attente", mus_attente(), crete=0.6, rms_db=-24, finir=False)
     sauver("mus_ullanor_horus", mus_horus(), crete=0.7, rms_db=-20, finir=False)
     sauver("amb_ullanor_triomphe", amb_triomphe(), crete=0.8, rms_db=-20, finir=False)
-    sauver("amb_ullanor_vent", amb_vent(), crete=0.6, rms_db=-33, finir=False)
+    sauver("amb_ullanor_vent", amb_vent(), crete=0.6, rms_db=-31, finir=False)
     sauver("amb_ullanor_bivouac", amb_bivouac(), crete=0.6, rms_db=-26, finir=False)
     sauver("sfx_clameur_maitre", sfx_clameur_maitre(), crete=0.89)
     sauver("sfx_clameur_lupercal", sfx_clameur_lupercal(), crete=0.89)
