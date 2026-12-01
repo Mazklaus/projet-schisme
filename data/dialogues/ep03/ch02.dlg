@@ -1,0 +1,157 @@
+// Épisode 3, chapitre 2 « L'épave » : répliques, v0.1 (Narrative Designer, 27/11).
+// Structure : ep03-sequenciers.md v0.2. Clés : ep03-game-design.md v0.1 (trait_vaskar_<nom>).
+// Le seul éclat de l'épisode : les malades tombent tous en même temps. Rien d'autre n'est montré.
+// La lame : seulement une rumeur (canon : Loken et Torgaddon la reconnaissent, hors champ).
+// MAJ 01/12 (Narrative Designer, pré-production v0.2) : @ambiance, @geste, « // MONTRER : », contenu facultatif.
+
+// ================================================================ 0. L'archive
+=== archive_ep03_ch2
+@decor archive
+@ambiance archive 1.5
+@plan archive_eclat
+// MONTRER : un éclat de métal mat, enveloppé dans un linge (plan archive_eclat).
+@carton 5.5 On me l'a apporté sans un mot. Je ne l'ai jamais déballé.
+-> assaut_malades
+
+// ================================================================ 1. L'assaut des malades
+=== assaut_malades
+@decor davin_epave_exterieur
+@ambiance e3_epave_assaut 2
+@jeu
+DREMM (vox): Ils arrivent de partout. Tenez le périmètre !
+FRÈRE (vox): J'en ai abattu un trois fois. Il s'est relevé trois fois.
+-> FIN
+
+// Facultatif (densité) : points sans clé pendant l'assaut, zone à poser par le Game Designer.
+
+=== poi_frere_blesse
+> Un frère assis contre une caisse, le gorgerin ouvert. Ce sont des mains d'homme qui ont fait ça.
+FRÈRE: Des mains, Hol. Pas des armes. Ils n'avaient même pas d'armes.
+-> FIN
+
+=== poi_portes_epave
+> Les portes de l'épave, fermées. Derrière, très loin, des tirs. Puis plus rien. Puis encore des tirs.
+-> FIN
+
+// ================================================================ 2. Ils tombent tous
+=== chute
+// CANON : la machine de diffusion est détruite à l'intérieur de l'épave (hors champ).
+@plan marais_large
+// MONTRER : d'un coup, ils s'arrêtent ; tous, en même temps, sur toute la lune ; puis ils tombent (plan marais_large).
+@ambiance e3_epave_silence 0.3
+> Le silence. Même le marais se tait.
+FRÈRE (vox): … qu'est-ce qui s'est passé ?
+KRENN (vox): Quelqu'un a éteint quelque chose.
+@jeu
+-> FIN
+
+// Petit choix : les corps tombés (pendant le jeu).
+=== corps_tombes
+> Un soldat de Davin, sur le dos, les yeux ouverts. Il a l'air de dormir enfin.
+* Lui fermer les yeux -> corps_fermer
+* Rejoindre le rang -> corps_rang
+
+=== corps_fermer
+~ trait_vaskar_compassion += 1
+@geste vaskar agenouiller
+> Vaskar s'agenouille dans l'eau et lui ferme les yeux. Ils sont froids depuis longtemps.
+-> FIN
+
+=== corps_rang
+~ trait_vaskar_compassion += 0
+-> FIN
+
+// Point de la zone 2a (Game Designer), sans choix.
+=== poi_malade_debout
+> Un seul malade est encore debout, dans l'eau, les bras ballants. Il tombe au moment où Vaskar arrive.
+-> FIN
+
+// Facultatif (densité) : points sans clé après la chute (zone 2a).
+
+=== poi_pict
+> Dans la main d'un soldat tombé, un pict, plié en quatre. Une femme, deux enfants, une maison sèche.
+> Derrière eux, la forêt de la carte.
+-> FIN
+
+=== poi_vox_lune
+FRÈRE (vox): Ici la Septième. Ils sont tombés chez nous aussi. Tous. En même temps.
+FRÈRE (vox): Ici la Dix-neuvième. Pareil. Qui a fait ça ?
+-> FIN
+
+// ================================================================ 3. Horus porté
+=== horus_porte
+@ambiance e3_epave_silence 1
+@plan epave_portes
+// MONTRER : les portes de l'épave s'ouvrent ; des frères sortent lentement ; ils portent le Maître de Guerre (plan epave_portes).
+// MONTRER : l'épaule ouverte ; le sang coule sur l'armure et ne s'arrête pas ; il fait trois pas seul, en les repoussant,
+// puis il tombe à genoux dans l'eau verte (plan horus_genoux, scène dirigée).
+@plan horus_genoux
+@geste dremm tete_baissee
+DREMM: Non. Non, non.
+@plan serre:vaskar
+// MONTRER : Vaskar, à dix mètres, voit la blessure ; elle ne se ferme pas (plan horus_blessure, gros plan sur l'épaule).
+@plan horus_blessure
+-> quartiers_rumeur
+
+// ================================================================ 4. La nuit de la rumeur (zone 2b du Game Designer)
+=== quartiers_rumeur
+@decor vs_quartiers_27_nuit
+@ambiance ep02_vengeful_spirit 2
+// MONTRER : à bord, la nuit ; Vaskar rentre et nettoie son armure ; des voix basses au fond des quartiers.
+@jeu
+-> FIN
+
+// Points de la zone 2b. poi_dixiemes est obligatoire et lance la rumeur.
+=== poi_boue
+> La boue verte de Davin. Elle ne part pas de l'armure. Elle sent encore le marais.
+-> FIN
+
+// Reprise de choix_ep01_recit. Défaut (3) : pas de point (condition de zone : choix_ep01_recit != 3).
+=== poi_sefa_recit
+-> sefa_recit_raconte [si choix_ep01_recit == 2]
+> Sur sa couchette, un mot de Sefa, plié en deux : « Racontez-moi Davin aussi. »
+-> FIN
+
+=== sefa_recit_raconte
+> Sur sa couchette, un mot de Sefa, plié en deux : « On m'a déjà tout raconté. Vous aussi ? »
+-> FIN
+
+=== poi_dixiemes
+// MONTRER : des frères de la Dixième, au fond, parlent à voix basse.
+-> rumeur_lame
+
+=== rumeur_lame
+FRÈRE DE LA DIXIÈME: La lame. Notre capitaine l'a reconnue.
+FRÈRE DE LA DIXIÈME: Elle était à Xenobia. Dans la Salle des Objets.
+-> rumeur_lame_savait [si choix_ep02_chapelain == 3]
+// Variante (1 ou 2) : il l'a dit à quelqu'un.
+> Vaskar revoit la silhouette grise sous la lampe. Il l'a dit. On ne l'a pas écouté.
+-> rumeur_choix
+
+=== rumeur_lame_savait
+// Défaut : il s'est tu, il est le seul à savoir.
+> Vaskar revoit la silhouette grise sous la lampe.
+> Il ne l'a dit à personne. Et maintenant, le Maître de Guerre saigne.
+-> rumeur_choix
+
+// Petit choix : la rumeur de la lame.
+=== rumeur_choix
+* En parler à Krenn -> rumeur_krenn
+* Faire taire la rumeur -> rumeur_taire
+
+=== rumeur_krenn
+~ trait_vaskar_fraternite += 1
+~ trait_vaskar_obeissance += 0
+VASKAR: Sergent. La lame de Xenobia. Elle a disparu le soir où j'ai vu le chapelain.
+@geste krenn hocher
+KRENN: Alors tu n'as pas rêvé.
+KRENN: Garde ça. Pour le jour où quelqu'un voudra l'entendre.
+-> FIN
+
+=== rumeur_taire
+~ trait_vaskar_fraternite += 0
+~ trait_vaskar_obeissance += 1
+@geste vaskar croiser_bras
+VASKAR: Assez. Le Maître de Guerre est blessé. Ce n'est pas le moment des histoires.
+> Les frères de la Dixième se taisent. L'un d'eux le regarde longtemps.
+-> FIN

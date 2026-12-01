@@ -1,0 +1,178 @@
+{
+ "_doc": "Zones du chapitre 1 de l'ép. 3 (Game Designer, 01/12, gd-points-par-decor.md). Positions provisoires sur le cadre standard 1920 (sol y 1000) : le Level Designer les recale sur les décors livrés. Règle : le point obligatoire est au bout du chemin (à droite) ; ce qu'il lance termine la zone.",
+ "conseil_suite": {
+  "_points": "Zone 1a, l'armement : remplace le couloir des quartiers. La carte (obligatoire, au bout) lance le débarquement ; filet 90 s.",
+  "decor": "vs_quartiers_27",
+  "depart": [
+   200,
+   1000
+  ],
+  "limites": [
+   140,
+   940,
+   1640,
+   110
+  ],
+  "pois": {
+   "poi_trophees_davin": [
+    300,
+    1000
+   ],
+   "poi_krenn_chapelain": [
+    560,
+    1000
+   ],
+   "poi_plaque": [
+    820,
+    1000
+   ],
+   "poi_frere_temba": [
+    1080,
+    1000
+   ],
+   "poi_dremm_chapelain": [
+    1340,
+    1000
+   ],
+   "poi_carte_davin": [
+    1600,
+    1000
+   ]
+  },
+  "obligatoires": [
+   "poi_carte_davin"
+  ],
+  "conditions": {
+   "poi_plaque": "choix_ep01_plaque >= 1 and choix_ep01_plaque <= 2"
+  },
+  "declencheurs": [
+   {
+    "apres": [],
+    "max_s": 90,
+    "noeud": "poi_carte_davin"
+   }
+  ]
+ },
+ "debarquement": {
+  "_points": "Zone 1b, le marais : chemin de la navette (gauche) vers l'épave (droite). « malades » et « malade_main » sont des points sur le chemin (le moteur n'a pas d'événement de position qui reprend l'exploration) ; le bord droit exige d'avoir vu les malades. Filet 240 s (11 points).",
+  "decor": "davin_marais",
+  "depart": [
+   200,
+   1000
+  ],
+  "limites": [
+   140,
+   940,
+   1640,
+   110
+  ],
+  "pois": {
+   "poi_navette": [
+    300,
+    1000
+   ],
+   "poi_arbres": [
+    415,
+    1000
+   ],
+   "poi_kalthar": [
+    530,
+    1000
+   ],
+   "poi_borne": [
+    645,
+    1000
+   ],
+   "poi_eau": [
+    760,
+    1000
+   ],
+   "malades": [
+    875,
+    1000
+   ],
+   "poi_insectes": [
+    990,
+    1000
+   ],
+   "malade_main": [
+    1105,
+    1000
+   ],
+   "poi_plaque_soldat": [
+    1220,
+    1000
+   ],
+   "poi_auspex_davin": [
+    1335,
+    1000
+   ],
+   "poi_frere_fievre": [
+    1450,
+    1000
+   ]
+  },
+  "conditions": {
+   "poi_kalthar": "vivant_ilse"
+  },
+  "declencheurs": [
+   {
+    "x": 1600,
+    "apres": [
+     "malades"
+    ],
+    "noeud": "perimetre"
+   },
+   {
+    "apres": [],
+    "max_s": 240,
+    "noeud": "perimetre"
+   }
+  ]
+ },
+ "perimetre": {
+  "_points": "Zone 1c, le périmètre : Dremm à la porte (obligatoire) dit la scène « Il est entré le premier » et finit le chapitre ; filet 90 s.",
+  "decor": "davin_epave_exterieur",
+  "depart": [
+   200,
+   1000
+  ],
+  "limites": [
+   140,
+   940,
+   1640,
+   110
+  ],
+  "pois": {
+   "poi_epave": [
+    300,
+    1000
+   ],
+   "poi_vox": [
+    950,
+    1000
+   ],
+   "poi_dremm_porte": [
+    1600,
+    1000
+   ]
+  },
+  "obligatoires": [
+   "poi_dremm_porte"
+  ],
+  "declencheurs": [
+   {
+    "apres": [
+     "poi_dremm_porte"
+    ],
+    "max_s": 0.5,
+    "noeud": "FIN"
+   },
+   {
+    "apres": [],
+    "max_s": 90,
+    "noeud": "poi_dremm_porte"
+   }
+  ]
+ }
+}
