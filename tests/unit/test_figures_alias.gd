@@ -94,3 +94,10 @@ func test_vue_gauche_inverse_les_angles() -> void:
 	assert_eq(d.sens, 1.0)
 	r.free()
 	d.free()
+
+
+func test_de_dos_donne_la_vue_dos() -> void:
+	# « de_dos »: true (LD, c04 émissaire et briefing) : vue de dos si elle est livrée.
+	assert_eq(CJ.spec_figure({"nom": "vaskar", "de_dos": true}).vue, "dos")
+	assert_eq(CJ.spec_figure({"nom": "vaskar", "de_dos": true, "vue": "face"}).vue, "face", "« vue » explicite d'abord")
+	assert_eq(CJ.spec_figure({"nom": "vaskar"}).vue, "")
