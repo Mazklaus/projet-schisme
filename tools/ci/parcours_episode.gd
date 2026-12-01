@@ -230,14 +230,14 @@ func _verifier(jeu, scene) -> bool:
 			if not ok:
 				erreurs.append("%s vaut %s, attendu %s" % [cle, v, valeurs[cle]])
 		# Écran de fin : une ligne par clé de ecran_fin.rappel.ordre, texte prévu pour la valeur sauvée.
-		var r: Dictionary = Chapitre.cartons(episode).get("ecran_fin", {}).get("rappel", {})
+		var r: Dictionary = load("res://src/core/chapitre.gd").cartons(episode).get("ecran_fin", {}).get("rappel", {})
 		for cle in r.get("ordre", []):
 			var v = sauve.drapeaux.get(cle, r.get("defauts", {}).get(cle, ""))
 			var val := str(int(v)) if typeof(v) in [TYPE_INT, TYPE_FLOAT] else str(v)
 			if not r.get("lignes", {}).get(cle, {}).has(val):
 				erreurs.append("écran de fin : aucune ligne pour %s = %s" % [cle, val])
 		var label: Label = scene.ecran_fin.find_child("Rappel", true, false)
-		var prevu: String = scene.rappel_depuis(Chapitre.cartons(episode), sauve.drapeaux)
+		var prevu: String = scene.rappel_depuis(load("res://src/core/chapitre.gd").cartons(episode), sauve.drapeaux)
 		if label == null or label.text != prevu:
 			erreurs.append("écran de fin : rappel « %s », attendu « %s »" % [label.text if label else "", prevu])
 		else:
