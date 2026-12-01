@@ -8,7 +8,7 @@ Usage : python3 tools/son/generer_ep01.py <dossier_wav>   (puis encoder_ogg.py)
 """
 import numpy as np
 
-from generer_ullanor import (SR, mk, nouveau_hasard, filtre, formants, bruit, place, reverb, reverb_st,
+from generer_ullanor import (adoucir, SR, mk, nouveau_hasard, filtre, formants, bruit, place, reverb, reverb_st,
                              boucler, sauver, orgue, choeur, cuivre, timbale, tambour_guerre)
 
 G2 = 98.0    # sol grave : la tonalité des Luna Wolves
@@ -185,7 +185,7 @@ def amb_unification():
     n = L + mk(5)
     t = np.arange(n) / SR
     vent = filtre(bruit(r, n), lo=100, hi=1200) * (0.6 + 0.4 * np.sin(2 * np.pi * t / 15.0)) * 0.12
-    vent = vent * 0.4  # moins de vent (retour de l'utilisateur, 01/12)
+    vent = adoucir(vent)  # vent adouci (retour de l'utilisateur, 01/12)
     feu = np.zeros(n)
     for _ in range(500):
         kk = mk(0.02)
