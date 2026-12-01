@@ -74,6 +74,7 @@ FRÈRE: Tout le monde a des enfants.
 DREMM: La conformité ne se négocie pas.
 ÉMISSAIRE: Alors qu'est-ce qu'elle laisse ?
 @geste dremm repos
+@regard dremm gauche
 > Dremm se tourne vers Vaskar.
 * Soutenir Dremm -> emissaire_dremm
 * « Qu'est-ce que vous voulez vraiment ? » -> emissaire_demander
