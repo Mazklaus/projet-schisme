@@ -43,5 +43,6 @@
   "profondeur": "chaine-images/retouche/orvane_barricade/methode_A/base/35_barricade_profondeur.png",
   "base_blender": "chaine-images/retouche/orvane_barricade/methode_A/base/35_barricade_eclaire_nuit.png",
   "note_base": "base 3D éclairée numpy (rayons.py) : orvane_barricade_3d.py + orvane_barricade_eclaire.py",
-  "post_2026-12-01_DA": "DA 01/12 : roue de charrette cassée (trois rayons et un bout de jante retirés, inpaint) pour qu'elle ne fasse pas une roue solaire ; sauvegarde ../avant_donjon_2026-12-01/"
+  "post_2026-12-01_DA": "DA 01/12 : roue de charrette cassée (trois rayons et un bout de jante retirés, inpaint) pour qu'elle ne fasse pas une roue solaire ; sauvegarde ../avant_donjon_2026-12-01/",
+  "post_2026-12-01_jours": "DA 01/12 : deux jours irréguliers ouverts dans l'alpha (fente oblique entre les caisses vers x 892-904 y 634-692, fente entre les planches de droite x 1396-1456 y 641-651), bords assombris (jours.py)"
 }

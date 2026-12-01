@@ -3,5 +3,13 @@
   "auteur": "TP3 (peint par script : chaine-images/retouche/orvane_barricade/methode_A/barricade_feu_fond.py)",
   "sortie": "calques/33_feux.png",
   "contenu": "flammes peintes des braseros, boucle de 8 images (33_feux_f01..f07)",
-  "note": "aucune passe img2img"
+  "note": "aucune passe img2img",
+  "retouches_locales": [
+    {
+      "date": "2026-12-01",
+      "par": "Lead (retour DA)",
+      "quoi": "carte de dégradé sur la luminance des 8 images (1080 et 4k) : bords rouge sombre, corps orange, cœur jaune clair ≈ 0,9 ; avant : crème pâle, laiteux en jeu",
+      "sauvegarde": "calques/avant_feux_teinte_0112/"
+    }
+  ]
 }
