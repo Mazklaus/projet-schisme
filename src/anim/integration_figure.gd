@@ -54,6 +54,10 @@ const SOMBRE_SEUILS := Vector2(0.10, 0.20)
 const SOMBRE_OMBRE := 0.35
 const SOMBRE_ACCORD := 0.5
 const SOMBRE_LAMPE_CHROMA := 0.7
+## Pièce sombre : part des lampes gardée (seul le côté tourné vers la source garde un liseré) et
+## seuil de compression des hautes lumières peintes (p90 de la figure vers 0,22, DA 01/12).
+const SOMBRE_GAIN := 0.45
+const SOMBRE_SPEC_SEUIL := 0.42
 ## CanvasModulate de référence (salle claire) : au-dessus, la carte peinte vaut la valeur vue.
 const CANVAS_REFERENCE := 0.85
 const DOS_FORCE := 0.7
@@ -83,7 +87,7 @@ uniform float contre_jour = 0.0;
 // Compensation du CanvasModulate (1 / sa couleur) déjà comprise dans « ambiance ».
 uniform vec3 comp_canvas = vec3(1.0);
 // Céramite mate (kit 5b : spéculaire -40 %) : les hautes lumières peintes sont comprimées.
-const float SPEC_SEUIL = 0.62;
+uniform float spec_seuil = 0.62;
 const float SPEC_GARDE = 0.6;
 const float SPEC_GENOU = 0.16;
 // Blanc os des Astartes (data/blanc_os.json) : ivoire chaud un peu désaturé sur les blancs, et
@@ -114,7 +118,7 @@ void fragment() {
 		float lh = dot(COLOR.rgb, vec3(0.2126, 0.7152, 0.0722));
 		// Genou doux (DA 30/11 : la compression linéaire faisait une marche visible) : la pente
 		// passe de 1 à SPEC_GARDE sur SPEC_GENOU au-dessus du seuil, sans cassure.
-		float au_dessus = max(lh - SPEC_SEUIL + 0.5 * SPEC_GENOU, 0.0);
+		float au_dessus = max(lh - spec_seuil + 0.5 * SPEC_GENOU, 0.0);
 		float comp = au_dessus < SPEC_GENOU ? au_dessus * au_dessus / (2.0 * SPEC_GENOU) : au_dessus - 0.5 * SPEC_GENOU;
 		float lh2 = lh - (1.0 - SPEC_GARDE) * comp;
 		if (lh > 0.001) {
@@ -423,8 +427,10 @@ func actualiser() -> void:
 		# Salle très sombre éclairée de lampes (vs_cales_loge, CanvasModulate #121010) : à gain
 		# plein, les lampes chromaient l'armure (DA 30/11) ; l'os doit rester mat.
 		gain *= lerpf(GAIN_SALLE_SOMBRE, 1.0, smoothstep(0.05, 0.4, c.get_luminance()))
+	gain *= lerpf(1.0, SOMBRE_GAIN, _sombre)
 	materiau.set_shader_parameter("gain_lumiere", gain)
 	if rig.type_rig == "astartes":
+		materiau.set_shader_parameter("spec_seuil", lerpf(0.62, SOMBRE_SPEC_SEUIL, _sombre))
 		materiau.set_shader_parameter("lampe_chroma", lerpf(LAMPE_CHROMA_ASTARTES, SOMBRE_LAMPE_CHROMA, _sombre * (1.0 - _dos)))
 	# Les ombres en multiplication suivent la compensation du CanvasModulate (sinon rectangle noir).
 	var noyau := rig.get_node_or_null(^"OmbreNoyau") as CanvasItem
