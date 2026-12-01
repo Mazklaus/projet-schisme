@@ -123,11 +123,13 @@
     },
     {
       "fichier": "calques/60_vaisseaux.png",
+      "derriere_figures": true,
       "ordre": 60,
       "anim": "trois vaisseaux d'assaut en orbite lente autour de la citadelle (silhouettes originales, découpables en sprites)"
     },
     {
       "fichier": "calques/70_fumees_a_l_heure.png",
+      "derriere_figures": true,
       "ordre": 70,
       "anim": "colonnes qui montent et se couchent vers la droite",
       "parallaxe": 0.05,
@@ -136,6 +138,7 @@
     },
     {
       "fichier": "calques/70_fumees_en_retard.png",
+      "derriere_figures": true,
       "ordre": 70,
       "anim": "colonnes qui montent et se couchent vers la droite",
       "parallaxe": 0.05,
@@ -144,6 +147,7 @@
     },
     {
       "fichier": "calques/50_toit_a_l_heure.png",
+      "derriere_figures": true,
       "ordre": 50,
       "parallaxe": 1.0,
       "normal": "calques/50_toit_normal.png",
@@ -153,6 +157,7 @@
     },
     {
       "fichier": "calques/50_toit_en_retard.png",
+      "derriere_figures": true,
       "ordre": 50,
       "parallaxe": 1.0,
       "normal": "calques/50_toit_normal.png",
@@ -162,6 +167,7 @@
     },
     {
       "fichier": "calques/52_frere_porteur_vox.png",
+      "derriere_figures": true,
       "ordre": 52,
       "parallaxe": 1.0,
       "contenu": "frère porteur du vox-hololithe sur le toit du premier plan (pieds vers 790, 1015), lentille du vox en (890, 880) sous la base de l'hologramme",
