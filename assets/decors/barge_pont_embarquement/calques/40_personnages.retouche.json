@@ -184,5 +184,25 @@
    "ast_3": 0.278
   },
   "mesure": "alpha>250, figure entière"
+ },
+ "correction_2026-12-01_astartes_5b_tp2_v2": {
+  "calque": "episode-01/barge_pont_embarquement/calques/40_personnages.png + 40_personnages_ombre.png (+ 4k)",
+  "version": "v2 TP2 01/12 (retours DA 15h17)",
+  "chaine": [
+   "scene_pont.py ECHELLE=3 NEUTRE=1 : kit 5b + évents plats + braguette à pans (braguette.py) ; ast_pilier déplacé au sol (480,835)",
+   "peindre_5b IDENTITE=aucune, efface_taches_or ; têtes nues peintes à part (4 visages)",
+   "recolle_reduit.py (1080 et 4k natif depuis x3)",
+   "grade_pont.py : p90 figure entière <= 0,30, arête côté baie seule plus claire",
+   "assemble_pont_v2.py (civils TP4 gardés)",
+   "ombre_pont.py : ombres longues CA1 (trous rebouchés), ombre du frère de gauche déplacée, contacts sous les semelles"
+  ],
+  "p90_figure_entiere": {
+   "ast_pilier": 0.246,
+   "ast_proche": 0.295,
+   "ast_2": 0.289,
+   "ast_3": 0.218
+  },
+  "pose_lead": "01/12 Lead : posé (DA 15h55). Civils TP4 : liseré blanc sous les pieds et entre les jambes (reste d'alpha clair) repassé en ombre sombre (22,20,18) dans la zone x 740-960, y 790-885 (x2 en 4k). Avant : calques/avant_pont_v2_0112/.",
+  "ombre_pilier_lead": "01/12 Lead (DA 15h58) : ombre longue du frère de gauche coupée au bord du pilier de premier plan (x < 388, fondu 8 px, y 700-950), elle tombait sur le pilier."
  }
 }
