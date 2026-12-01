@@ -244,7 +244,8 @@
         {
           "debut_s": 1.5,
           "amplitude_px": 2,
-          "duree": 0.4
+          "duree": 0.4,
+          "son": "gravats"
         }
       ]
     },
