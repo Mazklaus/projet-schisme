@@ -1,0 +1,95 @@
+// Épisode 3, chapitre 2 « L'épave » : répliques, v0.1 (Narrative Designer, 27/11).
+// Structure : ep03-sequenciers.md v0.2. Clés : ep03-game-design.md v0.1 (trait_vaskar_<nom>).
+// Le seul éclat de l'épisode : les malades tombent tous en même temps. Rien d'autre n'est montré.
+// La lame : seulement une rumeur (canon : Loken et Torgaddon la reconnaissent, hors champ).
+
+// ================================================================ 0. L'archive
+=== archive_ep03_ch2
+@decor archive
+@plan archive_eclat
+> Un éclat de métal mat, enveloppé dans un linge.
+-> assaut_malades
+
+// ================================================================ 1. L'assaut des malades
+=== assaut_malades
+@decor davin_epave_exterieur
+@jeu
+DREMM (vox): Ils arrivent de partout. Tenez le périmètre !
+FRÈRE (vox): J'en ai abattu un trois fois. Il s'est relevé trois fois.
+-> FIN
+
+// ================================================================ 2. Ils tombent tous
+=== chute
+// CANON : la machine de diffusion est détruite à l'intérieur de l'épave (hors champ).
+@plan marais_large
+> D'un coup, ils s'arrêtent.
+> Tous. En même temps. Sur toute la lune.
+> Puis ils tombent.
+> Le silence. Même le marais se tait.
+FRÈRE (vox): … qu'est-ce qui s'est passé ?
+KRENN (vox): Quelqu'un a éteint quelque chose.
+@jeu
+-> FIN
+
+// Petit choix : les corps tombés (pendant le jeu).
+=== corps_tombes
+> Un soldat de Davin, sur le dos, les yeux ouverts. Il a l'air de dormir enfin.
+* Lui fermer les yeux -> corps_fermer
+* Rejoindre le rang -> corps_rang
+
+=== corps_fermer
+~ trait_vaskar_compassion += 1
+> Vaskar s'agenouille dans l'eau et lui ferme les yeux. Ils sont froids depuis longtemps.
+-> FIN
+
+=== corps_rang
+~ trait_vaskar_compassion += 0
+-> FIN
+
+// ================================================================ 3. Horus porté
+=== horus_porte
+@plan epave_portes
+> Les portes de l'épave s'ouvrent. Des frères sortent, lentement. Ils portent quelqu'un.
+> Le Maître de Guerre. L'épaule ouverte. Le sang coule sur l'armure, et il ne s'arrête pas.
+> Il fait trois pas seul, en les repoussant.
+> Puis il tombe à genoux dans l'eau verte.
+DREMM: Non. Non, non.
+> Vaskar est à dix mètres. Il voit la blessure. Elle ne se ferme pas.
+-> rumeur_lame
+
+// ================================================================ 4. La rumeur de la lame
+=== rumeur_lame
+@decor vs_quartiers_27
+> À bord. Des frères de la Dixième parlent bas, dans une coursive.
+FRÈRE DE LA DIXIÈME: La lame. Notre capitaine l'a reconnue.
+FRÈRE DE LA DIXIÈME: Elle était à Xenobia. Dans la Salle des Objets.
+-> rumeur_lame_savait [si choix_ep02_chapelain == 3]
+// Variante (1 ou 2) : il l'a dit à quelqu'un.
+> Vaskar revoit la silhouette grise sous la lampe. Il l'a dit. On ne l'a pas écouté.
+-> rumeur_choix
+
+=== rumeur_lame_savait
+// Défaut : il s'est tu, il est le seul à savoir.
+> Vaskar revoit la silhouette grise sous la lampe.
+> Il ne l'a dit à personne. Et maintenant, le Maître de Guerre saigne.
+-> rumeur_choix
+
+// Petit choix : la rumeur de la lame.
+=== rumeur_choix
+* En parler à Krenn -> rumeur_krenn
+* Faire taire la rumeur -> rumeur_taire
+
+=== rumeur_krenn
+~ trait_vaskar_fraternite += 1
+~ trait_vaskar_obeissance += 0
+VASKAR: Sergent. La lame de Xenobia. Elle a disparu le soir où j'ai vu le chapelain.
+KRENN: Alors tu n'as pas rêvé.
+KRENN: Garde ça. Pour le jour où quelqu'un voudra l'entendre.
+-> FIN
+
+=== rumeur_taire
+~ trait_vaskar_fraternite += 0
+~ trait_vaskar_obeissance += 1
+VASKAR: Assez. Le Maître de Guerre est blessé. Ce n'est pas le moment des histoires.
+> Les frères de la Dixième se taisent. L'un d'eux le regarde longtemps.
+-> FIN

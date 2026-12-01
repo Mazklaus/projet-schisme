@@ -1,0 +1,118 @@
+// Épisode 3, chapitre 1 « Le marais » : répliques, v0.1 (Narrative Designer, 27/11).
+// Structure : ep03-sequenciers.md v0.2. Clés : ep03-game-design.md v0.1 (spec v1.2, trait_vaskar_<nom>).
+// Règle du GD : ni pacte, ni Warp, ni démon. Les malades sont filmés de loin, flous : des malades, pas des monstres.
+// Le chapelain n'est jamais nommé.
+
+// ================================================================ 0. L'archive
+=== archive_ep03_ch1
+~ ep03_pente = 0
+@decor archive
+@plan archive_fiole
+> Une fiole vide, ternie, bouchée de cire.
+@carton 5 004.M31. Davin. Un monde que nous avions déjà conquis.
+-> conseil_guerre
+
+// ================================================================ 1. Le conseil de guerre (scène dirigée, de loin)
+=== conseil_guerre
+@decor vs_salle_conseil
+@plan conseil_fond
+> Le fond de la salle du conseil. Très loin, la table, et le Maître de Guerre.
+> Le chapelain gris se lève. Il parle doucement. On n'entend que la fin.
+CHAPELAIN: … le gouverneur Temba a trahi. Il a tourné vos propres troupes contre vous.
+> Horus se lève. La salle entière se lève avec lui.
+FRÈRE: Temba. Il nous a ouvert ce monde lui-même, il y a soixante ans.
+* « Qu'on les écrase. » -> conseil_ecraser
+* Regarder le chapelain -> conseil_chapelain
+*! 8 -> conseil_ecraser_dremm
+
+=== conseil_ecraser
+~ trait_vaskar_orgueil += 1
+~ trait_vaskar_doute += 0
+VASKAR: Qu'on les écrase.
+-> conseil_suite
+
+=== conseil_ecraser_dremm
+// Défaut : Dremm parle pour la 27e (même mécanique que l'émissaire d'Orvane).
+~ trait_vaskar_orgueil += 1
+~ trait_vaskar_doute += 0
+DREMM: Qu'on les écrase. La 27e marche la première.
+-> conseil_suite
+
+=== conseil_chapelain
+~ trait_vaskar_orgueil += 0
+~ trait_vaskar_doute += 1
+> Vaskar ne regarde pas Horus. Il regarde le chapelain. Le chapelain sourit à quelqu'un, dans la salle.
+-> conseil_suite
+
+// ================================================================ 2. Ce qu'on en pense (lecture de l'épisode 2)
+=== conseil_suite
+@decor vs_quartiers_27
+-> suite_krenn [si choix_ep02_chapelain == 2]
+-> suite_dremm [si choix_ep02_chapelain == 1]
+-> debarquement
+
+=== suite_krenn
+KRENN: Le même chapelain. Le même sourire.
+KRENN: À Xenobia, il était dans ta coursive. Ici, il nous envoie à la guerre.
+-> debarquement
+
+=== suite_dremm
+DREMM: Il nous a prévenus, Hol. Il est des nôtres.
+DREMM: Ce que tu as vu à Xenobia, c'était un frère qui priait. Rien d'autre.
+-> debarquement
+
+// ================================================================ 3. Le débarquement
+=== debarquement
+@decor davin_marais
+@jeu
+> La carte montre une forêt sèche. Au sol, c'est un marais. L'eau est verte. Les arbres sont morts debout.
+KRENN (vox): Ce marais n'existait pas il y a soixante ans.
+DREMM (vox): Les cartes mentent. Avancez.
+-> FIN
+
+=== poi_arbres
+> Les troncs sont gris et mous. Ils s'enfoncent sous le doigt comme de la peau.
+VASKAR: Rien ne pourrit aussi vite.
+-> FIN
+
+=== poi_eau
+> L'eau ne reflète rien. Pas même le ciel.
+-> FIN
+
+// ================================================================ 4. Ceux qui ne tombent pas
+=== malades
+// Toujours de loin, flous : de la fièvre, une peau grise, des yeux vitreux.
+> Des soldats de la garnison sortent de la brume. Ils portent encore l'uniforme de Davin.
+> Ils marchent mal. Ils ont de la fièvre. On le voit à leur peau.
+FRÈRE (vox): Ils ne répondent pas. Feu !
+> On tire. Ils ne tombent pas tous. Pas tout de suite.
+-> FIN
+
+// Petit choix : le malade qui tend la main (pendant le jeu).
+=== malade_main
+> Un soldat, à genoux dans l'eau, lève la main vers Vaskar. Ses yeux ne voient plus.
+* L'achever -> malade_achever
+* Le laisser -> malade_laisser
+*! 5 -> malade_laisser
+
+=== malade_achever
+~ trait_vaskar_obeissance += 1
+~ trait_vaskar_compassion += 0
+> Un tir. La main retombe dans l'eau verte.
+-> FIN
+
+=== malade_laisser
+~ trait_vaskar_obeissance += 0
+~ trait_vaskar_compassion += 1
+> Vaskar recule d'un pas. La main reste levée, longtemps, derrière lui.
+-> FIN
+
+// ================================================================ 5. Le périmètre
+=== perimetre
+@decor davin_epave_exterieur
+@plan epave_large
+> Une épave immense, couchée dans le marais. Le *Glory of Terra*.
+> Quatre compagnies entrent derrière le Maître de Guerre. Les portes se referment sur eux.
+DREMM: Il est entré le premier. Comme toujours.
+KRENN: Et la 27e garde la porte. Comme toujours.
+-> FIN

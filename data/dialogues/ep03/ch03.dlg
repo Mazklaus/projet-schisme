@@ -1,0 +1,145 @@
+// Épisode 3, chapitre 3 « La loge » : répliques, v0.1 (Narrative Designer, 27/11).
+// Structure : ep03-sequenciers.md v0.2. Clés : ep03-game-design.md v0.1 (trait_vaskar_<nom>, ep03_pente).
+// Le chapelain n'est jamais nommé. Loken et Torgaddon : de loin, jamais nommés. La division du Mournival : sans dialogue.
+// L'issue est canonique et identique dans toutes les branches : Horus est emmené au temple.
+
+// ================================================================ 0. L'archive
+=== archive_ep03_ch3
+@decor archive
+@plan archive_bougie
+> Une bougie éteinte, à demi fondue.
+-> apothicairion
+
+// ================================================================ 1. L'apothicairion
+=== apothicairion
+@decor vs_apothicairion
+> Une lumière blanche, crue. Derrière une vitre, le Maître de Guerre, immobile. Des tubes. Du sang.
+APOTHICAIRE: Son sang ne coagule plus. Nous ne savons pas pourquoi.
+APOTHICAIRE: Nous ne savons pas.
+> Dremm a les deux mains à plat sur la vitre.
+DREMM: Il ne peut pas mourir. Pas lui. Pas comme ça.
+* Rester au chevet -> apo_rester
+* Retourner au rang -> apo_rang
+
+=== apo_rester
+~ trait_vaskar_fraternite += 1
+~ trait_vaskar_obeissance += 0
+> Vaskar reste à côté de Dremm. Longtemps. Aucun des deux ne parle.
+-> nuit_decision
+
+=== apo_rang
+~ trait_vaskar_fraternite += 0
+~ trait_vaskar_obeissance += 1
+> Vaskar pose la main sur l'épaule de Dremm, puis il s'en va.
+-> nuit_decision
+
+// ================================================================ 2. La nuit de la décision
+=== nuit_decision
+-> loge_dedans [si choix_ep01_loge == 1]
+-> loge_dehors
+
+// ---------------------------------------------------------------- 2a. Dans la loge
+=== loge_dedans
+@decor vs_cales_loge_pleine
+> La salle est pleine. Il y a plus de bougies que jamais. Et il fait froid.
+CHAPELAIN: Vos apothicaires ne savent pas. Je les ai entendus le dire.
+CHAPELAIN: Mais il y a, sur Davin, un temple. Une loge très ancienne.
+CHAPELAIN: Elle sait guérir ce que vos machines ne guérissent pas.
+FRÈRE DE LA LOGE: Des superstitions de Davinites.
+CHAPELAIN: Peut-être. Alors laissez-le mourir dans une pièce blanche, avec des tubes.
+> Le silence. Dremm se lève le premier.
+DREMM: Je vote pour le temple. Je voterais pour n'importe quoi.
+DREMM: Hol ?
+* Voter pour le temple -> vote_pour
+* Voter contre -> vote_contre
+* Te taire -> vote_taire
+
+=== vote_pour
+~ choix_ep03_loge = 1
+~ relation_dremm += 1
+~ relation_krenn += 0
+~ trait_vaskar_fraternite += 1
+~ ep03_pente += 1
+VASKAR: Pour le temple. Pour lui.
+DREMM: Pour lui.
+-> vote_echo
+
+=== vote_contre
+~ choix_ep03_loge = 2
+~ relation_dremm -= 1
+~ relation_krenn += 0
+~ trait_vaskar_doute += 1
+~ ep03_pente += -1
+VASKAR: Contre. On ne confie pas le Maître de Guerre à des inconnus.
+CHAPELAIN: Je ne suis pas un inconnu, Hol. Je suis votre frère.
+> Les mains se lèvent autour de lui. Beaucoup de mains.
+-> vote_echo
+
+=== vote_taire
+~ choix_ep03_loge = 3
+~ relation_dremm += 0
+~ relation_krenn += 0
+~ trait_vaskar_obeissance += 1
+> Vaskar ne lève pas la main. Il ne la baisse pas non plus.
+> Les autres votent. Ils sont assez nombreux.
+-> vote_echo
+
+=== vote_echo
+@carton 3.5 La loge s'en souviendra.
+-> trop_tard
+
+// ---------------------------------------------------------------- 2b. Dehors (défaut)
+=== loge_dehors
+@decor vs_galerie
+> Une galerie. Dehors, des navettes décollent vers Davin, l'une après l'autre.
+KRENN: Ils l'emmènent quelque part.
+KRENN: Quelque part où on ne peut pas le suivre.
+VASKAR: Qui a décidé ?
+KRENN: Ceux qui se réunissent sans casque, le soir.
+* Suivre les navettes -> navettes_suivre
+* Rester avec Krenn -> navettes_rester
+
+=== navettes_suivre
+~ choix_ep03_loge = 4
+~ relation_dremm += 0
+~ relation_krenn += 0
+~ trait_vaskar_fraternite += 1
+~ ep03_pente += 1
+VASKAR: S'il y va, j'y vais.
+KRENN: Tout le monde dit ça, ce soir.
+@carton 3.5 Les autres s'en souviendront.
+-> trop_tard
+
+=== navettes_rester
+~ choix_ep03_loge = 5
+~ relation_dremm += 0
+~ relation_krenn += 1
+~ trait_vaskar_doute += 1
+~ ep03_pente += -1
+> Vaskar reste à la rambarde, à côté du vieux sergent.
+KRENN: Quelqu'un doit rester où on peut encore voir.
+@carton 3 Krenn s'en souviendra.
+-> trop_tard
+
+// ================================================================ 3. Trop tard (scène dirigée, de loin)
+=== trop_tard
+// CANON : Loken et Torgaddon arrivent devant des portes déjà scellées ; le Mournival se divise.
+@decor davin_temple_exterieur
+@plan portes_loin
+> Des portes immenses, déjà fermées. Elles ne s'ouvrent que de l'intérieur.
+> Deux capitaines arrivent en courant. L'un frappe les portes du poing. Elles ne bougent pas.
+@plan mournival_loin
+> Plus loin, deux autres capitaines leur tournent le dos et s'éloignent.
+> On n'entend rien de ce qu'ils se disent.
+-> premiere_nuit
+
+// ================================================================ 4. La première nuit
+=== premiere_nuit
+@plan torches_premieres
+> La nuit tombe sur la plaine. Une torche s'allume devant les portes. Puis dix. Puis cent.
+-> premiere_nuit_dremm [si choix_ep01_loge == 1]
+-> FIN
+
+=== premiere_nuit_dremm
+> Au premier rang, Dremm, à genoux, sa torche à la main.
+-> FIN

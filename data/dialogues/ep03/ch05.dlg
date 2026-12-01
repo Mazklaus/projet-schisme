@@ -1,0 +1,221 @@
+// Épisode 3, chapitre 5 « Le retour » : répliques, v0.1 (Narrative Designer, 27/11).
+// Structure : ep03-sequenciers.md v0.2. Clés : ep03-game-design.md v0.1 (palier de pente, motif .dlg du Game Designer).
+// Règle du GD : le même visage, une autre lumière. Les torches éclairent Horus d'en bas, rien d'en haut.
+
+// ================================================================ 0. L'archive
+=== archive_ep03_ch5
+@decor archive
+@plan archive_etagere_vide
+> Rien de nouveau sur l'étagère.
+@carton 5 Je n'ai rien gardé de ce jour-là. Je ne voulais pas.
+-> pente_loge
+
+// ================================================================ Lecture des épisodes précédents (avant la sortie d'Horus)
+// Motif du Game Designer : un saut conditionnel par cas, un petit nœud par cran.
+=== pente_loge
+-> pente_loge_plus [si choix_ep01_loge == 1]
+-> pente_loge_moins [si choix_ep01_loge == 2]
+-> pente_depart
+=== pente_loge_plus
+~ ep03_pente += 1
+-> pente_depart
+=== pente_loge_moins
+~ ep03_pente += -1
+-> pente_depart
+
+=== pente_depart
+-> pente_depart_plus [si choix_ep01_depart == 2]
+-> pente_depart_moins [si choix_ep01_depart == 1]
+-> pente_trone
+=== pente_depart_plus
+~ ep03_pente += 1
+-> pente_trone
+=== pente_depart_moins
+~ ep03_pente += -1
+-> pente_trone
+
+=== pente_trone
+-> pente_trone_plus [si choix_ep02_trone == 1]
+-> pente_trone_moins [si choix_ep02_trone == 2]
+-> pente_chapelain
+=== pente_trone_plus
+~ ep03_pente += 1
+-> pente_chapelain
+=== pente_trone_moins
+~ ep03_pente += -1
+-> pente_chapelain
+
+=== pente_chapelain
+-> pente_chapelain_moins [si choix_ep02_chapelain == 2]
+-> pente_orgueil_3
+=== pente_chapelain_moins
+~ ep03_pente += -1
+-> pente_orgueil_3
+
+=== pente_orgueil_3
+-> pente_orgueil_3_plus [si trait_vaskar_orgueil >= 3]
+-> pente_doute_3
+=== pente_orgueil_3_plus
+~ ep03_pente += 1
+-> pente_orgueil_7
+=== pente_orgueil_7
+-> pente_orgueil_7_plus [si trait_vaskar_orgueil >= 7]
+-> pente_doute_3
+=== pente_orgueil_7_plus
+~ ep03_pente += 1
+-> pente_doute_3
+
+=== pente_doute_3
+-> pente_doute_3_moins [si trait_vaskar_doute >= 3]
+-> portes
+=== pente_doute_3_moins
+~ ep03_pente += -1
+-> pente_doute_7
+=== pente_doute_7
+-> pente_doute_7_moins [si trait_vaskar_doute >= 7]
+-> portes
+=== pente_doute_7_moins
+~ ep03_pente += -1
+-> portes
+
+// ================================================================ 1. Les portes s'ouvrent
+=== portes
+@decor davin_temple_camp
+@plan portes_aube
+> À l'aube du neuvième jour, un bruit de pierre. Les portes s'ouvrent. De l'intérieur.
+> Toutes les torches se lèvent en même temps.
+-> sortie
+
+// ================================================================ 2. Horus sort
+=== sortie
+// Le même visage. La lumière vient des torches, d'en bas. Rien ne l'éclaire d'en haut.
+@plan horus_sortie
+> Il est debout. Guéri. L'épaule est fermée.
+> Le même visage. Il sourit.
+> Les torches l'éclairent d'en bas. Le ciel, derrière lui, ne l'éclaire pas.
+> La plaine hurle son nom.
+-> regard
+
+// ================================================================ 3. Le regard
+=== regard
+@plan horus_regard
+> Ses yeux parcourent la foule. Ils s'arrêtent sur Vaskar.
+> Une seconde. Une seconde de trop.
+-> regard_froid [si ep03_pente <= -2]
+-> regard_chaleureux
+
+=== regard_froid
+~ choix_ep03_regard = 2
+@musique silence
+@lumiere vaskar_retrait
+> Vaskar (pensée) : Il me voit.
+-> reactions
+
+=== regard_chaleureux
+// Cas sans condition (défaut).
+~ choix_ep03_regard = 1
+@musique horus_plein
+@lumiere vaskar_chaude
+> Vaskar (pensée) : Il me voit.
+-> reactions
+
+// ================================================================ 4. Les réactions : C3
+=== reactions
+@plan reactions
+> Dremm pleure. Il ne s'en cache pas.
+> Krenn ne crie pas. Il regarde les portes, pas l'homme.
+> Au loin, Sefa a posé sa plaque. Elle n'écrit pas.
+* Applaudir -> applaudir_oui
+* Te taire -> applaudir_non
+*! 5 -> applaudir_non
+
+=== applaudir_oui
+~ choix_ep03_applaudir = 1
+~ trait_vaskar_orgueil += 1
+~ trait_vaskar_doute += 0
+~ ep03_pente += 1
+> Vaskar lève le poing avec les autres. Son cri se perd dans les milliers.
+-> pente_fige
+
+=== applaudir_non
+~ choix_ep03_applaudir = 2
+~ trait_vaskar_orgueil += 0
+~ trait_vaskar_doute += 1
+~ ep03_pente += -1
+> Vaskar ne bouge pas. Autour de lui, tout le monde crie.
+-> pente_fige
+
+// ================================================================ Palier de pente (figé, non affiché)
+=== pente_fige
+-> pente_lumiere [si ep03_pente >= 2]
+-> pente_ecart [si ep03_pente <= -2]
+-> pente_lisiere
+
+=== pente_lumiere
+~ choix_ep03_pente = 1
+-> nuit_dremm
+
+=== pente_ecart
+~ choix_ep03_pente = 3
+-> nuit_dremm
+
+=== pente_lisiere
+// Cas sans condition (défaut).
+~ choix_ep03_pente = 2
+-> nuit_dremm
+
+// ================================================================ 5. La nuit : Dremm
+=== nuit_dremm
+@decor davin_camp_nuit
+> La nuit. On lève le camp. Les torches s'éteignent une à une.
+-> nuit_dremm_haute [si relation_dremm >= 2]
+-> nuit_dremm_basse [si relation_dremm <= -2]
+// Défaut : relation neutre.
+DREMM: Il nous a parlé, à quelques-uns. Après.
+-> nuit_dremm_coeur
+
+=== nuit_dremm_haute
+DREMM: Il m'a parlé, Hol. À moi. Il a dit mon nom, comme à Orvane.
+-> nuit_dremm_coeur
+
+=== nuit_dremm_basse
+> Dremm parle sans le regarder.
+DREMM: Il a parlé à la loge, après. Tu n'y étais pas.
+-> nuit_dremm_coeur
+
+=== nuit_dremm_coeur
+DREMM: Il a dit qu'il avait vu des choses. Là-dedans.
+DREMM: Qu'il savait, maintenant.
+* « Alors nous savons aussi. » -> savoir_nous
+* « Savoir quoi ? » -> savoir_quoi
+* Ne rien dire -> savoir_silence
+
+=== savoir_nous
+~ trait_vaskar_orgueil += 1
+~ trait_vaskar_doute += 0
+VASKAR: Alors nous savons aussi. S'il sait, nous savons.
+DREMM: Voilà. Voilà, Hol.
+-> archive_ep03_fin
+
+=== savoir_quoi
+~ trait_vaskar_orgueil += 0
+~ trait_vaskar_doute += 1
+VASKAR: Savoir quoi ?
+DREMM: Il ne l'a pas dit.
+DREMM: Mais il nous le dira.
+-> archive_ep03_fin
+
+=== savoir_silence
+~ trait_vaskar_orgueil += 0
+~ trait_vaskar_doute += 0
+> Vaskar regarde la dernière torche s'éteindre devant les portes.
+-> archive_ep03_fin
+
+// ================================================================ 6. L'archive : fin de l'épisode 3
+=== archive_ep03_fin
+@decor archive
+@plan archive_table
+@carton 4.5 Après Davin, la loge ne ferma plus ses portes.
+@sauver_episode ep03
+@titre 4 Fin de l'épisode 3. La lune de Davin.
+-> FIN

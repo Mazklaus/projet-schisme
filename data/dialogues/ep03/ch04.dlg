@@ -1,0 +1,168 @@
+// Épisode 3, chapitre 4 « Les jours devant le temple » : répliques, v0.1 (Narrative Designer, 27/11).
+// Structure : ep03-sequenciers.md v0.2. Clés : ep03-game-design.md v0.1 (trait_vaskar_<nom>, ep03_pente).
+// Aucun symbole : les frères prient sans aucun signe. Le poème : un remembrancer (Karkasy, canon, jamais nommé ni montré de près).
+// Keeler, Sindermann, la Lectitio : hors de notre fil.
+
+// ================================================================ 0. L'archive
+=== archive_ep03_ch4
+@decor archive
+@plan archive_cire
+> Une poignée de cire de torche, mêlée de terre.
+-> jours
+
+// ================================================================ 1. Les jours
+=== jours
+@decor davin_temple_camp
+@plan camp_large
+> Le jour. La nuit. Encore le jour.
+> Presque toute l'expédition campe devant les portes. Des tentes à perte de vue.
+@plan torches_milliers
+> La nuit, des milliers de torches.
+@jeu
+-> FIN
+
+// ================================================================ 2. Le camp (4 points)
+=== poi_prieres
+> Des frères à genoux, front contre le sol, devant les portes. Ils ne prient personne en particulier.
+FRÈRE: S'il sort, je ne demanderai plus jamais rien.
+-> FIN
+
+=== poi_sefa
+> Sefa, assise sur une caisse, écrit à la lueur d'une torche.
+SEFA: Quatre jours. Personne n'a dormi.
+SEFA: J'écris les visages. Je ne sais pas encore pourquoi.
+-> FIN
+
+// Petit choix : le poème.
+=== poi_poeme
+> Un remembrancer lit à voix haute, sur une caisse, à des serfs. Un poème contre les Astartes.
+> « … des géants qui ont oublié ce qu'ils protégeaient… »
+* Le faire taire -> poeme_taire
+* L'écouter jusqu'au bout -> poeme_ecouter
+
+=== poeme_taire
+~ trait_vaskar_orgueil += 1
+~ trait_vaskar_compassion += 0
+VASKAR: Assez. Pas ici. Pas devant ces portes.
+> L'homme descend de sa caisse. Les serfs s'écartent de Vaskar.
+-> FIN
+
+=== poeme_ecouter
+~ trait_vaskar_orgueil += 0
+~ trait_vaskar_compassion += 1
+> Vaskar reste. Jusqu'au dernier vers. Les serfs le regardent, sans comprendre pourquoi il reste.
+-> FIN
+
+// Petit choix : la fièvre dans les rangs (pendant le jeu).
+=== fievre
+> Un serviteur fiévreux, assis contre une tente, tend un gobelet vide.
+* Lui donner de l'eau -> fievre_eau
+* L'écarter -> fievre_ecarter
+*! 5 -> fievre_ecarter
+
+=== fievre_eau
+~ trait_vaskar_compassion += 1
+~ trait_vaskar_obeissance += 0
+> Vaskar remplit le gobelet. La main du serviteur brûle.
+-> FIN
+
+=== fievre_ecarter
+~ trait_vaskar_compassion += 0
+~ trait_vaskar_obeissance += 1
+> Vaskar passe. Les ordres disent : pas de contact avec les malades.
+-> FIN
+
+// ================================================================ 3. Venn (variante)
+=== venn_portes
+-> venn_portes_scene [si choix_ep02_venn == 3]
+-> krenn_veille
+
+=== venn_portes_scene
+// Seulement s'il a été couvert aux Whisperheads. Le seul indice : par les yeux.
+> Venn, seul, tout près des portes. Il tremble. La torche tremble avec lui.
+@effet venn_yeux
+VENN: Hol. Il est là-dedans avec lui.
+VASKAR: Qui ?
+VENN: Je ne sais pas. Celui qui connaissait mon nom.
+* Le ramener au camp -> venn_ramener
+* Le laisser aux portes -> venn_laisser
+
+=== venn_ramener
+~ relation_venn += 1
+> Vaskar le prend par le bras. Venn se laisse faire, comme un enfant.
+-> krenn_veille
+
+=== venn_laisser
+~ relation_venn -= 1
+> Vaskar s'éloigne. Derrière lui, Venn pose le front contre les portes.
+-> krenn_veille
+
+// ================================================================ 4. Krenn (variante)
+=== krenn_veille
+-> krenn_epauliere_scene [si choix_ep02_epauliere == 1]
+> Krenn veille à l'écart, les mains vides sur les genoux.
+-> veille
+
+=== krenn_epauliere_scene
+> Krenn veille à l'écart. Sur ses genoux, l'épaulière blanche. Le loup et la lune.
+> Il ne la cache même plus.
+-> veille
+
+// ================================================================ 5. La veille : C2
+=== veille
+@plan veille_nuit
+> La nuit la plus longue.
+-> veille_horus [si choix_ep01_depart == 2]
+-> veille_empereur [si choix_ep01_depart == 1]
+> Vaskar (pensée) : Je ne sais pas ce que j'espère.
+-> veille_choix
+
+=== veille_horus
+> Vaskar (pensée) : Je ferais n'importe quoi pour qu'il sorte.
+-> veille_choix
+
+=== veille_empereur
+> Vaskar (pensée) : Quelqu'un devrait le dire à Terra.
+-> veille_choix
+
+=== veille_choix
+* Prier devant les portes -> veille_prier
+* Monter la garde avec Krenn -> veille_krenn
+* Aller voir Sefa -> veille_sefa
+
+=== veille_prier
+~ choix_ep03_veille = 1
+~ relation_krenn += 0
+~ relation_sefa += 0
+~ connait_sefa_chapelain = false
+~ trait_vaskar_fraternite += 1
+~ ep03_pente += 1
+> Vaskar s'agenouille avec les autres. Sa torche rejoint les milliers.
+@carton 3.5 Les autres s'en souviendront.
+-> FIN
+
+=== veille_krenn
+~ choix_ep03_veille = 2
+~ relation_krenn += 1
+~ relation_sefa += 0
+~ connait_sefa_chapelain = false
+~ trait_vaskar_doute += 1
+> Vaskar s'assoit à côté du vieux sergent, le bolter sur les genoux, face aux portes.
+KRENN: On garde. Ça, au moins, on sait le faire.
+@carton 3 Krenn s'en souviendra.
+-> FIN
+
+=== veille_sefa
+~ choix_ep03_veille = 3
+~ relation_krenn += 0
+~ relation_sefa += 1
+~ connait_sefa_chapelain = true
+~ trait_vaskar_compassion += 1
+~ ep03_pente += -1
+> Sefa lève les yeux de sa plaque.
+VASKAR: À Xenobia, la nuit du vol. J'ai vu une silhouette grise, sous une lampe, près de la Salle.
+VASKAR: Et la lame qui l'a blessé venait de cette Salle.
+SEFA: Pourquoi moi ?
+VASKAR: Parce que vous l'écrirez. Et que personne ne vous fera taire.
+@carton 3 Elle l'écrira.
+-> FIN
