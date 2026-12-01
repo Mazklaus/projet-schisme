@@ -63,13 +63,22 @@ func _ready() -> void:
 	_premier_bouton(_menu).grab_focus.call_deferred()
 
 
-## Lancer une partie : la musique du menu part en fondu dès l'appui, pas à la sortie du menu, qui
-## reste affiché pendant le chargement (relevé QA 01/12 : elle chevauchait le carton du ch. 1).
+## Lancer une partie : la musique du menu part en fondu dès l'appui, et le chargement n'attend que la
+## fin de ce fondu. Le chargement bloque le fil principal plusieurs secondes et figerait le tween :
+## la musique restait pleine jusqu'au carton du ch. 1 (relevés QA 01/12).
+const FONDU_LANCEMENT := 0.9
+var _lancement_en_cours := false
+
 func _lancer(action: Callable) -> Callable:
 	return func():
+		if _lancement_en_cours:
+			return
+		_lancement_en_cours = true
 		if Son.en_cours("musique") == "mus_menu":
-			Son.musique("stop", 1.2)
+			Son.musique("stop", FONDU_LANCEMENT)
+			await get_tree().create_timer(FONDU_LANCEMENT + 0.1).timeout
 		action.call()
+		_lancement_en_cours = false   # chargement refusé (emplacement vide…) : le menu reste utilisable
 
 
 ## On quitte le menu (partie lancée ou chargée) : sa musique s'efface sous le noir du chapitre.
