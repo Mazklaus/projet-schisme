@@ -1,21 +1,28 @@
 {
  "fichier": "25_personnages_fond.png",
- "auteur": "TP2 01/12 (v3b)",
+ "auteur": "TP2 01/12 (v3d)",
  "contenu": "vidé : toutes les figures sont dans 40 (elles sont assises SUR les caisses de 30_table, qui doivent passer derrière elles).",
- "chaine": "v3 : scene_loge.py ECHELLE=3 (rendu recadré x3, cadre.json), kit avec évents dorsaux plats, ASSISE_V3 ; peindre_5b IDENTITE=aucune sur le rendu x3 (graines 13/21/34/55/8) ; têtes repeintes à part (prep_tete_x) ; braguette plate recollée du rendu (s0, s3 : casque_recolle_v8 MASQUE=braguette) ; recolle_reduit.py (réduction par aire prémultipliée vers 1920, CIBLE=2 pour la 4k) ; grade_veillee_v3.py (liseré orange côté feu seulement, p90 mesuré sur toute la figure) ; calques_loge_v3.py (occultation par la profondeur de 30_table, ombres de contact pieds et bassin) ; v3b : grade_veillee_v3b.py (accord 40 %, teinte 31°, gamma sur la luminance, saturation plafonnée dans le fichier à 0,274, 0,314 près du brasero, genou doux), signes_sac.py (triangle de l'épaulière de s6 et disque du plastron de s1 retirés, flanc du sac de s6 en 3 plaques décalées)",
+ "chaine": "v3 : scene_loge.py ECHELLE=3 (rendu recadré x3, cadre.json), kit avec évents dorsaux plats, ASSISE_V3 ; peindre_5b IDENTITE=aucune sur le rendu x3 (graines 13/21/34/55/8) ; têtes repeintes à part (prep_tete_x) ; braguette plate recollée du rendu (s0, s3 : casque_recolle_v8 MASQUE=braguette) ; recolle_reduit.py (réduction par aire prémultipliée vers 1920, CIBLE=2 pour la 4k) ; grade_veillee_v3.py (liseré orange côté feu seulement, p90 mesuré sur toute la figure) ; calques_loge_v3.py (occultation par la profondeur de 30_table, ombres de contact pieds et bassin) ; v3b : grade_veillee_v3b.py (accord 40 %, teinte 31°, gamma sur la luminance, saturation plafonnée dans le fichier à 0,274, 0,314 près du brasero, genou doux), signes_sac.py (triangle de l'épaulière de s6 et disque du plastron de s1 retirés, flanc du sac de s6 en 3 plaques décalées) ; v3c : accord mesuré sur la capture en jeu (grade_veillee_v3c.py : teinte imposée par côté, 32° feu / 25° opposé, saturation 0,28-0,30, max 0,34, luminance gardée ; p90 baissés), ombres_portees.py (ombre de chaque frère vers l'arrière, à l'opposé du brasero) ; v3d : grade_veillee_v3d.py, couleur séparée par la valeur : < 0,15 brun chaud 25° s méd 0,40 max 0,45 ; > 0,15 os chauffé 32° s <= 0,31 (fondu 0,12-0,15) ; valeurs v3c inchangées",
  "lumiere_conseillee": false,
  "4k": "natif : figures recollées en 4k depuis la peinture x3, gain du grade 1080 appliqué",
  "valeurs_p90": {
-  "s0": 0.332,
-  "s1": 0.323,
-  "s3": 0.218,
-  "s5": 0.167,
-  "s6": 0.149
+  "s0": 0.242,
+  "s1": 0.243,
+  "s3": 0.196,
+  "s5": 0.159,
+  "s6": 0.142
  },
  "saturation": {
-  "mediane": 0.23,
-  "max_hors_brasero": 0.28,
-  "max_pres_brasero": 0.31,
-  "teinte_mediane_deg": 31
+  "ombres_lt_015": {
+   "mediane": 0.4,
+   "max": 0.445,
+   "teinte_deg": 25
+  },
+  "feu_gt_015": {
+   "mediane": 0.285,
+   "max": 0.312,
+   "teinte_deg": 32
+  },
+  "exception": "scène vs_cales_loge_veillee seulement (DA 01/12 17h31)"
  }
 }

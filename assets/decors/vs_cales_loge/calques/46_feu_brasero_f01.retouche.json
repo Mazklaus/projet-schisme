@@ -1,0 +1,9 @@
+{
+  "calque": "46_feu_brasero",
+  "methode": "main",
+  "auteur": "CA2",
+  "statut": "fini_sans_peindre_plan",
+  "date": "2026-12-01",
+  "note": "flamme peinte du brasero (commande DA 01/12), boucle de 7 images additives et émissives : 46_feu_brasero_f01 à f07 ; halo orange inclus ; fiche posée par le Lead pour le contrat pret_jeu (calque d'effet, sans diffusion ni profondeur).",
+  "images": ["46_feu_brasero_f01.png", "46_feu_brasero_f02.png", "46_feu_brasero_f03.png", "46_feu_brasero_f04.png", "46_feu_brasero_f05.png", "46_feu_brasero_f06.png", "46_feu_brasero_f07.png"]
+}

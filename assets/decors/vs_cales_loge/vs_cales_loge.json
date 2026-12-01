@@ -199,7 +199,9 @@
         ],
         "ips": 10
       },
-      "contenu": "feu du brasero en 7 images en boucle (DA 01/12) : flammes basses et irrégulières, cœur jaune pâle, bords orange qui virent au rouge sombre, voile de fumée chaude ; généré par cA2/finition/loge_feu_brasero.py (1080 et 4k)"
+      "contenu": "feu du brasero en 7 images en boucle (DA 01/12) : flammes basses et irrégulières, cœur jaune pâle, bords orange qui virent au rouge sombre, voile de fumée chaude ; généré par cA2/finition/loge_feu_brasero.py (1080 et 4k)",
+      "ambiance": false,
+      "note_ambiance": "01/12 Lead : flamme émissive hors ambiance (compensée du CanvasModulate très sombre de la loge, sinon l'additif sortait rouge sombre)"
     },
     {
       "fichier": "calques/50_avant_plan.png",
