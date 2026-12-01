@@ -52,7 +52,8 @@
       "masquer": [
         "42_figurant_poete",
         "41_figurant_peintre",
-        "frere_1"
+        "frere_1",
+        "joueur"
       ]
     },
     "embarquement": {
