@@ -12,7 +12,7 @@
 @plan archive_bougie
 // MONTRER : une bougie éteinte, à demi fondue (plan archive_bougie).
 @carton 5.5 Elle a brûlé dans la loge, cette nuit-là. Jusqu'au bout.
--> apothicairion
+-> apothicairion_couloir
 
 // ================================================================ 1. L'apothicairion (zone 3a, puis scène dirigée)
 === apothicairion_couloir
