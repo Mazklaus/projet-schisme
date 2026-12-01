@@ -98,7 +98,8 @@ func test_bustes_finaux_de_ca1() -> void:
 	assert_eq(RegieGrosPlans.chemin_buste("DREMM", "droite", "assurance"), d + "dremm/buste_droite_assurance.png")
 	assert_eq(RegieGrosPlans.chemin_buste("SEFA", "gauche", "colere"), d + "sefa/buste_gauche_neutre.png",
 		"expression non peinte : neutre")
-	assert_eq(RegieGrosPlans.chemin_buste("ILSE", "gauche"), d + "ilse/buste_gauche_neutre.png")
+	assert_eq(RegieGrosPlans.chemin_buste("ILSE", "gauche"), d + "ilse/buste_gauche_A_neutre.png", "méthode A en priorité")
+	assert_eq(RegieGrosPlans.chemin_buste("ILSE", "droite", "inquiete"), d + "ilse/buste_droite_A_inquiete.png")
 	assert_true(RegieGrosPlans.new().buste_existe("ILSE", "gauche"))
 	assert_eq(RegieGrosPlans.chemin_buste("SERGENT", "gauche"), d + "sergent/buste.png")
 	assert_false(RegieGrosPlans.new().buste_existe("SERGENT", "gauche"))

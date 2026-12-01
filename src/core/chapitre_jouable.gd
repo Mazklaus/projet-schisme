@@ -278,20 +278,21 @@ func _poser_buste(p: String, enchaine := true) -> void:
 		return
 	var cote := _regie.cote_du_plan()
 	var id_fond := String(_regie.scene.get("decor", ""))
-	var cle_ecl := "%s|%s|%s|%s" % [p, cote, _fond_gp, id_fond]
+	var chemin := RegieGrosPlans.chemin_buste(p, cote, _regie.expression)
+	var peint := buste_peint(chemin)
+	var cle_ecl := "%s|%s|%s|%s|%s" % [p, cote, _fond_gp, id_fond, peint]
 	if cle_ecl != _cle_eclairage:
 		for n in _vue_buste.get_children():
 			if n != _racine_buste:
 				n.queue_free()
 		var etat := String(_fond_gp.get_slice("|", 1))
 		var tete_x := float(tete_du_fond(id_fond, cote, _racine_gp.get_meta("zones", {}) if _racine_gp else {}).x)
-		for n in construire_eclairage_buste(RegieGrosPlans.eclairage_buste(p, cote), id_fond, cote, etat, tete_x):
+		for n in noeuds_eclairage_buste(chemin, RegieGrosPlans.eclairage_buste(p, cote), id_fond, cote, etat, tete_x):
 			_vue_buste.add_child(n)
 		_cle_eclairage = cle_ecl
-	var chemin := RegieGrosPlans.chemin_buste(p, cote, _regie.expression)
 	var cle := "%s|%s" % [chemin, cote]
 	if _racine_gp:
-		appliquer_accord_buste(_ecran_buste.material as ShaderMaterial, _racine_gp.get_meta("accord", {}), p)
+		appliquer_accord_buste(_ecran_buste.material as ShaderMaterial, _racine_gp.get_meta("accord", {}), p, peint)
 	if cle == _cle_buste:
 		return
 	var ancien := _racine_buste.get_child(_racine_buste.get_child_count() - 1) as Sprite2D \
@@ -313,7 +314,7 @@ func _poser_buste(p: String, enchaine := true) -> void:
 	for n in _racine_buste.get_children():
 		if n != sp and not (meme_cadrage and n == ancien):
 			n.queue_free()
-	_accorder_visage(tete.x + float(_regie.scene.get("decalage_x", {}).get(p.to_upper(), 0.0)), cle)
+	_accorder_visage(tete.x + float(_regie.scene.get("decalage_x", {}).get(p.to_upper(), 0.0)), cle, peint)
 
 
 ## DA 27/11 : dans un gros plan, le visage porte. Sa médiane ne descend pas à plus de
@@ -323,7 +324,7 @@ const ECART_VISAGE := 0.08
 const GAIN_VISAGE_MAX := 3.0
 
 
-func _accorder_visage(tete_x: float, cle: String) -> void:
+func _accorder_visage(tete_x: float, cle: String, peint := false) -> void:
 	var mat := _ecran_buste.material as ShaderMaterial
 	var h := float(_vue_buste.size.y)
 	var w := float(_vue_buste.size.x)
@@ -333,6 +334,8 @@ func _accorder_visage(tete_x: float, cle: String) -> void:
 	var demi_w := demi_h * h / w / RAPPORT_TETE * 0.8
 	mat.set_shader_parameter("visage", Vector4(tete_x / w, cy, demi_w, demi_h))
 	mat.set_shader_parameter("gain_visage", 1.0)
+	if peint:
+		return  # buste méthode A : lumière et valeurs peintes, ni exposition ni gain de visage
 	await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
 	if not is_instance_valid(_vue_buste) or cle != _cle_buste:
@@ -446,7 +449,9 @@ static func construire_sprite_buste(chemin: String, tete_fond: Dictionary, cote:
 	var m := ShaderMaterial.new()
 	m.shader = _shader_buste
 	var normale := chemin.get_basename() + "_normal.png"
-	if ResourceLoader.exists(normale):
+	# Buste méthode A (« _A_ ») : la lumière est peinte, pas de normales (sinon le corps tombe
+	# au noir en contre-jour, relevé QA/CA1 30/11 sur Ilse).
+	if ResourceLoader.exists(normale) and not chemin.get_file().contains("_A_"):
 		m.set_shader_parameter("normales", load(normale))
 		m.set_shader_parameter("a_normales", true)
 	m.set_shader_parameter("force_tete", FORCE_NORMALES_TETE)
@@ -476,6 +481,22 @@ static func construire_sprite_buste(chemin: String, tete_fond: Dictionary, cote:
 ## côté), sinon les « lumieres » du fond de CA2 (écrites pour la gauche, x symétrisé à droite) ;
 ## sans rien, une clé neutre de face. direction_camera = sens de la lumière (x à droite, y vers le
 ## haut, z vers la caméra : z > 0 vient de derrière, rasante ; z < 0 vient de face).
+## Buste méthode A de CA1 (buste_<côté>_A_<expr>.png) : lumière peinte.
+static func buste_peint(chemin: String) -> bool:
+	return chemin.get_file().contains("_A_")
+
+
+## Éclairage de la vue du buste : celui du fond, ou rien pour un buste peint (une ambiance
+## neutre, aucune lumière : sinon le contre-jour assombrissait les épaulettes d'Ilse).
+static func noeuds_eclairage_buste(chemin: String, ecl: Dictionary, id_fond: String, cote: String, etat := "", tete_x := -1.0) -> Array:
+	if buste_peint(chemin):
+		var cm := CanvasModulate.new()
+		cm.name = "Ambiance"
+		cm.color = Color.WHITE
+		return [cm]
+	return construire_eclairage_buste(ecl, id_fond, cote, etat, tete_x)
+
+
 static func construire_eclairage_buste(ecl: Dictionary, id_fond: String, cote: String, etat := "", tete_x := -1.0) -> Array:
 	var tete := tete_du_fond(id_fond, cote)
 	if tete_x < 0.0:
@@ -817,8 +838,16 @@ static func teinte_buste(accord: Dictionary, perso: String) -> Color:
 
 
 ## Réglages d'accord du buste sur le matériau de l'écran (jeu et banc de captures).
-static func appliquer_accord_buste(mat: ShaderMaterial, accord: Dictionary, perso: String) -> void:
+static func appliquer_accord_buste(mat: ShaderMaterial, accord: Dictionary, perso: String, peint := false) -> void:
 	if mat == null:
+		return
+	if peint:
+		# Buste méthode A (CA1 30/11) : déjà éclairé dans la peinture. Ni assombrissement ni liseré ;
+		# l'accord de teinte de scène reste (DA 30/11 : humain à 75 %, sinon froid et gris sur l'ambre).
+		mat.set_shader_parameter("teinte", teinte_buste(accord, perso))
+		mat.set_shader_parameter("plafond", 10.0)
+		mat.set_shader_parameter("exposition", 1.0)
+		mat.set_shader_parameter("lisere_force", 0.0)
 		return
 	mat.set_shader_parameter("teinte", teinte_buste(accord, perso))
 	mat.set_shader_parameter("plafond", float(accord.get("plafond", 10.0)))
