@@ -31,8 +31,6 @@
       ]
     },
     "figurants": {
-      "poi_poete": "poete",
-      "poi_peintre": "peintre",
       "poi_frere": "frere_1",
       "poi_sefa": "sefa"
     },
@@ -45,14 +43,15 @@
         "max_s": 240,
         "noeud": "poi_sefa"
       }
-    ]
+    ],
+    "_figurants_tp4": "01/12 Lead : poète et peintre peints en calques par TP4 (41_figurant_peintre, 42_figurant_poete) ; les points restent"
   },
   "mises_en_scene": {
     "sefa_seule": {
       "_note": "Sefa seule dans le noir (audit texte-image, écart 6) : les figurants de l'exploration quittent le plan. Fiche 17.",
       "masquer": [
-        "poete",
-        "peintre",
+        "42_figurant_poete",
+        "41_figurant_peintre",
         "frere_1"
       ]
     },

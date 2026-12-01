@@ -16,7 +16,7 @@ Graines 7100 à 7399. Usage : python3 tools/son/generer_episode02_ch3_6.py <doss
 """
 import numpy as np
 
-from generer_ullanor import (SR, mk, nouveau_hasard, filtre, formants, bruit, place, reverb_st, boucler, sauver,
+from generer_ullanor import (adoucir, SR, mk, nouveau_hasard, filtre, formants, bruit, place, reverb_st, boucler, sauver,
                              foule, choeur, orgue, env_ar)
 from generer_ep02 import coeur_du_vaisseau, voix_parlee
 from generer_ep01_ch3_5 import st_de, coup_de_feu, oiseaux
@@ -35,8 +35,8 @@ def vent(r, n, lo=150, hi=1500, force=0.06, periode=13.0, profondeur=0.6):
     g = filtre(r.standard_normal(n), hi=1.0 / periode)
     raf = 0.5 + 0.5 * np.tanh(1.5 * g / (np.std(g) + 1e-12))
     raf = 1 - profondeur + profondeur * raf
-    force *= 0.4                                                                       # moins de vent (retour de l'utilisateur, 01/12)
-    return filtre(bruit(r, n), lo=lo, hi=hi) * raf * force + bruit(r, n, lo=30, hi=160) * raf * force * 1.2, raf
+    v = filtre(bruit(r, n), lo=lo, hi=hi) * raf * force + bruit(r, n, lo=30, hi=160) * raf * force * 1.2
+    return adoucir(v), raf                                                             # vent adouci (retour de l'utilisateur, 01/12)
 
 
 def pluie(r, n, force=0.04, gouttes=600):
@@ -221,7 +221,7 @@ def amb_murder_epines():
     L = mk(50.0)
     n = L + mk(5)
     v, raf = vent(r, n, 120, 1600, 0.07, 9.0, 0.7)
-    sifflet = formants(r.standard_normal(n), (640.0, 980.0, 1450.0), (20.0, 30.0, 40.0), (1.0, 0.7, 0.4)) * np.clip(raf - 0.5, 0, 1) * 0.6
+    sifflet = formants(r.standard_normal(n), (640.0, 980.0, 1450.0), (20.0, 30.0, 40.0), (1.0, 0.7, 0.4)) * np.clip(raf - 0.5, 0, 1) * 0.6 * 0.2  # sifflement presque effacé (01/12)
     loin = filtre(bruit(r, n), lo=20, hi=90) * (0.6 + 0.4 * np.sin(2 * np.pi * np.arange(n) / SR / 25.0)) * 0.12
     st = (st_de(v + pluie(r, n, 0.035) + loin, 1.2, 0.3, 7121, 6000, n) + st_de(sifflet + epines(r, n, 8, 0.05), 2.5, 0.6, 7123, 4000, n)
           + st_de(chitine(r, n, 6, 0.06), 3.5, 0.8, 7125, 4500, n))
@@ -247,11 +247,17 @@ def amb_murder_ciel():
     n = L + mk(5)
     t = np.arange(n) / SR
     v, raf = vent(r, n, 200, 2500, 0.06, 11.0, 0.6)
-    pointes = formants(r.standard_normal(n), (820.0, 1300.0), (30.0, 40.0), (1.0, 0.6)) * raf * 0.25
+    pointes = formants(r.standard_normal(n), (820.0, 1300.0), (30.0, 40.0), (1.0, 0.6)) * raf * 0.25 * 0.2  # sifflement presque effacé (01/12)
     orage = filtre(bruit(r, n), lo=20, hi=80) * 0.08
     moteurs = sum(a * np.sin(2 * np.pi * f * t + r.uniform(0, 6)) for f, a in ((41.2, 1.0), (61.7, 0.6), (82.4, 0.35), (123.5, 0.2)))
-    moteurs = filtre(moteurs, hi=300) * 0.05 * (0.8 + 0.2 * np.sin(2 * np.pi * t / 22.5))
-    st = st_de(v + pointes + orage, 1.5, 0.4, 7141, 6000, n) + st_de(moteurs, 5.0, 0.85, 7143, 1500, n)
+    moteurs = filtre(moteurs, hi=300) * 0.025 * (0.8 + 0.2 * np.sin(2 * np.pi * t / 22.5))
+    gouttes = np.zeros(n)                                                              # les épines qui s'égouttent (relevé QA 01/12 : ciel vide)
+    for _ in range(70):
+        kk = mk(0.08)
+        tt = np.arange(kk) / SR
+        place(gouttes, np.sin(2 * np.pi * r.uniform(900, 2200) * tt) * np.exp(-tt * 70) * r.uniform(0.04, 0.16), r.uniform(0, 44.0))
+    st = (st_de(v + pointes + orage, 1.5, 0.4, 7141, 6000, n) + st_de(moteurs, 5.0, 0.85, 7143, 1500, n)
+          + st_de(gouttes, 2.0, 0.5, 7145, 5000, n))
     return boucler(st, L, 4.0)
 
 

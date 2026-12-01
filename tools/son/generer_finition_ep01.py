@@ -18,7 +18,7 @@ Usage : python3 tools/son/generer_finition_ep01.py <dossier_wav>   (puis encoder
 """
 import numpy as np
 
-from generer_ullanor import SR, mk, nouveau_hasard, filtre, formants, bruit, place, reverb_st, boucler, sauver
+from generer_ullanor import adoucir, SR, mk, nouveau_hasard, filtre, formants, bruit, place, reverb_st, boucler, sauver
 from generer_ep01_ch3_5 import st_de, coup_de_feu
 from generer_ep02 import coeur_du_vaisseau
 
@@ -310,11 +310,11 @@ def amb_vs_galerie():
     L = mk(60.0)
     n = L + mk(6)
     t = np.arange(n) / SR
-    coeur = coeur_du_vaisseau(r, n, 0.3) * 0.5                                       # contrôle ép. 1 (01/12) : moins de grave
-    verre = formants(r.standard_normal(n), (180.0, 410.0, 930.0), (4.0, 6.0, 9.0), (1.0, 0.6, 0.25)) * 0.14
+    coeur = coeur_du_vaisseau(r, n, 0.3) * 0.12                                      # contrôle ép. 1 (01/12) : moins de grave
+    verre = formants(r.standard_normal(n), (180.0, 410.0, 930.0), (4.0, 6.0, 9.0), (1.0, 0.6, 0.25)) * 0.14 * 3.0  # la verrière porte le lieu, plus l'air (01/12)
     verre *= 0.8 + 0.2 * np.sin(2 * np.pi * t / 17.0)
     air = filtre(bruit(r, n), lo=300, hi=1600) * 0.1 * (0.85 + 0.15 * np.sin(2 * np.pi * t / 11.0))
-    air = air * 0.5  # moins de vent (retour de l'utilisateur, 01/12)
+    air = adoucir(air, 0.3)  # vent adouci (retour de l'utilisateur, 01/12)
     loin = np.zeros(n)
     for _ in range(6):                                                                 # la coque qui travaille, très loin
         k = mk(2.5)
@@ -338,14 +338,15 @@ def amb_barge_galerie():
     for f, a in ((40.0, 1.0), (60.0, 0.5), (80.0, 0.35), (120.0, 0.15)):
         moteur += a * np.sin(2 * np.pi * f * t + r.uniform(0, 6.3))
     moteur = moteur * 0.03 * (0.9 + 0.1 * np.sin(2 * np.pi * t / 21.0)) + bruit(r, n, lo=25, hi=110) * 0.045  # contrôle ép. 1 (01/12)
-    baie = formants(r.standard_normal(n), (240.0, 520.0), (5.0, 8.0), (1.0, 0.4)) * 0.06
+    moteur = moteur * 0.3  # moins de grave une fois l'air adouci (01/12)
+    baie = formants(r.standard_normal(n), (240.0, 520.0), (5.0, 8.0), (1.0, 0.4)) * 0.06 * 3.0  # la baie porte le lieu (01/12)
     for _ in range(9):                                                                 # un rivet qui travaille dans la baie
         k = mk(0.5)
         tt = np.arange(k) / SR
         f0 = r.uniform(400, 900)
         place(baie, sum(np.sin(2 * np.pi * f0 * h * tt) * np.exp(-tt * (8 + 3 * h)) / h for h in (1, 2.6)) * r.uniform(0.015, 0.03), r.uniform(0, 49))
     ventil = filtre(bruit(r, n), lo=300, hi=1800) * 0.06
-    ventil = ventil * 0.5  # moins de vent (retour de l'utilisateur, 01/12)
+    ventil = adoucir(ventil, 0.3)  # vent adouci (retour de l'utilisateur, 01/12)
     dehors = np.zeros(n)
     for t0 in (6.0, 29.0):                                                             # une navette qui passe loin
         d = 12.0

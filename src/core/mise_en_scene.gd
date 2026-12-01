@@ -125,6 +125,9 @@ func jouer(m: Dictionary, decor_courant: Node2D, parent_effets: Node2D = null) -
 	# « masquer » : figurants de l'exploration retirés du plan (Sefa seule), rendus à nettoyer().
 	for nom in _liste(m.get("masquer")):
 		var f = figurant.call(String(nom)) if figurant.is_valid() else null
+		# Sinon, un calque du décor par son nom (figurant peint en méthode A, TP4 01/12).
+		if f == null:
+			f = decor.get_node_or_null("Calque_" + String(nom))
 		if f is CanvasItem and is_instance_valid(f) and f.visible:
 			f.visible = false
 			_masques.append(f)
