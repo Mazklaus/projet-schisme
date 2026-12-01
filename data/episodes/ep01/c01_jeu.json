@@ -38,8 +38,7 @@
     },
     "figurants": {
       "poi_sergent": {
-        "nom": "krenn",
-        "posture": "assis"
+        "attendu": "krenn assis (sprite krenn_assis, CA1) : remettre {\"nom\": \"krenn\", \"posture\": \"assis\"} à la livraison ; sans rig, le point reste vide plutôt qu'un provisoire"
       },
       "poi_dremm": {
         "nom": "dremm",
@@ -47,12 +46,7 @@
         "regard": "gauche"
       },
       "poi_titan": {
-        "nom": "technaugure",
-        "miroir": true,
-        "decalage": [
-          60,
-          10
-        ]
+        "peint": "technaugure peint par TP4 dans 35_figurants (#219) : pas de figurant, pas de provisoire"
       }
     },
     "obligatoires": [
@@ -68,36 +62,7 @@
     },
     "eboulement_max_s": 240,
     "relisibles": false,
-    "_figurants": "Points de rig du bivouac (LD, fiche 20-bivouac-premier-plan, 01/12) : Krenn assis sur sa caisse à l'écart, Dremm casque sous le bras, technaugure tourné vers la trappe du Titan (figurant : miroir permis). Ilse (graver_assise) et frere_1/frere_2 sont posés par la tranche ; les frères de la 27e (cie_2) en plus sont dans « props ».",
-    "props": {
-      "frere_5": {
-        "position": [
-          1520,
-          862
-        ],
-        "posture": "assis",
-        "boucle": [
-          "parler"
-        ]
-      },
-      "frere_6": {
-        "position": [
-          1720,
-          858
-        ],
-        "posture": "nettoyer_arme"
-      },
-      "frere_7": {
-        "position": [
-          1790,
-          868
-        ],
-        "miroir": true,
-        "boucle": [
-          "hocher"
-        ]
-      }
-    }
+    "_figurants": "Points de rig du bivouac (LD, fiche 20-bivouac-premier-plan, 01/12). Le technaugure et les frères de la 27e sont peints par TP4 dans 35_figurants (#219) : pas de figurant ni de prop pour eux. Une entrée de « figurants » sans « nom » empêche le provisoire de la tranche. Krenn assis attend le sprite de CA1. Dremm casque sous le bras est un rig. Ilse (graver_assise) et frere_1/frere_2 sont posés par la tranche."
   },
   "mises_en_scene": {
     "cthonia": {
