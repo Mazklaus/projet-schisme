@@ -1,0 +1,24 @@
+{
+ "methode": "A",
+ "auteur": "TP4",
+ "date": "2026-12-01T19:39:06",
+ "sortie": "calques/42_echarpe_dremm.png",
+ "force": 0.7,
+ "profondeur": "passe Blender (complet_prof), même passe que 40_personnages",
+ "base_blender": "figurant_A.py FIG_ECHARPE=1 (anneau irrégulier, nœud lâche, pan poitrine, pan en diagonale dans le dos), même rendu que 40_personnages",
+ "invite": "oil painting, a small thin child of about ten in a dark underground tunnel, lunging forward toward rough stones, one arm raised high with a closed fist gripping the handle of a lantern, other arm stretched toward the stones with open fingers, back leg extended, torso leaning forward, dark wool cap with unruly locks of black hair escaping on the forehead and nape, soft red wool scarf wrapped loosely around the neck with a loose knot, one end falling on the chest and the other trailing diagonally down the back, worn grey-green wool coat, dark trousers, sturdy dark leather boots, warm lantern light from below right, deep shadows",
+ "invite_negative": "text, letters, symbols, emblem, insignia, cross, logo, profile face, side view face, adult, beard, wrinkles, old man, mannequin, toy, plastic, doll, eye highlights, sandals, barefoot, bare feet, extra hand, extra arm, fist on chest",
+ "reglages": {
+  "modele": "xl",
+  "force": 0.7,
+  "controle": 0.5,
+  "pas": 8,
+  "largeur": 1024,
+  "graines": "31",
+  "masque": "silhouette du rendu dilatée de 10 px"
+ },
+ "post": "separer_echarpe.py : teinte rouge à hystérésis, visage exclu ; normales reprises de la passe Blender (42_echarpe_dremm_normal.png)",
+ "jeu": "calque à part pour une boucle d'ondulation (GD 01/12) ; à caler par Gameplay",
+ "statut": "à valider DA",
+ "reprises": "alpha érodé de 1 px (frange, DA 01/12)"
+}

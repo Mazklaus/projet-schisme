@@ -1,7 +1,14 @@
 {
-  "methode": "main",
-  "auteur": "CA2 (décalé de 33 px par CA1 le 27/11)",
-  "sortie": "calques/45_lampe.png",
-  "date": "2026-11-27T03:55",
-  "note": "verre et flamme émissifs peints par le générateur cthonia_tunnel_calques.py ; aucune passe img2img (émissif protégé)"
+ "methode": "main",
+ "auteur": "CA2 (décalé de 33 px par CA1 le 27/11)",
+ "sortie": "calques/45_lampe.png",
+ "date": "2026-12-01T19:39:06",
+ "note": "verre et flamme émissifs peints par le générateur cthonia_tunnel_calques.py ; aucune passe img2img (émissif protégé)",
+ "retouches_locales": [
+  {
+   "auteur": "TP4",
+   "date": "2026-12-01T19:39:06",
+   "note": "fil de l'anse effacé sur y 380-393 (x 1275-1287), là où le poing de Dremm le tient (DA 01/12) ; sauvegarde avant_tp4_dremm_2026-12-01/45_lampe.png"
+  }
+ ]
 }

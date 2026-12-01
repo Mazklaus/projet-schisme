@@ -42,5 +42,6 @@
   "force": 0.7,
   "profondeur": "chaine-images/retouche/orvane_barricade/methode_A/base/50_avant_plan_profondeur.png",
   "base_blender": "chaine-images/retouche/orvane_barricade/methode_A/base/50_avant_plan_eclaire_nuit.png",
-  "note_base": "base 3D éclairée numpy (rayons.py) : orvane_barricade_3d.py + orvane_barricade_eclaire.py"
+  "note_base": "base 3D éclairée numpy (rayons.py) : orvane_barricade_3d.py + orvane_barricade_eclaire.py",
+  "post_2026-12-01_DA_b": "DA 01/12 : roue du premier plan : rayons croisés noyés dans une ombre sur le moyeu, seule la jante reste lisible"
 }

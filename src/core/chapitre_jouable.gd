@@ -2026,6 +2026,10 @@ func _quitter_jeu() -> void:
 
 
 func _process(delta: float) -> void:
+	# DA 01/12 : l'aide de déplacement ne reste pas sous une boîte de dialogue ni hors du jeu ;
+	# elle revient à la reprise de l'exploration tant que le joueur n'a pas bougé.
+	if _aide and _aide.visible and (boite.visible or phase != "jeu"):
+		_aide.hide()
 	if phase == "jeu":
 		_jeu(delta)
 
@@ -2169,8 +2173,9 @@ func _suivre_aide_deplacement() -> void:
 			var t := create_tween()
 			t.tween_property(_aide, "modulate:a", 0.0, 0.4)
 			t.tween_callback(_aide.hide)
-	elif not aide_vue and temps_jeu >= AIDE_DEPLACEMENT_S and not boite.visible:
+	elif not boite.visible and not _aide.visible and (aide_vue or temps_jeu >= AIDE_DEPLACEMENT_S):
 		aide_vue = true
+		_aide.modulate.a = 0.0
 		_aide.show()
 		create_tween().tween_property(_aide, "modulate:a", 1.0, 0.6)
 

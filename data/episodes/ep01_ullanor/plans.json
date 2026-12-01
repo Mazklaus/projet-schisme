@@ -27,5 +27,9 @@
   "5e": [
     {"position": [960, 560], "zoom": 1.0, "duree": 0},
     {"position": [1180, 710], "zoom": 2.8, "duree": 4.0, "courbe": "douce"}
-  ]
+  ],
+  "eboulement_main": {"_note": "LD 01/12 (fiche 23-eboulement-insert) : insert de 6 s dans _eboulement() de la tranche, regard de Vaskar à genoux sur la main d'Ilse ; joué par la tranche, pas par un @plan",
+    "decor": "ullanor_eboulement", "etat": "aube",
+    "sequence": [{"position": [960, 540], "zoom": 1.0, "duree": 0}, {"position": [960, 540], "zoom": 1.0, "duree": 0.5},
+      {"position": [760, 640], "zoom": 1.35, "duree": 5.5, "courbe": "douce"}]}
 }
