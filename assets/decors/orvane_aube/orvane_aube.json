@@ -5,7 +5,7 @@
   "sans_ombre_raison": "ombres cuites par état, méthode A",
   "nom": "orvane_aube",
   "lieu": "Orvane, la citadelle prise, vue d'un toit (ép. 1 ch. 4 §6, @plan citadelle_tombe ; @plan hololithe_horus se superpose)",
-  "statut": "v1.1 (correctif DA : citadelle ×1,5, à 467 m)",
+  "statut": "v2 méthode A (TP3 01/12) : citadelle, ville et toit peints par état, à valider en jeu par la DA",
   "resolution": [
     1920,
     1080
@@ -52,12 +52,22 @@
       "etat": "en_retard"
     },
     {
-      "fichier": "calques/10_citadelle.png",
+      "fichier": "calques/10_citadelle_a_l_heure.png",
       "ordre": 10,
       "parallaxe": 0.03,
       "normal": "calques/10_citadelle_normal.png",
       "eclaire": true,
-      "note": "forteresse gothique massive, bastions à contreforts, donjon étagé ; brèches sur l'enceinte"
+      "note": "forteresse gothique massive, bastions à contreforts, donjon étagé ; brèches sur l'enceinte ; méthode A (TP3 01/12) : img2img 0,7/CN 0,5 sur la base v3, lumière reprise, ombres cuites par état",
+      "etat": "a_l_heure"
+    },
+    {
+      "fichier": "calques/10_citadelle_en_retard.png",
+      "ordre": 10,
+      "parallaxe": 0.03,
+      "normal": "calques/10_citadelle_normal.png",
+      "eclaire": true,
+      "note": "forteresse gothique massive, bastions à contreforts, donjon étagé ; brèches sur l'enceinte ; méthode A (TP3 01/12) : img2img 0,7/CN 0,5 sur la base v3, lumière reprise, ombres cuites par état",
+      "etat": "en_retard"
     },
     {
       "fichier": "calques/12_brume.png",
@@ -70,12 +80,22 @@
       "note": "brume de vallée au pied de la butte"
     },
     {
-      "fichier": "calques/20_ville.png",
+      "fichier": "calques/20_ville_a_l_heure.png",
       "ordre": 20,
       "parallaxe": 0.25,
       "normal": "calques/20_ville_normal.png",
       "eclaire": true,
-      "note": "rangs de toits, perspective aérienne"
+      "note": "rangs de toits, perspective aérienne ; méthode A (TP3 01/12) : img2img 0,7/CN 0,5 sur la base v3, lumière reprise, ombres cuites par état",
+      "etat": "a_l_heure"
+    },
+    {
+      "fichier": "calques/20_ville_en_retard.png",
+      "ordre": 20,
+      "parallaxe": 0.25,
+      "normal": "calques/20_ville_normal.png",
+      "eclaire": true,
+      "note": "rangs de toits, perspective aérienne ; méthode A (TP3 01/12) : img2img 0,7/CN 0,5 sur la base v3, lumière reprise, ombres cuites par état",
+      "etat": "en_retard"
     },
     {
       "fichier": "calques/35_drapeau_gouverneur.png",
@@ -113,22 +133,22 @@
       "parallaxe": 0.05
     },
     {
-      "fichier": "calques/50_toit.png",
+      "fichier": "calques/50_toit_a_l_heure.png",
       "ordre": 50,
       "parallaxe": 1.0,
       "normal": "calques/50_toit_normal.png",
       "eclaire": true,
-      "note": "toit, cheminées et linge au premier plan, noirs"
+      "note": "toit, cheminées et linge au premier plan, noirs ; méthode A (TP3 01/12) : img2img 0,7/CN 0,5 sur la base v3, lumière reprise, ombres cuites par état",
+      "etat": "a_l_heure"
     },
     {
-      "fichier": "calques/51_lisere.png",
-      "ordre": 51,
-      "fusion": "additif",
-      "couleur": "#E8B48A",
-      "intensite_par_etat": {
-        "a_l_heure": 0.5,
-        "en_retard": 0.35
-      }
+      "fichier": "calques/50_toit_en_retard.png",
+      "ordre": 50,
+      "parallaxe": 1.0,
+      "normal": "calques/50_toit_normal.png",
+      "eclaire": true,
+      "note": "toit, cheminées et linge au premier plan, noirs ; méthode A (TP3 01/12) : img2img 0,7/CN 0,5 sur la base v3, lumière reprise, ombres cuites par état",
+      "etat": "en_retard"
     },
     {
       "fichier": "calques/90_particules.png",
@@ -154,5 +174,19 @@
   },
   "note_valeurs": "plan d'extérieur large : 10 % sous #1A1612, volontairement plus clair que les intérieurs",
   "regles": "pas d'Œil d'Horus (le croissant seulement), aucun texte lisible, aucune image officielle",
-  "source": "etude-heresie/cA2/or_aube_calques.py [--4k]"
+  "source": "etude-heresie/cA2/or_aube_calques.py [--4k]",
+  "note_methode_a": "Base 3D finition-ep01/orvane_aube/base3d_v3_4k ; img2img force 0,7 ControlNet profondeur 0,5 graine 51 ; ardoises du toit refaites en rangs (pas de grille) + img2img 0,45 masquée ; reprise de lumière rayon 10 ; découpe aux alphas de la base. Les calques portent l'atmosphère du rendu : revoir l'intensité de 12_brume et canvas_modulate (près du neutre) en jeu. Silhouette de la citadelle inchangée : le masque de l'étendard reste valable. Scripts : chaine-images/retouche/orvane_aube/methode_A/.",
+  "calques_retires": [
+    {
+      "fichier": "calques/51_lisere.png",
+      "ordre": 51,
+      "fusion": "additif",
+      "couleur": "#E8B48A",
+      "intensite_par_etat": {
+        "a_l_heure": 0.5,
+        "en_retard": 0.35
+      },
+      "retrait": "01/12 Lead : liseré de l'ancien toit, ne suit plus le bord de 50_toit méthode A (traits clairs visibles en jeu) ; à repeindre sur le nouveau bord si la DA le veut"
+    }
+  ]
 }
