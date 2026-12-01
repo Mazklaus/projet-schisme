@@ -7,11 +7,13 @@ les mêmes .wav. Aucun échantillon, aucune banque de sons, aucune voix enregist
 Licence : produits par l'équipe pour le projet. Aucun son CC0 n'est utilisé pour l'instant ; s'il en
 entrait un, il serait listé ici avec son auteur, son URL et sa licence.
 
-**Moins de vent (retour de l'utilisateur, 01/12).** On n'entendait presque que le vent. Dans 27
-ambiances des ép. 1 et 2, le vent, la ventilation et le souffle de la pluie ou des fontaines ont
-été baissés (à 40 à 60 % de leur amplitude, environ 8 dB sous les autres couches), pour faire
-ressortir ce qui caractérise chaque lieu. Règle pour la suite : le vent n'est jamais la couche
-principale d'une ambiance, sauf `amb_ullanor_vent`, qui sert quand il ne reste que lui.
+**Vent adouci (retours de l'utilisateur, 01/12).** On n'entendait presque que le vent, et ce
+souffle n'était pas agréable. Dans 28 ambiances des ép. 1 et 2, le vent (et la ventilation des
+vaisseaux) passe par `adoucir()` (`generer_ullanor.py`) : plus rien au-dessus de 500 Hz, et
+environ 16 dB plus bas (ventilation : 10 dB) ; les sifflements de vent sont presque effacés.
+`amb_ullanor_vent` est refait de la même façon et 6 dB plus bas. Les intérieurs qui perdaient
+leur médium (galeries, barge, cabine) sont rééquilibrés par leurs autres couches. Règle pour la
+suite : le vent est un fond grave et discret, jamais au premier plan, jamais un souffle aigu.
 
 Régénérer :
 
