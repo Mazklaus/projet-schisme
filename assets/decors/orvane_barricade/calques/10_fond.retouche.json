@@ -2,7 +2,8 @@
   "methode": "main",
   "auteur": "TP3 (peint par script : chaine-images/retouche/orvane_barricade/methode_A/barricade_feu_fond.py)",
   "sortie": "calques/10_fond.png",
-  "contenu": "ville lointaine en contre-jour, cathédrale à épi simple, lueur d'incendie, voile de fumée",
+  "contenu": "ville lointaine en contre-jour, donjon crénelé, lueur d'incendie, voile de fumée",
   "choix": "DA 30/11 (planche_base_final.jpg, version épi simple de 00:48)",
-  "note": "aucune passe img2img"
+  "note": "aucune passe img2img",
+  "post_2026-12-01": "DA 01/12 : flèche à ogives et jours en losange remplacés par un donjon massif crénelé (un retrait, mâchicoulis, merlons, mât court nu), enceinte basse et deux tours d'angle crénelées ; fentes droites (2 rougeoient). Sauvegarde ../avant_donjon_2026-12-01/"
 }

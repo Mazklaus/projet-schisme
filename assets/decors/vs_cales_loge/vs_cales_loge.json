@@ -377,5 +377,6 @@
   "boucles": [
     "bougie_boucle"
   ],
-  "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus"
+  "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus",
+  "note_pret_jeu": "01/12 Lead : pret_jeu sur accord du GD (loge v3d #211/#214, pont v3c #204) ; fini à accorder après les captures DA"
 }
