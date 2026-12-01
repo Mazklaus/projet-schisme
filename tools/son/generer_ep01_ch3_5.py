@@ -172,13 +172,14 @@ def amb_cabine():
     r = nouveau_hasard(6004)
     L = mk(40.0)
     n = L + mk(3)
-    fond = filtre(coeur_du_vaisseau(r, n, 0.6), hi=100) * 0.4 + filtre(bruit(r, n), lo=150, hi=900) * 0.02
-    aeration = filtre(bruit(r, n), lo=600, hi=3000) * 0.012
+    # Contrôle ép. 1 (01/12) : moins de grave, plus d'air, pour que la cabine s'entende sous la voix.
+    fond = filtre(coeur_du_vaisseau(r, n, 0.6), hi=100) * 0.2 + filtre(bruit(r, n), lo=150, hi=900) * 0.05
+    aeration = filtre(bruit(r, n), lo=600, hi=3000) * 0.035
     gestes = np.zeros(n)
     for t0 in (11.0, 29.0):                                                            # un meuble, un vêtement
         kk = mk(0.4)
         tt = np.arange(kk) / SR
-        place(gestes, filtre(bruit(r, kk), lo=300, hi=2000) * np.exp(-tt * 15) * 0.03, t0)
+        place(gestes, filtre(bruit(r, kk), lo=300, hi=2000) * np.exp(-tt * 15) * 0.06, t0)
     st = st_de(fond + aeration + gestes, 0.7, 0.25, 6113, 3500, n)
     return boucler(st, L, 2.0)
 
@@ -345,7 +346,7 @@ if __name__ == "__main__":
     sauver("amb_ep03_quartiers_civils", amb_quartiers_civils(), crete=0.5, rms_db=-29, finir=False)
     sauver("amb_ep03_cabine", amb_cabine(), crete=0.4, rms_db=-34, finir=False)
     sauver("amb_ep04_orvane_nuit", amb_orvane_nuit(), crete=0.6, rms_db=-27, finir=False)
-    sauver("amb_ep04_orvane_rues", amb_orvane_rues(), crete=0.85, rms_db=-22, finir=False)
+    sauver("amb_ep04_orvane_rues", amb_orvane_rues(), crete=0.85, rms_db=-25, finir=False)
     sauver("amb_ep04_orvane_bloc", amb_orvane_bloc(), crete=0.8, rms_db=-26, finir=False)
     sauver("amb_ep04_orvane_bloc_treve", amb_orvane_bloc(avec_siege=False), crete=0.8, rms_db=-29, finir=False)
     sauver("amb_ep04_orvane_matin", amb_orvane_matin(), crete=0.6, rms_db=-28, finir=False)

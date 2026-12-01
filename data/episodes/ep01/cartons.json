@@ -271,9 +271,10 @@
   "titre": "Le Maître de Guerre",
   "tete_rappel": "CE QUE L'ARCHIVE A GARDÉ",
   "rappel": {
-   "_doc": "Une ligne par clé, dans cet ordre, en italique, une par ligne. Clé absente : valeur de « defauts ». Cinq lignes au plus.",
+   "_doc": "Une ligne par clé, dans cet ordre, en italique, une par ligne. Clé absente : valeur de « defauts ». Une ligne par choix majeur, 90 caractères au plus (UI/UX : six lignes tiennent en 1080p).",
    "ordre": [
     "choix_ep01_ullanor",
+    "choix_ep01_depart",
     "choix_ep01_loge",
     "choix_ep01_recit",
     "choix_ep01_orvane",
@@ -284,6 +285,11 @@
      "1": "À Ullanor, Vaskar a sorti une soldate de sous la poutre. Il est arrivé en retard.",
      "2": "À Ullanor, Vaskar a appelé à l'aide pour une soldate, puis il a rejoint le rang.",
      "3": "À Ullanor, Vaskar a laissé une soldate sous la poutre pour rejoindre le rang."
+    },
+    "choix_ep01_depart": {
+     "1": "Quand l'Empereur est parti, il a dit : « Il sait ce qu'il fait. »",
+     "2": "Quand l'Empereur est parti, il a dit : « Il nous laisse le meilleur. »",
+     "3": "Quand l'Empereur est parti, il n'a rien dit."
     },
     "choix_ep01_loge": {
      "1": "Dans les cales, il a juré avec Dremm qu'aucun d'eux ne resterait seul.",
@@ -308,6 +314,7 @@
    },
    "defauts": {
     "choix_ep01_ullanor": "3",
+    "choix_ep01_depart": "3",
     "choix_ep01_loge": "3",
     "choix_ep01_recit": "3",
     "choix_ep01_orvane": "1",

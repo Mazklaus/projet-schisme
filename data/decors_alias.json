@@ -32,5 +32,29 @@
   "xenobia_sommet_alarme": {
     "decor": "xenobia_sommet",
     "etat": "alarme"
+  },
+  "vs_cales_loge_pleine": {
+    "decor": "vs_cales_loge",
+    "etat": "pleine"
+  },
+  "davin_temple_exterieur": {
+    "decor": "davin_temple",
+    "etat": "scelle"
+  },
+  "davin_temple_camp_jour": {
+    "decor": "davin_temple",
+    "etat": "camp_jour"
+  },
+  "davin_temple_camp": {
+    "decor": "davin_temple",
+    "etat": "camp_nuit"
+  },
+  "davin_temple_aube": {
+    "decor": "davin_temple",
+    "etat": "aube"
+  },
+  "davin_camp_nuit": {
+    "decor": "davin_temple",
+    "etat": "camp_leve"
   }
 }

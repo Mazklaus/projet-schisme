@@ -1,0 +1,266 @@
+// Épisode 3, chapitre 3 « La loge » : répliques, v0.1 (Narrative Designer, 27/11).
+// Structure : ep03-sequenciers.md v0.2. Clés : ep03-game-design.md v0.1 (trait_vaskar_<nom>, ep03_pente).
+// Le chapelain n'est jamais nommé. Loken et Torgaddon : de loin, jamais nommés. La division du Mournival : sans dialogue.
+// L'issue est canonique et identique dans toutes les branches : Horus est emmené au temple.
+// MAJ 01/12 (Narrative Designer, pré-production v0.2) : @ambiance, @geste, « // MONTRER : », contenu facultatif.
+// L'apothicairion et la première nuit deviennent de petites zones (texte des points ici, zones à poser par le Game Designer).
+
+// ================================================================ 0. L'archive
+=== archive_ep03_ch3
+@decor archive
+@ambiance archive 1.5
+@plan archive_bougie
+// MONTRER : une bougie éteinte, à demi fondue (plan archive_bougie).
+@carton 5.5 Elle a brûlé dans la loge, cette nuit-là. Jusqu'au bout.
+-> apothicairion_couloir
+
+// ================================================================ 1. L'apothicairion (zone 3a, puis scène dirigée)
+=== apothicairion_couloir
+@decor vs_apothicairion
+@ambiance e3_apothicairion 2
+@jeu
+-> FIN
+
+// Points de la zone 3a. poi_vitre est obligatoire et lance la scène dirigée.
+
+// Facultatif (densité) : points sans clé.
+=== poi_freres_couloir
+> Dans le couloir, des frères de toutes les compagnies, debout, casque sous le bras. Personne ne s'assoit.
+FRÈRE: La Dixième est là depuis le début. Leur capitaine n'a pas bougé.
+-> FIN
+
+=== poi_bassines
+> Des bassines de sang, qu'un serf emporte, une après l'autre. Il en revient toujours avec une vide.
+-> FIN
+
+=== poi_apothicaire_jeune
+APOTHICAIRE: J'ai recousu des frères qui avaient perdu un bras, un poumon, la moitié du visage.
+APOTHICAIRE: Ça, c'est une égratignure. Et elle ne se ferme pas.
+-> FIN
+
+=== poi_vitre
+// MONTRER : les fils du Maître de Guerre, à genoux devant la vitre.
+-> apothicairion
+
+=== apothicairion
+// MONTRER : une lumière blanche, crue ; derrière la vitre, le Maître de Guerre, immobile ; des tubes ; du sang.
+APOTHICAIRE: Son sang ne coagule plus. Nous ne savons pas pourquoi.
+APOTHICAIRE: Nous ne savons pas.
+@geste dremm tete_baissee
+// MONTRER : Dremm a les deux mains à plat sur la vitre.
+DREMM: Il ne peut pas mourir. Pas lui. Pas comme ça.
+* Rester au chevet -> apo_rester
+* Retourner au rang -> apo_rang
+
+=== apo_rester
+~ trait_vaskar_fraternite += 1
+~ trait_vaskar_obeissance += 0
+> Vaskar reste à côté de Dremm. Longtemps. Aucun des deux ne parle.
+-> nuit_decision
+
+=== apo_rang
+~ trait_vaskar_fraternite += 0
+~ trait_vaskar_obeissance += 1
+@geste vaskar main_epaule
+> Vaskar pose la main sur l'épaule de Dremm, puis il s'en va.
+-> nuit_decision
+
+// ================================================================ 2. La nuit de la décision
+=== nuit_decision
+-> cales_loge [si choix_ep01_loge == 1]
+-> galerie_navettes
+
+// ---------------------------------------------------------------- 2a. Dans la loge (zone 3b-dedans)
+=== cales_loge
+@decor vs_cales_loge_pleine
+@ambiance ep02_loge 2
+// MONTRER : la salle est pleine ; plus de bougies que jamais (état pleine de vs_cales_loge).
+@jeu
+-> FIN
+
+// Points de la zone 3b-dedans. poi_dremm_cercle est obligatoire et lance le vote.
+=== poi_bougies
+> Plus de bougies qu'au premier soir. Et il ne fait pas plus chaud.
+-> FIN
+
+// Reprise du serment de l'ép. 1 (choix_ep01_loge == 1, seule branche qui mène ici).
+=== poi_serment
+> La place où ils ont posé les mains les unes sur les autres. « Aucun de nous ne restera seul. »
+-> FIN
+
+=== poi_dremm_cercle
+// MONTRER : Vaskar s'assoit à côté de Dremm, dans le cercle.
+-> loge_dedans
+
+=== loge_dedans
+> Il fait froid.
+CHAPELAIN: Vos apothicaires ne savent pas. Je les ai entendus le dire.
+CHAPELAIN: Mais il y a, sur Davin, un temple. Une loge très ancienne.
+CHAPELAIN: Elle sait guérir ce que vos machines ne guérissent pas.
+FRÈRE DE LA LOGE: Des superstitions de Davinites.
+CHAPELAIN: Peut-être. Alors laissez-le mourir dans une pièce blanche, avec des tubes.
+// MONTRER : le silence ; Dremm se lève le premier.
+@geste dremm tete_levee
+DREMM: Je vote pour le temple. Je voterais pour n'importe quoi.
+DREMM: Hol ?
+* Voter pour le temple -> vote_pour
+* Voter contre -> vote_contre
+* Te taire -> vote_taire
+
+=== vote_pour
+~ choix_ep03_loge = 1
+~ relation_dremm += 1
+~ relation_krenn += 0
+~ trait_vaskar_fraternite += 1
+~ ep03_pente += 1
+@geste vaskar hocher
+VASKAR: Pour le temple. Pour lui.
+DREMM: Pour lui.
+-> vote_echo
+
+=== vote_contre
+~ choix_ep03_loge = 2
+~ relation_dremm -= 1
+~ relation_krenn += 0
+~ trait_vaskar_doute += 1
+~ ep03_pente += -1
+VASKAR: Contre. On ne confie pas le Maître de Guerre à des inconnus.
+CHAPELAIN: Je ne suis pas un inconnu, Hol. Je suis votre frère.
+> Les mains se lèvent autour de lui. Beaucoup de mains.
+-> vote_echo
+
+=== vote_taire
+~ choix_ep03_loge = 3
+~ relation_dremm += 0
+~ relation_krenn += 0
+~ trait_vaskar_obeissance += 1
+@geste vaskar tete_baissee
+> Vaskar ne lève pas la main. Il ne la baisse pas non plus.
+> Les autres votent. Ils sont assez nombreux.
+-> vote_echo
+
+=== vote_echo
+@carton 3.5 La loge s'en souviendra.
+-> trop_tard
+
+// ---------------------------------------------------------------- 2b. Dehors (défaut, zone 3b-dehors)
+=== galerie_navettes
+@decor vs_galerie
+@ambiance ep02_vs_galerie 2
+// MONTRER : la galerie ; dehors, des navettes décollent vers Davin, l'une après l'autre.
+@jeu
+-> FIN
+
+// Points de la zone 3b-dehors. poi_krenn_galerie est obligatoire et lance C1 bis.
+=== poi_hublot
+> Davin dans le hublot. Une lumière sale, sur la lune.
+-> FIN
+
+=== poi_navettes
+> Une navette décolle. Puis une autre. Personne n'annonce leur départ.
+-> FIN
+
+=== poi_krenn_galerie
+-> krenn_galerie_pas_encore [si choix_ep01_loge == 2]
+-> loge_dehors
+
+=== krenn_galerie_pas_encore
+// Reprise de choix_ep01_loge (2 : « Pas encore, Dremm »).
+KRENN: « Pas encore », tu disais. Ils n'ont pas attendu.
+-> loge_dehors
+
+=== loge_dehors
+@geste krenn montrer
+KRENN: Ils l'emmènent quelque part.
+KRENN: Quelque part où on ne peut pas le suivre.
+VASKAR: Qui a décidé ?
+KRENN: Ceux qui se réunissent sans casque, le soir.
+* Suivre les navettes -> navettes_suivre
+* Rester avec Krenn -> navettes_rester
+
+=== navettes_suivre
+~ choix_ep03_loge = 4
+~ relation_dremm += 0
+~ relation_krenn += 0
+~ trait_vaskar_fraternite += 1
+~ ep03_pente += 1
+VASKAR: S'il y va, j'y vais.
+KRENN: Tout le monde dit ça, ce soir.
+@carton 3.5 Les autres s'en souviendront.
+-> trop_tard
+
+=== navettes_rester
+~ choix_ep03_loge = 5
+~ relation_dremm += 0
+~ relation_krenn += 1
+~ trait_vaskar_doute += 1
+~ ep03_pente += -1
+> Vaskar reste à la rambarde, à côté du vieux sergent.
+KRENN: Quelqu'un doit rester où on peut encore voir.
+@carton 3 Krenn s'en souviendra.
+-> trop_tard
+
+// ================================================================ 3. Trop tard (scène dirigée, de loin)
+=== trop_tard
+// CANON : Loken et Torgaddon arrivent devant des portes déjà scellées ; le Mournival se divise.
+@decor davin_temple_exterieur
+@ambiance e3_temple_scelle 2
+@plan portes_loin
+// MONTRER : des portes immenses, déjà fermées (plan portes_loin).
+// MONTRER : deux capitaines arrivent en courant ; l'un frappe les portes du poing ; elles ne bougent pas.
+@plan mournival_loin
+// MONTRER : plus loin, deux autres capitaines leur tournent le dos et s'éloignent ; on n'entend rien de ce qu'ils se disent.
+-> premiere_nuit
+
+// ================================================================ 4. La première nuit (zone 3c)
+=== premiere_nuit
+@ambiance e3_temple_torches 3
+@plan torches_premieres
+// MONTRER : la nuit tombe sur la plaine ; une torche s'allume devant les portes, puis dix, puis cent (plan torches_premieres).
+@jeu
+-> FIN
+
+// Points de la zone 3c. poi_portes est obligatoire ; il termine le chapitre.
+=== poi_torches
+> Un serf distribue des torches, sans rien demander. Il en tend une à Vaskar.
+SERF: Pour qu'il sache qu'on attend, seigneur.
+-> FIN
+
+// Condition de zone : choix_ep01_loge == 1 ; sinon poi_premier_rang.
+=== premiere_nuit_dremm
+@geste dremm agenouiller
+> Au premier rang, Dremm, à genoux, sa torche à la main.
+-> FIN
+
+=== poi_premier_rang
+> Au premier rang, les frères de la loge se serrent les uns contre les autres. Dremm n'est pas avec eux.
+-> FIN
+
+=== poi_portes
+> Les portes du temple, fermées. Elles ne s'ouvrent que de l'intérieur.
+-> FIN
+
+// Facultatif (densité) : points sans clé, en plus de la liste du Game Designer.
+=== poi_frere_portes
+> Un frère pose la paume à plat sur les portes. La pierre est tiède. Il retire sa main très vite.
+-> FIN
+
+=== poi_sculptures
+> Sur le linteau, des sculptures usées par le temps. Des formes qui s'enroulent. On ne sait plus ce qu'elles représentaient.
+-> FIN
+
+=== poi_krenn_premiere_nuit
+-> krenn_nuit_reste [si choix_ep03_loge == 5]
+-> krenn_nuit_froid [si choix_ep02_epauliere == 3]
+KRENN: Les portes qui ne s'ouvrent que d'un côté, je n'ai jamais aimé ça.
+-> FIN
+
+=== krenn_nuit_reste
+// Reprise de C1 bis (5) : ils sont descendus avec la dernière navette.
+KRENN: On est descendus quand même. Tout le monde descend.
+-> FIN
+
+=== krenn_nuit_froid
+// Reprise de choix_ep02_epauliere (3 : Vaskar l'a dit à Dremm).
+> Krenn tient sa torche à l'écart. Quand Vaskar approche, il se tourne vers les portes.
+-> FIN
