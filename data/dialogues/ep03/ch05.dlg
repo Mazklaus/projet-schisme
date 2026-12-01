@@ -1,12 +1,17 @@
 // Épisode 3, chapitre 5 « Le retour » : répliques, v0.1 (Narrative Designer, 27/11).
 // Structure : ep03-sequenciers.md v0.2. Clés : ep03-game-design.md v0.1 (palier de pente, motif .dlg du Game Designer).
 // Règle du GD : le même visage, une autre lumière. Les torches éclairent Horus d'en bas, rien d'en haut.
+// MAJ 01/12 (Narrative Designer, pré-production v0.2) : @ambiance, @geste, « // MONTRER : », contenu facultatif.
+// Le regard : « @musique silence » et « @lumiere vaskar_* » n'existaient pas dans le moteur. La musique passe par
+// @musique (stop ou ep01_horus) ; la lumière reste à brancher par le LD (// MONTRER). Accord du Game Designer (01/12).
+// Les portes, la sortie, le regard, les réactions et C3 : scène dirigée (environ 4 min, avec un choix minuté).
 
 // ================================================================ 0. L'archive
 === archive_ep03_ch5
 @decor archive
+@ambiance archive 1.5
 @plan archive_etagere_vide
-> Rien de nouveau sur l'étagère.
+// MONTRER : rien de nouveau sur l'étagère (plan archive_etagere_vide).
 @carton 5 Je n'ai rien gardé de ce jour-là. Je ne voulais pas.
 -> pente_loge
 
@@ -78,53 +83,60 @@
 ~ ep03_pente += -1
 -> portes
 
-// ================================================================ 1. Les portes s'ouvrent
+// ================================================================ 1. Les portes s'ouvrent (scène dirigée)
 === portes
-@decor davin_temple_camp
+@decor davin_temple_aube
+@ambiance e3_temple_aube 2
+@musique stop 2
 @plan portes_aube
-> À l'aube du neuvième jour, un bruit de pierre. Les portes s'ouvrent. De l'intérieur.
-> Toutes les torches se lèvent en même temps.
+> À l'aube du neuvième jour, un bruit de pierre.
+// MONTRER : les portes s'ouvrent, de l'intérieur ; toutes les torches se lèvent en même temps (plan portes_aube).
 -> sortie
 
 // ================================================================ 2. Horus sort
 === sortie
 // Le même visage. La lumière vient des torches, d'en bas. Rien ne l'éclaire d'en haut.
 @plan horus_sortie
-> Il est debout. Guéri. L'épaule est fermée.
-> Le même visage. Il sourit.
-> Les torches l'éclairent d'en bas. Le ciel, derrière lui, ne l'éclaire pas.
-> La plaine hurle son nom.
+// MONTRER : il est debout, guéri, l'épaule fermée ; le même visage ; il sourit (plan horus_sortie).
+// MONTRER : les torches l'éclairent d'en bas ; le ciel, derrière lui, ne l'éclaire pas (règle de la DA).
+@clameur 2.5 LUPERCAL !
 -> regard
 
 // ================================================================ 3. Le regard
 === regard
 @plan horus_regard
-> Ses yeux parcourent la foule. Ils s'arrêtent sur Vaskar.
-> Une seconde. Une seconde de trop.
+// MONTRER : ses yeux parcourent la foule ; ils s'arrêtent sur Vaskar une seconde, une seconde de trop (plan horus_regard).
 -> regard_froid [si ep03_pente <= -2]
 -> regard_chaleureux
 
 === regard_froid
 ~ choix_ep03_regard = 2
-@musique silence
-@lumiere vaskar_retrait
+@musique stop 0.5
+// La clameur s'éteint autour de lui (Sound Designer : variante silencieuse de l'ambiance de l'aube).
+@ambiance e3_temple_aube_silence 0.5
+@plan serre:vaskar
+// MONTRER : la lumière se retire de Vaskar (LD : Light2D du plan, énergie vers 0).
 > Vaskar (pensée) : Il me voit.
 -> reactions
 
 === regard_chaleureux
 // Cas sans condition (défaut).
 ~ choix_ep03_regard = 1
-@musique horus_plein
-@lumiere vaskar_chaude
+@musique ep01_horus 1
+@plan serre:vaskar
+// MONTRER : une lumière chaude se pose sur Vaskar (LD : Light2D du plan, énergie qui monte).
 > Vaskar (pensée) : Il me voit.
 -> reactions
 
 // ================================================================ 4. Les réactions : C3
 === reactions
 @plan reactions
-> Dremm pleure. Il ne s'en cache pas.
-> Krenn ne crie pas. Il regarde les portes, pas l'homme.
-> Au loin, Sefa a posé sa plaque. Elle n'écrit pas.
+@geste dremm tete_levee
+// MONTRER : Dremm pleure ; il ne s'en cache pas.
+@geste krenn tete_face
+// MONTRER : Krenn ne crie pas ; il regarde les portes, pas l'homme.
+@geste sefa tete_baissee
+// MONTRER : au loin, Sefa a posé sa plaque ; elle n'écrit pas.
 * Applaudir -> applaudir_oui
 * Te taire -> applaudir_non
 *! 5 -> applaudir_non
@@ -153,21 +165,70 @@
 
 === pente_lumiere
 ~ choix_ep03_pente = 1
--> nuit_dremm
+-> camp_leve
 
 === pente_ecart
 ~ choix_ep03_pente = 3
--> nuit_dremm
+-> camp_leve
 
 === pente_lisiere
 // Cas sans condition (défaut).
 ~ choix_ep03_pente = 2
+-> camp_leve
+
+// ================================================================ 5. Le camp qu'on lève (zone 5 du Game Designer)
+=== camp_leve
+@musique stop 3
+@decor davin_camp_nuit
+@ambiance e3_camp_leve 2
+// MONTRER : la nuit ; on lève le camp ; les torches s'éteignent une à une.
+@jeu
+-> FIN
+
+// Points de la zone 5. poi_dremm_nuit est obligatoire et lance la dernière scène.
+=== poi_tentes
+> Les tentes, pliées. Les torches éteintes, plantées dans la boue, par milliers.
+-> FIN
+
+=== poi_krenn_nuit
+-> krenn_nuit_garde [si choix_ep03_veille == 2]
+> Krenn roule sa tente. Il ne dit rien.
+-> FIN
+
+=== krenn_nuit_garde
+// Reprise de C2 (2 : la garde avec Krenn).
+KRENN: On a gardé la porte neuf nuits. Personne ne nous a dit ce qui en est sorti.
+-> FIN
+
+=== poi_sefa_nuit
+-> sefa_nuit_ecrit [si connait_sefa_chapelain == true]
+> Sefa, le carnet fermé sur les genoux. Elle n'a rien écrit aujourd'hui.
+-> FIN
+
+=== sefa_nuit_ecrit
+// Reprise de C2 (3 : il lui a dit ce qu'il a vu).
+> Sefa, le carnet fermé sur les genoux. Elle n'a rien écrit aujourd'hui.
+SEFA: Ce que vous m'avez dit, je l'ai écrit. Je ne sais pas encore où le cacher.
+-> FIN
+
+// Facultatif (densité) : points sans clé, en plus de la liste du Game Designer.
+=== poi_frere_gueri
+FRÈRE: Pas une cicatrice. J'étais au troisième rang. Pas une.
+FRÈRE: Les apothicaires disent que c'est impossible. Ils sont contents quand même.
+-> FIN
+
+=== poi_dixieme_depart
+> Les frères de la Dixième remontent les premiers dans les navettes. Ils n'ont pas crié, ce matin.
+-> FIN
+
+=== poi_portes_ouvertes
+> Les portes du temple sont restées ouvertes. Dedans, il fait noir. Personne n'y entre.
+-> FIN
+
+=== poi_dremm_nuit
 -> nuit_dremm
 
-// ================================================================ 5. La nuit : Dremm
 === nuit_dremm
-@decor davin_camp_nuit
-> La nuit. On lève le camp. Les torches s'éteignent une à une.
 -> nuit_dremm_haute [si relation_dremm >= 2]
 -> nuit_dremm_basse [si relation_dremm <= -2]
 // Défaut : relation neutre.
@@ -175,6 +236,7 @@ DREMM: Il nous a parlé, à quelques-uns. Après.
 -> nuit_dremm_coeur
 
 === nuit_dremm_haute
+@geste dremm main_epaule
 DREMM: Il m'a parlé, Hol. À moi. Il a dit mon nom, comme à Orvane.
 -> nuit_dremm_coeur
 
@@ -186,6 +248,15 @@ DREMM: Il a parlé à la loge, après. Tu n'y étais pas.
 === nuit_dremm_coeur
 DREMM: Il a dit qu'il avait vu des choses. Là-dedans.
 DREMM: Qu'il savait, maintenant.
+-> nuit_dremm_nom [si choix_ep01_nom == 1]
+-> savoir_choix
+
+// Reprise de choix_ep01_nom (1 : « On l'a gagné, ce nom »). Défaut : rien.
+=== nuit_dremm_nom
+DREMM: Tu disais qu'on l'avait gagné, ce nom. Ce matin, j'ai compris pourquoi.
+-> savoir_choix
+
+=== savoir_choix
 * « Alors nous savons aussi. » -> savoir_nous
 * « Savoir quoi ? » -> savoir_quoi
 * Ne rien dire -> savoir_silence
@@ -213,7 +284,9 @@ DREMM: Mais il nous le dira.
 
 // ================================================================ 6. L'archive : fin de l'épisode 3
 === archive_ep03_fin
+@musique stop 2
 @decor archive
+@ambiance archive 2
 @plan archive_table
 @carton 4.5 Après Davin, la loge ne ferma plus ses portes.
 @sauver_episode ep03

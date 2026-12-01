@@ -2,24 +2,31 @@
 // Structure : ep03-sequenciers.md v0.2. Clés : ep03-game-design.md v0.1 (spec v1.2, trait_vaskar_<nom>).
 // Règle du GD : ni pacte, ni Warp, ni démon. Les malades sont filmés de loin, flous : des malades, pas des monstres.
 // Le chapelain n'est jamais nommé.
+// MAJ 01/12 (Narrative Designer, pré-production v0.2) : @ambiance après chaque @decor, @geste, narrations que la
+// mise en scène montrera passées en « // MONTRER : », contenu facultatif (points sans clé, reprises des ép. 1 et 2).
+// Voir episode-03/mise-en-scene/01-gestes-regards-coupes.md. Ambiances e3_* : à créer par le Sound Designer.
 
 // ================================================================ 0. L'archive
 === archive_ep03_ch1
 ~ ep03_pente = 0
 @decor archive
+@ambiance archive 1.5
 @plan archive_fiole
-> Une fiole vide, ternie, bouchée de cire.
+// MONTRER : une fiole vide, ternie, bouchée de cire (plan archive_fiole).
 @carton 5 004.M31. Davin. Un monde que nous avions déjà conquis.
 -> conseil_guerre
 
 // ================================================================ 1. Le conseil de guerre (scène dirigée, de loin)
 === conseil_guerre
 @decor vs_salle_conseil
+@ambiance e3_salle_conseil 2
 @plan conseil_fond
-> Le fond de la salle du conseil. Très loin, la table, et le Maître de Guerre.
-> Le chapelain gris se lève. Il parle doucement. On n'entend que la fin.
+// MONTRER : le fond de la salle du conseil ; très loin, la table et le Maître de Guerre.
+// MONTRER : le chapelain gris se lève et parle doucement ; on n'entend que la fin.
 CHAPELAIN: … le gouverneur Temba a trahi. Il a tourné vos propres troupes contre vous.
-> Horus se lève. La salle entière se lève avec lui.
+@musique ep01_horus 2
+// MONTRER : Horus se lève ; la salle entière se lève avec lui (plan conseil_debout).
+@plan conseil_debout
 FRÈRE: Temba. Il nous a ouvert ce monde lui-même, il y a soixante ans.
 * « Qu'on les écrase. » -> conseil_ecraser
 * Regarder le chapelain -> conseil_chapelain
@@ -28,6 +35,7 @@ FRÈRE: Temba. Il nous a ouvert ce monde lui-même, il y a soixante ans.
 === conseil_ecraser
 ~ trait_vaskar_orgueil += 1
 ~ trait_vaskar_doute += 0
+@geste vaskar main_pommeau
 VASKAR: Qu'on les écrase.
 -> conseil_suite
 
@@ -35,6 +43,7 @@ VASKAR: Qu'on les écrase.
 // Défaut : Dremm parle pour la 27e (même mécanique que l'émissaire d'Orvane).
 ~ trait_vaskar_orgueil += 1
 ~ trait_vaskar_doute += 0
+@geste dremm montrer
 DREMM: Qu'on les écrase. La 27e marche la première.
 -> conseil_suite
 
@@ -44,28 +53,72 @@ DREMM: Qu'on les écrase. La 27e marche la première.
 > Vaskar ne regarde pas Horus. Il regarde le chapelain. Le chapelain sourit à quelqu'un, dans la salle.
 -> conseil_suite
 
-// ================================================================ 2. Ce qu'on en pense (lecture de l'épisode 2)
+// ================================================================ 2. L'armement (zone 1a du Game Designer, lecture de l'épisode 2)
 === conseil_suite
+@musique stop 3
 @decor vs_quartiers_27
--> suite_krenn [si choix_ep02_chapelain == 2]
--> suite_dremm [si choix_ep02_chapelain == 1]
+@ambiance ep02_vengeful_spirit 2
+@jeu
+-> FIN
+
+// Points de la zone 1a (gd-points-par-decor.md). poi_carte_davin est obligatoire et lance le débarquement.
+=== poi_carte_davin
+// MONTRER : la carte de Davin projetée sur la table d'armement ; une forêt sèche, des routes, la garnison.
+> Davin. Soixante ans de Conformité. La première lune pacifiée par la 63e expédition.
+> Horus y a placé lui-même le gouverneur.
 -> debarquement
+
+=== poi_krenn_chapelain
+-> suite_krenn [si choix_ep02_chapelain == 2]
+// Défaut : Krenn ne dit rien.
+> Krenn vérifie son bolter. Il compte ses chargeurs deux fois.
+-> FIN
 
 === suite_krenn
+@geste krenn croiser_bras
 KRENN: Le même chapelain. Le même sourire.
 KRENN: À Xenobia, il était dans ta coursive. Ici, il nous envoie à la guerre.
--> debarquement
+-> FIN
+
+=== poi_dremm_chapelain
+-> suite_dremm [si choix_ep02_chapelain == 1]
+// Défaut.
+DREMM: La 27e marche la première. Comme à Ullanor.
+-> FIN
 
 === suite_dremm
+@geste dremm main_epaule
 DREMM: Il nous a prévenus, Hol. Il est des nôtres.
 DREMM: Ce que tu as vu à Xenobia, c'était un frère qui priait. Rien d'autre.
--> debarquement
+-> FIN
+
+// Reprise de choix_ep01_plaque. Défaut (3) : pas de point (condition de zone : choix_ep01_plaque != 3).
+=== poi_plaque
+-> plaque_rangee [si choix_ep01_plaque == 2]
+> En bouclant son plastron, Vaskar sent la plaque d'Ilse contre lui. Il la laisse où elle est.
+-> FIN
+
+=== plaque_rangee
+> La plaque d'Ilse est restée avec les trophées. Vaskar la regarde. Il ne la reprend pas.
+-> FIN
+
+// Facultatif (densité) : points sans clé, en plus de la liste du Game Designer.
+=== poi_trophees_davin
+> Les trophées de la 27e. Rien de Davin dessus. Davin avait ouvert ses portes, il y a soixante ans.
+FRÈRE: Cette fois, on aura quelque chose à accrocher.
+-> FIN
+
+=== poi_frere_temba
+FRÈRE: Un sergent de la Dixième a connu Temba. Un homme gras, qui offrait du vin à tout le monde.
+FRÈRE: Les traîtres, je les voyais plus maigres.
+-> FIN
 
 // ================================================================ 3. Le débarquement
 === debarquement
 @decor davin_marais
+@ambiance e3_marais 2
 @jeu
-> La carte montre une forêt sèche. Au sol, c'est un marais. L'eau est verte. Les arbres sont morts debout.
+// MONTRER : la carte (hololithe du casque) montre une forêt sèche ; au sol, un marais, l'eau verte, les arbres morts debout.
 KRENN (vox): Ce marais n'existait pas il y a soixante ans.
 DREMM (vox): Les cartes mentent. Avancez.
 -> FIN
@@ -79,13 +132,44 @@ VASKAR: Rien ne pourrit aussi vite.
 > L'eau ne reflète rien. Pas même le ciel.
 -> FIN
 
+// Points de la zone 1b (Game Designer). Reprise d'Ullanor : condition de zone vivant_ilse ; défaut, pas de point.
+=== poi_kalthar
+// Sans dialogue et sans gros plan.
+> Des soldats de l'Armée débarquent avec la 27e. Sur leurs épaules, l'insigne du 4e de Kalthar.
+-> kalthar_silhouette [si connait_ilse_sauveur == true]
+-> FIN
+
+=== kalthar_silhouette
+> Au loin, une silhouette lève la main. Vaskar ne sait pas si c'est elle.
+-> FIN
+
+=== poi_navette
+> Derrière eux, la navette repart, vide.
+FRÈRE (vox): Personne ne remonte avant que ce soit fini.
+-> FIN
+
+// Facultatif (densité) : points sans clé du marais, en plus de la liste du Game Designer.
+
+=== poi_borne
+> Une borne impériale, à moitié dans l'eau. L'aigle est encore lisible. La date de la Conformité aussi.
+FRÈRE: Soixante ans. Il y avait une route, ici.
+-> FIN
+
+=== poi_insectes
+> Pas un insecte. Pas un oiseau. Le marais ne bourdonne pas.
+-> FIN
+
+=== poi_auspex_davin
+FRÈRE: L'auspex compte des signaux de vie partout autour de nous. Il les compte froids.
+FRÈRE: Je ne savais pas qu'il pouvait dire ça.
+-> FIN
+
 // ================================================================ 4. Ceux qui ne tombent pas
 === malades
 // Toujours de loin, flous : de la fièvre, une peau grise, des yeux vitreux.
-> Des soldats de la garnison sortent de la brume. Ils portent encore l'uniforme de Davin.
-> Ils marchent mal. Ils ont de la fièvre. On le voit à leur peau.
+// MONTRER : des soldats de la garnison sortent de la brume, en uniforme de Davin ; ils marchent mal (état brume, figurants flous).
 FRÈRE (vox): Ils ne répondent pas. Feu !
-> On tire. Ils ne tombent pas tous. Pas tout de suite.
+// MONTRER : on tire ; ils ne tombent pas tous, pas tout de suite.
 -> FIN
 
 // Petit choix : le malade qui tend la main (pendant le jeu).
@@ -107,12 +191,40 @@ FRÈRE (vox): Ils ne répondent pas. Feu !
 > Vaskar recule d'un pas. La main reste levée, longtemps, derrière lui.
 -> FIN
 
-// ================================================================ 5. Le périmètre
+// Facultatif (densité) : points sans clé de la marche vers l'épave (zone 1b).
+
+=== poi_plaque_soldat
+> Au cou d'un soldat tombé, une plaque d'identité. Un nom, un régiment de Davin, une date de naissance.
+> Il avait dix-neuf ans.
+-> FIN
+
+=== poi_frere_fievre
+FRÈRE (vox): Ne retirez pas vos casques. Ordre de l'apothicaire. Personne ne sait ce qu'ils ont.
+-> FIN
+
+// ================================================================ 5. Le périmètre (zone 1c du Game Designer)
 === perimetre
 @decor davin_epave_exterieur
+@ambiance e3_epave 2
 @plan epave_large
-> Une épave immense, couchée dans le marais. Le *Glory of Terra*.
-> Quatre compagnies entrent derrière le Maître de Guerre. Les portes se referment sur eux.
+// MONTRER : une épave immense, couchée dans le marais (le Glory of Terra).
+// MONTRER : quatre compagnies entrent derrière le Maître de Guerre ; les portes se referment sur eux (plan epave_large).
+@jeu
+-> FIN
+
+// Points de la zone 1c. poi_dremm_porte est obligatoire ; la fin de la zone termine le chapitre.
+=== poi_epave
+> La coque du Glory of Terra. Un vaisseau de la Croisade, perdu il y a longtemps.
+> Personne ne pensait le retrouver un jour. Encore moins dans un marais.
+-> FIN
+
+=== poi_vox
+FRÈRE: Le vox ne capte plus rien de l'intérieur. Pas même du bruit.
+-> FIN
+
+=== poi_dremm_porte
+@geste dremm montrer
 DREMM: Il est entré le premier. Comme toujours.
+@geste krenn croiser_bras
 KRENN: Et la 27e garde la porte. Comme toujours.
 -> FIN

@@ -2,35 +2,50 @@
 // Structure : ep03-sequenciers.md v0.2. Clés : ep03-game-design.md v0.1 (trait_vaskar_<nom>, ep03_pente).
 // Aucun symbole : les frères prient sans aucun signe. Le poème : un remembrancer (Karkasy, canon, jamais nommé ni montré de près).
 // Keeler, Sindermann, la Lectitio : hors de notre fil.
+// MAJ 01/12 (Narrative Designer, pré-production v0.2) : @ambiance, @geste, « // MONTRER : », contenu facultatif
+// (le camp devient la grande zone de l'épisode : reprises des ép. 1 et 2), test vivant_venn ajouté à la variante de Venn.
 
 // ================================================================ 0. L'archive
 === archive_ep03_ch4
 @decor archive
+@ambiance archive 1.5
 @plan archive_cire
-> Une poignée de cire de torche, mêlée de terre.
+// MONTRER : une poignée de cire de torche, mêlée de terre (plan archive_cire).
+@carton 5.5 Neuf jours. Elle s'était mêlée à la terre, devant les portes.
 -> jours
 
 // ================================================================ 1. Les jours
 === jours
-@decor davin_temple_camp
+@decor davin_temple_camp_jour
+@ambiance e3_temple_jour 2
 @plan camp_large
-> Le jour. La nuit. Encore le jour.
-> Presque toute l'expédition campe devant les portes. Des tentes à perte de vue.
+// MONTRER : ellipse, le jour, la nuit, encore le jour ; presque toute l'expédition campe devant les portes ;
+// des tentes à perte de vue (plan camp_large).
+@decor davin_temple_camp
+@ambiance e3_temple_torches 2
+@musique e3_torches 3
 @plan torches_milliers
-> La nuit, des milliers de torches.
+// MONTRER : la nuit, des milliers de torches (plan torches_milliers).
 @jeu
 -> FIN
 
-// ================================================================ 2. Le camp (4 points)
+// ================================================================ 2. Le camp (4 points du séquencier, puis le facultatif)
 === poi_prieres
 > Des frères à genoux, front contre le sol, devant les portes. Ils ne prient personne en particulier.
 FRÈRE: S'il sort, je ne demanderai plus jamais rien.
 -> FIN
 
 === poi_sefa
+@geste sefa tete_levee
 > Sefa, assise sur une caisse, écrit à la lueur d'une torche.
 SEFA: Quatre jours. Personne n'a dormi.
+-> sefa_camp_voix [si connait_sefa_voix == true]
 SEFA: J'écris les visages. Je ne sais pas encore pourquoi.
+-> FIN
+
+=== sefa_camp_voix
+// Reprise de connait_sefa_voix (ép. 2, ch. 2) : il lui a parlé de la voix des Whisperheads.
+SEFA: Vous m'aviez parlé d'une voix, dans le brouillard. Ici, ils se taisent tous. C'est pire.
 -> FIN
 
 // Petit choix : le poème.
@@ -72,46 +87,99 @@ VASKAR: Assez. Pas ici. Pas devant ces portes.
 > Vaskar passe. Les ordres disent : pas de contact avec les malades.
 -> FIN
 
-// ================================================================ 3. Venn (variante)
-=== venn_portes
--> venn_portes_scene [si choix_ep02_venn == 3]
--> krenn_veille
+// Points ajoutés par le Game Designer (zone 4a).
+=== poi_torches_jours
+> Les serfs fondent la cire des torches avec ce qu'ils trouvent : du suif, des bougies de bord, de la graisse de machine.
+> Elle coule sur les mains. Elle tombe dans la terre.
+-> FIN
 
-=== venn_portes_scene
+=== poi_mortels
+> Des soldats de l'Armée, à genoux eux aussi, un peu plus loin. Ils prient sans savoir pour quoi. Ils font comme les géants.
+-> FIN
+
+// Facultatif (densité) : points sans clé du camp, en plus de la liste du Game Designer.
+
+=== poi_offrandes
+> Au pied des portes, des choses déposées. Une médaille de campagne. Un couteau de serf. Une lettre pliée, jamais ouverte.
+FRÈRE: Personne n'a dit de le faire. Tout le monde le fait.
+-> FIN
+
+=== poi_dixieme
+> Des frères de la Dixième, debout, à l'écart des torches. Ils ne prient pas. Ils regardent ceux qui prient.
+FRÈRE DE LA DIXIÈME: Notre capitaine a frappé à cette porte. On ne lui a pas ouvert.
+-> FIN
+
+=== poi_frere_jours
+FRÈRE: J'ai compté les heures, le premier jour. Puis les jours. Maintenant, je compte les torches.
+FRÈRE: Il y en a plus chaque nuit.
+-> FIN
+
+// Reprise de choix_ep02_venn (1 et 2) ; la variante 3 est la scène de Venn aux portes.
+=== poi_venn_camp
+-> venn_camp_calme [si choix_ep02_venn == 1]
+-> FIN [si choix_ep02_venn == 3]
+// Défaut (2, signalé) : Venn est resté à bord.
+FRÈRE: Venn est resté à bord. Les apothicaires ne le lâchent plus.
+-> FIN
+
+=== venn_camp_calme
+> Venn, assis devant une tente, une torche éteinte sur les genoux.
+VENN: Ici, je n'entends rien, Hol. Rien du tout. C'est ça qui me fait peur.
+-> FIN
+
+// ================================================================ 3. La veille, la nuit (zone 4b du Game Designer)
+=== veille_camp
+@decor davin_temple_camp
+@ambiance e3_temple_torches 2
+// MONTRER : plus tard dans la nuit ; du feu de la 27e jusqu'aux portes, les gens là où ils veillent.
+@jeu
+-> FIN
+
+// Points de la zone 4b. poi_veille_feu est obligatoire et lance la veille (C2).
+
+// Venn (variante). Condition de zone : vivant_venn == true et choix_ep02_venn == 3 ; sinon pas de point.
 // Seulement s'il a été couvert aux Whisperheads. Le seul indice : par les yeux.
-> Venn, seul, tout près des portes. Il tremble. La torche tremble avec lui.
+=== venn_portes_scene
+// MONTRER : Venn, seul, tout près des portes ; il tremble, la torche tremble avec lui.
+@geste venn tete_baissee
 @effet venn_yeux
 VENN: Hol. Il est là-dedans avec lui.
 VASKAR: Qui ?
-VENN: Je ne sais pas. Celui qui connaissait mon nom.
+@geste venn tete_levee
+VENN: Je ne sais pas. Celui du brouillard. Celui qui disait son nom.
 * Le ramener au camp -> venn_ramener
 * Le laisser aux portes -> venn_laisser
 
 === venn_ramener
 ~ relation_venn += 1
+@geste vaskar main_epaule
 > Vaskar le prend par le bras. Venn se laisse faire, comme un enfant.
--> krenn_veille
+-> FIN
 
 === venn_laisser
 ~ relation_venn -= 1
 > Vaskar s'éloigne. Derrière lui, Venn pose le front contre les portes.
--> krenn_veille
+-> FIN
 
-// ================================================================ 4. Krenn (variante)
-=== krenn_veille
--> krenn_epauliere_scene [si choix_ep02_epauliere == 1]
-> Krenn veille à l'écart, les mains vides sur les genoux.
--> veille
-
+// Krenn (variante). Condition de zone : choix_ep02_epauliere == 1 ; sinon poi_krenn_mains_vides.
 === krenn_epauliere_scene
-> Krenn veille à l'écart. Sur ses genoux, l'épaulière blanche. Le loup et la lune.
+@geste krenn accroupi
+// MONTRER : Krenn veille à l'écart ; sur ses genoux, l'épaulière blanche, le loup et la lune (accessoire A3 de l'ép. 2).
 > Il ne la cache même plus.
+-> FIN
+
+=== poi_krenn_mains_vides
+@geste krenn accroupi
+> Krenn veille à l'écart, les mains vides sur les genoux.
+-> FIN
+
+=== poi_veille_feu
 -> veille
 
 // ================================================================ 5. La veille : C2
 === veille
 @plan veille_nuit
-> La nuit la plus longue.
+@carton 3.5 La nuit la plus longue.
 -> veille_horus [si choix_ep01_depart == 2]
 -> veille_empereur [si choix_ep01_depart == 1]
 > Vaskar (pensée) : Je ne sais pas ce que j'espère.
@@ -137,6 +205,7 @@ VENN: Je ne sais pas. Celui qui connaissait mon nom.
 ~ connait_sefa_chapelain = false
 ~ trait_vaskar_fraternite += 1
 ~ ep03_pente += 1
+@geste vaskar agenouiller
 > Vaskar s'agenouille avec les autres. Sa torche rejoint les milliers.
 @carton 3.5 Les autres s'en souviendront.
 -> FIN
@@ -148,6 +217,7 @@ VENN: Je ne sais pas. Celui qui connaissait mon nom.
 ~ connait_sefa_chapelain = false
 ~ trait_vaskar_doute += 1
 > Vaskar s'assoit à côté du vieux sergent, le bolter sur les genoux, face aux portes.
+@geste krenn hocher
 KRENN: On garde. Ça, au moins, on sait le faire.
 @carton 3 Krenn s'en souviendra.
 -> FIN
@@ -159,7 +229,8 @@ KRENN: On garde. Ça, au moins, on sait le faire.
 ~ connait_sefa_chapelain = true
 ~ trait_vaskar_compassion += 1
 ~ ep03_pente += -1
-> Sefa lève les yeux de sa plaque.
+@geste sefa tete_levee
+// MONTRER : Sefa lève les yeux de sa plaque.
 VASKAR: À Xenobia, la nuit du vol. J'ai vu une silhouette grise, sous une lampe, près de la Salle.
 VASKAR: Et la lame qui l'a blessé venait de cette Salle.
 SEFA: Pourquoi moi ?
