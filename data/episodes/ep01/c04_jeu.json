@@ -1131,7 +1131,7 @@
           "periode_s": 3
         },
         {
-          "calque": "Calque_35_drapeau_gouverneur",
+          "calque": "Calque_35_drapeau_gouverneur_a_l_heure",
           "anim": "descendre",
           "amplitude_px": 80,
           "debut_s": 1.5,
@@ -1141,7 +1141,23 @@
           "son": "e1_drapeau_descend"
         },
         {
-          "calque": "Calque_36_etendard_croissant",
+          "calque": "Calque_35_drapeau_gouverneur_en_retard",
+          "anim": "descendre",
+          "amplitude_px": 80,
+          "debut_s": 1.5,
+          "duree": 3.0,
+          "puis": "disparaitre",
+          "si": "choix_ep01_orvane == 1"
+        },
+        {
+          "calque": "Calque_36_etendard_croissant_a_l_heure",
+          "anim": "placer",
+          "dy_px": 80,
+          "si": "choix_ep01_orvane == 1",
+          "_note": "01/12 Lead : drapeau entier de CA2, caché sous la fenêtre 37 avant de monter"
+        },
+        {
+          "calque": "Calque_36_etendard_croissant_a_l_heure",
           "anim": "monter",
           "amplitude_px": 80,
           "debut_s": 4.5,
@@ -1151,13 +1167,41 @@
           "son": "e1_etendard_monte"
         },
         {
-          "calque": "Calque_35_drapeau_gouverneur",
+          "calque": "Calque_36_etendard_croissant_en_retard",
+          "anim": "placer",
+          "dy_px": 80,
+          "si": "choix_ep01_orvane == 1",
+          "_note": "01/12 Lead : drapeau entier de CA2, caché sous la fenêtre 37 avant de monter"
+        },
+        {
+          "calque": "Calque_36_etendard_croissant_en_retard",
+          "anim": "monter",
+          "amplitude_px": 80,
+          "debut_s": 4.5,
+          "duree": 2.5,
+          "puis": "osciller",
+          "si": "choix_ep01_orvane == 1"
+        },
+        {
+          "calque": "Calque_35_drapeau_gouverneur_a_l_heure",
           "anim": "disparaitre",
           "duree": 0,
           "si": "choix_ep01_orvane != 1"
         },
         {
-          "calque": "Calque_36_etendard_croissant",
+          "calque": "Calque_35_drapeau_gouverneur_en_retard",
+          "anim": "disparaitre",
+          "duree": 0,
+          "si": "choix_ep01_orvane != 1"
+        },
+        {
+          "calque": "Calque_36_etendard_croissant_a_l_heure",
+          "anim": "osciller",
+          "amplitude_px": 3,
+          "si": "choix_ep01_orvane != 1"
+        },
+        {
+          "calque": "Calque_36_etendard_croissant_en_retard",
           "anim": "osciller",
           "amplitude_px": 3,
           "si": "choix_ep01_orvane != 1"
