@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvfpno25qm4y1"
-path="res://.godot/imported/70_fumees.png-28cad09140b2f7c2257d6a7d3dc281eb.ctex"
+uid="uid://bq6ahvwkw3exj"
+path="res://.godot/imported/70_fumees_en_retard.png-fff8d88294f8648c5ad2a24fd58d3bbc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/decors/orvane_aube/calques/70_fumees.png"
-dest_files=["res://.godot/imported/70_fumees.png-28cad09140b2f7c2257d6a7d3dc281eb.ctex"]
+source_file="res://assets/decors/orvane_aube/calques/70_fumees_en_retard.png"
+dest_files=["res://.godot/imported/70_fumees_en_retard.png-fff8d88294f8648c5ad2a24fd58d3bbc.ctex"]
 
 [params]
 

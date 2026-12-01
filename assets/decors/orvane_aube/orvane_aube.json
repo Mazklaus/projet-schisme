@@ -127,10 +127,20 @@
       "anim": "trois vaisseaux d'assaut en orbite lente autour de la citadelle (silhouettes originales, découpables en sprites)"
     },
     {
-      "fichier": "calques/70_fumees.png",
+      "fichier": "calques/70_fumees_a_l_heure.png",
       "ordre": 70,
       "anim": "colonnes qui montent et se couchent vers la droite",
-      "parallaxe": 0.05
+      "parallaxe": 0.05,
+      "etat": "a_l_heure",
+      "note": "TP3 01/12 : colonnes à source, bord éclairé près du soleil (selon la position du soleil de l'état)"
+    },
+    {
+      "fichier": "calques/70_fumees_en_retard.png",
+      "ordre": 70,
+      "anim": "colonnes qui montent et se couchent vers la droite",
+      "parallaxe": 0.05,
+      "etat": "en_retard",
+      "note": "TP3 01/12 : colonnes à source, bord éclairé près du soleil (selon la position du soleil de l'état)"
     },
     {
       "fichier": "calques/50_toit_a_l_heure.png",

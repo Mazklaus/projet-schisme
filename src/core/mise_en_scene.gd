@@ -882,7 +882,8 @@ void fragment() {
 	float haut = mix(1.0, 0.35, UV.y);
 	float dx = sin(UV.y * 23.0 + t) * 0.7 + sin(UV.y * 41.0 + t * 1.7 + UV.x * 9.0) * 0.3;
 	float dy = sin(UV.y * 17.0 + t * 0.8 + UV.x * 5.0);
-	COLOR = texture(TEXTURE, UV + vec2(dx * amplitude.x, dy * amplitude.y) * haut);
+	// × COLOR : garde le modulate du calque (alpha par état du décor).
+	COLOR = texture(TEXTURE, UV + vec2(dx * amplitude.x, dy * amplitude.y) * haut) * COLOR;
 }
 """
 	return _shader_ond
