@@ -110,7 +110,9 @@ func _construire_bivouac() -> void:
 	_prop(monde, "frere_2", Vector2(1660, 846)).flip_h = true
 	_prop(monde, "poste", POSTE + Vector2(-60, 0))
 	_prop(monde, "carcasse", POSTE + Vector2(90, 0))
-	_prop(monde, "ilse", POI.poi_ilse)
+	# Ilse grave sa plaque, assise contre les débris (DA 01/12) : son rig en pied, posture
+	# graver_assise ; sprite tant que le rig n'est pas là.
+	poser_figure(_figurant(monde, "ilse", POI.poi_ilse), spec_figure({"nom": "ilse", "posture": "graver_assise"}))
 	_prop(monde, "poutre", POUTRE).visible = false
 	_prop(monde, "ilse_main", POUTRE + Vector2(-130, 18)).visible = false
 	_prop(monde, "banniere_27e", Vector2(RASSEMBLEMENT_X + 60, 840))
