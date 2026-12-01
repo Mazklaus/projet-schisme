@@ -1,0 +1,7 @@
+{
+ "methode": "main",
+ "auteur": "TP4",
+ "date": "2026-12-01T19:10:23",
+ "sortie": "calques/46_halo_lampe.png",
+ "note": "halo analytique (deux gaussiennes, #FFD08A) centré sur la lampe (1281,432) ; additif, émissif, aucune passe img2img ; doit scintiller avec la Light2D"
+}

@@ -42,5 +42,6 @@
   "force": 0.7,
   "profondeur": "chaine-images/retouche/orvane_barricade/methode_A/base/30_facades_profondeur.png",
   "base_blender": "chaine-images/retouche/orvane_barricade/methode_A/base/30_facades_eclaire_nuit.png",
-  "note_base": "base 3D éclairée numpy (rayons.py) : orvane_barricade_3d.py + orvane_barricade_eclaire.py"
+  "note_base": "base 3D éclairée numpy (rayons.py) : orvane_barricade_3d.py + orvane_barricade_eclaire.py",
+  "post_2026-12-01_DA": "DA 01/12 : façade gauche sans damier (traverses des deux fenêtres fondues, barreaux verticaux seuls ; plaque grise pixelisée lissée) ; sauvegarde ../avant_donjon_2026-12-01/"
 }
