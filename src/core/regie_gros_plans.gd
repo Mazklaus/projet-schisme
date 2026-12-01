@@ -96,12 +96,14 @@ func plan_nomme() -> void:
 	_serres_daffilee = 0
 
 
-## Buste final de CA1 : buste_<côté>_<expression>.png, sinon la variante neutre ; à défaut un
+## Buste final de CA1 : buste_<côté>_A_<expression>.png (méthode A, buste complet peint) en
+## priorité, puis buste_<côté>_<expression>.png, sinon la variante neutre ; à défaut un
 ## buste générique buste.png (peint pour la gauche). buste_<côté>.png sans expression est une
 ## entrée de travail de CA1 : jamais en jeu.
 static func chemin_buste(perso: String, cote_perso: String, expr := EXPRESSION_DEFAUT) -> String:
 	var dossier := DOSSIER_PERSOS.path_join(perso.to_lower())
-	for nom in ["buste_%s_%s.png" % [cote_perso, expr], "buste_%s_%s.png" % [cote_perso, EXPRESSION_DEFAUT]]:
+	for nom in ["buste_%s_A_%s.png" % [cote_perso, expr], "buste_%s_A_%s.png" % [cote_perso, EXPRESSION_DEFAUT],
+			"buste_%s_%s.png" % [cote_perso, expr], "buste_%s_%s.png" % [cote_perso, EXPRESSION_DEFAUT]]:
 		if ResourceLoader.exists(dossier.path_join(nom)):
 			return dossier.path_join(nom)
 	return dossier.path_join("buste.png")

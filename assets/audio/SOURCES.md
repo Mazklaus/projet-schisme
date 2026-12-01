@@ -7,6 +7,12 @@ les mêmes .wav. Aucun échantillon, aucune banque de sons, aucune voix enregist
 Licence : produits par l'équipe pour le projet. Aucun son CC0 n'est utilisé pour l'instant ; s'il en
 entrait un, il serait listé ici avec son auteur, son URL et sa licence.
 
+**Moins de vent (retour de l'utilisateur, 01/12).** On n'entendait presque que le vent. Dans 27
+ambiances des ép. 1 et 2, le vent, la ventilation et le souffle de la pluie ou des fontaines ont
+été baissés (à 40 à 60 % de leur amplitude, environ 8 dB sous les autres couches), pour faire
+ressortir ce qui caractérise chaque lieu. Règle pour la suite : le vent n'est jamais la couche
+principale d'une ambiance, sauf `amb_ullanor_vent`, qui sert quand il ne reste que lui.
+
 Régénérer :
 
 ```
@@ -127,7 +133,7 @@ python3 tools/son/encoder_ogg.py /tmp/wav_bruit assets/audio
 | `sfx_vitre_01`, `sfx_vitre_02` | `vitre` | 8080–8081 | vitre qui éclate | Choc, éclat, pluie d'éclats |
 | `sfx_vitre_fissure` | `vitre_fissure` | 8085 | vitre qui se fend | Craquement sec qui court sur la surface |
 
-### Finition de l'épisode 1 (`tools/son/generer_finition_ep01.py`, graines 9000 à 9313)
+### Finition de l'épisode 1 (`tools/son/generer_finition_ep01.py`, graines 9000 à 9342)
 
 Un bruitage par geste de `data/anim/gestes.json`, en armure (`sfx_geste_<nom>`) et en civil (`sfx_geste_<nom>_civil`) : le contact tombe à la fin de l'entrée du profil (0,85 s en armure, 0,6 s en civil). Les effets de scène qui n'avaient pas de son, et les ambiances des galeries en méthode A.
 
@@ -160,6 +166,9 @@ python3 tools/son/encoder_ogg.py /tmp/wav_fin assets/audio
 | `sfx_lampe_sodium_boucle` | `lampe_sodium_boucle` | 9270 | lampe au sodium visible | Boucle de 4 s : ballast à 100 Hz, grésillement qui va et vient |
 | `amb_ep02_vs_galerie` | `amb_vs_galerie` | 9300 | ch. 2, la galerie du Vengeful Spirit (`vs_galerie`) | Contrôle de l'ép. 1 (01/12) : cœur du vaisseau moitié moins fort, verrière et air plus présents. Boucle de 60 s : verrière qui ronronne, cœur du vaisseau lointain, air qui glisse, coque qui travaille très loin ; ni escouade ni sas |
 | `amb_ep05_barge_galerie` | `amb_barge_galerie` | 9310 | ch. 5, la galerie de la barge (`barge_galerie`) | Contrôle de l'ép. 1 (01/12) : moteurs plus bas, ventilation plus présente. Boucle de 50 s : baie d'acier qui vibre avec les moteurs, rivets qui travaillent, ventilation basse, navettes de la flotte qui passent loin |
+| `sfx_graver_eclat_01` | `graver_eclat` | 9330 | bivouac d'Ullanor : Ilse grave une plaque au poinçon, avec l'éclat visuel (toutes les 3 à 7 s, -12 dB) | Tic de métal sec, la plaque qui sonne à peine, quelques grains de copeau. 0,3 s (variante 1) |
+| `sfx_graver_eclat_02` | `graver_eclat` | 9331 | bivouac d'Ullanor : Ilse grave une plaque au poinçon, avec l'éclat visuel (toutes les 3 à 7 s, -12 dB) | Tic de métal sec, la plaque qui sonne à peine, quelques grains de copeau. 0,3 s (variante 2) |
+| `sfx_graver_eclat_03` | `graver_eclat` | 9332 | bivouac d'Ullanor : Ilse grave une plaque au poinçon, avec l'éclat visuel (toutes les 3 à 7 s, -12 dB) | Tic de métal sec, la plaque qui sonne à peine, quelques grains de copeau. 0,3 s (variante 3) |
 
 ### Épisode 2, chapitres 3 à 6 (`tools/son/generer_episode02_ch3_6.py`, graines 7100 à 7271)
 

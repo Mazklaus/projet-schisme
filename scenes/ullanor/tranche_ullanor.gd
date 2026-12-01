@@ -110,7 +110,9 @@ func _construire_bivouac() -> void:
 	_prop(monde, "frere_2", Vector2(1660, 846)).flip_h = true
 	_prop(monde, "poste", POSTE + Vector2(-60, 0))
 	_prop(monde, "carcasse", POSTE + Vector2(90, 0))
-	_prop(monde, "ilse", POI.poi_ilse)
+	# Ilse grave sa plaque, assise contre les débris (DA 01/12) : son rig en pied, posture
+	# graver_assise ; sprite tant que le rig n'est pas là.
+	poser_figure(_figurant(monde, "ilse", POI.poi_ilse), spec_figure({"nom": "ilse", "posture": "graver_assise"}))
 	_prop(monde, "poutre", POUTRE).visible = false
 	_prop(monde, "ilse_main", POUTRE + Vector2(-130, 18)).visible = false
 	_prop(monde, "banniere_27e", Vector2(RASSEMBLEMENT_X + 60, 840))
@@ -352,6 +354,7 @@ func _commencer_jeu(nom: String) -> void:
 # --------------------------------------------------------------------------- jeu
 
 func _process(delta: float) -> void:
+	_etincelle_ilse(delta)
 	match phase:
 		"jeu":
 			_jeu(delta)
@@ -359,6 +362,54 @@ func _process(delta: float) -> void:
 			_libre(delta)
 		"choix":
 			_trembler_poutre()
+
+
+## Éclat du poinçon d'Ilse sur sa plaque (DA 01/12) : 2 à 3 px ambre clair au point de contact
+## des mains, à intervalle irrégulier, avec un son discret.
+const ETINCELLE_S := Vector2(3.0, 7.0)
+## Pointe du poinçon dans la pièce mains_graver (px de la pièce).
+const POINCON_PX := Vector2(68, 49)
+var _etincelle_dans := 2.0
+
+
+func _etincelle_ilse(delta: float) -> void:
+	var ilse := props.get("ilse") as RigPersonnage
+	if ilse == null or not ilse.is_visible_in_tree() or ilse.geste_en_cours() != "graver_assise":
+		return
+	_etincelle_dans -= delta
+	if _etincelle_dans > 0.0:
+		return
+	_etincelle_dans = randf_range(ETINCELLE_S.x, ETINCELLE_S.y)
+	var s := ilse.pieces.get("mains_graver") as Sprite2D
+	if s == null or not s.visible or s.texture == null:
+		return
+	var l := POINCON_PX + s.offset - (s.texture.get_size() / 2.0 if s.centered else Vector2.ZERO)
+	var parent := ilse.get_parent() as Node2D
+	var p := CPUParticles2D.new()
+	p.position = parent.to_local(s.to_global(l))
+	p.amount = randi_range(2, 4)
+	p.lifetime = 0.25
+	p.one_shot = true
+	p.explosiveness = 1.0
+	p.direction = Vector2(0.4, -1.0)
+	p.spread = 60.0
+	p.initial_velocity_min = 25.0
+	p.initial_velocity_max = 60.0
+	p.gravity = Vector2(0, 260)
+	p.scale_amount_min = 1.0
+	p.scale_amount_max = 1.6
+	p.color = Color(1.0, 0.82, 0.5)
+	var mat := CanvasItemMaterial.new()
+	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	mat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	p.material = mat
+	p.z_index = ilse.z_index + 1
+	p.finished.connect(p.queue_free)
+	parent.add_child(p)
+	p.emitting = true
+	var h := randf_range(0.9, 1.15)
+	if Son.bruitage("graver_eclat", -12.0, h) == null:
+		Son.bruitage("geste_graver_civil", -20.0, h * 1.4)
 
 
 func poi_disponible(nom: String) -> bool:

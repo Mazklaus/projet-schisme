@@ -37,9 +37,22 @@
       ]
     },
     "figurants": {
-      "poi_sergent": "krenn",
-      "poi_dremm": "dremm",
-      "poi_titan": "technaugure"
+      "poi_sergent": {
+        "nom": "krenn",
+        "posture": "assis"
+      },
+      "poi_dremm": {
+        "nom": "dremm",
+        "posture": "casque_sous_bras"
+      },
+      "poi_titan": {
+        "nom": "technaugure",
+        "miroir": true,
+        "decalage": [
+          60,
+          10
+        ]
+      }
     },
     "obligatoires": [
       "poi_ilse",
@@ -53,7 +66,37 @@
       "noeud": "relance_poste"
     },
     "eboulement_max_s": 240,
-    "relisibles": false
+    "relisibles": false,
+    "_figurants": "Points de rig du bivouac (LD, fiche 20-bivouac-premier-plan, 01/12) : Krenn assis sur sa caisse à l'écart, Dremm casque sous le bras, technaugure tourné vers la trappe du Titan (figurant : miroir permis). Ilse (graver_assise) et frere_1/frere_2 sont posés par la tranche ; les frères de la 27e (cie_2) en plus sont dans « props ».",
+    "props": {
+      "frere_5": {
+        "position": [
+          1520,
+          862
+        ],
+        "posture": "assis",
+        "boucle": [
+          "parler"
+        ]
+      },
+      "frere_6": {
+        "position": [
+          1720,
+          858
+        ],
+        "posture": "nettoyer_arme"
+      },
+      "frere_7": {
+        "position": [
+          1790,
+          868
+        ],
+        "miroir": true,
+        "boucle": [
+          "hocher"
+        ]
+      }
+    }
   },
   "mises_en_scene": {
     "cthonia": {

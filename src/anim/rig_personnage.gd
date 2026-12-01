@@ -566,10 +566,15 @@ func avancer(delta: float) -> void:
 	for n in _pose_geste:
 		angles[n] = float(angles.get(n, 0.0)) * (1.0 - _poids) + _pose_geste[n]
 	# Oscillation d'un geste (rire : épaules secouées), pondérée par la présence du geste.
+	# [amplitude, fréquence] ou plusieurs paires à la suite : des fréquences sans rapport simple
+	# donnent un mouvement irrégulier (graver à la main).
 	var osc: Dictionary = g.get("oscillation", {}) if actif else {}
 	for n in osc:
 		var o: Array = osc[n]
-		angles[n] = float(angles.get(n, 0.0)) + float(o[0]) * sin(TAU * float(o[1]) * _temps_geste) * _poids
+		var v := 0.0
+		for i in range(0, o.size() - 1, 2):
+			v += float(o[i]) * sin(TAU * float(o[i + 1]) * _temps_geste)
+		angles[n] = float(angles.get(n, 0.0)) + v * _poids
 	angles["tete"] = float(angles.get("tete", 0.0)) + regard_deg
 	for c in ["avant", "arriere"]:
 		angles["epauliere_" + c] = -float(angles.get("bras_" + c, 0.0)) * (1.0 - EPAULIERE_SUIT)

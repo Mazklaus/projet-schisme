@@ -32,5 +32,16 @@
       "normales": "30_sol_normal.png",
       "profondeur": 1.0
     }
-  ]
+  ],
+  "camera": {
+    "hauteur_m": 1.7,
+    "focale_px": 1833,
+    "point_de_fuite_px": [
+      1920,
+      700
+    ],
+    "note": "base Blender TP3 : panorama équirectangulaire 32 px/degré (focale équivalente au centre 1833 px), œil 1,7 m, horizon y 700"
+  },
+  "pret_jeu": true,
+  "pret_jeu_note": "01/12 Lead : pret_jeu sur accord du GD (PR #176 et #178) et autorisation de l'utilisateur ; pas fini : il manque les personnages de la scène et un premier plan garni (retours GD à la DA)"
 }
