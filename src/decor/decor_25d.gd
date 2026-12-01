@@ -1503,6 +1503,7 @@ func _poser_tete(couche: Node, corps: Sprite2D, dossier: String, t: Dictionary) 
 		s.centered = false
 		s.light_mask = corps.light_mask
 		s.material = corps.material
+		s.self_modulate = corps.self_modulate
 		if partie == "tete":
 			s.position = corps.position + pivot
 			s.offset = -pivot

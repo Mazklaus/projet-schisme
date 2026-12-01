@@ -12,7 +12,7 @@ Graines 9500 à 9599. Usage : python3 tools/son/generer_cines_ep01.py <dossier_w
 """
 import numpy as np
 
-from generer_ullanor import SR, mk, nouveau_hasard, filtre, formants, bruit, place, reverb_st, boucler, sauver, foule
+from generer_ullanor import adoucir, SR, mk, nouveau_hasard, filtre, formants, bruit, place, reverb_st, boucler, sauver, foule
 from generer_ep01_ch3_5 import st_de, oiseaux, sirene
 
 
@@ -249,6 +249,7 @@ def amb_respiration():
     sifflement = (np.sin(2 * np.pi * 6200 * t) + 0.3 * np.sin(2 * np.pi * 6260 * t)) * np.exp(-t / 2.5) * (t < 9.0) * 0.012
     retour = np.clip((t - 0.5) / 5.0, 0, 1)                                              # le monde revient en 5 s
     vent = (filtre(bruit(r, n), lo=150, hi=1800) * 0.06 + bruit(r, n, lo=30, hi=150) * 0.05) * (0.8 + 0.2 * np.sin(2 * np.pi * t / 15.0))
+    vent = adoucir(vent)  # vent adouci (retour de l'utilisateur, 01/12)
     ville = filtre(foule(r, 34.0, (150, 300), 8, "a")[:n], lo=200, hi=900) * 0.15
     loin = sirene(r, n, 15.0, 380, 520, 0.02) * np.clip((12.0 - t) / 6.0, 0, 1)
     oiseau = np.zeros(n)

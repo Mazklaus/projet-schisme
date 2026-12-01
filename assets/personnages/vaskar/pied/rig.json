@@ -1,381 +1,381 @@
 {
- "perso": "vaskar",
- "type": "astartes",
- "planche": [
-  329,
-  480
- ],
- "pieds": [
-  172,
-  470
- ],
- "pieces": {
-  "arme_fourreau": {
-   "fichier": "arme_fourreau.png",
-   "pose": [
-    58,
-    238
-   ],
-   "pivot": [
-    30,
-    32
-   ],
-   "parent": "bassin"
+  "perso": "vaskar",
+  "type": "astartes",
+  "planche": [
+    329,
+    480
+  ],
+  "pieds": [
+    172,
+    470
+  ],
+  "pieces": {
+    "arme_fourreau": {
+      "fichier": "arme_fourreau.png",
+      "pose": [
+        58,
+        238
+      ],
+      "pivot": [
+        30,
+        32
+      ],
+      "parent": "bassin"
+    },
+    "avant_bras_avant": {
+      "fichier": "avant_bras_avant.png",
+      "pose": [
+        46,
+        211
+      ],
+      "pivot": [
+        22,
+        3
+      ],
+      "parent": "bras_avant"
+    },
+    "avant_bras_arriere": {
+      "fichier": "avant_bras_arriere.png",
+      "pose": [
+        202,
+        211
+      ],
+      "pivot": [
+        21,
+        3
+      ],
+      "parent": "bras_arriere"
+    },
+    "bassin": {
+      "fichier": "bassin.png",
+      "pose": [
+        67,
+        231
+      ],
+      "pivot": [
+        80,
+        48
+      ],
+      "parent": null
+    },
+    "bras_avant": {
+      "fichier": "bras_avant.png",
+      "pose": [
+        43,
+        161
+      ],
+      "pivot": [
+        27,
+        11
+      ],
+      "parent": "torse"
+    },
+    "bras_arriere": {
+      "fichier": "bras_arriere.png",
+      "pose": [
+        198,
+        161
+      ],
+      "pivot": [
+        27,
+        11
+      ],
+      "parent": "torse"
+    },
+    "casque_main": {
+      "fichier": "casque_main.png",
+      "pose": [
+        49,
+        299
+      ],
+      "pivot": [
+        21,
+        -33
+      ],
+      "parent": "avant_bras_avant"
+    },
+    "cuisse_avant": {
+      "fichier": "cuisse_avant.png",
+      "pose": [
+        55,
+        255
+      ],
+      "pivot": [
+        61,
+        24
+      ],
+      "parent": "bassin"
+    },
+    "cuisse_arriere": {
+      "fichier": "cuisse_arriere.png",
+      "pose": [
+        153,
+        255
+      ],
+      "pivot": [
+        26,
+        24
+      ],
+      "parent": "bassin"
+    },
+    "epauliere_avant": {
+      "fichier": "epauliere_avant.png",
+      "pose": [
+        4,
+        82
+      ],
+      "pivot": [
+        66,
+        86
+      ],
+      "parent": "bras_avant"
+    },
+    "epauliere_arriere": {
+      "fichier": "epauliere_arriere.png",
+      "pose": [
+        167,
+        82
+      ],
+      "pivot": [
+        58,
+        86
+      ],
+      "parent": "bras_arriere"
+    },
+    "main_avant": {
+      "fichier": "main_avant.png",
+      "pose": [
+        51,
+        258
+      ],
+      "pivot": [
+        19,
+        8
+      ],
+      "parent": "avant_bras_avant"
+    },
+    "main_arriere": {
+      "fichier": "main_arriere.png",
+      "pose": [
+        206,
+        258
+      ],
+      "pivot": [
+        19,
+        8
+      ],
+      "parent": "avant_bras_arriere"
+    },
+    "pied_avant": {
+      "fichier": "pied_avant.png",
+      "pose": [
+        56,
+        431
+      ],
+      "pivot": [
+        60,
+        8
+      ],
+      "parent": "jambe_avant"
+    },
+    "pied_arriere": {
+      "fichier": "pied_arriere.png",
+      "pose": [
+        145,
+        431
+      ],
+      "pivot": [
+        34,
+        8
+      ],
+      "parent": "jambe_arriere"
+    },
+    "tete": {
+      "fichier": "tete.png",
+      "pose": [
+        111,
+        7
+      ],
+      "pivot": [
+        35,
+        99
+      ],
+      "parent": "torse"
+    },
+    "tete_casque": {
+      "fichier": "tete_casque.png",
+      "pose": [
+        116,
+        4
+      ],
+      "pivot": [
+        30,
+        102
+      ],
+      "parent": "torse"
+    },
+    "jambe_avant": {
+      "fichier": "jambe_avant.png",
+      "pose": [
+        68,
+        306
+      ],
+      "pivot": [
+        48,
+        43
+      ],
+      "parent": "cuisse_avant"
+    },
+    "jambe_arriere": {
+      "fichier": "jambe_arriere.png",
+      "pose": [
+        152,
+        306
+      ],
+      "pivot": [
+        27,
+        43
+      ],
+      "parent": "cuisse_arriere"
+    },
+    "torse": {
+      "fichier": "torse.png",
+      "pose": [
+        34,
+        9
+      ],
+      "pivot": [
+        113,
+        243
+      ],
+      "parent": "bassin"
+    },
+    "main_avant_pommeau": {
+      "fichier": "main_avant_pommeau.png",
+      "pose": [
+        51,
+        257
+      ],
+      "pivot": [
+        19,
+        9
+      ],
+      "parent": "avant_bras_avant",
+      "provisoire": true
+    },
+    "bras_tendu": {
+      "fichier": "bras_tendu.png",
+      "pose": [
+        45,
+        153
+      ],
+      "pivot": [
+        25,
+        19
+      ],
+      "parent": "torse"
+    },
+    "bras_tendu_arriere": {
+      "fichier": "bras_tendu_arriere.png",
+      "pose": [
+        191,
+        153
+      ],
+      "pivot": [
+        34,
+        19
+      ],
+      "parent": "torse"
+    },
+    "tete_face": {
+      "fichier": "tete_face.png",
+      "pose": [
+        111,
+        7
+      ],
+      "pivot": [
+        35,
+        99
+      ],
+      "parent": "torse"
+    },
+    "bras_croises": {
+      "fichier": "bras_croises.png",
+      "pose": [
+        63,
+        149
+      ],
+      "pivot": [
+        5,
+        65
+      ],
+      "parent": "torse"
+    },
+    "yeux_fermes": {
+      "fichier": "yeux_fermes.png",
+      "pose": [
+        111,
+        35
+      ],
+      "pivot": [
+        37,
+        14
+      ],
+      "parent": "tete"
+    },
+    "yeux_fermes_face": {
+      "fichier": "yeux_fermes_face.png",
+      "pose": [
+        113,
+        35
+      ],
+      "pivot": [
+        30,
+        16
+      ],
+      "parent": "tete_face"
+    },
+    "main_avant_pointe": {
+      "fichier": "main_avant_pointe.png",
+      "pose": [
+        51,
+        258
+      ],
+      "pivot": [
+        19,
+        8
+      ],
+      "parent": "avant_bras_avant",
+      "provisoire": true
+    },
+    "main_avant_poing": {
+      "fichier": "main_avant_poing.png",
+      "pose": [
+        51,
+        258
+      ],
+      "pivot": [
+        19,
+        8
+      ],
+      "parent": "avant_bras_avant",
+      "provisoire": true
+    }
   },
-  "avant_bras_avant": {
-   "fichier": "avant_bras_avant.png",
-   "pose": [
-    46,
-    211
-   ],
-   "pivot": [
-    22,
-    3
-   ],
-   "parent": "bras_avant"
+  "_doc": "Généré par cA1/pied/decouper_pied.py (contrat v1). Coordonnées en px source (x2). Pièces marquées provisoire à remplacer. Normales rendues par Blender et ombre de contact : tools/sprites/preparer_sprite.py.",
+  "ombre": {
+    "fichier": "ombre_contact.png",
+    "pose": [
+      -5,
+      434
+    ]
   },
-  "avant_bras_arriere": {
-   "fichier": "avant_bras_arriere.png",
-   "pose": [
-    202,
-    211
-   ],
-   "pivot": [
-    21,
-    3
-   ],
-   "parent": "bras_arriere"
-  },
-  "bassin": {
-   "fichier": "bassin.png",
-   "pose": [
-    67,
-    231
-   ],
-   "pivot": [
-    80,
-    48
-   ],
-   "parent": null
-  },
-  "bras_avant": {
-   "fichier": "bras_avant.png",
-   "pose": [
-    43,
-    161
-   ],
-   "pivot": [
-    27,
-    11
-   ],
-   "parent": "torse"
-  },
-  "bras_arriere": {
-   "fichier": "bras_arriere.png",
-   "pose": [
-    198,
-    161
-   ],
-   "pivot": [
-    27,
-    11
-   ],
-   "parent": "torse"
-  },
-  "casque_main": {
-   "fichier": "casque_main.png",
-   "pose": [
-    49,
-    299
-   ],
-   "pivot": [
-    21,
-    -33
-   ],
-   "parent": "avant_bras_avant"
-  },
-  "cuisse_avant": {
-   "fichier": "cuisse_avant.png",
-   "pose": [
-    55,
-    255
-   ],
-   "pivot": [
-    61,
-    24
-   ],
-   "parent": "bassin"
-  },
-  "cuisse_arriere": {
-   "fichier": "cuisse_arriere.png",
-   "pose": [
-    153,
-    255
-   ],
-   "pivot": [
-    26,
-    24
-   ],
-   "parent": "bassin"
-  },
-  "epauliere_avant": {
-   "fichier": "epauliere_avant.png",
-   "pose": [
-    4,
-    82
-   ],
-   "pivot": [
-    66,
-    86
-   ],
-   "parent": "bras_avant"
-  },
-  "epauliere_arriere": {
-   "fichier": "epauliere_arriere.png",
-   "pose": [
-    167,
-    82
-   ],
-   "pivot": [
-    58,
-    86
-   ],
-   "parent": "bras_arriere"
-  },
-  "main_avant": {
-   "fichier": "main_avant.png",
-   "pose": [
-    51,
-    258
-   ],
-   "pivot": [
-    19,
-    8
-   ],
-   "parent": "avant_bras_avant"
-  },
-  "main_arriere": {
-   "fichier": "main_arriere.png",
-   "pose": [
-    206,
-    258
-   ],
-   "pivot": [
-    19,
-    8
-   ],
-   "parent": "avant_bras_arriere"
-  },
-  "pied_avant": {
-   "fichier": "pied_avant.png",
-   "pose": [
-    56,
-    431
-   ],
-   "pivot": [
-    60,
-    8
-   ],
-   "parent": "jambe_avant"
-  },
-  "pied_arriere": {
-   "fichier": "pied_arriere.png",
-   "pose": [
-    145,
-    431
-   ],
-   "pivot": [
-    34,
-    8
-   ],
-   "parent": "jambe_arriere"
-  },
-  "tete": {
-   "fichier": "tete.png",
-   "pose": [
-    111,
-    7
-   ],
-   "pivot": [
-    35,
-    99
-   ],
-   "parent": "torse"
-  },
-  "tete_casque": {
-   "fichier": "tete_casque.png",
-   "pose": [
-    116,
-    4
-   ],
-   "pivot": [
-    30,
-    102
-   ],
-   "parent": "torse"
-  },
-  "jambe_avant": {
-   "fichier": "jambe_avant.png",
-   "pose": [
-    68,
-    306
-   ],
-   "pivot": [
-    48,
-    43
-   ],
-   "parent": "cuisse_avant"
-  },
-  "jambe_arriere": {
-   "fichier": "jambe_arriere.png",
-   "pose": [
-    152,
-    306
-   ],
-   "pivot": [
-    27,
-    43
-   ],
-   "parent": "cuisse_arriere"
-  },
-  "torse": {
-   "fichier": "torse.png",
-   "pose": [
-    34,
-    9
-   ],
-   "pivot": [
-    113,
-    243
-   ],
-   "parent": "bassin"
-  },
-  "main_avant_pommeau": {
-   "fichier": "main_avant_pommeau.png",
-   "pose": [
-    51,
-    257
-   ],
-   "pivot": [
-    19,
-    9
-   ],
-   "parent": "avant_bras_avant",
-   "provisoire": true
-  },
-  "bras_tendu": {
-   "fichier": "bras_tendu.png",
-   "pose": [
-    45,
-    153
-   ],
-   "pivot": [
-    25,
-    19
-   ],
-   "parent": "torse"
-  },
-  "bras_tendu_arriere": {
-   "fichier": "bras_tendu_arriere.png",
-   "pose": [
-    191,
-    153
-   ],
-   "pivot": [
-    34,
-    19
-   ],
-   "parent": "torse"
-  },
-  "tete_face": {
-   "fichier": "tete_face.png",
-   "pose": [
-    113,
-    7
-   ],
-   "pivot": [
-    33,
-    99
-   ],
-   "parent": "torse"
-  },
-  "bras_croises": {
-   "fichier": "bras_croises.png",
-   "pose": [
-    63,
-    149
-   ],
-   "pivot": [
-    5,
-    65
-   ],
-   "parent": "torse"
-  },
-  "yeux_fermes": {
-   "fichier": "yeux_fermes.png",
-   "pose": [
-    111,
-    35
-   ],
-   "pivot": [
-    37,
-    14
-   ],
-   "parent": "tete"
-  },
-  "yeux_fermes_face": {
-   "fichier": "yeux_fermes_face.png",
-   "pose": [
-    113,
-    35
-   ],
-   "pivot": [
-    34,
-    15
-   ],
-   "parent": "tete_face"
-  },
-  "main_avant_pointe": {
-   "fichier": "main_avant_pointe.png",
-   "pose": [
-    51,
-    258
-   ],
-   "pivot": [
-    19,
-    8
-   ],
-   "parent": "avant_bras_avant",
-   "provisoire": true
-  },
-  "main_avant_poing": {
-   "fichier": "main_avant_poing.png",
-   "pose": [
-    51,
-    258
-   ],
-   "pivot": [
-    19,
-    8
-   ],
-   "parent": "avant_bras_avant",
-   "provisoire": true
+  "source": {
+    "outil": "tools/sprites/preparer_sprite.py",
+    "script": "astartes_pied_5b.py",
+    "date": "2026-12-01",
+    "couleur": "peinte (/mnt/project-files/etude-heresie/cA1/astartes_5b/vaskar_pied_5b_v1/peint)",
+    "normales": "Blender (espace caméra, OpenGL Y+)",
+    "graine_retouche": 13
   }
- },
- "_doc": "Généré par cA1/pied/decouper_pied.py (contrat v1). Coordonnées en px source (x2). Pièces marquées provisoire à remplacer. Normales rendues par Blender et ombre de contact : tools/sprites/preparer_sprite.py.",
- "ombre": {
-  "fichier": "ombre_contact.png",
-  "pose": [
-   -5,
-   434
-  ]
- },
- "source": {
-  "outil": "tools/sprites/preparer_sprite.py",
-  "script": "astartes_pied_5b.py",
-  "date": "2026-11-30",
-  "couleur": "albédo × occlusion",
-  "normales": "Blender (espace caméra, OpenGL Y+)",
-  "graine_retouche": 13
- }
 }

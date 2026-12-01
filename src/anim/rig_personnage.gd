@@ -65,6 +65,8 @@ var _prochaine_boucle := 0.0
 var _rng_boucle := RandomNumberGenerator.new()
 ## Vitesse de marche normalisée (0 : arrêt, 1 : pas normal). Posée par le joueur ou un script.
 var marche := 0.0
+## Vitesse de marche imposée par un geste « marche » (courir) ; rendue à 0 à la fin du geste.
+var _marche_geste := 0.0
 ## Tête : rotation supplémentaire (degrés) et vue de face.
 var regard_deg := 0.0
 
@@ -400,6 +402,13 @@ func jouer_geste(nom: String) -> bool:
 		return false
 	_geste = nom
 	_temps_geste = 0.0
+	# Geste de déplacement (courir) : impose sa foulée, rendue au repos à la fin du geste.
+	if g.has("marche"):
+		_marche_geste = float(g.marche)
+		marche = _marche_geste
+	elif _marche_geste > 0.0:
+		marche = 0.0
+		_marche_geste = 0.0
 	# Un nouveau geste (ou « repos ») repart de la pose courante, même si un autre était posé.
 	_relancer = true
 	evenement_anim.emit(StringName("geste_" + nom), perso)
@@ -556,6 +565,16 @@ func avancer(delta: float) -> void:
 		geste_termine.emit(StringName(fini))
 	for n in _pose_geste:
 		angles[n] = float(angles.get(n, 0.0)) * (1.0 - _poids) + _pose_geste[n]
+	# Oscillation d'un geste (rire : épaules secouées), pondérée par la présence du geste.
+	# [amplitude, fréquence] ou plusieurs paires à la suite : des fréquences sans rapport simple
+	# donnent un mouvement irrégulier (graver à la main).
+	var osc: Dictionary = g.get("oscillation", {}) if actif else {}
+	for n in osc:
+		var o: Array = osc[n]
+		var v := 0.0
+		for i in range(0, o.size() - 1, 2):
+			v += float(o[i]) * sin(TAU * float(o[i + 1]) * _temps_geste)
+		angles[n] = float(angles.get(n, 0.0)) + v * _poids
 	angles["tete"] = float(angles.get("tete", 0.0)) + regard_deg
 	for c in ["avant", "arriere"]:
 		angles["epauliere_" + c] = -float(angles.get("bras_" + c, 0.0)) * (1.0 - EPAULIERE_SUIT)

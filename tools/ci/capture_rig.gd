@@ -24,6 +24,8 @@ var _gestes: Array = []
 
 
 func _initialize() -> void:
+	# Hasard fixé (phases de scintillement des bougies…) : deux captures du même job se comparent.
+	seed(1130)
 	var args := OS.get_cmdline_user_args()
 	if args.is_empty() or not FileAccess.file_exists(args[0]):
 		printerr("ECHEC : travail introuvable (%s)" % [args])
