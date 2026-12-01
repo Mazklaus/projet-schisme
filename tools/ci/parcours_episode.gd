@@ -229,6 +229,19 @@ func _verifier(jeu, scene) -> bool:
 				ok = typeof(v) in [TYPE_INT, TYPE_FLOAT] and is_equal_approx(float(v), float(valeurs[cle]))
 			if not ok:
 				erreurs.append("%s vaut %s, attendu %s" % [cle, v, valeurs[cle]])
+		# Écran de fin : une ligne par clé de ecran_fin.rappel.ordre, texte prévu pour la valeur sauvée.
+		var r: Dictionary = Chapitre.cartons(episode).get("ecran_fin", {}).get("rappel", {})
+		for cle in r.get("ordre", []):
+			var v = sauve.drapeaux.get(cle, r.get("defauts", {}).get(cle, ""))
+			var val := str(int(v)) if typeof(v) in [TYPE_INT, TYPE_FLOAT] else str(v)
+			if not r.get("lignes", {}).get(cle, {}).has(val):
+				erreurs.append("écran de fin : aucune ligne pour %s = %s" % [cle, val])
+		var label: Label = scene.ecran_fin.find_child("Rappel", true, false)
+		var prevu: String = scene.rappel_depuis(Chapitre.cartons(episode), sauve.drapeaux)
+		if label == null or label.text != prevu:
+			erreurs.append("écran de fin : rappel « %s », attendu « %s »" % [label.text if label else "", prevu])
+		else:
+			print("Écran de fin, %d lignes :\n%s" % [prevu.count("\n") + 1 if not prevu.is_empty() else 0, prevu])
 	var exiges := chapitre.is_empty()
 	for c in root.get_node(^"Catalogue").episode(episode).chapitres:
 		exiges = exiges or c.id == chapitre
