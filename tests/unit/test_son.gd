@@ -70,3 +70,11 @@ func test_fichier_absent_silencieux() -> void:
 	Son.musique("stop", 0.0)
 	Son.ambiance("inexistant", 0.0)
 	assert_eq(Son.en_cours("ambiance"), "")
+
+
+func test_musique_de_cadre_de_l_episode_1() -> void:
+	# Bilan du GD (01/12) : le menu, les cartons de chapitre et l'écran de fin ont leur son.
+	for f in ["mus_menu", "sfx_carton_chapitre", "mus_ep01_fin"]:
+		assert_true(ResourceLoader.exists("res://assets/audio/%s.ogg" % f), f)
+	assert_string_contains(FileAccess.get_file_as_string("res://src/ui/menu_principal.gd"), "Son.musique(\"menu\"")
+	assert_string_contains(FileAccess.get_file_as_string("res://src/core/chapitre.gd"), "Son.bruitage(\"carton_chapitre\")")

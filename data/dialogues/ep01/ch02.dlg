@@ -87,6 +87,8 @@ KRENN: Assieds-toi, Hol. Il part, alors je vais te le raconter.
 === unification
 @decor terra_unification
 @ambiance ep02_unification 1
+// Silence choisi (Sound Designer 01/12) : pas de musique sous l'Unification, la guerre et puis le vent.
+@musique stop 2
 @titre 3.5 Terra. Avant la Croisade.
 > La boue. Les ruines. Le feu, partout.
 @jeu
