@@ -64,5 +64,17 @@
    "p99.9": 0.211,
    "saturation_max": 0.28
   }
+ },
+ "v9_0112": {
+  "demande": "DA via Lead 01/12 : p90 0,11 sur toute la silhouette, rim seulement sur les plans tournés vers la lanterne, ombre de contact sombre, volume",
+  "commande": "codi_v9.py cp_v6/cp_corps.png cp_v6/cp_prof.png 20_salle.png cp_v9.png (P90 0.11, SMAX 0.28, RIMMAX 0.24)",
+  "mesures": {
+   "silhouette_alpha_sup_0.5_px": 46278,
+   "p90": 0.111,
+   "p50": 0.051,
+   "p99.9": 0.186,
+   "saturation_max": 0.28,
+   "rim_px": 671
+  }
  }
 }
