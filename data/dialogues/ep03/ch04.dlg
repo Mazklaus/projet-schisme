@@ -123,6 +123,7 @@ FRÈRE: Venn est resté à bord. Les apothicaires ne le lâchent plus.
 -> FIN
 
 === venn_camp_calme
+@geste venn assis
 > Venn, assis devant une tente, une torche éteinte sur les genoux.
 VENN: Ici, je n'entends rien, Hol. Rien du tout. C'est ça qui me fait peur.
 -> FIN
@@ -163,13 +164,13 @@ VENN: Je ne sais pas. Celui du brouillard. Celui qui disait son nom.
 
 // Krenn (variante). Condition de zone : choix_ep02_epauliere == 1 ; sinon poi_krenn_mains_vides.
 === krenn_epauliere_scene
-@geste krenn accroupi
+@geste krenn assis
 // MONTRER : Krenn veille à l'écart ; sur ses genoux, l'épaulière blanche, le loup et la lune (accessoire A3 de l'ép. 2).
 > Il ne la cache même plus.
 -> FIN
 
 === poi_krenn_mains_vides
-@geste krenn accroupi
+@geste krenn assis
 > Krenn veille à l'écart, les mains vides sur les genoux.
 -> FIN
 

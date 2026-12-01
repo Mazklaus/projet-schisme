@@ -226,6 +226,7 @@ FRÃˆRE: Les apothicaires disent que c'est impossible. Ils sont contents quand mÃ
 -> FIN
 
 === poi_dremm_nuit
+@geste dremm assis
 -> nuit_dremm
 
 === nuit_dremm

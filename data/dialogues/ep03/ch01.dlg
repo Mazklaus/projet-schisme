@@ -71,6 +71,7 @@ DREMM: Qu'on les écrase. La 27e marche la première.
 === poi_krenn_chapelain
 -> suite_krenn [si choix_ep02_chapelain == 2]
 // Défaut : Krenn ne dit rien.
+@geste krenn nettoyer_arme
 > Krenn vérifie son bolter. Il compte ses chargeurs deux fois.
 -> FIN
 
