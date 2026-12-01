@@ -1119,7 +1119,13 @@
     "citadelle": {
       "calques": [
         {
-          "calque": "Calque_70_fumees",
+          "calque": "Calque_70_fumees_a_l_heure",
+          "anim": "onduler",
+          "amplitude_px": 3,
+          "periode_s": 3
+        },
+        {
+          "calque": "Calque_70_fumees_en_retard",
           "anim": "onduler",
           "amplitude_px": 3,
           "periode_s": 3
