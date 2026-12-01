@@ -398,7 +398,7 @@ static func depuis_planche(g: Dictionary, dossier: String) -> Dictionary:
 			e.intensite = float(L.get("energie", 1.0))
 		if L.has("nom"):
 			e.nom = L.nom
-		for cle_l in ["suit_boucle", "derive_px", "ombres", "profil", "hauteur_px", "gain_porteurs", "hauteur_porteurs_px"]:
+		for cle_l in ["suit_boucle", "derive_px", "ombres", "profil", "hauteur_px", "gain_porteurs", "hauteur_porteurs_px", "gain_taches"]:
 			if L.has(cle_l):
 				e[cle_l] = L[cle_l]
 		if typeof(L.get("scintillement")) in [TYPE_FLOAT, TYPE_INT]:
@@ -1151,7 +1151,7 @@ func _poser_lumieres(liste: Array) -> void:
 			l.set_meta("derive_px", float(L.derive_px))
 			l.set_meta("position_base", l.position)
 		if typeof(L.get("ombres")) == TYPE_ARRAY and not L.ombres.is_empty():
-			_ombrer_lumiere(l, L.ombres, float(L.get("gain_porteurs", 1.0)), float(L.get("hauteur_porteurs_px", l.height)))
+			_ombrer_lumiere(l, L.ombres, float(L.get("gain_porteurs", 1.0)), float(L.get("hauteur_porteurs_px", l.height)), float(L.get("gain_taches", 0.0)))
 		# « calque » : la lumière suit la parallaxe du calque qui la peint (la lampe de bureau
 		# dans 45_lampe), sinon elle glisse hors de sa source dès que la caméra quitte le centre.
 		var parent: Node = self
@@ -1199,6 +1199,17 @@ static func _texture_lumiere(profil: String) -> Texture2D:
 				var val := exp(-(ux * ux + uy * uy) * serre)
 				img_f.set_pixel(x, y, Color(val, val, val))
 		return ImageTexture.create_from_image(img_f)
+	if profil == "bas":
+		# Comme « lineaire », mais nulle au-dessus du centre (fondu sur 12 px) : n'éclaire que
+		# ce qui est sous la lumière.
+		var img_b := Image.create(256, 256, false, Image.FORMAT_L8)
+		for y in 256:
+			for x in 256:
+				var v := Vector2(x - 127.5, y - 127.5) / 128.0
+				var radial := clampf(1.0 - v.length(), 0.0, 1.0)
+				var bas := clampf((y - 127.5) / 1.5, 0.0, 1.0)
+				img_b.set_pixel(x, y, Color(radial * bas, radial * bas, radial * bas))
+		return ImageTexture.create_from_image(img_b)
 	if profil.begins_with("cone_"):
 		# Cône doux vers +x (la lumière est tournée par « orientation ») : décroissance radiale
 		# et bords angulaires adoucis.
@@ -1382,10 +1393,10 @@ func _process(_delta: float) -> void:
 				var dv: float = l.get_meta("derive_px")
 				l.position = l.get_meta("position_base") + Vector2(sin(t * 2.3 + ph), sin(t * 3.1 + ph * 1.3)) * dv
 			l.energy = e * f
-			if l.has_meta("jumelle") and is_instance_valid(l.get_meta("jumelle")):
-				var j: PointLight2D = l.get_meta("jumelle")
-				j.energy = l.energy * float(j.get_meta("gain", 1.0))
-				j.position = l.position
+			for j in l.get_meta("jumelles", []):
+				if is_instance_valid(j):
+					j.energy = l.energy * float(j.get_meta("gain", 1.0))
+					j.position = l.position
 			if l.has_meta("halo") and is_instance_valid(l.get_meta("halo")):
 				var h: Sprite2D = l.get_meta("halo")
 				var b: Color = h.get_meta("modulate_base")
@@ -1395,7 +1406,7 @@ func _process(_delta: float) -> void:
 ## Ombres portées d'un feu : occulteurs tirés de l'alpha des calques « ombres » (35_barricade),
 ## posés dans leur Parallax2D. La lumière ombrée n'éclaire plus que les calques receveurs ; une
 ## jumelle sans ombre éclaire les porteurs (leurs planches restent léchées par le feu).
-func _ombrer_lumiere(l: PointLight2D, porteurs: Array, gain := 1.0, hauteur := 40.0) -> void:
+func _ombrer_lumiere(l: PointLight2D, porteurs: Array, gain := 1.0, hauteur := 40.0, taches := 0.0) -> void:
 	l.shadow_enabled = true
 	l.shadow_filter = Light2D.SHADOW_FILTER_PCF13
 	l.shadow_filter_smooth = 3.0
@@ -1413,8 +1424,22 @@ func _ombrer_lumiere(l: PointLight2D, porteurs: Array, gain := 1.0, hauteur := 4
 	j.set_meta("gain", gain)
 	j.energy = l.energy * gain
 	l.range_item_cull_mask = MASQUE_OMBRE_RECUE
-	l.set_meta("jumelle", j)
 	add_child(j)
+	var jumelles := [j]
+	if taches > 0.0:
+		# Taches des jours (DA) : renfort ombré qui n'éclaire que sous le feu (texture « bas »,
+		# nulle au-dessus de la lumière) ; seuls les rais passés entre les planches touchent le pavé.
+		var b := l.duplicate() as PointLight2D
+		b.name = String(l.name) + "_taches"
+		for m in ["energie", "scintillement", "phase", "suit_boucle", "derive_px", "position_base", "jumelles"]:
+			if b.has_meta(m):
+				b.remove_meta(m)
+		b.texture = _texture_lumiere("bas")
+		b.set_meta("gain", taches)
+		b.energy = l.energy * taches
+		add_child(b)
+		jumelles.append(b)
+	l.set_meta("jumelles", jumelles)
 	for c in calques:
 		var img := c.get_node_or_null("Image") as Sprite2D
 		if img == null or img.light_mask & MASQUE_LUMIERE == 0:
@@ -1422,20 +1447,29 @@ func _ombrer_lumiere(l: PointLight2D, porteurs: Array, gain := 1.0, hauteur := 4
 		var nom := String(c.name).trim_prefix("Calque_")
 		if nom in porteurs:
 			img.light_mask |= MASQUE_OMBRE_PORTEUR
-			if not c.has_meta("occulte"):
-				c.set_meta("occulte", true)
-				_poser_occulteurs(c, img)
+			# Occulteurs posés une fois, sous la plus basse des lumières qui les éclairent : une
+			# lumière enfermée dans son occulteur (le feu derrière les planches) n'ombre plus rien.
+			var y_min := l.position.y + 12.0
+			if c.get_meta("occulte_y", -1.0) < y_min:
+				c.set_meta("occulte_y", y_min)
+				for o in get_children():
+					if o is LightOccluder2D and o.get_meta("calque", "") == String(c.name):
+						o.queue_free()
+				_poser_occulteurs(c, img, y_min)
 		else:
 			img.light_mask |= MASQUE_OMBRE_RECUE
 
 
-func _poser_occulteurs(couche: Node, img: Sprite2D) -> void:
+func _poser_occulteurs(couche: Node, img: Sprite2D, y_min := 0.0) -> void:
 	var tex: Texture2D = img.texture.diffuse_texture if img.texture is CanvasTexture else img.texture
 	var image := tex.get_image()
 	if image.is_compressed():
 		image.decompress()
 	var bm := BitMap.new()
 	bm.create_from_image_alpha(image, 0.5)
+	var haut := clampi(int(y_min - img.position.y), 0, bm.get_size().y)
+	if haut > 0:
+		bm.set_bit_rect(Rect2i(0, 0, bm.get_size().x, haut), false)
 	for poly in bm.opaque_to_polygons(Rect2i(Vector2i.ZERO, bm.get_size()), 2.0):
 		if poly.size() < 3:
 			continue
@@ -1445,8 +1479,11 @@ func _poser_occulteurs(couche: Node, img: Sprite2D) -> void:
 		oc.cull_mode = OccluderPolygon2D.CULL_DISABLED
 		o.occluder = oc
 		o.occluder_light_mask = MASQUE_OMBRE_PORTEUR
-		o.position = img.position
-		couche.add_child(o)
+		# Dans le décor (pas dans la Parallax2D : un occulteur sous Parallax2D n'ombre rien),
+		# au droit du calque ; les porteurs d'ombre sont proches de la profondeur de référence.
+		o.position = img.position + (couche as Node2D).position
+		o.set_meta("calque", String(couche.name))
+		add_child(o)
 
 
 ## Masse de flamme de l'image courante autour de la lumière, centrée sur 0 et bornée à ±1
