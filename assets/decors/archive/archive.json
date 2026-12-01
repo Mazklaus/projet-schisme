@@ -45,6 +45,47 @@
       "contenu": "mur du fond, rayonnages (plaques, rouleaux), plafond bas fissuré ; presque tout dans le noir"
     },
     {
+      "fichier": "calques/22_bolter.png",
+      "normal": "calques/22_bolter_normal.png",
+      "auteur": "CA2 (Blender) + TP2 (retouche)",
+      "distance_m": 5.1,
+      "contenu": "A3 : bolter ancien, gris, couché de profil sur le rayonnage du fond (y 465), canon pris par la lampe",
+      "fiche": "calques/22_bolter.retouche.json",
+      "etats_ca2": [
+        "archive_ch2_fin",
+        "archive_ch4",
+        "archive_fin"
+      ],
+      "etats": [
+        "ch2_fin",
+        "ch3",
+        "ch4",
+        "ch5_longue",
+        "ch5_courte",
+        "fin_longue",
+        "fin_courte"
+      ]
+    },
+    {
+      "fichier": "calques/23_drapeau.png",
+      "normal": "calques/23_drapeau_normal.png",
+      "auteur": "CA2 (Blender) + TP2 (retouche)",
+      "distance_m": 5.1,
+      "contenu": "A6 : drapeau d'Orvane plié en accordéon (8 plis, pourpre, bande blanche), coin haut droit brûlé, rayonnage y 360",
+      "fiche": "calques/23_drapeau.retouche.json",
+      "etats_ca2": [
+        "archive_ch4",
+        "archive_fin"
+      ],
+      "etats": [
+        "ch4",
+        "ch5_longue",
+        "ch5_courte",
+        "fin_longue",
+        "fin_courte"
+      ]
+    },
+    {
       "fichier": "calques/20_etageres.png",
       "normal": "calques/20_etageres_normal.png",
       "auteur": "CA1",
@@ -67,11 +108,78 @@
       "contenu": "la plaque de blindage gravée d'Ilse : impact, rivets, restes de peinture olive ; six lignes de noms en signes rayés, ILLISIBLES. Calque à part : la main la pose (ch. 1, scène 0). Variante vivant_ilse (ligne de plus) à faire au besoin."
     },
     {
+      "fichier": "calques/36_plaque_donnees_vierge.png",
+      "normal": "calques/36_plaque_donnees_vierge_normal.png",
+      "auteur": "CA2 (Blender) + TP2 (retouche)",
+      "distance_m": 1.25,
+      "contenu": "A4 : plaque de données neuve (laiton terni, verre éteint), à droite de la plaque d'Ilse",
+      "fiche": "calques/36_plaque_donnees_vierge.retouche.json",
+      "etats_ca2": [
+        "archive_ch2_fin"
+      ],
+      "etats": [
+        "ch2_fin",
+        "ch3"
+      ]
+    },
+    {
+      "fichier": "calques/36_plaque_donnees_usee.png",
+      "normal": "calques/36_plaque_donnees_usee_normal.png",
+      "auteur": "CA2 (Blender) + TP2 (retouche)",
+      "distance_m": 1.25,
+      "contenu": "A5 : la même plaque vieillie (laiton usé, verre rayé, fissure, lignes ambre illisibles) ; remplace la vierge",
+      "fiche": "calques/36_plaque_donnees_usee.retouche.json",
+      "etats_ca2": [
+        "archive_ch4",
+        "archive_fin"
+      ],
+      "etats": [
+        "ch4",
+        "ch5_longue",
+        "ch5_courte",
+        "fin_longue",
+        "fin_courte"
+      ]
+    },
+    {
+      "fichier": "calques/37_liste_courte.png",
+      "normal": "calques/37_liste_courte_normal.png",
+      "auteur": "CA2 (Blender) + TP2 (retouche)",
+      "distance_m": 1.2,
+      "contenu": "A7 : feuille de vélin pliée, 7 lignes de noms illisibles, posée sur la plaque d'Ilse",
+      "fiche": "calques/37_liste_courte.retouche.json",
+      "variante": "liste_courte",
+      "etats_ca2": [
+        "archive_fin"
+      ],
+      "etats": [
+        "ch5_courte",
+        "fin_courte"
+      ]
+    },
+    {
+      "fichier": "calques/37_liste_longue.png",
+      "normal": "calques/37_liste_longue_normal.png",
+      "auteur": "CA2 (Blender) + TP2 (retouche)",
+      "distance_m": 1.2,
+      "contenu": "A7 : feuille pleine + seconde feuille dessous, noms illisibles",
+      "fiche": "calques/37_liste_longue.retouche.json",
+      "variante": "liste_longue",
+      "etats_ca2": [
+        "archive_fin"
+      ],
+      "etats": [
+        "ch5_longue",
+        "fin_longue"
+      ]
+    },
+    {
       "fichier": "calques/40_main_archiviste.png",
       "normal": "calques/40_main_archiviste_normal.png",
-      "auteur": "CA1",
+      "auteur": "CA2 (Blender, provisoire) ; CA1 peindra sur ce gabarit",
       "distance_m": 1.0,
-      "contenu": "main droite âgée qui entre par la gauche dans une manche de laine sombre, posée sur la plaque ; trace d'encre sur l'index (rime avec Sefa). Jamais de visage. Animation cutout : glisser depuis le bord gauche, se poser, rester."
+      "contenu": "main droite âgée en volume, mitaine de laine sombre (doigts nus, encre au bout de l'index), manche de laine à revers qui sort par le bord gauche ; ombre portée de la lampe dans l'alpha. Jamais de visage. Animation cutout : glisser depuis le bord gauche, se poser, rester.",
+      "fiche": "calques/40_main_archiviste.retouche.json"
     },
     {
       "fichier": "calques/50_avant_plan.png",
@@ -91,5 +199,21 @@
     "apercu_archive.png"
   ],
   "chaine": "base procédurale CA1 -> retouche img2img TP2 (la main en priorité : elle est schématique) -> peindre_plan.py en dernier",
-  "statut": "essai"
+  "statut": "essai",
+  "etats_note": "Lead 30/11 : états moteur tirés des états de CA2 (archive_ch2_fin = ch2_fin, archive_ch4 = ch4, archive_fin = fin_longue / fin_courte selon choix_ep01_orvane, comme decors_alias.json). Les objets restent d'un état au suivant (ch3 garde ceux de ch2_fin) ; la liste A7 apparaît dès ch5, où le .dlg la montre (@plan archive_liste). Les états de CA2 sont gardés sous « etats_ca2 ».",
+  "etats": {
+    "ch1": "archive vide : ni bolter, ni drapeau, ni plaque de données",
+    "ch2": "comme ch1",
+    "ch2_fin": "le bolter sur le rayonnage et la plaque de données vierge",
+    "ch3": "comme ch2_fin",
+    "ch4": "bolter, drapeau, plaque de données usée (remplace la vierge)",
+    "ch5_longue": "comme ch4, plus la liste longue (Orvane percée à l'heure)",
+    "ch5_courte": "comme ch4, plus la liste courte",
+    "fin_longue": "comme ch5_longue",
+    "fin_courte": "comme ch5_courte"
+  },
+  "boucles": [
+    "lumen_boucle"
+  ],
+  "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus"
 }

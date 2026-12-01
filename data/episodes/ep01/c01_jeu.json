@@ -99,7 +99,8 @@
         {
           "debut_s": 0.5,
           "amplitude_px": 4,
-          "duree": 1.0
+          "duree": 1.0,
+          "son": "eboulement"
         }
       ],
       "calques": [
@@ -359,6 +360,19 @@
           "debut_s": 6.0,
           "amplitude_px": 6,
           "duree": 0.6
+        },
+        {
+          "debut_s": 1.75,
+          "amplitude_px": 0,
+          "duree": 0.1,
+          "son": "pas_titan",
+          "_note": "porteur du son seul : l'impact de pas_titan tombe 0,25 s après son départ (Sound 30/11)"
+        },
+        {
+          "debut_s": 5.75,
+          "amplitude_px": 0,
+          "duree": 0.1,
+          "son": "pas_titan"
         }
       ],
       "_note": "Version longue du Triomphe (fiche 11). La gerbe de cendres de « Maître de Guerre » et le départ de l'Empereur s'accrochent au @plan 1c et au @plan 1g_depart (Narrative).",

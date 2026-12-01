@@ -1,5 +1,5 @@
 {
-  "_doc": "Gestes des rigs de personnages (RigPersonnage). Angles en degrés, ajoutés à la pose de repos ; négatif = vers l'avant (le personnage regarde à droite). « main » : variante de main_avant (pointe, poing). « tete » : « face » montre la tête de face. « bassin_y » : descente du bassin en px source. « entree_s » : entrée propre au geste (geste lent, ex. graver), à la place de celle du profil. « tenir » : le geste reste posé jusqu'au suivant (ou @geste <perso> repos). « son » : ample ou fin (bruitage choisi selon le type du rig). Transitions avec anticipation et dépassement (RigPersonnage.courbe_geste). « montre » / « cache » : pièces dédiées affichées ou masquées pendant le geste (bras_croises, mains_graver). « profils » : mouvement par type de rig (pas_rad_s, marche = amplitude, poids_px = descente du bassin au contact, entree_s / sortie_s, gestes = ampleur, souffle_s / souffle). Un geste peut porter un bloc propre à un type (« astartes »: {\"os\": …}). « casque »: \"main\" : casque tenu (tete_casque cachée, casque_main montrée). Règle Astartes (GD) : tout geste qui doit dégager la silhouette de l'armure a sa pièce de remplacement (bras_croises, bras_tendu, plus tard arme_levee) ; le rig bascule au milieu du geste, au moment le plus rapide.",
+  "_doc": "Gestes des rigs de personnages (RigPersonnage). Angles en degrés, ajoutés à la pose de repos ; négatif = vers l'avant (le personnage regarde à droite). « main » : variante de main_avant (pointe, poing). « tete » : « face » montre la tête de face. « bassin_y » : descente du bassin en px source. « duree » : temps tenu (un bloc de type peut porter la sienne). « entree_s » : entrée propre au geste (geste lent, ex. graver), à la place de celle du profil. « tenir » : le geste reste posé jusqu'au suivant (ou @geste <perso> repos). « son » : ample ou fin (bruitage choisi selon le type du rig). Transitions avec anticipation et dépassement (RigPersonnage.courbe_geste). « montre » / « cache » : pièces dédiées affichées ou masquées pendant le geste (bras_croises, mains_graver). « profils » : mouvement par type de rig (pas_rad_s, marche = amplitude, poids_px = descente du bassin au contact, entree_s / sortie_s, gestes = ampleur, souffle_s / souffle). Un geste peut porter un bloc propre à un type (« astartes »: {\"os\": …}). « casque »: \"main\" : casque tenu (tete_casque cachée, casque_main montrée). Règle Astartes (GD) : tout geste qui doit dégager la silhouette de l'armure a sa pièce de remplacement (bras_croises, bras_tendu, plus tard arme_levee) ; le rig bascule au milieu du geste, au moment le plus rapide. Postures et boucles (figurants, GD 30/11) : RigPersonnage.prendre_posture (assis, nettoyer_arme…) garde la posture sous les gestes passagers ; boucler() rejoue rarement des gestes passagers (des_cthonia, parler, hocher).",
   "gestes": {
     "montrer": {
       "duree": 1.6,
@@ -13,6 +13,7 @@
         "tete": -4
       },
       "astartes": {
+        "duree": 2.4,
         "montre": [
           "bras_tendu_arriere"
         ],
@@ -24,7 +25,8 @@
         "os": {
           "torse": -3,
           "tete": -4,
-          "bras_avant": 6
+          "bras_avant": 6,
+          "bras_tendu_arriere": -25
         }
       },
       "montre": [
@@ -246,6 +248,67 @@
         "avant_bras_avant": -48,
         "main_avant": -10,
         "torse": 1
+      }
+    },
+    "assis": {
+      "_doc": "Posture (frères à table, sur un banc) : cuisses à l'horizontale, tibias droits ; le bassin descend de la longueur de la cuisse, les pieds restent au sol. La position de la figure = ses pieds, devant le siège.",
+      "duree": 1.4,
+      "son": "fin",
+      "tenir": true,
+      "bassin_y": 70,
+      "os": {
+        "cuisse_avant": -88,
+        "jambe_avant": 88,
+        "pied_avant": 0,
+        "cuisse_arriere": -84,
+        "jambe_arriere": 84,
+        "pied_arriere": 0,
+        "torse": -4,
+        "tete": 3,
+        "bras_avant": -18,
+        "avant_bras_avant": -38,
+        "bras_arriere": -12,
+        "avant_bras_arriere": -34
+      }
+    },
+    "des_cthonia": {
+      "_doc": "Jet de dés de Cthonia : la main ramassée remonte, secoue et lâche (geste passager, en boucle sur une posture assise).",
+      "duree": 0.9,
+      "son": "fin",
+      "main": "poing",
+      "os": {
+        "bras_avant": -46,
+        "avant_bras_avant": -64,
+        "main_avant": 18,
+        "torse": -6,
+        "tete": 6
+      }
+    },
+    "nettoyer_arme": {
+      "_doc": "Entretien de l'arme : les deux avant-bras devant, tête baissée sur l'ouvrage (posture assise ou debout ; en attendant une pièce arme_main, les mains travaillent à vide).",
+      "duree": 2.6,
+      "son": "fin",
+      "tenir": true,
+      "os": {
+        "bras_avant": -24,
+        "avant_bras_avant": -62,
+        "main_avant": 10,
+        "bras_arriere": -20,
+        "avant_bras_arriere": -58,
+        "torse": -5,
+        "tete": 14
+      }
+    },
+    "parler": {
+      "_doc": "Conversation debout : la main avant s'ouvre devant le torse, petite inclinaison de tête (geste passager, en boucle).",
+      "duree": 1.3,
+      "son": "fin",
+      "os": {
+        "bras_avant": -22,
+        "avant_bras_avant": -40,
+        "main_avant": -10,
+        "torse": -2,
+        "tete": -4
       }
     },
     "repos": {

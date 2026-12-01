@@ -74,6 +74,8 @@ func _ready() -> void:
 		if n is Decor25D:
 			decors[n.id_decor] = n
 			decors[String(n.name).to_lower()] = n
+			# Muet tant qu'aucun @decor ne l'a montré (lancement sous le noir).
+			n.sons_coupes = true
 	if decor == null:
 		for n in get_children():
 			if n is Decor25D:
@@ -952,7 +954,8 @@ func _jouer_mise_en_scene(m: Dictionary) -> void:
 ## « figures » d'une mise en scène : points de rig {id, perso, de, echelle, miroir, geste, vue, si}
 ## (règle GD 30/11 : les personnages viennent des rigs). Une figure n'apparaît que si son
 ## personnage a un rig ou un sprite peint : la silhouette provisoire n'est jamais posée, le point
-## s'active seul à la livraison. Les entrées sans « de » (gestes en cours de plan) restent à faire.
+## s'active seul à la livraison. Trajets, entrée différée et sons : voir _lancer_figure. Les entrées
+## sans point (gestes en cours de plan, « apres_ligne ») restent à faire.
 ## Retirées au changement de décor (groupe props_de_plan). Rend le nombre de figures posées.
 func poser_figures_de_plan(liste, d: Node2D) -> int:
 	if typeof(liste) != TYPE_ARRAY or d == null:
@@ -962,9 +965,8 @@ func poser_figures_de_plan(liste, d: Node2D) -> int:
 		if typeof(e) != TYPE_DICTIONARY:
 			continue
 		var perso := String(e.get("perso", ""))
-		var de = e.get("de")
-		if perso.is_empty() or typeof(de) != TYPE_ARRAY or de.size() < 2 \
-				or typeof(de[0]) == TYPE_ARRAY or typeof(de[1]) == TYPE_ARRAY:
+		var trajet := points_du_trajet(e)
+		if perso.is_empty() or trajet.is_empty():
 			continue
 		if typeof(e.get("si")) == TYPE_STRING and not MiseEnScene.condition_vraie(String(e.si), Jeu.etat.drapeaux):
 			continue
@@ -973,32 +975,120 @@ func poser_figures_de_plan(liste, d: Node2D) -> int:
 		# tant que le calque est là (il le remplacera quand la DA retirera la figure peinte).
 		if typeof(e.get("peint")) == TYPE_STRING and calque_peint_present(d, String(e.peint)):
 			continue
-		# Déjà en scène : figurant de zone du même nom, ou le personnage joué.
+		# Déjà en scène : figurant de zone du même nom, ou le personnage joué pendant le jeu.
+		# Hors du jeu (ciné), le point du plan remplace le personnage joué : celui-ci reste sinon
+		# « visible » dans le monde de sa dernière zone, et le rig du plan n'apparaissait jamais.
+		var est_joueur: bool = joueur != null and joueur.sprite != null and String(joueur.sprite.name) == perso
 		if is_instance_valid(props.get(id)) or is_instance_valid(props.get(perso)) \
-				or (joueur and joueur.visible and joueur.sprite and String(joueur.sprite.name) == perso):
+				or (est_joueur and joueur.visible and phase == "jeu"):
 			continue
 		var ech = e.get("echelle", 1.0)
 		var spec := spec_figure({"nom": perso, "geste": e.get("geste", ""), "miroir": e.get("miroir", false),
-			"regard": e.get("regard", ""), "vue": e.get("vue", ""),
+			"regard": e.get("regard", ""), "vue": e.get("vue", ""), "posture": e.get("posture", ""),
+			"boucle": e.boucle if typeof(e.get("boucle")) == TYPE_ARRAY else [],
 			"echelle": float(ech[0]) if typeof(ech) == TYPE_ARRAY else (float(ech) if ech != null else 1.0)})
 		var f := _figure(perso, String(spec.vue))
 		if bool(f.get_meta("provisoire", false)):
 			f.free()
 			continue
 		f.name = id
-		f.position = Vector2(float(de[0]), float(de[1]))
+		f.position = trajet[0]
 		var monde := monde_de(d)
 		monde.add_child(f)
 		f.add_to_group("props_de_plan")
+		f.set_meta("perso", perso)
 		props[id] = f
+		if est_joueur:
+			joueur.visible = false
 		if f is RigPersonnage:
 			IntegrationFigure.integrer(f, d as Decor25D)
 		elif f is Sprite2D:
 			Decor25D.accorder_sprite(f)
 			VieFigure.animer(f)
 		poser_figure(f, spec)
+		_lancer_figure(f, e, trajet)
 		n += 1
 	return n
+
+
+## Points d'une figure : « de » seul (point fixe), « de » + « vers », ou « chemin » / « trajet »
+## (liste de points). Un point peut tirer une coordonnée dans un intervalle, comme les effets.
+## Vide si la figure n'a pas de point (geste en cours de plan, à « apres_ligne »).
+static func points_du_trajet(e: Dictionary) -> Array:
+	var pts := []
+	for cle in ["chemin", "trajet"]:
+		if typeof(e.get(cle)) == TYPE_ARRAY:
+			for q in e[cle]:
+				if typeof(q) == TYPE_ARRAY and q.size() >= 2:
+					pts.append(MiseEnScene.point(q))
+			if not pts.is_empty():
+				return pts
+	var de = e.get("de")
+	if typeof(de) != TYPE_ARRAY or de.size() < 2:
+		return []
+	pts.append(MiseEnScene.point(de))
+	var vers = e.get("vers")
+	if typeof(vers) == TYPE_ARRAY and vers.size() >= 2:
+		pts.append(MiseEnScene.point(vers))
+	return pts
+
+
+## Entrée d'une figure : « debut_s » (cachée jusque-là), « son » (bruitage à l'entrée),
+## « son_boucle » (boucle tant que la figure est en scène), trajet sur « duree » s, en boucle si
+## « boucle »: true ; une « echelle » [a, b] va de a à b le long du trajet.
+func _lancer_figure(f: Node2D, e: Dictionary, trajet: Array) -> void:
+	var debut := float(e.get("debut_s", 0.0))
+	if debut > 0.0:
+		f.visible = false
+		await get_tree().create_timer(debut).timeout
+		if not is_instance_valid(f) or not f.is_inside_tree():
+			return
+		f.visible = true
+	var son := MiseEnScene._son()
+	if son and mise_en_scene and not mise_en_scene._coupe:
+		if not String(e.get("son", "")).is_empty():
+			son.bruitage(String(e.son))
+		if not String(e.get("son_boucle", "")).is_empty():
+			mise_en_scene.accrocher_boucle(f, String(e.son_boucle))
+	var duree := maxf(float(e.get("duree", 3.0)), 0.05)
+	var ech = e.get("echelle")
+	if typeof(ech) == TYPE_ARRAY and ech.size() >= 2:
+		var t_e := f.create_tween()
+		t_e.tween_method(_echelle_figure_de_plan.bind(f), float(ech[0]), float(ech[1]), duree)
+	if trajet.size() < 2:
+		return
+	var longueur := 0.0
+	for i in range(1, trajet.size()):
+		longueur += (trajet[i] as Vector2).distance_to(trajet[i - 1])
+	var t := f.create_tween()
+	if e.get("boucle") == true:
+		t.set_loops()
+		t.tween_callback(_placer_figure_de_plan.bind(f, trajet[0]))
+	for i in range(1, trajet.size()):
+		var seg := (trajet[i] as Vector2).distance_to(trajet[i - 1])
+		var d_seg := duree * (seg / longueur if longueur > 0.0 else 1.0 / (trajet.size() - 1))
+		t.tween_method(func(p: Vector2): _placer_figure_de_plan(f, p), trajet[i - 1], trajet[i], d_seg)
+
+
+static func _placer_figure_de_plan(f: Node2D, p: Vector2) -> void:
+	if not is_instance_valid(f):
+		return
+	f.position = p
+	var integ := IntegrationFigure.de(f)
+	if integ:
+		integ.actualiser()
+
+
+static func _echelle_figure_de_plan(e: float, f: Node2D) -> void:
+	if not is_instance_valid(f):
+		return
+	var integ := IntegrationFigure.de(f)
+	if integ:
+		integ.facteur = e
+		integ.actualiser()
+	else:
+		f.scale = Vector2(signf(f.scale.x) if f.scale.x != 0.0 else 1.0, 1.0) * e * _echelle_figure(f) \
+			* (ChapitreJouable.echelle_prop(String(f.get_meta("perso", ""))) if f is Sprite2D else 1.0)
 
 
 ## Vrai si le nœud change de décor avant sa première réplique ou son premier choix.
@@ -1038,7 +1128,8 @@ func _lumiere_montante(e: Dictionary) -> void:
 		# Échelle autour du centre de la lumière, pas du coin du calque.
 		cible.scale = Vector2.ONE * float(ech[0])
 		cible.position = centre - centre * float(ech[0])
-		t.tween_property(cible, "modulate:a", 1.0, duree)
+		# « opacite » : le calque de lumière plafonne là (DA 30/11 : le lieu reste lisible sous le blanc).
+		t.tween_property(cible, "modulate:a", float(e.get("opacite", 1.0)), duree)
 		t.tween_property(cible, "scale", Vector2.ONE * float(ech[1]), duree)
 		t.tween_property(cible, "position", centre - centre * float(ech[1]), duree)
 	if e.has("lumiere"):
@@ -1290,8 +1381,9 @@ static func etiquettes_de_debogage() -> bool:
 ## « @geste <perso> <geste> [attendre] » : geste d'un personnage découpé (data/anim/gestes.json).
 ## Le personnage est un figurant posé ou le joueur. Sans « attendre », le dialogue continue
 ## pendant le geste ; avec, il reprend une fois le geste posé (ou fini s'il ne se tient pas).
-## Un personnage encore en sprite d'un bloc ignore le geste (pas d'erreur : les .dlg peuvent
-## être écrits avant la livraison des pièces).
+## Un personnage encore en sprite d'un bloc ignore le geste sans bloquer (les .dlg peuvent être
+## écrits avant la livraison des pièces), mais le signale par un avertissement, comme une cible
+## absente de la scène.
 func jouer_geste(args: Array) -> void:
 	if args.size() < 2:
 		push_warning("@geste : il faut un personnage et un geste (%s)" % [args])
@@ -1300,7 +1392,11 @@ func jouer_geste(args: Array) -> void:
 	var f = props.get(qui)
 	if not is_instance_valid(f) and joueur and joueur.sprite and String(joueur.sprite.name) == qui:
 		f = joueur.sprite
+	if not is_instance_valid(f):
+		push_warning("@geste : « %s » n'est pas en scène, geste « %s » ignoré" % [qui, args[1]])
+		return
 	if not (f is RigPersonnage):
+		push_warning("@geste : « %s » n'est pas découpé (sprite), geste « %s » ignoré" % [qui, args[1]])
 		return
 	var rig := f as RigPersonnage
 	if not rig.jouer_geste(String(args[1])):
@@ -1372,12 +1468,31 @@ func _figure(nom: String, vue := "") -> Node2D:
 		rig = RigPersonnage.charger(DOSSIER_RIGS % nom)
 	if rig == null:
 		rig = RigPersonnage.charger_frere(nom)
+	if rig == null and not doublure(nom).is_empty():
+		# Doublure provisoire (data/anim/doublures.json) : un rig livré tient la place d'un héros
+		# dont le pied n'est pas encore peint (DA 30/11 : Vaskar doublé par Dremm), sous son nom.
+		rig = RigPersonnage.charger(DOSSIER_RIGS % doublure(nom))
+		if rig:
+			rig.name = nom
+			rig.set_meta("doublure", doublure(nom))
 	if rig:
 		rig.scale = Vector2.ONE * _echelle_figure(rig)
 		if not vue.is_empty() and FileAccess.file_exists(((DOSSIER_RIGS % nom) + "_" + vue).path_join("rig.json")):
 			rig.set_meta("vue", vue)
 		return rig
 	return _sprite(nom)
+
+
+## Rig qui double provisoirement un personnage sans pied peint (data/anim/doublures.json,
+## clé « doublures ») ; "" sans doublure. Retirer l'entrée à la livraison du vrai pied.
+static func doublure(nom: String) -> String:
+	var f := "res://data/anim/doublures.json"
+	if not FileAccess.file_exists(f):
+		return ""
+	var d = JSON.parse_string(FileAccess.get_file_as_string(f))
+	if typeof(d) != TYPE_DICTIONARY:
+		return ""
+	return String(d.get("doublures", {}).get(nom, ""))
 
 
 ## Les pièces des rigs sont peintes au double de la taille en jeu (contrat v1).
@@ -1428,8 +1543,10 @@ static func personnages_peints(d: Node) -> bool:
 	return c != null and not bool(c.get_meta("gabarit", false))
 
 
-## Figurant ou prop : un nom seul, ou un objet {nom, geste, miroir, decalage, echelle, position, vue}.
-## vue : "face" ou "dos" pour un rig vu autrement qu'en trois quarts (plans fixes).
+## Figurant ou prop : un nom seul, ou un objet {nom, geste, miroir, decalage, echelle, position, vue,
+## posture, boucle}. vue : "face" ou "dos" pour un rig vu autrement qu'en trois quarts (plans fixes).
+## posture : geste tenu de fond (assis, nettoyer_arme) ; boucle : gestes passagers rejoués rarement
+## par-dessus (des_cthonia, parler, hocher), déphasés d'une figure à l'autre.
 static func spec_figure(v) -> Dictionary:
 	var o: Dictionary = v if typeof(v) == TYPE_DICTIONARY else {"nom": str(v)}
 	var dec = o.get("decalage", [0, 0])
@@ -1442,6 +1559,8 @@ static func spec_figure(v) -> Dictionary:
 		"decalage": dec if typeof(dec) == TYPE_ARRAY and dec.size() >= 2 else [0, 0],
 		"echelle": float(o.get("echelle", 1.0)),
 		"position": pos if typeof(pos) == TYPE_ARRAY and pos.size() >= 2 else [0, 0],
+		"posture": String(o.get("posture", "")),
+		"boucle": o.get("boucle", []) if typeof(o.get("boucle")) == TYPE_ARRAY else [],
 	}
 	return resoudre_regard(spec)
 
@@ -1477,9 +1596,15 @@ static func poser_figure(f: Node2D, spec: Dictionary) -> void:
 		f.scale *= e
 	if spec.miroir:
 		f.scale.x = -absf(f.scale.x)
-	if not String(spec.geste).is_empty() and f is RigPersonnage \
-			and (f as RigPersonnage).gestes_connus().has(spec.geste):
-		(f as RigPersonnage).jouer_geste(spec.geste)
+	if not (f is RigPersonnage):
+		return
+	var rig := f as RigPersonnage
+	if not String(spec.get("posture", "")).is_empty():
+		rig.prendre_posture(String(spec.posture))
+	if not (spec.get("boucle", []) as Array).is_empty():
+		rig.boucler(spec.boucle)
+	if not String(spec.geste).is_empty() and rig.gestes_connus().has(spec.geste):
+		rig.jouer_geste(spec.geste)
 
 
 func _prop(parent: Node, nom: String, pos: Vector2) -> Sprite2D:
@@ -1642,6 +1767,8 @@ func _changer_decor(id_demande: String) -> void:
 	if not r.etat_selon.is_empty():
 		etat = etat_selon(r.etat_selon, Jeu.etat.drapeaux)
 	if cible.visible and decor_courant == id:
+		if cible is Decor25D:
+			cible.sons_coupes = false
 		if cible is Decor25D and not etat.is_empty() and cible.etat != etat:
 			cible.appliquer_etat(etat, 1.5)
 		if mise_en_scene and not _mise_en_scene_en_attente.is_empty():
@@ -1651,10 +1778,16 @@ func _changer_decor(id_demande: String) -> void:
 		if _voile_noir.modulate.a > 0.0 and phase != "ecran_fin":
 			await _fondu_noir(0.0, 0.35)
 		return
+	# Plus de tir ni de boucle pendant le fondu de sortie (relevé QA 30/11 : des tirs de
+	# l'Unification débordaient sur les quartiers).
+	if mise_en_scene:
+		mise_en_scene.couper()
 	await _fondu_noir(1.0, 0.35)
 	var sortie_souvenir := reinitialiser_image()
 	for d in decors.values():
 		d.visible = d == cible
+		if d is Decor25D:
+			d.sons_coupes = d != cible
 	decor_courant = id
 	if cible is Decor25D:
 		decor = cible
@@ -1832,6 +1965,11 @@ func _placer_joueur(d: Node2D) -> void:
 	# Un rig respire et marche de lui-même.
 	if joueur.sprite is Sprite2D:
 		VieFigure.animer(joueur.sprite).reprendre()
+	# Le point de plan qui tenait le personnage joué pendant la ciné lui rend la place.
+	for n in get_tree().get_nodes_in_group("props_de_plan"):
+		if String(n.get_meta("perso", "")) == perso:
+			props.erase(String(n.name))
+			n.queue_free()
 	joueur.visible = true
 
 

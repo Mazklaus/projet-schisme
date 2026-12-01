@@ -1,0 +1,213 @@
+// Épisode 2, chapitre 4 « Xenobia » : répliques, v0.1 (Narrative Designer, 27/11).
+// Structure : ep02-sequenciers.md v0.2. Clés : ep02-game-design.md v0.1. Traits : spec v1.2 (trait_vaskar_<nom>).
+// Garde-fou du GD : le chapelain des Word Bearers n'est JAMAIS nommé et ne fait rien à l'écran que le canon
+// attribue à un personnage nommé. Il reste une présence (un sourire, une silhouette). Le vol n'est jamais montré.
+// MAJ 30/11 (Narrative Designer, pré-production) : @ambiance après chaque @decor, @geste, et les narrations que
+// la mise en scène montrera deviennent des commentaires « // MONTRER : » (voir mise-en-scene/01-gestes-regards-coupes.md).
+// Ambiances e2_xenobia_* : à créer par le Sound Designer (voir le relevé).
+
+// ================================================================ 0. L'archive
+=== archive_ep02_ch4
+@decor archive
+@ambiance archive 1.5
+@plan archive_boite
+// MONTRER : une petite boîte vide, doublée de velours (plan archive_boite).
+@carton 6 Elle était vide quand on me l'a donnée. Elle l'était déjà ce soir-là.
+-> sommet
+
+// ================================================================ 1. Le sommet
+=== sommet
+@decor xenobia_sommet
+@ambiance e2_xenobia_sommet 2
+@musique e2_interex 3
+@jeu
+> Xenobia Principis.
+// MONTRER : des jardins suspendus ; des humains et des êtres longs et fins, côte à côte, sans armes (état paix, gabarit_34_interex).
+DREMM (vox): Garde d'honneur. On ne touche à rien, on ne dit rien.
+-> FIN
+
+=== poi_kinebrach
+> Un kinebrach, haut et fragile, explique quelque chose à un enfant humain. L'enfant rit.
+VASKAR: Ils vivent ensemble.
+FRÈRE: Pour l'instant.
+-> FIN
+
+=== poi_diplomate
+DIPLOMATE: Nous avons une crainte, Astartes. Pas de vous. De ce qui marche derrière vous.
+VASKAR: Rien ne marche derrière nous.
+DIPLOMATE: Nous appelons ça le Kaos. Vous l'appelez peut-être autrement.
+-> FIN
+
+// Facultatif (densité, décision du GD du 30/11) : points sans clé, zone à poser par le Game Designer.
+
+=== poi_musicien
+> Un kinebrach joue d'un instrument à cordes, plus long que lui. La musique ne ressemble à rien de connu.
+FRÈRE: On devrait en ramener un. Pour la Légion.
+VASKAR: On ne ramène pas les gens.
+-> FIN
+
+=== poi_fresque_interex
+> Une fresque de l'Interex : des vaisseaux qui fuient une tempête, il y a très longtemps.
+> Ils se sont débrouillés seuls, pendant des siècles.
+VASKAR: Ils ont survécu sans nous.
+-> FIN
+
+=== poi_frere_garde
+FRÈRE: Pas une arme à la ceinture. Pas un seul d'entre eux.
+FRÈRE: Soit ils sont fous, soit ils savent quelque chose qu'on ignore.
+-> FIN
+
+// ================================================================ 2. La Salle des Objets
+=== salle_objets
+@decor xenobia_salle_objets
+@ambiance e2_xenobia_salle 2
+// MONTRER : des vitrines à perte de vue.
+CONSERVATEUR: Ici, nous gardons ce qui ne doit plus servir.
+@jeu
+-> FIN
+
+// Points de la petite zone (Game Designer) : les vitrines, puis la lame (obligatoire). La suite part après un délai
+// devant la lame : « il la regarde trop longtemps » devient du jeu.
+=== poi_vitrines
+> Des armes, des instruments, des choses sans nom. Aucune n'a d'étiquette.
+-> FIN
+
+// Facultatif (densité, décision du GD du 30/11) : points sans clé, zone à poser par le Game Designer.
+
+=== poi_cage
+> Une cage d'argent, vide. La plaque dit qu'elle a contenu quelque chose. Elle ne dit pas quoi.
+CONSERVATEUR: Certaines choses, on les garde pour qu'il n'en reste que la place.
+-> FIN
+
+=== poi_lame
+// MONTRER : une lame dans une boîte, mate, qui ne reflète pas la lumière (30_boite et 31_lame_mate).
+CONSERVATEUR: Celle-ci s'accorde à celui qu'elle doit frapper. Elle devient sa némésis.
+VASKAR: Pourquoi la garder ?
+CONSERVATEUR: Pour qu'elle ne soit nulle part ailleurs.
+-> FIN
+
+// ================================================================ 3. L'invité de la loge
+=== loge_invite
+-> loge_invite_dedans [si choix_ep01_loge == 1]
+// Défaut : Vaskar le croise à la sortie.
+@decor vs_cales_loge_porte
+@ambiance ep02_loge 2
+// MONTRER : devant la porte de la loge, un frère en armure grise sort ; des écritures sur les plaques ; un sourire (figure du chapelain, état porte).
+CHAPELAIN: Hol, je crois. Asaro parle beaucoup de vous.
+CHAPELAIN: La porte reste ouverte. Elle l'a toujours été.
+// MONTRER : il s'éloigne (état fermee).
+> Il connaissait son nom.
+-> coursive
+
+=== loge_invite_dedans
+@decor vs_cales_loge
+@ambiance ep02_loge 2
+// MONTRER : les bougies, les visages, et un frère d'une autre Légion en armure grise couverte d'écritures.
+@geste dremm montrer
+DREMM: Un invité, ce soir. Un chapelain. Il a voyagé loin pour nous écouter.
+CHAPELAIN: Je ne suis là que pour ça. Écouter des frères qui se parlent.
+CHAPELAIN: C'est rare, un endroit où personne ne commande.
+// MONTRER : il bénit le serment ; les frères répètent ses mots (son : murmure du serment repris).
+@attendre 3
+-> coursive
+
+// ================================================================ 4. La coursive
+=== coursive
+@decor xenobia_coursive_nuit
+@ambiance e2_xenobia_coursive 2
+> Une coursive de service, du côté de la Salle des Objets.
+// MONTRER : une silhouette grise, au bout, s'arrête sous une lampe (état silhouette) ; puis elle n'y est plus (état vide).
+@attendre 3
+VASKAR: …
+> Il n'y avait rien à faire ici. Pour personne.
+-> rupture
+
+// ================================================================ 5. La rupture
+=== rupture
+// CANON : la Salle est pillée, le conservateur tué, l'Interex accuse l'Imperium. Aucun coupable montré.
+@decor xenobia_sommet_alarme
+@ambiance e2_xenobia_alarme 1
+@musique stop 0.2
+// MONTRER : des alarmes (état alarme : lampes rouges pulsées, fumées).
+> Des cris dans une langue qu'il ne comprend pas.
+FRÈRE (vox): La Salle des Objets a été pillée. Le conservateur est mort.
+DIPLOMATE: Vous ! Vous êtes venus pour ça !
+DREMM (vox): Repli ! Tout le monde aux navettes ! Ils tirent sur nous !
+@jeu
+-> FIN
+
+// Petit choix (Game Designer) : l'évacuation.
+=== evac_blesse
+> Un humain de l'Interex, blessé, est assis contre un mur. Il serre une main de kinebrach qui ne bouge plus.
+* L'aider à se relever -> evac_aider
+* Suivre l'ordre de repli -> evac_ordre
+*! 5 -> evac_ordre
+
+=== evac_aider
+~ trait_vaskar_compassion += 1
+> Vaskar le relève et le pousse vers un abri. L'homme le regarde sans comprendre.
+HOMME: Pourquoi ? Vous nous avez trahis.
+VASKAR: Pas moi.
+-> FIN
+
+=== evac_ordre
+~ trait_vaskar_compassion += 0
+> Vaskar passe. L'homme ne lève même pas la tête.
+-> FIN
+
+// Facultatif (densité, décision du GD du 30/11) : points sans clé, zone à poser par le Game Designer.
+
+=== poi_jardins
+> Les jardins suspendus brûlent. Une pergola glisse lentement dans le vide.
+-> FIN
+
+=== poi_jouet
+> Par terre, un jouet de bois, long et fin, en forme de kinebrach. L'enfant qui riait n'est plus là.
+-> FIN
+
+// ================================================================ 6. Ce qu'il a vu : C3
+=== ce_qu_il_a_vu
+@decor vs_quartiers_27
+@ambiance ep02_vengeful_spirit 2
+> À bord, après la fuite.
+// MONTRER : le vaisseau tremble encore des tirs qu'il a pris (secousses de caméra, lampes qui vacillent).
+@geste dremm croiser_bras
+DREMM: Des sauvages. On leur tend la main et ils nous accusent de vol.
+KRENN: Quelqu'un a volé, pourtant.
+@plan serre:vaskar
+> Vaskar revoit la silhouette grise sous la lampe.
+* Le dire à Dremm -> chapelain_dremm
+* Le dire à Krenn -> chapelain_krenn
+* Te taire -> chapelain_taire
+
+=== chapelain_dremm
+~ choix_ep02_chapelain = 1
+~ relation_dremm += 1
+~ trait_vaskar_fraternite += 1
+~ relation_krenn += 0
+VASKAR: Dremm. Cette nuit, j'ai vu ton chapelain près de la Salle.
+DREMM: Il prie partout. Il ne dort jamais.
+DREMM: Tu as bien fait de me le dire. À moi. À personne d'autre.
+@carton 3 Dremm s'en souviendra.
+-> FIN
+
+=== chapelain_krenn
+~ choix_ep02_chapelain = 2
+~ relation_krenn += 1
+~ trait_vaskar_obeissance += 1
+~ relation_dremm += 0
+VASKAR: Sergent. Cette nuit, j'ai vu le chapelain des Word Bearers près de la Salle.
+KRENN: Tu en es sûr ?
+VASKAR: J'ai vu une silhouette. Je sais qui c'était.
+KRENN: Une silhouette, ce n'est pas une preuve. Mais je m'en souviendrai.
+@carton 3 Krenn s'en souviendra.
+-> FIN
+
+=== chapelain_taire
+~ choix_ep02_chapelain = 3
+~ trait_vaskar_doute += 1
+~ relation_dremm += 0
+~ relation_krenn += 0
+> Vaskar ne dit rien. La silhouette reste sous la lampe, dans sa tête.
+@carton 3.5 Vous vous en souviendrez.
+-> FIN

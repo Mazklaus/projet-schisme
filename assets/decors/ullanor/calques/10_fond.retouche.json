@@ -1,0 +1,20 @@
+{
+ "calque": "10_fond",
+ "decor": "ullanor",
+ "entree": "assets/decors/ullanor/calques/10_fond.png (CA2, avant le 30/11)",
+ "sortie": "calques/10_fond.png",
+ "date": "2026-11-30",
+ "auteur": "TP4",
+ "methode": "A (profondeur estimée de la silhouette peinte : pas de base Blender pour ce lointain)",
+ "force": 0.7,
+ "controle": 0.5,
+ "largeur": 1024,
+ "graine": 81,
+ "profondeur": "chaine-images/retouche/aplats_ullanor/zig_prof.png (pseudo-profondeur : hauteur + distance au bord)",
+ "base_blender": "aucune : calque peint CA2 comme entrée, ziggurat seul (x 600-1330)",
+ "invite": "colossal stepped ziggurat palace of the emperor at sunset, seen from many kilometres away, tiers of fortified terraces, rows of tiny dark windows, buttresses, battlements, towers and spires, weathered sandstone, warm golden haze, oil painting, painterly brushwork",
+ "invite_negative": "text, letters, glyphs, runes, cross, skull, eagle, aquila, modern city, skyscrapers, glass, neon, glowing windows, people, 3d render, cgi, plastic, toy",
+ "post": "ziggurat retouché recollé (fondu 5 px) ; voile_peint.py --t 0.87 --m 0.6 --voile C99A5B (voile_max 0,6 dans le JSON : même valeur moyenne à l'écran) ; relief_jeu.py --k 3 --grain 0.07",
+ "mesure_jeu": "aplats en jeu 0.896 -> 0.822 (capture locale Godot 4.7.2, id ullanor)",
+ "statut": "a_valider_DA"
+}

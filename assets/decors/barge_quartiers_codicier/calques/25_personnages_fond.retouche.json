@@ -45,5 +45,7 @@
   ],
   "base_blender": "cA1/scenes_5b/barge_quartiers_codicier/ (caméra du base3d de CA2)",
   "version": "v7 (TP2, Astartes à 2,45 m, accord ambre, 30/11)",
-  "post_lead": "30/11 retour DA : valeur baissée d'environ 20 % (×0,88 côté lanterne → ×0,72 côté opposé), original TP2 dans figures_scene_5b"
+  "post_lead": "30/11 retour DA : valeur baissée d'environ 20 % (×0,88 côté lanterne → ×0,72 côté opposé), original TP2 dans figures_scene_5b",
+  "post": "",
+  "couches_contrat": "TP4 30/11 : _normal (profondeur CA1) et _ombre (ombre de contact séparée du calque, rendu identique) par couches_codicier.py"
 }

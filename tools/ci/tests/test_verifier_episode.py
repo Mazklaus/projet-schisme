@@ -73,6 +73,18 @@ class TestDecors(Base):
         self.assertEqual(ve.calques_declares({"calques": {"a": ["v/10_x (+ombre)"], "b": {"normal": "n"}}}),
                          [("calques/v/10_x.png", False, True), ("calques/b.png", True, False)])
 
+    def test_normale_partagee_par_chemin(self):
+        # format planche : une variante d'état donne le chemin de la normale du calque de base
+        d = os.path.join(self.tmp.name, "planche")
+        os.makedirs(os.path.join(d, "calques"))
+        for f in ("30_mur.png", "30_mur_nuit.png", "30_mur_normal.png", "35_x_ombre.png"):
+            open(os.path.join(d, "calques", f), "wb").close()
+        json.dump({"resolution": [1920, 1080], "calques": [
+            {"fichier": "calques/30_mur_nuit.png", "normal": "calques/30_mur_normal.png", "ombre": "calques/35_x_ombre.png"},
+            {"fichier": "calques/30_mur.png", "normal": "calques/30_mur_normal.png"}]},
+            open(os.path.join(d, "planche.json"), "w"))
+        self.assertEqual(ve.verifier_decor(d), [])
+
 
 class TestSonEtBustes(Base):
     def test_ambiance(self):

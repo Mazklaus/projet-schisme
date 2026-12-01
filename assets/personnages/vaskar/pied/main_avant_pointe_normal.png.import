@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b1l41ljt27vv2"
-path="res://.godot/imported/40_personnages_normal.png-6b4ec6b4f5fa5865185891163b079961.ctex"
+uid="uid://ddwuyclxlp2e5"
+path="res://.godot/imported/main_avant_pointe_normal.png-f02846e9b305e54a1d95cfc86732dcf1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/decors/vs_cales_loge/calques/40_personnages_normal.png"
-dest_files=["res://.godot/imported/40_personnages_normal.png-6b4ec6b4f5fa5865185891163b079961.ctex"]
+source_file="res://assets/personnages/vaskar/pied/main_avant_pointe_normal.png"
+dest_files=["res://.godot/imported/main_avant_pointe_normal.png-f02846e9b305e54a1d95cfc86732dcf1.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

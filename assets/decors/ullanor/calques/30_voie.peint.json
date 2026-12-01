@@ -2,5 +2,6 @@
  "outil": "peindre_plan.py",
  "sortie": "30_voie.png",
  "date": "2026-11-18T00:00:00",
- "note": "marqueur posé après coup par le Tools Programmer (27/11) : calque issu de la passe peindre_plan de la tranche, avant que l'outil écrive ce fichier"
+ "note": "marqueur posé après coup par le Tools Programmer (27/11) : calque issu de la passe peindre_plan de la tranche, avant que l'outil écrive ce fichier",
+ "post_tp4_croix": "TP4 30/11 (DA) : traverses des poteaux d'étendard retirées et bras d'ombre effacé dans 30_voie_ombre (aucune croix) : chaine-images/retouche/sans_croix_ullanor.py"
 }

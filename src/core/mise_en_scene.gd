@@ -50,16 +50,15 @@ const SON_PARTICULES := {
 ## Ricochet d'impact (Sound Designer 30/11) : bas, et pas à chaque impact quand la cadence est forte.
 const VOLUME_RICOCHET_DB := -10.0
 const CHANCE_RICOCHET := 0.5
-const SON_TIRS := {"laser": "tir_laser", "bolter": "tir_bolter", "projectile": "tir_projectile"}
+const SON_TIRS := {"laser": "tir_laser", "bolter": "tir_bolter", "projectile": "tir_projectile", "trace": ""}
+## Tirs qui sonnent à l'impact (ricochet) : pas la trace d'hololithe (relevé QA 30/11).
+const TIRS_ARMES := ["laser", "bolter", "projectile"]
 const VOLUME_BOUCLE_DB := -8.0
 const VOLUME_TIR_DB := -4.0
 
-## Hologramme (hololithe) : image source cherchée dans ces dossiers ; à défaut, Horus 5b
-## recadré (provisoire, en attendant horus_holo de CA2).
+## Hologramme (hololithe) : image source cherchée dans ces dossiers ; sans image, rien ne
+## s'affiche (pas de secours, DA 30/11).
 const DOSSIERS_HOLO := ["res://assets/hologrammes/", "res://assets/props/"]
-## [chemin, recadrage, échelle propre] : le provisoire est ramené à la taille prévue pour
-## horus_holo (environ 120 px de haut en source, A8).
-const HOLO_PROVISOIRE := {"horus_holo": ["res://assets/personnages/horus_5b/horus_5b_neutre_large.png", Rect2(720, 216, 480, 620), 0.3]}
 var _holo_sur_plan: Array = []
 var _hologramme: Node2D = null
 static var _shader_holo: Shader
@@ -74,6 +73,10 @@ var position_joueur := Callable()
 var figurant := Callable()
 
 var lignes := 0
+## Coupé au début du fondu de sortie d'un décor : plus rien ne part ni ne sonne (relevé QA 30/11).
+var _coupe := false
+## Boucles de particules partagées : une seule par nom de son dans le décor ; nom -> [lecteur, n].
+var _boucles: Dictionary = {}
 var _en_attente: Array = []  # [N, Callable] : déclenchés à la N-ième réplique du nœud
 var _effets: Array[Node] = []
 var _tirs: Array[Node2D] = []
@@ -115,6 +118,7 @@ func jouer(m: Dictionary, decor_courant: Node2D, parent_effets: Node2D = null) -
 	decor = decor_courant
 	parent = parent_effets if parent_effets else decor_courant
 	lignes = 0
+	_coupe = false
 	_en_attente.clear()
 	if decor == null:
 		return
@@ -125,11 +129,11 @@ func jouer(m: Dictionary, decor_courant: Node2D, parent_effets: Node2D = null) -
 			f.visible = false
 			_masques.append(f)
 	for e in _liste(m.get("particules")):
-		_programmer(e, _particules.bind(e))
+		_programmer(e, _particules.bind(e), false)
 	for e in _liste(m.get("eclairs")):
 		_programmer(e, _eclair.bind(e))
 	for e in _liste(m.get("tirs")) + _liste(m.get("tirs_allies")):
-		_programmer(e, _emetteur_tirs.bind(e))
+		_programmer(e, _emetteur_tirs.bind(e), false)
 	for e in _liste(m.get("obus")) + _liste(m.get("grenades")):
 		_programmer(e, _explosions.bind(e))
 	for e in _liste(m.get("tremblement")):
@@ -180,8 +184,21 @@ func ligne() -> void:
 	_en_attente = restants
 
 
+## Début du fondu de sortie d'un décor : les tirs, explosions et actions programmées ne partent
+## plus, les boucles s'éteignent. nettoyer() retire ensuite les nœuds.
+func couper() -> void:
+	_coupe = true
+	_en_attente.clear()
+	for em in _emetteurs():
+		em.set_meta("arrete", true)
+	for nom in _boucles.keys():
+		_eteindre_boucle(nom)
+	_boucles.clear()
+
+
 ## Retire tout ce que la mise en scène a posé (changement de décor).
 func nettoyer() -> void:
+	couper()
 	for t in _tweens_calques:
 		if t.is_valid():
 			t.kill()
@@ -249,11 +266,15 @@ static func point(p) -> Vector2:
 	return Vector2(valeur(p[0]), valeur(p[1]))
 
 
-func _programmer(e: Dictionary, action: Callable) -> void:
+## son_propre : faux pour les particules et les tirs, qui jouent eux-mêmes leur « son » (boucle
+## ou coup par tir) ; sinon le son partirait deux fois.
+func _programmer(e: Dictionary, action: Callable, son_propre := true) -> void:
 	if typeof(e) != TYPE_DICTIONARY or not condition_vraie(String(e.get("si", "")), drapeaux):
 		return
 	var lancer := func():
-		if e.has("son"):
+		if _coupe:
+			return
+		if son_propre and e.has("son"):
 			Son.bruitage(String(e.son))
 		action.call()
 	if e.has("apres_ligne"):
@@ -269,7 +290,8 @@ func _minuterie(s: float, action: Callable) -> void:
 	t.one_shot = true
 	t.wait_time = maxf(s, 0.001)
 	t.timeout.connect(func():
-		action.call()
+		if not _coupe:
+			action.call()
 		t.queue_free())
 	_ajouter(t)
 	t.start()
@@ -379,21 +401,52 @@ func _son_particules(e: Dictionary, p: Node) -> void:
 	if s.has("coup"):
 		son.bruitage(s.coup)
 		return
-	var lecteur: AudioStreamPlayer = son.boucle_bruitage(s.boucle)
-	if lecteur == null:
+	accrocher_boucle(p, String(s.boucle))
+
+
+## Boucle sonore portée par un nœud (émetteur de particules, figure en trajet) : une seule
+## boucle par son dans le décor (trois fumées : une boucle), comptée par porteur, éteinte en
+## fondu quand le dernier porteur quitte l'arbre.
+func accrocher_boucle(p: Node, nom: String) -> void:
+	var son := _son()
+	if nom.is_empty() or son == null or _coupe or p.has_meta("son_boucle"):
 		return
-	lecteur.create_tween().tween_property(lecteur, "volume_db", VOLUME_BOUCLE_DB, 0.8)
-	p.set_meta("son_boucle", lecteur)
+	if not _boucles.has(nom) or not is_instance_valid(_boucles[nom][0]):
+		var lecteur: AudioStreamPlayer = son.boucle_bruitage(nom)
+		if lecteur == null:
+			return
+		lecteur.create_tween().tween_property(lecteur, "volume_db", VOLUME_BOUCLE_DB, 0.8)
+		_boucles[nom] = [lecteur, 0]
+	_boucles[nom][1] += 1
+	p.set_meta("son_boucle", nom)
 	p.tree_exiting.connect(_couper_son.bind(p))
+
+
+## Nombre de boucles de particules qui sonnent (tests).
+func boucles_actives() -> Dictionary:
+	var r := {}
+	for nom in _boucles:
+		r[nom] = int(_boucles[nom][1])
+	return r
 
 
 func _couper_son(p: Node) -> void:
 	if not is_instance_valid(p) or not p.has_meta("son_boucle"):
 		return
-	var lecteur: AudioStreamPlayer = p.get_meta("son_boucle")
+	var nom := String(p.get_meta("son_boucle"))
 	p.remove_meta("son_boucle")
+	if not _boucles.has(nom):
+		return
+	_boucles[nom][1] -= 1
+	if int(_boucles[nom][1]) <= 0:
+		_eteindre_boucle(nom)
+		_boucles.erase(nom)
+
+
+func _eteindre_boucle(nom: String) -> void:
+	var lecteur = _boucles[nom][0] if _boucles.has(nom) else null
 	if is_instance_valid(lecteur) and lecteur.is_inside_tree():
-		var t := lecteur.create_tween()
+		var t: Tween = lecteur.create_tween()
 		t.tween_property(lecteur, "volume_db", -60.0, 1.0)
 		t.tween_callback(lecteur.queue_free)
 
@@ -501,6 +554,8 @@ func _emetteur_tirs(e: Dictionary) -> void:
 
 
 func _tirer(e: Dictionary, bouche: PointLight2D) -> void:
+	if _coupe:
+		return
 	var de := point(e.de)
 	var vers: Vector2
 	if typeof(e.vers) == TYPE_STRING and e.vers == "joueur" and position_joueur.is_valid():
@@ -529,7 +584,7 @@ func _tirer(e: Dictionary, bouche: PointLight2D) -> void:
 	var tw := trace.create_tween()
 	trace.set_meta("tween", tw)
 	tw.tween_method(_poser_trait.bind(trace, de, vers, longueur), 0.0, 1.0, duree)
-	tw.tween_callback(_impact.bind(vers, bolter))
+	tw.tween_callback(_impact.bind(vers, bolter, TIRS_ARMES.has(String(e.get("type", "laser")))))
 	# La traînée chaude reste un instant derrière la tête, puis s'éteint.
 	tw.tween_property(trace, "modulate:a", 0.0, 0.18 if bolter else 0.08)
 	tw.tween_callback(trace.hide)
@@ -601,9 +656,11 @@ static func _courbe_tete() -> Curve:
 	return _courbe_trait
 
 
-func _impact(pos: Vector2, bolter: bool) -> void:
+func _impact(pos: Vector2, bolter: bool, sonore := true) -> void:
+	if _coupe:
+		return
 	var son := _son()
-	if son and randf() < CHANCE_RICOCHET:
+	if son and sonore and randf() < CHANCE_RICOCHET:
 		son.bruitage("ricochet", VOLUME_RICOCHET_DB, randf_range(0.92, 1.08))
 	_particules({"type": "etincelles", "zone_px": [pos.x - 6, pos.y - 6, 12, 12], "duree": 0.3,
 		"densite": 0.6 if bolter else 0.35})
@@ -657,6 +714,8 @@ func _regler_cadence(c: float) -> void:
 ## Obus et grenades : éclair, gerbe de gravats, fumée qui reste, tremblement. « intervalle_s »
 ## [min, max] les répète jusqu'au changement de décor.
 func _explosions(e: Dictionary) -> void:
+	if _coupe:
+		return
 	var pos: Vector2
 	if e.has("position_px"):
 		pos = point(e.position_px)
@@ -770,8 +829,51 @@ func _animer_calque(e: Dictionary) -> void:
 			m.set_shader_parameter("cadence", float(e.get("cadence", 3.0)))
 			m.set_shader_parameter("part", float(e.get("part", 0.12)))
 			img.material = m
+		"hololithe":
+			# Calque d'hololithe peint (additif) animé sans nouvel asset (DA 30/11) : scintillement,
+			# balayage vertical des lignes, glitch horizontal bref toutes les 3 à 6 s, alpha ±10 %.
+			t.kill()
+			if not img.has_meta("materiau_mes"):
+				img.set_meta("materiau_mes", img.material)
+			var m := ShaderMaterial.new()
+			m.shader = shader_hololithe_calque()
+			m.set_shader_parameter("pulsation", float(e.get("pulsation", 0.1)))
+			img.material = m
 		_:
 			t.kill()
+
+
+static var _shader_holo_calque: Shader
+
+
+static func shader_hololithe_calque() -> Shader:
+	if _shader_holo_calque == null:
+		_shader_holo_calque = Shader.new()
+		_shader_holo_calque.code = """
+shader_type canvas_item;
+render_mode blend_add, unshaded;
+uniform float pulsation = 0.1;
+uniform float periode_glitch = 4.5;
+float h(float x) { return fract(sin(x * 127.1) * 43758.5453); }
+void fragment() {
+	float t = TIME;
+	// Glitch : une fenêtre de 0,15 s par cycle de 4,5 s, placée au hasard dans [0,75 ; 2,25] :
+	// deux glitchs sont séparés de 3 à 6 s.
+	float cycle = floor(t / periode_glitch);
+	float local = t - cycle * periode_glitch;
+	float debut = 0.75 + h(cycle) * 1.5;
+	float actif = step(debut, local) * step(local, debut + 0.15);
+	float bande = floor(UV.y * 30.0);
+	float decale = actif * step(0.6, h(bande + cycle * 7.3)) * (h(bande * 1.7 + cycle) - 0.5) * 0.05;
+	vec4 c = texture(TEXTURE, UV + vec2(decale, 0.0));
+	float lignes = 0.88 + 0.12 * sin(FRAGCOORD.y * 3.14159 / 3.0 + t * 4.0);
+	float balayage = smoothstep(0.04, 0.0, abs(fract(UV.y - t * 0.18) - 0.5)) * 0.45;
+	float scintille = 0.94 + 0.06 * h(floor(t * 20.0));
+	float pulse = 1.0 + pulsation * sin(t * 2.2);
+	COLOR = vec4(c.rgb * (1.0 + balayage), c.a * lignes * scintille * pulse * (1.0 - actif * 0.15));
+}
+"""
+	return _shader_holo_calque
 
 
 # ------------------------------------------------------------------------------ plein écran
@@ -851,13 +953,13 @@ func _texture_plein_ecran(tex: Texture2D) -> TextureRect:
 
 ## Texture et recadrage d'une image d'hologramme, ou [null, Rect2()].
 static func texture_hologramme(nom: String) -> Array:
+	if nom.begins_with("res://") and ResourceLoader.exists(nom):
+		return [load(nom), Rect2(), 1.0]
 	for d in DOSSIERS_HOLO:
 		var c: String = d + nom + ".png"
 		if ResourceLoader.exists(c):
 			return [load(c), Rect2(), 1.0]
-	if HOLO_PROVISOIRE.has(nom) and ResourceLoader.exists(HOLO_PROVISOIRE[nom][0]):
-		var p: Array = HOLO_PROVISOIRE[nom]
-		return [load(p[0]), p[1], p[2]]
+	# Pas de secours : le buste d'Horus recadré ne sort jamais à l'écran (DA 30/11).
 	return [null, Rect2(), 1.0]
 
 

@@ -171,10 +171,12 @@ ILSE (vox de l'Armée): Il y a des familles dans les caves. On peut les sortir p
 -> percer_suite
 
 === percer_suite
+@attendre 4
 @carton 3.5 Orvane s'en souviendra.
 -> citadelle
 
 === attendre
+@ambiance ep04_orvane_bloc_treve 3
 ~ choix_ep01_orvane = 2
 ~ relation_dremm -= 1
 ~ relation_ilse += 0
@@ -223,7 +225,7 @@ DREMM: Tu l'as entendu ? SA coupe.
 === respiration_aube
 @plan orvane_fumees
 @musique stop 2
-@attendre 9
+@ambiance ep04_respiration 1.5
 -> retombee_rues
 
 // ================================================================ 7. Retombée

@@ -847,6 +847,13 @@ func construire() -> void:
 ## Boucles sonores du décor (règle GD 27/11 : un effet visible porte son son) : une seule par nom,
 ## même avec deux braseros. Jouées tant que le décor est affiché.
 var boucles := PackedStringArray()
+## Décor posé mais pas encore montré par le chapitre (sous le noir du lancement) : muet.
+## Relevé QA 30/11 : une brasero jouait 7 s sous le noir avant l'archive.
+var sons_coupes := false:
+	set(v):
+		sons_coupes = v
+		if is_inside_tree():
+			_maj_boucles.call_deferred()
 var _lecteurs_boucles: Array[AudioStreamPlayer] = []
 const VOLUME_BOUCLE_DB := -8.0
 ## Volumes propres (Sound Designer 30/11) : la lampe sodium d'orvane_bloc très bas.
@@ -877,7 +884,7 @@ func _notification(what: int) -> void:
 
 
 func _maj_boucles() -> void:
-	if not is_inside_tree() or not is_visible_in_tree() or boucles.is_empty():
+	if not is_inside_tree() or not is_visible_in_tree() or boucles.is_empty() or sons_coupes:
 		_couper_boucles()
 		return
 	if not _lecteurs_boucles.is_empty():

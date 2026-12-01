@@ -97,7 +97,7 @@
             520
           ],
           "couleur": "#FFF1D0",
-          "energie": 2.5,
+          "energie": 1.4,
           "rayon_px": 900
         },
         "ambiance": "#FFF6E6",
@@ -115,7 +115,8 @@
         "echelle_trajet": [
           0.4,
           1.15
-        ]
+        ],
+        "opacite": 0.6
       },
       "plan": "unif_lumiere_approche",
       "arret_tirs": {
@@ -291,7 +292,7 @@
             900
           ],
           "echelle": 0.8,
-          "geste": "se_relever",
+          "geste": "repos",
           "duree": 2.0
         }
       ]
@@ -307,7 +308,7 @@
             900
           ],
           "echelle": 0.8,
-          "geste": "front_au_sol"
+          "geste": "agenouiller"
         }
       ]
     },

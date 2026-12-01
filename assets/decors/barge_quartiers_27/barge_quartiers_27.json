@@ -86,14 +86,14 @@
     },
     {
       "fichier": "calques/40_personnages.png",
-      "auteur": "CA1 / kit Blender",
+      "auteur": "CA1 (rendus 2,45 m) / TP2 (retouche figures 5b)",
       "distance_m": 15.0,
-      "contenu": "PAS alignés : Dremm penché sur l'établi (profil, tête nue, mains sur le plateau, côté allée), un frère assis au bord d'une couchette basse côté droit (pieds dans l'allée) qui nettoie son bolter, un frère debout plus loin de l'autre côté, casque à la main. Kit Mk II, 2,45 m.",
+      "contenu": "six armures vides des râteliers (de la plus lointaine à la plus proche) et deux frères attablés côté droit (tête nue, casqué), tabourets, lampe de couchette et ombres au sol peints ; Dremm est un rig. La couchette de 30_mobilier est recollée devant les jambes de l'armure z9.",
       "note": "distance : 11 à 19 m (valeur représentative ci-dessus)",
-      "normal": "calques/40_personnages_normal.png",
       "ombre": "calques/40_personnages_ombre.png (multiply, noir + alpha, sous 40)",
-      "generateur": "cA1/barge_quartiers_27/rendu_b27.py + post_b27.py (-- 1920|3840)",
-      "statut": "v1b CA1, validé DA, retouche TP2"
+      "generateur": "figures_scene_5b/barge_quartiers_27 (TP2) ; pose : Lead composer.py",
+      "statut": "figures 5b TP2 (30/11), lumière peinte, à valider DA en jeu",
+      "normal_avant_5b": "calques/avant_figures_5b_2026-11-30/40_personnages_normal.png"
     },
     {
       "fichier": "calques/45_lampe.png",
@@ -131,5 +131,9 @@
   "pret_jeu": true,
   "reserves_da": [
     "figures : kit brut non peint, passent devant le mobilier peint ; en attente des découpes TP2 (mobilier, avant-plan) et du 5b peint"
-  ]
+  ],
+  "boucles": [
+    "lumen_boucle"
+  ],
+  "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus"
 }

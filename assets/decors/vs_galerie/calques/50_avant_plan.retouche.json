@@ -1,0 +1,49 @@
+{
+  "entree": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/vs_galerie/base3d_v2/decoupes/50_avant_plan_eclaire.png",
+  "sortie": "50_avant_plan_r.png",
+  "date": "2026-11-30T17:37:58",
+  "modeles": [
+    "Lykon/dreamshaper-xl-lightning",
+    "diffusers/controlnet-depth-sdxl-1.0-small",
+    "madebyollin/sdxl-vae-fp16-fix"
+  ],
+  "invite": ", dark foreground pillar and wall of a gothic gallery in shadow, cream marble and dark gold, riveted plates, painterly concept art, oil painting, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+  "invite_negative": "candles, candelabra, cross, crucifix, organ pipes, rose window, text, letters, glyphs, eagle, skull face, people, figures, new light sources, neon, 3d render, cgi, plastic, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+  "reglages": {
+    "modele": "xl",
+    "preset": "dark foreground pillar and wall of a gothic gallery in shadow, cream marble and dark gold, riveted plates, painterly concept art, oil painting",
+    "invite": "",
+    "force": 0.6,
+    "pas": 8,
+    "cfg": 1.0,
+    "controle": 0.6,
+    "largeur": 1536,
+    "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/vs_galerie/base3d_v2/profondeur.png",
+    "fond": "1A1E28",
+    "marge": 0.08,
+    "alpha_nouveau": false,
+    "lumiere": 10.0,
+    "couleur": 0.5,
+    "composantes": false,
+    "masque": "",
+    "proteger": "",
+    "negatif": "candles, candelabra, cross, crucifix, organ pipes, rose window, text, letters, glyphs, eagle, skull face, people, figures, new light sources, neon, 3d render, cgi, plastic",
+    "identite": "",
+    "identite_force": 0.6,
+    "graines": "81"
+  },
+  "statut": "fini_sans_peindre_plan",
+  "note": "intérieur seul ; vitres = trous du calque (extérieur 00/10 inchangé) ; 4k = 1080 agrandi Lanczos x2 (base fournie en 1080)",
+  "calque": "50_avant_plan",
+  "decor": "vs_galerie",
+  "auteur": "TP4",
+  "methode": "A (base Blender CA2 galerie_blender.py v2 + img2img ControlNet profondeur, sans peindre_plan)",
+  "force": 0.6,
+  "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/vs_galerie/base3d_v2/profondeur.png",
+  "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/vs_galerie/base3d_v2/decoupes/50_avant_plan_eclaire.png",
+  "post": "aucun post",
+  "fichiers": {
+    "1080": "50_avant_plan.png",
+    "4k": "4k/50_avant_plan.png"
+  }
+}

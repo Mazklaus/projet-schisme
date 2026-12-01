@@ -52,7 +52,9 @@
       "modulate_par_etat": {
         "aube": 1.0,
         "avant_aube": 0.6
-      }
+      },
+      "voile_max": 0.6,
+      "note_tp4": "voile en partie peint dans le calque (voile_peint.py) et plafonné à 0,6 par le moteur : même valeur moyenne, matière lisible à travers la brume (GD 30/11, aplats en jeu 0,938 -> 0,814)"
     },
     {
       "fichier": "calques/15_flottes.png",
