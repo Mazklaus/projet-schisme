@@ -358,6 +358,22 @@ def amb_barge_galerie():
     return boucler(st, L, 4.0)
 
 
+def graver_eclat(i):
+    """Ilse grave une plaque au poinçon (bivouac d'Ullanor) : un tic de métal sec et discret, la
+    plaque qui sonne à peine, un grésillement très léger de copeau. 0,25 s. Trois variantes."""
+    r = nouveau_hasard(9330 + i)
+    n = mk(0.25)
+    tt = np.arange(n) / SR
+    f0 = (2650.0, 2900.0, 3150.0)[i] * r.uniform(0.98, 1.02)
+    tic = filtre(bruit(r, n), lo=2500, hi=9000) * np.exp(-tt * 260) * 0.8
+    plaque = sum(a * np.sin(2 * np.pi * f0 * h * tt + r.uniform(0, 6)) * np.exp(-tt * (55 + 30 * h))
+                 for h, a in ((1, 0.35), (2.31, 0.18), (3.9, 0.08)))
+    gresil = filtre(bruit(r, n), lo=4000, hi=10000) * np.clip((tt - 0.01) / 0.01, 0, 1) * np.exp(-tt * 28) * 0.05
+    gresil *= (r.random(n) < 0.08)                                                     # quelques grains, pas un souffle
+    st = mono(tic + plaque + gresil, 0.2, 0.1, 9340 + i)[:mk(0.3)]
+    return st * np.clip((mk(0.3) - np.arange(len(st))) / mk(0.05), 0, 1)[:, None]      # 0,3 s au plus
+
+
 if __name__ == "__main__":
     for i, g in enumerate(GESTES_ARMURE):
         sauver(f"sfx_geste_{g}", geste(g, "armure", 9000 + i), crete=CRETE[g])
@@ -373,3 +389,5 @@ if __name__ == "__main__":
     sauver("sfx_lumen_boucle", lumen_boucle(), crete=0.06, finir=False)
     sauver("amb_ep02_vs_galerie", amb_vs_galerie(), crete=0.5, rms_db=-29, finir=False)
     sauver("amb_ep05_barge_galerie", amb_barge_galerie(), crete=0.6, rms_db=-28, finir=False)
+    for i in range(3):
+        sauver(f"sfx_graver_eclat_{i + 1:02d}", graver_eclat(i), crete=0.5)
