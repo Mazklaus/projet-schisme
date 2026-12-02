@@ -80,11 +80,9 @@
         1000
       ]
     },
-    "figurants": {
-      "assaut_ilse": "ilse"
-    },
     "conditions": {
-      "assaut_ilse": "vivant_ilse"
+      "assaut_ilse": "vivant_ilse",
+      "ilse": "vivant_ilse"
     },
     "declencheurs": [
       {
@@ -105,7 +103,15 @@
       "abri_charrette": [
         1120,
         1000
-      ]
+      ],
+      "ilse": {
+        "nom": "ilse",
+        "position": [
+          730,
+          845
+        ],
+        "_point": "LD 02/12 : Ilse accroupie au bout de la ligne de l'Armée, devant le muret de TP4 (fiche 29-orvane-rues-muret.md) ; @geste accroupi puis tete_levee dans assaut_ilse_scene"
+      }
     },
     "abris": {
       "abri_sacs": {
