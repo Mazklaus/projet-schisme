@@ -42,6 +42,10 @@ const CONTRE_JOUR := Color(0.07, 0.075, 0.095)
 const MARGE_FROID := 1.5
 ## Force gardée par une figure entièrement devant le ciel (contre-jour).
 const CONTRE_JOUR_FORCE := 0.7
+## Part de l'accord gris-bleu commun des Astartes en contre-jour plein (DA 01/12 : dos ≈ 215°,
+## saturation ≤ 0,12 dans les ombres, quelle que soit la couleur des pièces du rig).
+const CJ_ACCORD := 0.85
+const CJ_VALEUR := 1.6
 ## Gain des Light2D sur les rigs (shader : gain_lumiere) et sa part gardée dans une salle très sombre.
 const GAIN_LUMIERE := 2.0
 ## Force d'ambiance gardée par une figure dont la lampe principale est dans son dos.
@@ -103,6 +107,12 @@ uniform float spec_seuil = 0.62;
 // Saturation maximale de l'armure après l'accord de scène (DA 01/12 : « os et lune, jamais kaki ») ;
 // 1 = libre (humains, pièce sombre où la lampe ambre colore la figure).
 uniform float sat_max = 1.0;
+// Accord de contre-jour (DA 01/12, galerie de fin : Dremm brun kaki, Vaskar gris violacé devant la
+// même baie) : la silhouette perd sa couleur propre et prend un gris-bleu neutre commun, à la
+// valeur de chaque pixel. 0 hors contre-jour ; la peau est épargnée.
+uniform float cj_accord = 0.0;
+uniform vec3 cj_teinte = vec3(0.90, 0.94, 1.0);
+uniform float cj_valeur = 1.0;
 const float SPEC_GARDE = 0.6;
 const float SPEC_GENOU = 0.16;
 // Blanc os des Astartes (data/blanc_os.json) : ivoire chaud un peu désaturé sur les blancs, et
@@ -136,6 +146,10 @@ uniform float cle_demi_largeur = 1.0;
 // Signe de l'échelle x du rig : le côté « source » de la texture s'inverse en miroir.
 uniform float miroir_x = 1.0;
 uniform float peau_force = 1.0;
+// Pièce qui peut porter de la peau (1) ou non (0) : sur un Astartes, seule la tête. Sans ça, l'ivoire
+// plus saturé de la vue gauche de Dremm passait pour de la peau : ni plafond, ni accord, teinte
+// chaude du visage (DA 01/12, galerie de fin).
+instance uniform float peut_peau = 1.0;
 // Saturation minimale de la peau : plus haute pour un Astartes (l'ivoire teinté n'est pas de la peau).
 uniform float peau_sat_min = 0.18;
 const float PEAU_ACCORD = 0.3;
@@ -173,7 +187,7 @@ void fragment() {
 	vec3 c2 = COLOR.rgb;
 	float mx2 = max(c2.r, max(c2.g, c2.b));
 	float sat2 = (mx2 - min(c2.r, min(c2.g, c2.b))) / max(mx2, 0.001);
-	float peau = step(c2.b, c2.g) * step(c2.g, c2.r) * smoothstep(peau_sat_min, peau_sat_min + 0.12, sat2) * (1.0 - smoothstep(0.65, 0.8, sat2)) * smoothstep(0.36, 0.48, mx2);
+	float peau = peut_peau * step(c2.b, c2.g) * step(c2.g, c2.r) * smoothstep(peau_sat_min, peau_sat_min + 0.12, sat2) * (1.0 - smoothstep(0.65, 0.8, sat2)) * smoothstep(0.36, 0.48, mx2);
 	// Accord de la peau calculé sur l'ambiance de scène, puis la même compensation du
 	// CanvasModulate que l'armure (sinon visage brique sous #121010).
 	vec3 a0 = ambiance / max(comp_canvas, vec3(0.001));
@@ -188,6 +202,14 @@ void fragment() {
 			float l3 = dot(c3, vec3(0.2126, 0.7152, 0.0722));
 			COLOR.rgb = mix(c3, mix(vec3(l3), c3, sat_max / s3), 1.0 - peau);
 		}
+	}
+	if (cj_accord > 0.0) {
+		float l4 = dot(COLOR.rgb, vec3(0.2126, 0.7152, 0.0722));
+		// Teinte visée après le CanvasModulate (sa couleur est compensée), valeur relevée (DA :
+		// dos p50 ≈ 0,10–0,12).
+		vec3 tc = cj_teinte * comp_canvas;
+		vec3 cible = l4 * cj_valeur * tc / dot(tc, vec3(0.2126, 0.7152, 0.0722));
+		COLOR.rgb = mix(COLOR.rgb, cible, cj_accord * (1.0 - peau));
 	}
 	if (cle_ombre > 0.0 || cle_rim > 0.0) {
 		// Position dans la largeur de la figure : -1 loin de la source, +1 côté source.
@@ -213,16 +235,22 @@ void fragment() {
 }
 void light() {
 	vec3 albedo = max(COLOR.rgb - v_rim, vec3(0.0)) / max(ambiance, vec3(0.02));
+	// Contre-jour : l'albédo relu ici retrouvait l'ivoire chaud des pièces (COLOR / ambiance bleue),
+	// et la lampe de baie le dorait en brun kaki (DA 01/12, Dremm à la galerie de fin).
+	float la_cj = dot(albedo, vec3(0.2126, 0.7152, 0.0722));
+	albedo = mix(albedo, la_cj * cj_teinte / dot(cj_teinte, vec3(0.2126, 0.7152, 0.0722)), cj_accord);
 	float ndl = max(dot(NORMAL, LIGHT_DIRECTION), 0.0);
 	vec2 n2 = NORMAL.xy;
 	float bord = pow(1.0 - clamp(NORMAL.z, 0.0, 1.0), durete);
 	float cote = length(n2) > 0.001 ? max(dot(normalize(n2), normalize(LIGHT_DIRECTION.xy + vec2(0.0001))), 0.0) : 0.0;
 	// Dans l'ombre peinte, le soleil ne garde que le liseré de contre-jour (silhouette, retour DA).
 	float part = LIGHT_IS_DIRECTIONAL ? soleil : 1.0 - 0.7 * contre_jour;
+	// En contre-jour, la baie éclaire surtout les arêtes (liseré froid), la face à moitié.
+	part *= 1.0 - 0.5 * cj_accord;
 	float part_lisere = LIGHT_IS_DIRECTIONAL ? max(soleil, LISERE_OMBRE * (1.0 - 0.75 * froid)) : 1.0 + 0.6 * contre_jour;
 	vec3 lc = LIGHT_COLOR.rgb;
 	if (!LIGHT_IS_DIRECTIONAL) {
-		lc = mix(vec3(dot(lc, vec3(0.2126, 0.7152, 0.0722))), lc, lampe_chroma);
+		lc = mix(vec3(dot(lc, vec3(0.2126, 0.7152, 0.0722))), lc, max(lampe_chroma, cj_accord));
 	}
 	LIGHT = vec4(albedo * lc * LIGHT_ENERGY * gain_lumiere * (part * ndl + part_lisere * lisere * bord * cote), LIGHT_COLOR.a);
 }
@@ -319,6 +347,14 @@ static func camera_du_decor(d: Decor25D) -> Dictionary:
 	return cam
 
 
+## Pièce dont la peau est traitée comme telle : toutes chez un humain (mains, visage), la tête
+## seule chez un Astartes (gantelets, armure ivoire : jamais de la peau).
+static func peut_porter_peau(type_rig: String, piece: String) -> bool:
+	if type_rig != "astartes":
+		return true
+	return piece.begins_with("tete") or piece.begins_with("yeux")
+
+
 ## Lumière clé latérale pour les figures (data/cle_figures.json, source à la « cle » du décor) : {position (px du
 ## décor), ombre (part retirée côté opposé), rim (force du liseré), couleur, ombre_contact
 ## (largeur de l'ombre de contact, 1 = inchangée)}. Vide si le décor n'en demande pas.
@@ -378,10 +414,13 @@ func _preparer() -> void:
 		var s: Sprite2D = rig.pieces[n]
 		s.material = materiau
 		s.light_mask = Decor25D.MASQUE_LUMIERE | Decor25D.MASQUE_PERSONNAGES
+		var pp := 1.0 if peut_porter_peau(rig.type_rig, String(n)) else 0.0
+		s.set_instance_shader_parameter("peut_peau", pp)
 		for c in s.get_children():
 			if c is Sprite2D:
 				(c as Sprite2D).use_parent_material = true
 				(c as Sprite2D).light_mask = s.light_mask
+				(c as Sprite2D).set_instance_shader_parameter("peut_peau", pp)
 	for s_pose in rig.images_pose.values():
 		(s_pose as Sprite2D).material = materiau
 		(s_pose as Sprite2D).light_mask = Decor25D.MASQUE_LUMIERE | Decor25D.MASQUE_PERSONNAGES
@@ -557,6 +596,9 @@ func actualiser() -> void:
 	materiau.set_shader_parameter("hauteur", rig.hauteur() * absf(rig.global_scale.y))
 	var ciel_cj := smoothstep(0.1, 0.5, _contre_jour)
 	materiau.set_shader_parameter("contre_jour", maxf(ciel_cj, _dos * (1.0 - ciel_cj)))
+	if rig.type_rig == "astartes":
+		materiau.set_shader_parameter("cj_accord", ciel_cj * CJ_ACCORD * (1.0 - _soleil))
+		materiau.set_shader_parameter("cj_valeur", CJ_VALEUR)
 
 
 ## Échelle du rig (pièces peintes en px source) pour sa taille réelle à y. 0 sans caméra.
