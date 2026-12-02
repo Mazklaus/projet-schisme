@@ -1,0 +1,15 @@
+{
+ "methode": "A",
+ "force": 0.7,
+ "sortie": "50_avant_plan.png",
+ "methode_detail": "img2img SDXL Lightning + ControlNet profondeur (retoucher.py, --composantes : montant et pile de registres traités séparément), base remontée x^0,45 pour peindre dans le sombre puis redescendue ; alpha de la base (1080 et 4k) ; 4k = peinture agrandie Lanczos (assembler_avant.py)",
+ "controle": 0.6,
+ "graine": 13,
+ "largeur": 1920,
+ "profondeur": "chaine-images/finition-ep01/archive/avant_plan_base3d/avant_plan_profondeur.png",
+ "base_blender": "chaine-images/finition-ep01/archive/avant_plan_base3d/50_avant_plan.png (base CA2 02/12, + 4k/)",
+ "invite": "dark foreground of a gothic archive: a narrow dark wooden upright of a shelf on the left, worn and polished, a thin warm rim of lamplight on its edge from a lamp behind; a stack of heavy old registers bound in worn dark leather with small brass corner caps, plain blank spines without any lettering, frayed page edges, dust",
+ "negatif": "text, letters, title, lettering on the spine, numbers, labels, glyphs, runes, cross, skull, eye, face, candle, flame, extra light, glowing, carved ornament, wide pillar",
+ "valeurs": "p50 0,030 p99 0,160 (base 0,034 / 0,140)",
+ "valide": "en attente CA2"
+}
