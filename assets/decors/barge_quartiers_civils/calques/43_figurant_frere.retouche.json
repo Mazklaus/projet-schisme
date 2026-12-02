@@ -1,0 +1,25 @@
+{
+ "calque": "43_figurant_frere",
+ "methode": "A",
+ "sortie": "43_figurant_frere.png",
+ "auteur": "TP4",
+ "date": "2026-12-02",
+ "force": 0.65,
+ "controle": 0.6,
+ "base_blender": "chaine-images/retouche/frere_civils/frere.py (kit 5b v4c, tête nue, BRAS_CROISES=1 CROISE_DEG 84, PENCHE 5°, hanche_g -8 genou_g 14, TETE_DEG -25, rot -40), posé par poser_frere.py : pieds (1480, 870), 505 px",
+ "reglages": {
+  "graine": 13,
+  "largeur": 768,
+  "profondeur": "passe Blender",
+  "negatif": "knight, gold, bronze, copper, orange armor, statue"
+ },
+ "apres": [
+  "calque_figurant.py flou 0,5 contraste 0,95",
+  "os_frere.py valeur 1,0 (DA : -13 %, un ton sous Sefa) : armure en os gris chaud (teinte 38°, saturation ≤ 0,20), visage gardé, liseré de lampe à gauche, ombre portée noire sur la membrure (0,5) et ombre de contact ; liseré de fond assombri (sinon halo doublement éclairé)",
+  "visage gardé jusqu'au menton (x 1466-1538)",
+  "yeux_mats.py : pointes orangées des yeux éteintes (DA : jamais de regard lumineux)"
+ ],
+ "mesure_jeu": "capture tp4_civ8 : teinte médiane 36°, saturation médiane 0,18, p90 0,22",
+ "4k": "agrandissement Lanczos ×2 du calque 1080",
+ "statut": "v2 validé DA sous réserve de 2 retouches (valeur, yeux) faites ; zoom frere_v3_zoom1.jpg"
+}

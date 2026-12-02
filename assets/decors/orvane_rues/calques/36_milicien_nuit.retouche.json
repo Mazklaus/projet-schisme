@@ -1,0 +1,27 @@
+{
+ "methode": "A",
+ "auteur": "TP4",
+ "date": "2026-12-02",
+ "force": 0.55,
+ "controle": 0.6,
+ "reglages": {
+  "graine": 13,
+  "largeur": 768,
+  "profondeur": "passe Blender (prof_cadre.png)",
+  "fond": "capture en jeu de l'état divisée par le canvas_modulate"
+ },
+ "base_blender": "/mnt/project-files/etude-heresie/chaine-images/retouche/milicien_rues/mort.py (caméra du décor ; Soldate de soldat_A.py couchée face contre le pavé, tête (938, 872), pieds (993, 940))",
+ "4k": "agrandissement Lanczos ×2 du calque 1080",
+ "statut": "à valider DA (captures en jeu des quatre états, chaine-images/retouche/milicien_rues/milicien_4etats_zoom2.jpg)",
+ "calque": "36_milicien_nuit",
+ "sortie": "36_milicien_nuit.png",
+ "etat_rendu": "nuit",
+ "contenu": "même milicien, braises du brasero (nuit)",
+ "apres": [
+  "drapeau_bande.py (désaturé 0,8)",
+  "haut du dos crème assombri de 35 %",
+  "calque_figurant.py flou 0,5 contraste 0,95",
+  "ombre_blender.py : ombre portée Blender",
+  "retouche_da.py (DA 02/12) : pourpre du drapeau -15 % de saturation"
+ ]
+}

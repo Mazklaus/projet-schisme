@@ -150,6 +150,65 @@
       "derriere_figures": true
     },
     {
+      "fichier": "calques/36_ligne_armee.png",
+      "ordre": 36,
+      "parallaxe": 1.0,
+      "normal": "calques/36_ligne_armee_normal.png",
+      "eclaire": true,
+      "etat": [
+        "aube_naissante",
+        "aube"
+      ],
+      "derriere_figures": true,
+      "methode_a": "TP4 : ligne de l'Armée derrière le muret (fiche LD 29), contre-jour d'aube ; variante nuit : 36_ligne_armee_nuit.png"
+    },
+    {
+      "fichier": "calques/36_ligne_armee_nuit.png",
+      "ordre": 36,
+      "parallaxe": 1.0,
+      "normal": "calques/36_ligne_armee_nuit_normal.png",
+      "eclaire": true,
+      "etat": "nuit",
+      "derriere_figures": true,
+      "methode_a": "TP4 : ligne de l'Armée, liseré chaud du brasero de la barricade"
+    },
+    {
+      "fichier": "calques/36_milicien.png",
+      "normal": "calques/36_milicien_normal.png",
+      "etat": [
+        "aube_naissante",
+        "aube"
+      ],
+      "ordre": 36,
+      "parallaxe": 1.0,
+      "eclaire": true,
+      "derriere_figures": true,
+      "distance_m": 7.0,
+      "methode_a": "TP4 : milicien mort face contre le pavé au pied du mur de droite (concordance c04 poi_milicien, place LD 02/12 : tête (938, 872), pieds (993, 940)), drapeau d'Orvane plié sous le bras, casque renversé à côté"
+    },
+    {
+      "fichier": "calques/36_milicien_nuit.png",
+      "normal": "calques/36_milicien_nuit_normal.png",
+      "etat": "nuit",
+      "ordre": 36,
+      "parallaxe": 1.0,
+      "eclaire": true,
+      "derriere_figures": true,
+      "distance_m": 7.0,
+      "methode_a": "TP4 : milicien mort, variante nuit (braises du brasero)"
+    },
+    {
+      "fichier": "calques/36_milicien_drap.png",
+      "normal": "calques/36_milicien_drap_normal.png",
+      "etat": "matin",
+      "ordre": 36,
+      "parallaxe": 1.0,
+      "eclaire": true,
+      "derriere_figures": true,
+      "distance_m": 7.0,
+      "methode_a": "TP4 : le milicien sous un drap au même endroit (retombée, ligne 21 « des corps sous des draps », LD 02/12)"
+    },
+    {
       "fichier": "calques/37_brume.png",
       "ordre": 37,
       "fusion": "mélange (alpha)",
