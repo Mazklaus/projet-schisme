@@ -187,11 +187,6 @@
       "contenu": "la couronne couchée au sol (objet manipulable : à détacher pour l'animation de Dremm)"
     },
     {
-      "fichier": "calques/gabarit_40_personnages.png",
-      "auteur": "CA2 → CA1",
-      "contenu": "Vaskar (de dos) [987, 801], Dremm (ramasse la couronne) [1314, 783], frère [736, 658], frère [790, 629], frère [1028, 626]"
-    },
-    {
       "fichier": "calques/46_reflet_couronne.png",
       "mode": "additif",
       "auteur": "CA2",
@@ -223,5 +218,13 @@
       "contenu": "poussière dans les rais"
     }
   ],
-  "statut": "en revue DA"
+  "statut": "en revue DA",
+  "calques_retires": [
+    {
+      "fichier": "calques/gabarit_40_personnages.png",
+      "auteur": "CA2 → CA1",
+      "contenu": "Vaskar (de dos) [987, 801], Dremm (ramasse la couronne) [1314, 783], frère [736, 658], frère [790, 629], frère [1028, 626]",
+      "retrait": "gabarit (règle GD 30/11), retiré à la synchro"
+    }
+  ]
 }

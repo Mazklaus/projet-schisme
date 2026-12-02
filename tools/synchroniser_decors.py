@@ -103,6 +103,15 @@ def json_cible(src: pathlib.Path, ident: str, m: dict, extras: list) -> dict:
                 if alt.exists():
                     extras.append(alt)
             c["fichier"] = f"calques/{orig.name}"
+    # Règle GD (30/11) : aucun gabarit dans une scène. Les fiches de CA2 qui en listent encore
+    # (décors de l'ép. 2) les voient rangés dans « calques_retires » au passage dans le dépôt.
+    if isinstance(plan.get("calques"), list):
+        gabarits = [c for c in plan["calques"] if isinstance(c, dict)
+                    and pathlib.PurePosixPath(str(c.get("fichier", ""))).name.startswith("gabarit_")]
+        if gabarits:
+            plan["calques"] = [c for c in plan["calques"] if c not in gabarits]
+            retires = plan.get("calques_retires") if isinstance(plan.get("calques_retires"), list) else []
+            plan["calques_retires"] = retires + [dict(c, retrait="gabarit (règle GD 30/11), retiré à la synchro") for c in gabarits]
     return fusion(plan, m.get("surcharges", {}).get(ident, {}))
 
 

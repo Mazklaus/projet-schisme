@@ -101,17 +101,6 @@
       "contenu": "table d'écriture et feuillets, encrier, lampe à cage, couchette, malle, tabouret"
     },
     {
-      "fichier": "calques/gabarit_40_personnages.png",
-      "auteur": "CA2 → CA1",
-      "contenu": "Sefa assise [821, 743] ; Vaskar debout [1093, 735], la tête à 2 cm des poutres"
-    },
-    {
-      "fichier": "calques/gabarit_41_lisere_vaskar.png",
-      "mode": "additif",
-      "auteur": "CA2 → CA1",
-      "contenu": "liseré côté hublot, #B8CCE0, état hublot seulement"
-    },
-    {
       "fichier": "calques/46_lampe.png",
       "mode": "additif",
       "auteur": "CA2",
@@ -130,5 +119,20 @@
       "contenu": "liseré du chambranle, teinté par état"
     }
   ],
-  "statut": "en revue DA"
+  "statut": "en revue DA",
+  "calques_retires": [
+    {
+      "fichier": "calques/gabarit_40_personnages.png",
+      "auteur": "CA2 → CA1",
+      "contenu": "Sefa assise [821, 743] ; Vaskar debout [1093, 735], la tête à 2 cm des poutres",
+      "retrait": "gabarit (règle GD 30/11), retiré à la synchro"
+    },
+    {
+      "fichier": "calques/gabarit_41_lisere_vaskar.png",
+      "mode": "additif",
+      "auteur": "CA2 → CA1",
+      "contenu": "liseré côté hublot, #B8CCE0, état hublot seulement",
+      "retrait": "gabarit (règle GD 30/11), retiré à la synchro"
+    }
+  ]
 }

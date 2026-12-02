@@ -125,17 +125,6 @@
       "contenu": "éboulis, sentier en lacets"
     },
     {
-      "fichier": "calques/gabarit_40_personnages.png",
-      "auteur": "CA2 → CA1",
-      "contenu": "Vaskar [560, 905], Venn (s'arrête) [900, 800], frère (hors sentier) [700, 770], frère [250, 1030], Krenn (en tête) [1440, 612]"
-    },
-    {
-      "fichier": "calques/gabarit_41_lisere_figures.png",
-      "mode": "additif",
-      "auteur": "CA2 → CA1",
-      "contenu": "liseré des figures côté forteresse ; teinte #9FD8B0, énergie par état (0 / 0,8 / 0,3) : à reporter sur les calques 40 de CA1"
-    },
-    {
       "fichier": "calques/46_vox.png",
       "mode": "additif",
       "auteur": "CA2",
@@ -166,5 +155,20 @@
       "contenu": "pluie fine, tombe vers la gauche"
     }
   ],
-  "statut": "en revue DA"
+  "statut": "en revue DA",
+  "calques_retires": [
+    {
+      "fichier": "calques/gabarit_40_personnages.png",
+      "auteur": "CA2 → CA1",
+      "contenu": "Vaskar [560, 905], Venn (s'arrête) [900, 800], frère (hors sentier) [700, 770], frère [250, 1030], Krenn (en tête) [1440, 612]",
+      "retrait": "gabarit (règle GD 30/11), retiré à la synchro"
+    },
+    {
+      "fichier": "calques/gabarit_41_lisere_figures.png",
+      "mode": "additif",
+      "auteur": "CA2 → CA1",
+      "contenu": "liseré des figures côté forteresse ; teinte #9FD8B0, énergie par état (0 / 0,8 / 0,3) : à reporter sur les calques 40 de CA1",
+      "retrait": "gabarit (règle GD 30/11), retiré à la synchro"
+    }
+  ]
 }

@@ -142,11 +142,6 @@
       "note": "distance : 9 à 14 m (valeur représentative ci-dessus)"
     },
     {
-      "fichier": "calques/gabarit_40_personnages.png",
-      "auteur": "CA2 → CA1",
-      "contenu": "gabarits : Vaskar (de dos) [816, 923], Krenn [1162, 782], Frère [1406, 736], Dremm (préside) [1390, 676], officier [1247, 650], officier [824, 661], officier [1015, 645]"
-    },
-    {
       "fichier": "calques/45_hololith.png",
       "mode": "additif",
       "auteur": "CA2",
@@ -178,5 +173,13 @@
       "contenu": "poussière dans le faisceau de l'oculus"
     }
   ],
-  "statut": "en revue DA"
+  "statut": "en revue DA",
+  "calques_retires": [
+    {
+      "fichier": "calques/gabarit_40_personnages.png",
+      "auteur": "CA2 → CA1",
+      "contenu": "gabarits : Vaskar (de dos) [816, 923], Krenn [1162, 782], Frère [1406, 736], Dremm (préside) [1390, 676], officier [1247, 650], officier [824, 661], officier [1015, 645]",
+      "retrait": "gabarit (règle GD 30/11), retiré à la synchro"
+    }
+  ]
 }

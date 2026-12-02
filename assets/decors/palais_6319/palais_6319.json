@@ -191,26 +191,6 @@
       "note": "distance : 2 à 120 m (valeur représentative ci-dessus)"
     },
     {
-      "fichier": "calques/gabarit_25_dixieme.png",
-      "auteur": "CA2 → CA1",
-      "contenu": "la 10e monte l'escalier (silhouettes blanches, Loken non distingué)"
-    },
-    {
-      "fichier": "calques/gabarit_34_gardes.png",
-      "auteur": "CA2 → CA1",
-      "contenu": "garde d'apparat mort (poi_garde), garde à genoux (garde_apparat)"
-    },
-    {
-      "fichier": "calques/gabarit_40_personnages.png",
-      "auteur": "CA2 → CA1",
-      "contenu": "la 27e : Vaskar [1142, 847], Krenn [1259, 759], Frère [780, 743], frère [685, 706], frère [1307, 687]"
-    },
-    {
-      "fichier": "calques/gabarit_48_horus.png",
-      "auteur": "CA2 → CA1",
-      "contenu": "Horus au sommet de la tour, état eclair seulement"
-    },
-    {
       "fichier": "calques/46_feux.png",
       "mode": "additif",
       "auteur": "CA2",
@@ -242,5 +222,31 @@
       "contenu": "cendres en suspension"
     }
   ],
-  "statut": "en revue DA"
+  "statut": "en revue DA",
+  "calques_retires": [
+    {
+      "fichier": "calques/gabarit_25_dixieme.png",
+      "auteur": "CA2 → CA1",
+      "contenu": "la 10e monte l'escalier (silhouettes blanches, Loken non distingué)",
+      "retrait": "gabarit (règle GD 30/11), retiré à la synchro"
+    },
+    {
+      "fichier": "calques/gabarit_34_gardes.png",
+      "auteur": "CA2 → CA1",
+      "contenu": "garde d'apparat mort (poi_garde), garde à genoux (garde_apparat)",
+      "retrait": "gabarit (règle GD 30/11), retiré à la synchro"
+    },
+    {
+      "fichier": "calques/gabarit_40_personnages.png",
+      "auteur": "CA2 → CA1",
+      "contenu": "la 27e : Vaskar [1142, 847], Krenn [1259, 759], Frère [780, 743], frère [685, 706], frère [1307, 687]",
+      "retrait": "gabarit (règle GD 30/11), retiré à la synchro"
+    },
+    {
+      "fichier": "calques/gabarit_48_horus.png",
+      "auteur": "CA2 → CA1",
+      "contenu": "Horus au sommet de la tour, état eclair seulement",
+      "retrait": "gabarit (règle GD 30/11), retiré à la synchro"
+    }
+  ]
 }

@@ -104,20 +104,10 @@
       "contenu": "7 navettes civiles (5 posées, rampes abaissées ; 2 en approche) ; absent en état vide"
     },
     {
-      "fichier": "calques/gabarit_34_foule.png",
-      "auteur": "CA2 → CA1",
-      "contenu": "foule des remembrancers et leurs malles (gabarit de densité)"
-    },
-    {
       "fichier": "calques/45_galerie.png",
       "normal": "calques/45_galerie_normal.png",
       "auteur": "CA2",
       "contenu": "balustrade de marbre et laiton, sol de la galerie, pilier à gauche (8 %)"
-    },
-    {
-      "fichier": "calques/gabarit_40_personnages.png",
-      "auteur": "CA2 → CA1",
-      "contenu": "Sefa [1330, 830] à la rambarde ; le poète [560, 960] qui court"
     },
     {
       "fichier": "calques/46_feux.png",
@@ -132,5 +122,19 @@
       "contenu": "liseré de la main courante et du pilier"
     }
   ],
-  "statut": "en revue DA"
+  "statut": "en revue DA",
+  "calques_retires": [
+    {
+      "fichier": "calques/gabarit_34_foule.png",
+      "auteur": "CA2 → CA1",
+      "contenu": "foule des remembrancers et leurs malles (gabarit de densité)",
+      "retrait": "gabarit (règle GD 30/11), retiré à la synchro"
+    },
+    {
+      "fichier": "calques/gabarit_40_personnages.png",
+      "auteur": "CA2 → CA1",
+      "contenu": "Sefa [1330, 830] à la rambarde ; le poète [560, 960] qui court",
+      "retrait": "gabarit (règle GD 30/11), retiré à la synchro"
+    }
+  ]
 }
