@@ -133,7 +133,10 @@
       "auteur": "CA2 / TP2 (v2)",
       "contenu": "pupitre, livre ouvert, encrier, socle de la lumen découpé de la même 20_salle retouchée (alpha de la découpe éclairée CA2) : à poser devant les personnages qui passent derrière",
       "retouche": "calques/35_pupitre.retouche.json",
-      "distance_m": 5.6
+      "distance_m": 5.6,
+      "lumiere": false,
+      "ambiance": false,
+      "note_lumiere_0212": "Lead 02/12 (CA1, DA) : hors Light2D et hors ambiance comme 36, 37 et 40 ; la lumen (#FFB868) s'ajoutait à la lumière peinte et brûlait la page de droite en vert citron"
     },
     {
       "fichier": "calques/36_lutrin.png",
@@ -154,7 +157,8 @@
       "lumiere": false,
       "ambiance": false,
       "contenu": "avant-bras et mains de Varo posés sur le plateau, avec leur ombre de contact ; au-dessus de 35_pupitre et 36_lutrin, sous 40_personnages",
-      "note_lead": "même distance que 25_personnages_fond pour que les bras suivent le corps"
+      "note_lead": "même distance que 25_personnages_fond pour que les bras suivent le corps",
+      "retouche": "calques/37_mains_varo.retouche.json"
     },
     {
       "fichier": "calques/40_personnages.png",

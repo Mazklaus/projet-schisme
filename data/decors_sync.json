@@ -234,7 +234,7 @@
  },
  "barge_quartiers_codicier": {
   "fichiers": {
-   "barge_quartiers_codicier.json": "b3dba5ddbdd70b0e6f629295df3262a6",
+   "barge_quartiers_codicier.json": "c62107d16b597591862ef3d81e9bd25f",
    "calques/10_voute.png": "6c152c9ed43e52d33a7d17b4924cd905",
    "calques/10_voute_normal.png": "08a4221254f8de95230ac23d454e51d0",
    "calques/20_salle.png": "a4de13e171c23e99527b19b48916d346",
@@ -254,6 +254,7 @@
    "calques/36_lutrin_normal.png": "5deeca14b4d8cbb657115df36d62c45e",
    "calques/36_lutrin_ombre.png": "849f6ae9004fe4c38bcb1dce7575ad6c",
    "calques/37_mains_varo.png": "7f8228d06380e2a99e95f4efe8fce46f",
+   "calques/37_mains_varo.retouche.json": "70ea2640148498da86cac6ad8a4e4656",
    "calques/40_personnages.png": "a711a86ba19dcb52a6e20bca9c6b6e95",
    "calques/40_personnages.retouche.json": "51c2a52eb409939d6b02b6572c4de52e",
    "calques/40_personnages_ombre.png": "68167a60bd186d657a68001ed319db59",
