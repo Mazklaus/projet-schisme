@@ -212,6 +212,20 @@
           ],
           "regard": "haut"
         }
+      ],
+      "calques": [
+        {
+          "calque": "Calque_45_hololith",
+          "anim": "disparaitre",
+          "duree": 0.0,
+          "_note": "GD 02/12 (retour DA) : l'hololithe est éteint pendant l'entrée jouable ; il s'allume au nœud du briefing"
+        },
+        {
+          "calque": "Calque_41_lisere_holo",
+          "anim": "disparaitre",
+          "duree": 0.0,
+          "_note": "GD 02/12 (retour DA) : l'hololithe est éteint pendant l'entrée jouable ; il s'allume au nœud du briefing"
+        }
       ]
     },
     "briefing": {
@@ -375,6 +389,18 @@
         }
       ],
       "calques": [
+        {
+          "calque": "Calque_45_hololith",
+          "anim": "apparaitre",
+          "duree": 0.6,
+          "son": "hololithe_allume",
+          "_note": "GD 02/12 : l'hololithe s'allume au nœud de sa narration, avec son son"
+        },
+        {
+          "calque": "Calque_41_lisere_holo",
+          "anim": "apparaitre",
+          "duree": 0.6
+        },
         {
           "calque": "Calque_45_hololith",
           "anim": "hololithe",
