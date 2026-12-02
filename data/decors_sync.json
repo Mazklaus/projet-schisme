@@ -416,7 +416,7 @@
    "calques/51_lisere.png": "14c4d01382d41d9c7cc112db04326ee4",
    "calques/60_brume.png": "7c55823fcb35e152cc7dbbcf97278c68",
    "calques/90_braises.png": "489aa3dc9dfeb22820baa7e961a7d086",
-   "nikaea_feu.json": "7bf2ed0281d4ea4ea32bcb0290fbbbcf"
+   "nikaea_feu.json": "bc119b09861caad00d4239c0c92004dd"
   },
   "source": "episode-02/nikaea_feu"
  },
@@ -939,7 +939,7 @@
    "calques/46_lumens.png": "8def0c1ec990a29674f86fd70289b6df",
    "calques/50_avant_plan.png": "cf023b11c2a7fe1fe1c294bff76a72ab",
    "calques/51_lisere.png": "2e0d57c3f69bedf280d11880fab62b41",
-   "vs_ateliers.json": "26f6491e1958d1ab5764a89a79d81b50"
+   "vs_ateliers.json": "8dadef17c0d9867527b7d07fba5d0aee"
   },
   "source": "episode-02/vs_ateliers"
  },
@@ -1095,7 +1095,7 @@
    "calques/bannieres_oeil/35_bannieres_ombre.png": "c55a090d1a243ba8055e724e856f4194",
    "calques/bannieres_oeil/46_lumens.png": "c137fe08ac0a070bc7e468270108078e",
    "calques/bannieres_oeil/47_faisceaux.png": "d06496f9ad3cee7ca4ec73bcdeba0ba4",
-   "vs_grand_hangar.json": "c4dc59c2afcf44824bd8a793c048fedf"
+   "vs_grand_hangar.json": "3b5be76c57325b467b750018b80d6101"
   },
   "source": "episode-02/vs_grand_hangar"
  },
