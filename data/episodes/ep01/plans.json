@@ -851,5 +851,28 @@
         "courbe": "douce"
       }
     ]
+  },
+  "milicien_sol": {
+    "decor": "orvane_rues",
+    "sequence": [
+      {
+        "position": [
+          975,
+          890
+        ],
+        "zoom": 2.4,
+        "duree": 0
+      },
+      {
+        "position": [
+          970,
+          895
+        ],
+        "zoom": 2.6,
+        "duree": 6,
+        "courbe": "lineaire"
+      }
+    ],
+    "_note_ld": "LD 02/12 (concordance c04_236-237) : le milicien mort peint par TP4 (36_milicien*, tête (938, 872), pieds (993, 940), x 880 à 1060) et le drapeau d'Orvane plié sous son bras ; Vaskar au poi (1380, 1000) reste hors champ."
   }
 }
