@@ -13,13 +13,14 @@
       120
     ],
     "personnage": "vaskar_enfant",
-    "echelle": 0.55,
+    "echelle": 0.1833,
     "declencheurs": [
       {
         "x": 1180,
         "noeud": "cthonia_proche"
       }
-    ]
+    ],
+    "_echelle_note": "Lead 02/12 : rig vaskar_enfant v5 de CA1 agrandi x3, échelle divisée par 3 (0,55 → 0,1833)"
   },
   "ouverture": {
     "pois": {
@@ -177,7 +178,7 @@
           ],
           "duree": 1.2,
           "courbe": "sortie",
-          "echelle": 0.75
+          "echelle": 0.25
         },
         {
           "id": "dremm_enfant",
@@ -222,7 +223,7 @@
           ],
           "duree": 3.0,
           "courbe": "lineaire",
-          "echelle": 0.75
+          "echelle": 0.25
         },
         {
           "id": "dremm_enfant",
@@ -269,7 +270,7 @@
             1300,
             800
           ],
-          "echelle": 0.75,
+          "echelle": 0.25,
           "regard": "haut"
         },
         {
