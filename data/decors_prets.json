@@ -230,6 +230,24 @@
         "brasero_boucle"
       ],
       "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus"
+    },
+    "vs_grand_hangar": {
+      "boucles": [
+        "champ_boucle"
+      ],
+      "_note_boucles": "Sound Designer 02/12, méthode A : le champ bleu de la bouche du hangar porte sa boucle"
+    },
+    "vs_ateliers": {
+      "boucles": [
+        "e2_peinture_boucle"
+      ],
+      "_note_boucles": "Sound Designer 02/12, méthode A : les cabines et leur brume portent la boucle de fond de zone (feuille du LD, 6.3)"
+    },
+    "nikaea_feu": {
+      "boucles": [
+        "brasero_boucle"
+      ],
+      "_note_boucles": "Sound Designer 02/12, méthode A : le feu visible (calques 44, 45, 90) porte sa boucle ; amb_e2_nikaea_feu ne le mixe pas"
     }
   },
   "_maquette_ep02": "02/12 Lead (programme du GD) : décors de l'ép. 2 importés en maquette pour rendre l'ép. 2 jouable. Être listé ici ne vaut aucun statut : hors pret_jeu et hors fini tant que la DA et le GD ne les ont pas validés en jeu."
