@@ -280,6 +280,7 @@ static var _shader_vivant: Shader
 
 var taille := Vector2.ZERO
 var calques: Array[Parallax2D] = []
+var _flotte: Array[Sprite2D] = []
 
 
 func _ready() -> void:
@@ -409,6 +410,10 @@ static func depuis_planche(g: Dictionary, dossier: String) -> Dictionary:
 			c.derriere_figures = true
 		if typeof(k.get("fenetre")) == TYPE_STRING and ResourceLoader.exists(dossier.path_join(k.fenetre)):
 			c.fenetre = k.fenetre
+		if typeof(k.get("flotte")) == TYPE_ARRAY:
+			# Transports qui dérivent (orvane_aube, DA 02/12) : un sprite par vaisseau, voir _poser_flotte.
+			c.flotte = k.flotte.filter(func(v): return typeof(v) == TYPE_DICTIONARY \
+					and ResourceLoader.exists(dossier.path_join(String(v.get("sprite", "")))))
 		for cle in ["etat", "intensite_par_etat", "couleur_intensite_par_etat", "modulate_par_etat", "boucle"]:
 			if k.has(cle):
 				c[cle] = k[cle]
@@ -1415,6 +1420,8 @@ static func _tache(taille: int, coeur: float) -> GradientTexture2D:
 func _process(_delta: float) -> void:
 	# Scintillement des feux : bruit lent et propre à chaque lumière.
 	var t := Time.get_ticks_msec() / 1000.0
+	if has_meta("flotte_depart_s"):
+		_animer_flotte(t)
 	if not has_meta("calques_suivis_lies"):
 		set_meta("calques_suivis_lies", true)
 		_lier_calques_a_la_lumiere()
@@ -1657,8 +1664,87 @@ func _creer_calque(dossier: String, k: Dictionary, index: int) -> Parallax2D:
 		couche.add_child(ombre)
 	if k.has("fenetre"):
 		_poser_fenetre(couche, sprite, dossier.path_join(k.fenetre))
+	if typeof(k.get("flotte")) == TYPE_ARRAY and not k.flotte.is_empty():
+		_poser_flotte(sprite, dossier, k.flotte)
 	add_child(couche)
 	return couche
+
+
+## Flotte qui dérive (60_vaisseaux d'orvane_aube, DA 02/12) : le calque complet reste l'« Image »
+## (états, budget, secours) mais n'est plus dessiné ; chaque vaisseau est un sprite enfant, qui
+## hérite du modulate de l'état, posé à son coin et déplacé par position_vol().
+func _poser_flotte(sprite: Sprite2D, dossier: String, flotte: Array) -> void:
+	sprite.self_modulate.a = 0.0
+	sprite.material = null
+	for v in flotte:
+		var s := Sprite2D.new()
+		var tex := CanvasTexture.new()
+		tex.diffuse_texture = load(dossier.path_join(String(v.sprite)))
+		s.texture = tex
+		s.centered = false
+		s.light_mask = sprite.light_mask
+		s.set_meta("vol", v)
+		s.name = "Vaisseau_%s" % String(v.sprite).get_file().get_basename()
+		s.position = position_vol(v, 0.0, Vector2(tex.diffuse_texture.get_size()), taille.x)
+		sprite.add_child(s)
+		_flotte.append(s)
+	# INF : départ pris à la première image (une valeur négative est un départ légitime).
+	set_meta("flotte_depart_s", INF)
+
+
+## Position d'un vaisseau au temps t (s) : il avance vers la droite à vitesse_px_s depuis coin_px.
+## « arret_x » : coin gauche où il s'arrête en freinant (il ne croise pas l'obstacle qui suit) ;
+## sinon il sort entièrement du cadre, attend pause_s, rentre par la gauche et s'arrête à
+## « retour_x » (ou reboucle si retour_x est nul). Tangage vertical sinusoïdal, sans saut.
+static func position_vol(v: Dictionary, t: float, taille_sprite: Vector2, largeur: float) -> Vector2:
+	var x0 := float(v.coin_px[0])
+	var y0 := float(v.coin_px[1])
+	var vit := maxf(float(v.get("vitesse_px_s", 2.0)), 0.01)
+	var w := taille_sprite.x
+	var x := x0
+	if v.get("arret_x") != null:
+		x = _approche(x0, float(v.arret_x), vit, t, float(v.get("freinage_px", 60.0)))
+	else:
+		var te := (largeur - x0) / vit
+		if t < te:
+			x = x0 + vit * t
+		else:
+			var t2 := t - te - float(v.get("pause_s", 6.0))
+			if t2 < 0.0:
+				x = largeur
+			elif v.get("retour_x") != null:
+				x = _approche(-w, float(v.retour_x), vit, t2, float(v.get("freinage_px", 60.0)))
+			else:
+				var traversee := (largeur + w) / vit
+				var t3 := fmod(t2, traversee + float(v.get("pause_s", 6.0)))
+				x = -w + vit * t3 if t3 < traversee else largeur
+	var per := maxf(float(v.get("periode_s", 8.0)), 0.1)
+	var y := y0 + float(v.get("tangage_px", 0.0)) * sin(TAU * t / per + float(v.get("phase", 0.0)))
+	return Vector2(x, y)
+
+
+## Avance de xs vers xt à vitesse constante, puis freine sur les « freinage » derniers pixels
+## (vitesse continue, arrêt asymptotique).
+static func _approche(xs: float, xt: float, vit: float, t: float, freinage: float) -> float:
+	var d := xt - xs
+	if d <= 0.0:
+		return xs
+	var f := minf(freinage, d)
+	var t1 := (d - f) / vit
+	if t < t1:
+		return xs + vit * t
+	return xt - f * exp(-(t - t1) * vit / f)
+
+
+func _animer_flotte(t: float) -> void:
+	var t0: float = get_meta("flotte_depart_s")
+	if is_inf(t0):
+		t0 = t
+		set_meta("flotte_depart_s", t0)
+	for s in _flotte:
+		if is_instance_valid(s):
+			var d: Texture2D = (s.texture as CanvasTexture).diffuse_texture
+			s.position = position_vol(s.get_meta("vol"), t - t0, Vector2(d.get_size()), taille.x)
 
 
 ## Fenêtre de découpe fixe (étendards d'orvane_aube, CA2 01/12) : alpha = 1 - décor devant.
