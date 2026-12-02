@@ -475,7 +475,40 @@
         "tenue_s": 3.6,
         "sortie_s": 0.8,
         "_note": "Plan des trophées (choix_ep01_plaque == 2) : la plaque entre le croc d'ork et la bannière brûlée. TP2 v2b sur rendu CA1, commande GD 30/11."
-      }
+      },
+      "etats": [
+        [
+          "pur",
+          1.0
+        ]
+      ]
+    },
+    "message_ilse_vivante": {
+      "etats": [
+        [
+          "serviteur",
+          0.0
+        ]
+      ],
+      "_note": "LD 02/12 : le serviteur de TP4 (calque 41_serviteur, plaque et mot) n'existe que pendant le message (états du décor, Lead #320)."
+    },
+    "mot_connu": {
+      "etats": [
+        [
+          "serviteur_mot",
+          0.0
+        ]
+      ],
+      "_note": "LD 02/12 : variante du serviteur avec le mot seul (41_serviteur_mot)."
+    },
+    "plaque_gardee": {
+      "etats": [
+        [
+          "pur",
+          1.0
+        ]
+      ],
+      "_note": "LD 02/12 : le serviteur repart (retour à l'état pur du décor)."
     }
   },
   "depart": {
