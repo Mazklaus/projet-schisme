@@ -1,0 +1,37 @@
+{
+ "entree": "essais/porteur/x3b/porteur_fig.png",
+ "sortie": "essais/porteur/p2_s13.png",
+ "date": "2026-12-02T03:31:15",
+ "modeles": [
+  "Lykon/dreamshaper-xl-lightning",
+  "diffusers/controlnet-depth-sdxl-1.0-small",
+  "madebyollin/sdxl-vae-fp16-fix"
+ ],
+ "invite": "giant warrior in bone-white ceramite power armour seen from behind, closed helmet, rounded pauldrons, flat backpack, holding a small worn brass box in his hand, matte weathered ceramite, rough worn plates, chipped beveled edges, dark grey joint bellows, oil painting, space marine, giant warrior in ornate white ceramite power armour with gold trim, huge rounded pauldrons, purity seals, scratched enamel, battle-worn, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+ "invite_negative": "face, eyes, glowing eyes, skull, spike, horns, cross, glyphs, letters, runes, numbers, dial, grid, emblem, knight, visor, gold helmet, glossy, shiny, plastic, toy, figurine, robot, new light sources, glow, flames, weapon, gun, sword, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon, glowing visor",
+ "reglages": {
+  "modele": "xl",
+  "preset": "astartes",
+  "invite": "giant warrior in bone-white ceramite power armour seen from behind, closed helmet, rounded pauldrons, flat backpack, holding a small worn brass box in his hand, matte weathered ceramite, rough worn plates, chipped beveled edges, dark grey joint bellows, oil painting",
+  "force": 0.5,
+  "pas": 8,
+  "cfg": 2.0,
+  "controle": 0.65,
+  "largeur": 1024,
+  "profondeur": "essais/porteur/x3b/porteur_vox_prof.png",
+  "fond": "3C322A",
+  "marge": 0.08,
+  "alpha_nouveau": false,
+  "lumiere": 10.0,
+  "couleur": 0.7,
+  "composantes": false,
+  "masque": "",
+  "proteger": "",
+  "negatif": "face, eyes, glowing eyes, skull, spike, horns, cross, glyphs, letters, runes, numbers, dial, grid, emblem, knight, visor, gold helmet, glossy, shiny, plastic, toy, figurine, robot, new light sources, glow, flames, weapon, gun, sword",
+  "identite": "",
+  "identite_force": 0.6,
+  "graines": "13"
+ },
+ "statut": "essai",
+ "note": "Porteur v2 (02/12, refus GD) : frère générique 5b, coude plié (épaule -35, écart -48, coude -42), rendu x3 éclairé, retoucher ; valeurs_lit, nettoie_lit, lentille recollée du rendu, recolle_reduit, décalage 1 px (lentille 880). SANS accord : Gameplay applique l accord os #251. Statut à passer à fige quand la DA a choisi et le GD valide."
+}
