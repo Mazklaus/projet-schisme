@@ -232,5 +232,5 @@
       "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus"
     }
   },
-  "_maquette_ep02": "02/12 Lead (programme du GD) : décors de l'ép. 2 gelés par CA2 encore « en revue DA », importés en maquette pour rendre l'ép. 2 jouable ; leur statut reste celui de la source."
+  "_maquette_ep02": "02/12 Lead (programme du GD) : décors de l'ép. 2 importés en maquette pour rendre l'ép. 2 jouable. Être listé ici ne vaut aucun statut : hors pret_jeu et hors fini tant que la DA et le GD ne les ont pas validés en jeu."
 }

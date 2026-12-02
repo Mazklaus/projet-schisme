@@ -2,6 +2,8 @@
   "id": "ep02",
   "numero": 2,
   "titre": "Le nom",
+  "publiable": false,
+  "_publiable": "GD 02/12 : faux tant que l'ép. 2 est en maquette ; une release ne le propose ni au menu ni en fin d'ép. 1 (builds de développement : oui).",
   "chapitres": [
     {
       "id": "c01",

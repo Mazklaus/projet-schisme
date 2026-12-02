@@ -66,3 +66,12 @@ func test_continuer_vers_l_episode_suivant_garde_les_choix() -> void:
 	assert_false(Jeu.etat.drapeaux.has("ep01_local_test"), "clé locale de l'ép. 1 purgée")
 	assert_eq(Sauvegarde.lire(0).episode, "ep02", "sauvegardé au départ de l'ép. 2")
 	Sauvegarde.effacer(0)
+
+
+func test_episode_en_maquette_absent_d_une_release() -> void:
+	# GD 02/12 : une release de l'ép. 1 n'ouvre pas un ép. 2 en maquette.
+	var ep2 := Catalogue.episode("ep02")
+	assert_false(ep2.get("publiable", true), "ép. 2 en maquette")
+	assert_false(Catalogue.dans_ordre(ep2, false), "release : ni menu ni « Épisode suivant »")
+	assert_true(Catalogue.dans_ordre(ep2, true), "build de développement : jouable")
+	assert_true(Catalogue.dans_ordre(Catalogue.episode("ep01"), false), "sans clé : publiable")
