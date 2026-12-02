@@ -103,6 +103,7 @@ python3 tools/son/encoder_ogg.py /tmp/wav_e2 assets/audio
 | `amb_e2_tour` | `amb_tour` | 7003 | ch. 1, le flanc pendant qu'Horus monte à la tour | Boucle de 40 s : la bataille qui se tait par vagues, tirs lointains, vent en hauteur, feux |
 | `sfx_e2_teleport` | `sfx_teleport` | 7004 | ch. 1, l'éclair au sommet de la tour | L'air qui se charge, l'implosion, le tonnerre qui roule (8 s avec la réverbération) |
 | `sfx_e2_tir_unique` | `sfx_tir_unique` | 7005 | ch. 1, Horus tue l'« Empereur » | Un seul coup très loin et ses trois échos sur les façades |
+| `sfx_e2_chute_cape` | `sfx_chute_cape` | 7013–7014 | ch. 1, ciné 1.5 « La chute » : part à t = 4,0 | Le faux Empereur tombe de la tour, vu de loin, 4,5 s en accélérant : la cape claque de plus en plus vite (5 à 16 coups par seconde), l'air sourd monte avec la vitesse (+17 dB), puis coupure nette derrière les toits, sans impact ; 0,5 s de silence. 5 s |
 | `amb_e2_palais_soir` | `amb_palais_soir` | 7006 | ch. 1, le palais pris le soir (`palais_salle_trone`) | Boucle de 45 s : salle du trône vide, vent par les vitres brisées, fontaine qui goutte, pas lointains |
 | `sfx_e2_couronne` | `sfx_couronne` | 7007 | ch. 1, Dremm jette la couronne | L'or creux sur le marbre, les rebonds, la couronne qui tourne sur sa tranche |
 | `amb_e2_navettes` | `amb_navettes` | 7008 | ch. 2, arrivée des civils (`vs_grand_hangar`) | Boucle de 50 s : turbines, foule civile sans mots, malles, signal de bord à deux tons (aucune annonce parlée) |
@@ -262,3 +263,4 @@ Les 12 ambiances `e3_*` posées par le Narrative Designer (§5 de `episode-03/mi
 | `mus_e3_legion_lente` | `mus_e3_legion_lente` | 7592 | les portes du temple | La Légion une seule fois, ralentie de moitié, un cor seul dont la dernière note s'affaisse. 20 s |
 | `mus_archive` | `mus_archive` | 7594 | les archives des chapitres | Le motif de l'archive à la harpe puis aux cordes, sur le ré grave. 16 s |
 | `mus_archive_coupe` | `mus_archive` (coupé) | 7594 | ch. 5, « Je n'ai rien gardé » | Le même, arrêté net avant la dernière note. 5,4 s |
+| `mus_e3_horus_coupe` | `mus_e3_horus_coupe` | 7596 | ch. 5, regard froid (`regard_froid`) | Les deux premières notes d'Horus au cor grave (ré, la), puis le vide : coupé net là où l'octave devait monter (décision GD 02/12). Salle courte, aucune réverbération qui traîne. 2,8 s |

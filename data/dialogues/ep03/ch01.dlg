@@ -11,6 +11,7 @@
 ~ ep03_pente = 0
 @decor archive
 @ambiance archive 1.5
+@musique archive 1
 @plan archive_fiole
 // MONTRER : une fiole vide, ternie, bouchée de cire (plan archive_fiole).
 @carton 5 004.M31. Davin. Un monde que nous avions déjà conquis.
@@ -25,6 +26,7 @@
 // MONTRER : le chapelain gris se lève et parle doucement ; on n'entend que la fin.
 CHAPELAIN: … le gouverneur Temba a trahi. Il a tourné vos propres troupes contre vous.
 @musique ep01_horus 2
+@bruitage e3_salle_se_leve
 // MONTRER : Horus se lève ; la salle entière se lève avec lui (plan conseil_debout).
 @plan conseil_debout
 FRÈRE: Temba. Il nous a ouvert ce monde lui-même, il y a soixante ans.
@@ -50,6 +52,7 @@ DREMM: Qu'on les écrase. La 27e marche la première.
 === conseil_chapelain
 ~ trait_vaskar_orgueil += 0
 ~ trait_vaskar_doute += 1
+@plan serre:chapelain
 > Vaskar ne regarde pas Horus. Il regarde le chapelain. Le chapelain sourit à quelqu'un, dans la salle.
 -> conseil_suite
 

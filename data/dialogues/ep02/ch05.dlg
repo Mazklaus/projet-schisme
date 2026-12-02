@@ -138,8 +138,8 @@ FRÈRE THOUSAND SONS: « Non prouvé ». C'est tout ce qu'ils lui ont laissé.
 @decor nikaea_tente
 @ambiance e2_nikaea_tente 2
 // MONTRER : seul dans sa tente, il ouvre la main ; une lumière bleue, minuscule, danse au-dessus de sa paume (effet à créer).
+@geste akhenet ouvrir_main
 @attendre 2
-@geste akhenet tete_baissee
 AKHENET: C'est moi. Ça a toujours été moi.
 * Garder ton don, en secret -> decret_garder
 * Obéir au décret -> decret_obeir

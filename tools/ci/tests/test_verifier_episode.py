@@ -241,6 +241,14 @@ class SpritesRig(unittest.TestCase):
             self.assertEqual(ve.sprites(r, "frere_2"), "provisoire", "kit pas encore livré")
             self.assertEqual(ve.sprites(r, "dremm"), "provisoire")
 
+    def test_rig_provisoire_ne_compte_pas(self):
+        # GD 02/12 : rig marqué « provisoire » (tools/sprites/rig_provisoire.py) : pas animé.
+        with tempfile.TemporaryDirectory() as r:
+            ecrire(f"{r}/assets/personnages/venn/pied/rig.json", {"pieces": {}, "provisoire": {"source": "krenn/pied"}})
+            ecrire(f"{r}/assets/personnages/venn/pied_gauche/rig.json", {"pieces": {}, "provisoire": {"source": "krenn/pied_gauche"}})
+            ecrire(f"{r}/assets/personnages/krenn/pied/rig.json", {"pieces": {}})
+            self.assertEqual(ve.sprites(r, "venn"), "rig provisoire")
+            self.assertEqual(ve.sprites(r, "krenn"), "animé")
 
 class TestRolesGeneriques(Base):
     """Locuteurs sans fiche propre (« FRÈRE 3 ») rattachés à une fiche générique : un seul buste partagé,

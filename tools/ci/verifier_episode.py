@@ -478,7 +478,8 @@ def finition_decor(dossier, racine):
                     if e > SEUIL_4K:
                         r["erreurs"].append(f"calques/4k/{os.path.basename(p)} ne correspond pas au calque retouché "
                                             f"(écart moyen {e:.0f}/255) : 4k d'avant la retouche ?")
-    if "fini" in str(r["statut"]).lower() or (isinstance(d, dict) and d.get("pret_jeu") is True):
+    r["pret_jeu"] = isinstance(d, dict) and d.get("pret_jeu") is True
+    if "fini" in str(r["statut"]).lower() or r["pret_jeu"]:
         etat = "fini" if "fini" in str(r["statut"]).lower() else "pret_jeu"
         for f, _, _ in calques:
             p = os.path.join(dossier, f)
@@ -510,10 +511,25 @@ def finition_decor(dossier, racine):
 
 
 def sprites(racine, nom):
-    """État du sprite d'un personnage en plan large : 'animé' (rig), 'fixe' (image) ou 'provisoire'.
+    """État du sprite d'un personnage en plan large : 'animé' (rig), 'rig provisoire', 'fixe' (image)
+    ou 'provisoire'.
+
+    « rig provisoire » (GD 02/12, ép. 2) : rig.json marqué « provisoire » (tools/sprites/rig_provisoire.py,
+    pièces d'un autre personnage) ; il ne compte pas comme animé, et les décors finis ou pret_jeu des
+    chapitres où il apparaît sont signalés (scène non finie).
 
     Rig (RigPersonnage) : assets/personnages/<nom>/pied/rig.json (vues pied_face, pied_dos), ou
     un figurant inscrit dans data/anim/freres.json dont le kit est livré."""
+    rigs = glob.glob(os.path.join(racine, f"assets/personnages/{nom}/pied*/rig.json"))
+    if rigs:
+        def provisoire(chemin):
+            try:
+                with open(chemin, encoding="utf-8") as f:
+                    return bool(json.load(f).get("provisoire"))
+            except (OSError, ValueError):
+                return False
+        if all(provisoire(c) for c in rigs):
+            return "rig provisoire"
     for motif in (f"assets/personnages/{nom}/*.tscn", f"assets/personnages/{nom}/pieces/*.png",
                   f"assets/personnages/{nom}/rig*", f"assets/tranche_ullanor/props/{nom}.tscn",
                   f"assets/personnages/{nom}/sprite*.tres", f"assets/personnages/{nom}/pied*/rig.json"):
@@ -743,6 +759,25 @@ def analyser(ep, racine, dossier_dlg=None, sequencier=None, decors_ext=()):
             if loc.lower() in registre and not registre[loc.lower()].get("generique"):
                 larges.setdefault(loc.lower(), set()).add(chapitre_du_fichier(n["fichier"]))
     resultat["sprites"] = [{"nom": k, "etat": sprites(racine, k), "chapitres": sorted(v)} for k, v in sorted(larges.items())]
+    # Rig provisoire (GD 02/12) : un décor fini ou pret_jeu d'un chapitre où il apparaît est signalé
+    # (non bloquant : le décor peut être fini pour un autre épisode, ex. un décor de l'ép. 1 repris).
+    resultat["avec_rig_provisoire"] = []
+    provis = {}
+    for x in resultat["sprites"]:
+        if x["etat"] == "rig provisoire":
+            for c in x["chapitres"]:
+                provis.setdefault(c, []).append(x["nom"])
+    vus = set()
+    for sc in scenes:
+        f = sc["f"]
+        if not f or sc["chapitre"] not in provis or (sc["decor"], sc["chapitre"]) in vus:
+            continue
+        st = str(f.get("statut", "")).lower()
+        if "fini" in st or "pret_jeu" in st or f.get("pret_jeu"):
+            vus.add((sc["decor"], sc["chapitre"]))
+            resultat["avec_rig_provisoire"].append(
+                f"`{sc['decor']}` ({f.get('statut') or 'pret_jeu'}) au {sc['chapitre']} avec "
+                f"{', '.join(provis[sc['chapitre']])} : la scène n'est pas finie tant que les vraies pièces manquent")
 
     if sequencier and os.path.isfile(sequencier):
         nums = chapitres_sequencier(sequencier)
@@ -933,7 +968,10 @@ def rapport_md(r):
         for x in sp:
             L.append(f"| `{x['nom']}` | {x['etat']} | {', '.join(x['chapitres'])} |")
         anim = sum(1 for x in sp if x["etat"] == "animé")
-        L += ["", f"{anim} sur {len(sp)} animé(s). « provisoire » : silhouette grise du moteur ; « fixe » : image sans rig.", ""]
+        if r.get("avec_rig_provisoire"):
+            L += ["", "Scènes non finies (rig provisoire dans un décor fini ou pret_jeu) :", ""] + \
+                 [f"- {x}" for x in r["avec_rig_provisoire"]]
+        L += ["", f"{anim} sur {len(sp)} animé(s). « provisoire » : silhouette grise du moteur ; « rig provisoire » : pièces d'un autre personnage, non compté ; « fixe » : image sans rig.", ""]
     return "\n".join(L)
 
 

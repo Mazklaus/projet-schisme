@@ -219,6 +219,9 @@ func construire(d: Dictionary, dossier: String) -> void:
 	perso = StringName(d.get("perso", ""))
 	# Côté vers lequel regarde tete_face (« g » / « d ») : figures { "regard": … } des fiches LD.
 	set_meta("vue_rig", String(d.get("vue", "")))
+	# Armure d'une autre légion que l'os des Luna Wolves (rig.json « armure_os »: false, Akhenet des
+	# Thousand Sons) : ni accord os ni plafond de saturation (IntegrationFigure).
+	set_meta("armure_os", bool(d.get("armure_os", true)))
 	if d.has("regard_tete_face"):
 		set_meta("regard_tete_face", String(d.regard_tete_face))
 	# Lumière de la scène déjà peinte dans les pièces : IntegrationFigure ne fait pas l'accord de
@@ -664,7 +667,8 @@ func avancer(delta: float) -> void:
 	# Oscillation d'un geste (rire : épaules secouées), pondérée par la présence du geste.
 	# [amplitude, fréquence] ou plusieurs paires à la suite : des fréquences sans rapport simple
 	# donnent un mouvement irrégulier (graver à la main).
-	var osc: Dictionary = g.get("oscillation", {}) if actif else {}
+	# Le bloc propre au type peut porter la sienne (viser : bras tendus de l'Astartes).
+	var osc: Dictionary = (g.get(type_rig, {}).get("oscillation", g.get("oscillation", {})) if g.get(type_rig) is Dictionary else g.get("oscillation", {})) if actif else {}
 	for n in osc:
 		var o: Array = osc[n]
 		var v := 0.0
@@ -873,6 +877,9 @@ func _variantes(main: String, tete: String, casque_tenu: bool) -> void:
 	for n in MAINS:
 		if pieces.has(n):
 			pieces[n].visible = n == voulu
+	# Sans casque_main (rigs provisoires de l'ép. 2), le casque reste sur la tête : la tête nue
+	# d'un autre personnage ne doit jamais apparaître.
+	casque_tenu = casque_tenu and pieces.has("casque_main")
 	var casque := casque_porte and not casque_tenu and pieces.has("tete_casque")
 	var face: bool = tete == "face" and pieces.has("tete_face") and not casque
 	if pieces.has("tete"):

@@ -78,3 +78,15 @@ func test_musique_de_cadre_de_l_episode_1() -> void:
 		assert_true(ResourceLoader.exists("res://assets/audio/%s.ogg" % f), f)
 	assert_string_contains(FileAccess.get_file_as_string("res://src/ui/menu_principal.gd"), "Son.musique(\"menu\"")
 	assert_string_contains(FileAccess.get_file_as_string("res://src/core/chapitre.gd"), "Son.bruitage(\"carton_chapitre\")")
+
+
+func test_musiques_jouees_une_fois() -> void:
+	# Les phrases qui se terminent (archive, Légion lente, Horus coupé) ne doivent pas boucler.
+	for f in Son.UNE_FOIS:
+		assert_true(ResourceLoader.exists("res://assets/audio/%s.ogg" % f), f)
+	var ancien: bool = Son.actif
+	Son.actif = true
+	var flux: AudioStreamOggVorbis = Son._charger("mus_e3_horus_coupe", not Son.UNE_FOIS.has("mus_e3_horus_coupe"))
+	assert_false(flux.loop)
+	assert_true((Son._charger("mus_menu", true) as AudioStreamOggVorbis).loop)
+	Son.actif = ancien
