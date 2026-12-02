@@ -1,0 +1,84 @@
+{
+  "plan": "ullanor_eboulement",
+  "episode": 1,
+  "chapitre": 1,
+  "scene": "4 (l'éboulement : la main d'Ilse sous les gravats)",
+  "description": "Intérieur de la carcasse d'un engin abattu, à l'aube : la brèche, les trois membrures au liseré chaud, le tas de sable où dépasse la main d'Ilse dans le puits de soleil. Rime avec cthonia_tunnel. Base Blender CA2 (eboulement_blender.py v2b), retouche méthode A TP3.",
+  "cadre_px": [
+    1920,
+    1080
+  ],
+  "resolution_4k": "calques/4k/",
+  "grille": "episode-01/grille_eboulement.json",
+  "camera": {
+    "hauteur_m": 0.9,
+    "focale_px": 1000,
+    "point_de_fuite_px": [
+      1120,
+      560
+    ],
+    "note": "caméra basse (Astartes à genoux), horizon y 560 ; camera.json de la base v2b"
+  },
+  "sans_ombre": true,
+  "sans_ombre_raison": "ombres et lumière cuites, méthode A (un seul état : l'aube)",
+  "eclairage": "lumière PEINTE (soleil d'aube par la brèche, diagonale brèche -> main) : lumières moteur à l'appoint seulement",
+  "etats": {
+    "aube": {
+      "ciel": "00_ciel",
+      "soleil_px": [
+        1280,
+        400
+      ],
+      "note": "seul état ; la seule zone chaude est le puits de soleil sur la crête du tas (640, 720)"
+    }
+  },
+  "calques": [
+    {
+      "fichier": "calques/00_ciel.png",
+      "ordre": 0,
+      "auteur": "CA2",
+      "distance_m": 1000,
+      "contenu": "ciel d'aube (00_ciel_a_l_heure de la base)"
+    },
+    {
+      "fichier": "calques/10_fond.png",
+      "ordre": 10,
+      "auteur": "CA2/TP3",
+      "distance_m": 7.0,
+      "contenu": "horizon et dunes vus par la brèche"
+    },
+    {
+      "fichier": "calques/20_carcasse.png",
+      "ordre": 20,
+      "auteur": "CA2/TP3",
+      "distance_m": 3.3,
+      "contenu": "flancs, membrures, passerelle"
+    },
+    {
+      "fichier": "calques/30_gravats.png",
+      "ordre": 30,
+      "auteur": "CA2/TP3",
+      "distance_m": 1.7,
+      "contenu": "tas de sable et gravats, crête au soleil"
+    },
+    {
+      "fichier": "calques/40_main_ilse.png",
+      "ordre": 40,
+      "auteur": "CA1",
+      "distance_m": 1.7,
+      "contenu": "la main d'Ilse, posée telle quelle (plein cadre, rendue dans base3d_v2b)",
+      "note_distance": "01/12 Lead : 1,7 m comme 30_gravats (la main sort du sable) ; à 2,0 m elle glissait par rapport aux gravats au panoramique"
+    },
+    {
+      "fichier": "calques/50_avant_plan.png",
+      "ordre": 50,
+      "auteur": "CA2/TP3",
+      "distance_m": 1.3,
+      "contenu": "tôle tordue à gauche"
+    }
+  ],
+  "note_distances": "distances tirées de la médiane de profondeur_16 par calque (lue en dm) : à vérifier par le Lead",
+  "statut": "pret_jeu, fini_sans_peindre_plan (TP3, 2026-12-01) ; accord GD et autorisation de l'utilisateur 02/12",
+  "pret_jeu": true,
+  "pret_jeu_note": "02/12 Lead : pret_jeu sur accord du GD et autorisation nominative de l'utilisateur (02/12 01:48Z)"
+}

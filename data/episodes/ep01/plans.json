@@ -357,18 +357,18 @@
   "hololithe_horus": [
     {
       "position": [
-        1240,
-        620
+        770,
+        639
       ],
-      "zoom": 1.4,
+      "zoom": 1.16,
       "duree": 0
     },
     {
       "position": [
-        1260,
-        640
+        780,
+        631
       ],
-      "zoom": 1.5,
+      "zoom": 1.2,
       "duree": 4,
       "courbe": "lineaire"
     }

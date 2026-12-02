@@ -1,0 +1,21 @@
+{
+  "_doc": "Animations de calques gérées par le jeu (Decor25D.appliquer_vie_calques), le JSON des décors étant synchronisé depuis l'étude. Par décor puis par nom de calque (fichier sans extension) : « vie » (souffle [px, période s, y des pieds en px de l'image], drapeaux [[x, y, l, h]] fixés en haut, drapeau_px) et « suivre_lumiere » (halo additif qui suit le scintillement de la lumière la plus proche).",
+  "cthonia_tunnel": {
+    "40_personnages": {
+      "vie": {"souffle": [2.0, 3.6, 681]},
+      "_note": "GD 01/12 : respiration de Dremm enfant, pieds fixes vers y 681 ; la main de Vaskar (y 679–749) est sous la ligne des pieds et ne bouge pas"
+    },
+    "42_echarpe_dremm": {
+      "vie": {"souffle": [2.0, 3.6, 681], "drapeaux": [[1180, 520, 104, 86]], "drapeau_px": 2.5},
+      "_note": "GD 01/12 : écharpe dans le courant d'air, nœud fixe vers (1215, 520), pans jusqu'à y 606 ; même souffle que le corps pour rester collée"
+    },
+    "46_halo_lampe": {
+      "suivre_lumiere": true,
+      "_note": "GD 01/12 : halo de la flamme au même scintillement que la Light2D"
+    },
+    "41_lisere_main": {
+      "suivre_lumiere": true,
+      "_note": "le liseré de la main suit la lampe (contenu du calque)"
+    }
+  }
+}

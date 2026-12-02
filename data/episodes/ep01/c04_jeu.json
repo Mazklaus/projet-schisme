@@ -445,11 +445,11 @@
           "id": "emissaire",
           "perso": "emissaire",
           "de": [
-            960,
-            760
+            870,
+            785
           ],
           "vers": [
-            960,
+            870,
             860
           ],
           "duree": 3.0,
@@ -523,8 +523,8 @@
         {
           "id": "emissaire",
           "vers": [
-            960,
-            740
+            870,
+            775
           ],
           "duree": 4.0,
           "debut_s": 1.0,
@@ -1119,13 +1119,19 @@
     "citadelle": {
       "calques": [
         {
-          "calque": "Calque_70_fumees",
-          "anim": "defiler",
-          "amplitude_px": 5,
-          "periode_s": 1
+          "calque": "Calque_70_fumees_a_l_heure",
+          "anim": "onduler",
+          "amplitude_px": 3,
+          "periode_s": 3
         },
         {
-          "calque": "Calque_35_drapeau_gouverneur",
+          "calque": "Calque_70_fumees_en_retard",
+          "anim": "onduler",
+          "amplitude_px": 3,
+          "periode_s": 3
+        },
+        {
+          "calque": "Calque_35_drapeau_gouverneur_a_l_heure",
           "anim": "descendre",
           "amplitude_px": 80,
           "debut_s": 1.5,
@@ -1135,7 +1141,23 @@
           "son": "e1_drapeau_descend"
         },
         {
-          "calque": "Calque_36_etendard_croissant",
+          "calque": "Calque_35_drapeau_gouverneur_en_retard",
+          "anim": "descendre",
+          "amplitude_px": 80,
+          "debut_s": 1.5,
+          "duree": 3.0,
+          "puis": "disparaitre",
+          "si": "choix_ep01_orvane == 1"
+        },
+        {
+          "calque": "Calque_36_etendard_croissant_a_l_heure",
+          "anim": "placer",
+          "dy_px": 80,
+          "si": "choix_ep01_orvane == 1",
+          "_note": "01/12 Lead : drapeau entier de CA2, caché sous la fenêtre 37 avant de monter"
+        },
+        {
+          "calque": "Calque_36_etendard_croissant_a_l_heure",
           "anim": "monter",
           "amplitude_px": 80,
           "debut_s": 4.5,
@@ -1145,13 +1167,41 @@
           "son": "e1_etendard_monte"
         },
         {
-          "calque": "Calque_35_drapeau_gouverneur",
+          "calque": "Calque_36_etendard_croissant_en_retard",
+          "anim": "placer",
+          "dy_px": 80,
+          "si": "choix_ep01_orvane == 1",
+          "_note": "01/12 Lead : drapeau entier de CA2, caché sous la fenêtre 37 avant de monter"
+        },
+        {
+          "calque": "Calque_36_etendard_croissant_en_retard",
+          "anim": "monter",
+          "amplitude_px": 80,
+          "debut_s": 4.5,
+          "duree": 2.5,
+          "puis": "osciller",
+          "si": "choix_ep01_orvane == 1"
+        },
+        {
+          "calque": "Calque_35_drapeau_gouverneur_a_l_heure",
           "anim": "disparaitre",
           "duree": 0,
           "si": "choix_ep01_orvane != 1"
         },
         {
-          "calque": "Calque_36_etendard_croissant",
+          "calque": "Calque_35_drapeau_gouverneur_en_retard",
+          "anim": "disparaitre",
+          "duree": 0,
+          "si": "choix_ep01_orvane != 1"
+        },
+        {
+          "calque": "Calque_36_etendard_croissant_a_l_heure",
+          "anim": "osciller",
+          "amplitude_px": 3,
+          "si": "choix_ep01_orvane != 1"
+        },
+        {
+          "calque": "Calque_36_etendard_croissant_en_retard",
           "anim": "osciller",
           "amplitude_px": 3,
           "si": "choix_ep01_orvane != 1"
@@ -1256,12 +1306,23 @@
           "id": "dremm",
           "perso": "dremm",
           "de": [
-            420,
-            1040
+            330,
+            1010
           ],
           "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; sur le toit du premier plan, tourné vers la citadelle ; plan large à 28 m : le toit est plus près que le sol de la caméra, d'où l'échelle ×6 (à vérifier sur capture)",
           "echelle": 6.0,
           "regard": "d"
+        },
+        {
+          "id": "vaskar",
+          "perso": "vaskar",
+          "de": [
+            590,
+            1050
+          ],
+          "_point": "fiche LD 26 v2 (01/12, toit de la 4k) : entre la cheminée de droite (x 410-490) et le porteur peint, à droite de Dremm, de trois quarts dos face à la citadelle ; même échelle que Dremm",
+          "echelle": 6.0,
+          "vue": "dos"
         }
       ],
       "eclairs": [
@@ -1280,16 +1341,16 @@
         {
           "image": "horus_holo",
           "position_px": [
-            1560,
-            760
+            890,
+            880
           ],
-          "echelle": 0.11,
-          "teinte": "#8CC8E0",
-          "opacite": 0.65,
+          "echelle": 0.14,
+          "teinte": "#A8DCF0",
+          "opacite": 0.8,
           "lignes": false,
           "allume_s": 0.5,
           "sur_plan": "hololithe_horus",
-          "_note": "horus_holo de CA2 (figure v3b seule, 1024 px, lignes et teinte dans l'image) : 0,11 donne environ 110 px dans le décor, 170 px à l'écran au zoom 1,5 (Lead 30/11)",
+          "_note": "horus_holo de CA2 (figure v3b seule, 1024 px, lignes et teinte dans l'image) ; DA 02/12 : échelle 0,14 (environ 140 px dans le décor) et plus clair, base sur la lentille du porteur (fiche LD 26)",
           "son": "hololithe_allume"
         },
         {
@@ -1304,16 +1365,16 @@
         {
           "image": "horus_holo",
           "position_px": [
-            1560,
-            760
+            890,
+            880
           ],
-          "echelle": 0.11,
-          "teinte": "#8CC8E0",
-          "opacite": 0.65,
+          "echelle": 0.14,
+          "teinte": "#A8DCF0",
+          "opacite": 0.8,
           "lignes": false,
           "allume_s": 0.5,
           "sur_plan": "hololithe_horus",
-          "_note": "horus_holo de CA2 (figure v3b seule, 1024 px, lignes et teinte dans l'image) : 0,11 donne environ 110 px dans le décor, 170 px à l'écran au zoom 1,5 (Lead 30/11)",
+          "_note": "horus_holo de CA2 (figure v3b seule, 1024 px, lignes et teinte dans l'image) ; DA 02/12 : échelle 0,14 (environ 140 px dans le décor) et plus clair, base sur la lentille du porteur (fiche LD 26)",
           "son": "hololithe_allume"
         },
         {
