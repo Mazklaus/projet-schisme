@@ -495,11 +495,11 @@
         {
           "id": "vaskar",
           "vers": [
-            1095,
+            1150,
             985
           ],
           "duree": 1.5,
-          "_note": "LD 02/12 (DA, TP4) : Vaskar dans l'allée centrale, bord gauche vers x 985 pour laisser lisible la main tendue du serviteur et le mot (vers (970, 775)) ; il touche à peine la caisse d'armes (x 1180). Serviteur (calque 41 de TP4) à (895, 990), tourné vers lui."
+          "_note": "LD 02/12 (DA, TP4) : Vaskar dans l'allée centrale, à droite du serviteur (calque 41 de TP4, pieds (895, 984)) ; son bras gauche s'arrête juste à droite du mot (x 975 à 1004), qui se lit entre leurs mains ; la caisse d'armes reste visible derrière sa jambe droite (capture ctl_25c)."
         }
       ]
     },
