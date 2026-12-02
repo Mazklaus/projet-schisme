@@ -77,6 +77,25 @@ func test_regard_gauche() -> void:
 	assert_eq(spec.vue, "gauche" if CJ.a_vue("ilse", "gauche") else "")
 
 
+func test_vaskar_vue_gauche() -> void:
+	# CA1 02/12 (validée DA) : Vaskar a sa vue pied_gauche, mêmes pièces que Dremm gauche.
+	assert_true(CJ.a_vue("vaskar", "gauche"))
+	var s := CJ.spec_figure({"nom": "vaskar", "regard": "gauche"})
+	assert_eq(s.vue, "gauche")
+	assert_false(s.miroir, "un nommé n'est jamais retourné")
+	var r := RigPersonnage.charger("res://assets/personnages/vaskar/pied_gauche")
+	assert_not_null(r)
+	if r == null:
+		return
+	assert_eq(r.sens, -1.0)
+	var d := RigPersonnage.charger("res://assets/personnages/dremm/pied_gauche")
+	assert_eq(r.pieces.keys().size(), d.pieces.keys().size(), "même jeu de pièces que Dremm gauche")
+	for p in d.pieces:
+		assert_true(r.pieces.has(p), "pièce %s" % p)
+	r.free()
+	d.free()
+
+
 func test_doublure_provisoire() -> void:
 	# Sans entrée : pas de doublure (Vaskar a son pied depuis le 30/11).
 	assert_eq(CJ.doublure("sefa"), "")
