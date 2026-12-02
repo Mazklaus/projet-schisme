@@ -30,7 +30,7 @@
     740
    ],
    "auxiliaire_blesse": [
-    1180,
+    1560,
     730
    ],
    "poi_nid": [
@@ -58,6 +58,7 @@
     "max_s": 240,
     "noeud": "sanguinius"
    }
-  ]
+  ],
+  "_points": "Playtest GD 02/12 : obligatoire replacé au bout du chemin (règle §2 des synthèses), sinon les points au-delà sont perdus quand il lance la suite."
  }
 }

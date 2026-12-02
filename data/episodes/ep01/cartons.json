@@ -320,6 +320,11 @@
     "choix_ep01_orvane": "1",
     "choix_ep01_nom": "3"
    }
+  },
+  "annonce": {
+   "_doc": "Annonce de l'épisode suivant sous les boutons de l'écran de fin (GD 02/12, UI/UX) : « ÉPISODE 2 · LE NOM · À VENIR » tant que l'ép. 2 n'est pas jouable, puis un bouton « Épisode 2 ». Titre : ep02-sequenciers.md.",
+   "numero": 2,
+   "titre": "Le nom"
   }
  }
 }

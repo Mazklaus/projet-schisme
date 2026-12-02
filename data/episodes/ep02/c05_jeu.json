@@ -38,7 +38,7 @@
     760
    ],
    "poi_scribe": [
-    1170,
+    960,
     820
    ]
   },
@@ -59,6 +59,7 @@
     "noeud": "concile"
    }
   ],
-  "personnage": "akhenet"
+  "personnage": "akhenet",
+  "_points": "Playtest GD 02/12 : obligatoire replacé au bout du chemin (règle §2 des synthèses), sinon les points au-delà sont perdus quand il lance la suite."
  }
 }

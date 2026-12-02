@@ -38,7 +38,7 @@
     880
    ],
    "ateliers_choix": [
-    1231,
+    1400,
     880
    ],
    "poi_vox_ateliers": [
@@ -64,12 +64,13 @@
      880
     ]
    }
-  }
+  },
+  "_points": "Playtest GD 02/12 : obligatoire replacé au bout du chemin (règle §2 des synthèses), sinon les points au-delà sont perdus quand il lance la suite."
  },
  "quartiers_nuit": {
   "decor": "vs_quartiers_27_nuit",
   "depart": [
-   1300,
+   330,
    760
   ],
   "limites": [
@@ -84,7 +85,7 @@
     740
    ],
    "krenn_epauliere": [
-    640,
+    1250,
     740
    ],
    "poi_plaque_plancher": [
@@ -110,6 +111,7 @@
      704
     ]
    }
-  }
+  },
+  "_points": "Playtest GD 02/12 : obligatoire replacé au bout du chemin (règle §2 des synthèses), sinon les points au-delà sont perdus quand il lance la suite."
  }
 }

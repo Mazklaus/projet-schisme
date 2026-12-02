@@ -62,7 +62,7 @@
  "version_officielle": {
   "decor": "vs_quartiers_27",
   "depart": [
-   1300,
+   200,
    960
   ],
   "limites": [
@@ -77,7 +77,7 @@
     930
    ],
    "poi_krenn": [
-    900,
+    1680,
     940
    ],
    "poi_frere_rumeur": [
@@ -110,7 +110,8 @@
      900
     ]
    }
-  }
+  },
+  "_points": "Playtest GD 02/12 : obligatoire replacé au bout du chemin (règle §2 des synthèses), sinon les points au-delà sont perdus quand il lance la suite."
  },
  "sefa_voix": {
   "decor": "vs_quartiers_sefa",
