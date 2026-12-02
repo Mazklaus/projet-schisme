@@ -116,3 +116,24 @@ func test_figurants_en_plus_du_decor() -> void:
 	assert_false("krenn_assis" in Decor25D.blanc_os_du_decor("barge_bivouac").get("figurants_en_plus", []))
 	assert_null(Decor25D.materiau_os_sprite("krenn_assis"), "hors liste commune : pas de matériau d'office")
 	assert_not_null(Decor25D.materiau_os_sprite("krenn_assis", true))
+
+
+func test_sprite_en_plus_liseré_et_ombres() -> void:
+	# DA 02/12 (v2) : Krenn assis prend le liseré à l'échelle de l'écran, l'ombre d'assise sur le
+	# coffre et une ombre de contact au sol, et son masque blanc est ouvert (sprite déjà teinté).
+	var b := Decor25D.blanc_os_du_decor("vs_quartiers_27")
+	var s := Sprite2D.new()
+	s.name = "krenn_assis"
+	s.texture = load(ChapitreJouable.PROPS + "krenn_assis.png")
+	s.scale = Vector2.ONE * 0.5
+	add_child_autofree(s)
+	s.material = Decor25D.materiau_os_sprite("krenn_assis", true)
+	Decor25D._poser_sprite_en_plus(s, b)
+	assert_almost_eq(float(s.material.get_shader_parameter("echelle_ecran")), 0.5, 0.001)
+	assert_gt(float(s.material.get_shader_parameter("ombre_force")), 0.0)
+	assert_eq(s.material.get_shader_parameter("blanc_sat"), Vector2(0.26, 0.42))
+	var o := s.get_node_or_null(^"OmbreContact") as Sprite2D
+	assert_not_null(o, "ombre de contact posée")
+	assert_true(o.show_behind_parent)
+	Decor25D._poser_sprite_en_plus(s, b)
+	assert_eq(s.get_children().size(), 1, "pas de seconde ombre à un nouvel accord")

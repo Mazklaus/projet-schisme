@@ -2107,12 +2107,26 @@ uniform float os_gain = 1.0;
 // (texture(TEXTURE) * COLOR) l'assombrit et la sature (texture au carré). Les figurants communs
 // gardent ce rendu validé ; « texture_simple » (figurants_en_plus) prend la texture une fois.
 uniform bool texture_simple = false;
+// Liseré en pixels d'écran (lisere_px / echelle_ecran px de texture), interrompu en tronçons de
+// 7 px comme la foule (règle salle sombre, DA 02/12) ; figurants_en_plus seulement.
+uniform float lisere_px = 3.0;
+uniform bool lisere_interrompu = false;
+uniform float echelle_ecran = 1.0;
+// Ombre d'assise peinte sur le sprite (clé « ombre_assise » du bloc : zone en UV x0, y0, x1, y1,
+// bord doux, force) : là où la figure pèse sur ce qui la porte (Krenn sur son coffre).
+uniform vec4 ombre_zone = vec4(0.0);
+uniform float ombre_force = 0.0;
+uniform float ombre_doux = 0.04;
+// Seuils du masque « blanc » (luminance, saturation) : un sprite peint déjà teinté et sombre
+// (krenn_assis : l p50 0,37, sat 0,18) n'y entrait qu'à 8 % ; le bloc peut les ouvrir.
+uniform vec2 blanc_l = vec2(0.30, 0.65);
+uniform vec2 blanc_sat = vec2(0.10, 0.28);
 void fragment() {
 	vec4 c = texture_simple ? COLOR : texture(TEXTURE, UV);
 	float l = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
 	float mx = max(c.r, max(c.g, c.b));
 	float sat = (mx - min(c.r, min(c.g, c.b))) / max(mx, 0.001);
-	float blanc = smoothstep(0.30, 0.65, l) * (1.0 - smoothstep(0.10, 0.28, sat));
+	float blanc = smoothstep(blanc_l.x, blanc_l.y, l) * (1.0 - smoothstep(blanc_sat.x, blanc_sat.y, sat));
 	vec3 t = mix(c.rgb, vec3(l), os_desat) * os_teinte.rgb;
 	t = mix(t, t * crasse.rgb, (1.0 - smoothstep(0.0, crasse_frac, 1.0 - UV.y)) * crasse_force);
 	t = mix(t, t * accord.rgb, accord_force);
@@ -2120,8 +2134,14 @@ void fragment() {
 	{ float lt = max(dot(t, vec3(0.2126, 0.7152, 0.0722)), 0.001); float g = plafond * 0.7; float lp = lt < g ? lt : g + (plafond - g) * (1.0 - exp(-(lt - g) / (plafond - g))); t *= lp / lt; }
 	c.rgb = mix(c.rgb, t, blanc * os_force);
 	if (lisere > 0.0 && c.a > 0.5 && length(source_dir) > 0.0) {
-		float voisin = texture(TEXTURE, UV + normalize(source_dir) * 3.0 * TEXTURE_PIXEL_SIZE).a;
-		c.rgb += source_couleur.rgb * lisere * (1.0 - voisin) * os_force;
+		float px = lisere_px / max(echelle_ecran, 0.001);
+		float voisin = texture(TEXTURE, UV + normalize(source_dir) * px * TEXTURE_PIXEL_SIZE).a;
+		float troncon = lisere_interrompu ? step(0.35, fract(sin(floor(UV.y / TEXTURE_PIXEL_SIZE.y * echelle_ecran / 7.0) * 12.9898) * 43758.5453)) : 1.0;
+		c.rgb += source_couleur.rgb * lisere * (1.0 - voisin) * os_force * troncon;
+	}
+	if (ombre_force > 0.0) {
+		vec2 dans = smoothstep(ombre_zone.xy - ombre_doux, ombre_zone.xy + ombre_doux, UV) * (1.0 - smoothstep(ombre_zone.zw - ombre_doux, ombre_zone.zw + ombre_doux, UV));
+		c.rgb *= 1.0 - ombre_force * dans.x * dans.y;
 	}
 	COLOR = texture_simple ? c : c * COLOR;
 }
@@ -2231,7 +2251,7 @@ static func _regler_accord(m: ShaderMaterial, acc: Dictionary, b: Dictionary) ->
 	m.set_shader_parameter("plafond", float(acc.plafond) * float(b.get("plafond_marge", 1.0)))
 	m.set_shader_parameter("source_couleur", Color(String(b.lisere_couleur)) if b.has("lisere_couleur") else acc.get("source_couleur", Color.WHITE))
 	m.set_shader_parameter("lisere", float(b.get("lisere", 0.25)) if acc.get("source_px", Vector2(-1, -1)).x >= 0.0 else 0.0)
-	if m.shader == _shader_foule:
+	if m.shader == _shader_foule or m.shader == _shader_os_sprite:
 		m.set_shader_parameter("lisere_px", float(b.get("lisere_px", 3.0)))
 		m.set_shader_parameter("lisere_interrompu", bool(b.get("lisere_interrompu", false)))
 
@@ -2258,7 +2278,8 @@ static func accorder_sprite(s: Sprite2D) -> void:
 	# Il prend alors les réglages du bloc du décor (teinte, désaturation, accord), pas les communs.
 	var b := blanc_os()
 	var bd := blanc_os_du_decor(decor.id_decor, decor.etat)
-	if String(s.name) in bd.get("figurants_en_plus", []):
+	var en_plus: bool = String(s.name) in bd.get("figurants_en_plus", [])
+	if en_plus:
 		if s.material == null:
 			s.material = materiau_os_sprite(String(s.name), true)
 		b = bd
@@ -2274,6 +2295,38 @@ static func accorder_sprite(s: Sprite2D) -> void:
 	_regler_accord(s.material, acc, b)
 	if acc.source_px.x >= 0.0:
 		s.material.set_shader_parameter("source_dir", acc.source_px - s.global_position)
+	if en_plus:
+		_poser_sprite_en_plus(s, bd)
+
+
+## Figurant en plus d'un décor (accorder_sprite) : liseré à l'échelle de l'écran, ombre d'assise
+## (« ombre_assise » {zone UV, force, doux}) et ombre de contact au sol (« ombre_contact »
+## {largeur, hauteur} en fraction de la largeur du sprite, « force »), sous le sprite.
+static func _poser_sprite_en_plus(s: Sprite2D, b: Dictionary) -> void:
+	s.material.set_shader_parameter("echelle_ecran", absf(s.global_scale.y))
+	for k in ["blanc_l", "blanc_sat"]:
+		if b.get(k) is Array and b[k].size() == 2:
+			s.material.set_shader_parameter(k, Vector2(float(b[k][0]), float(b[k][1])))
+	var oa = b.get("ombre_assise")
+	if oa is Dictionary:
+		var z: Array = oa.get("zone", [0, 0, 0, 0])
+		s.material.set_shader_parameter("ombre_zone", Vector4(z[0], z[1], z[2], z[3]))
+		s.material.set_shader_parameter("ombre_force", float(oa.get("force", 0.4)))
+		s.material.set_shader_parameter("ombre_doux", float(oa.get("doux", 0.04)))
+	var oc = b.get("ombre_contact")
+	if oc is Dictionary and s.get_node_or_null(^"OmbreContact") == null and s.texture:
+		var k := Sprite2D.new()
+		k.name = "OmbreContact"
+		k.texture = IntegrationFigure.tache_noyau()
+		k.material = materiau_ombre()
+		k.light_mask = 0
+		k.show_behind_parent = true
+		var w := float(s.texture.get_width()) * float(oc.get("largeur", 1.0))
+		k.scale = Vector2(w, w * float(oc.get("hauteur", 0.2))) / 256.0
+		# Origine du sprite aux pieds (offset -h/2) : la tache est centrée sur la ligne du sol.
+		k.position = Vector2(float(oc.get("decalage_x", 0.0)) * s.texture.get_width(), 0.0)
+		k.modulate.a = float(oc.get("force", 1.0))
+		s.add_child(k)
 
 
 ## Calque d'Astartes peint hors des « personnages » (47_vaskar du briefing) : blanc os sans vie.

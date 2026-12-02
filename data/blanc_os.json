@@ -72,13 +72,40 @@
    "figurants_en_plus": [
     "krenn_assis"
    ],
-   "teinte": "#EBA650",
+   "teinte": "#E6C898",
    "gain": 1.0,
-   "desaturation": 0.0,
-   "accord_force": 0.5,
+   "desaturation": 0.7,
+   "accord_force": 0.2,
    "plafond_marge": 1.6,
    "crasse_force": 0.3,
-   "_note": "DA 02/12 (retour_krenn) : Krenn assis (sprite v6) sortait gris-blanc dans la salle aux braseros. figurants_en_plus : le sprite prend le blanc os de ce bloc ici seulement (le bivouac garde le sien), texture prise une fois. Os chaud #EBA650, accord 0,5, crasse 0,3, plafond ×1,6. Les frères peints du calque 40 ne bougent pas (p50 0,27, sat 0,70)."
+   "_note": "DA 02/12 (retour_krenn) : Krenn assis (sprite v6) sortait gris-blanc dans la salle aux braseros. figurants_en_plus : le sprite prend le blanc os de ce bloc ici seulement (le bivouac garde le sien), texture prise une fois. v2 (DA : trio à sat 0,40-0,45, teinte 34-38°) : masque blanc ouvert (blanc_l 0,15-0,42, blanc_sat 0,26-0,42, le sprite peint est déjà teinté), os #E6C898 désaturé 0,7, accord 0,2 : Krenn 34°, sat 0,44. Liseré ambre #FFB060 0,9 de 3 px écran interrompu côté brasero ; ombre d'assise sur le coffre (UV) ; ombre de contact au sol.",
+   "lisere": 0.9,
+   "lisere_couleur": "#FFB060",
+   "lisere_px": 3,
+   "lisere_interrompu": true,
+   "ombre_assise": {
+    "zone": [
+     0.55,
+     0.63,
+     0.82,
+     0.74
+    ],
+    "force": 0.45,
+    "doux": 0.03
+   },
+   "ombre_contact": {
+    "largeur": 1.2,
+    "hauteur": 0.22,
+    "force": 1.0
+   },
+   "blanc_l": [
+    0.15,
+    0.42
+   ],
+   "blanc_sat": [
+    0.26,
+    0.42
+   ]
   }
  }
 }
