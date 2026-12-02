@@ -1,0 +1,10 @@
+{
+  "methode": "main",
+  "auteur": "TP3 (calculé par script : chaine-images/retouche/orvane_barricade/methode_A/taches.py)",
+  "sortie": "calques/36_taches.png",
+  "force": 0,
+  "profondeur": "aucune (projection géométrique : caméra du JSON, hauteur 1,3 m, focale 1050, point de fuite 1034,640, barricade z 11, braseros z 12)",
+  "base": "alpha de calques/35_barricade.png (jours = trous de la silhouette) et positions des braseros du JSON",
+  "contenu": "taches et rais des braseros à travers les jours de la barricade, sur le pavé ; fusion additive",
+  "note": "aucune passe img2img ; p99 0,55"
+}

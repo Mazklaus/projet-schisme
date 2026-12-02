@@ -343,7 +343,7 @@ def amb_orvane_soir():
             tc += r.uniform(0.55, 0.75) if r.random() < 0.85 else r.uniform(2.0, 4.0)
     gen = filtre(np.sign(np.sin(2 * np.pi * 50 * t)), lo=80, hi=500) * 0.004
     st = (st_de(vent + insectes + gen, 1.0, 0.2, 6135, 5000, n) + st_de(creneaux, 1.5, 0.4, 6139, 4000, n)
-          + st_de(filtre(graver, hi=4000), 2.5, 0.75, 6137, 3500, n))
+          + st_de(filtre(graver, hi=4000) * 0.35, 2.5, 0.75, 6137, 3500, n))  # le frère visible porte son ciseau (sfx_e1_ciseau_boucle) : ici, l'autre, plus loin (01/12)
     return boucler(st, L, 4.0)
 
 

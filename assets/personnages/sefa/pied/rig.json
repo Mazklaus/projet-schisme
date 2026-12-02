@@ -1,0 +1,287 @@
+{
+ "perso": "sefa",
+ "type": "humain",
+ "vue": "pied",
+ "planche": [
+  108,
+  346
+ ],
+ "pieds": [
+  55,
+  337
+ ],
+ "pieces": {
+  "avant_bras_avant": {
+   "fichier": "avant_bras_avant.png",
+   "pose": [
+    9,
+    104
+   ],
+   "pivot": [
+    11,
+    12
+   ],
+   "parent": "bras_avant"
+  },
+  "avant_bras_arriere": {
+   "fichier": "avant_bras_arriere.png",
+   "pose": [
+    66,
+    104
+   ],
+   "pivot": [
+    19,
+    12
+   ],
+   "parent": "bras_arriere"
+  },
+  "bassin": {
+   "fichier": "bassin.png",
+   "pose": [
+    7,
+    141
+   ],
+   "pivot": [
+    47,
+    23
+   ],
+   "parent": null
+  },
+  "bras_avant": {
+   "fichier": "bras_avant.png",
+   "pose": [
+    14,
+    65
+   ],
+   "pivot": [
+    10,
+    3
+   ],
+   "parent": "torse"
+  },
+  "bras_arriere": {
+   "fichier": "bras_arriere.png",
+   "pose": [
+    64,
+    65
+   ],
+   "pivot": [
+    19,
+    3
+   ],
+   "parent": "torse"
+  },
+  "livre_main": {
+   "fichier": "livre_main.png",
+   "pose": [
+    21,
+    81
+   ],
+   "pivot": [
+    3,
+    -13
+   ],
+   "parent": "bras_avant"
+  },
+  "main_avant": {
+   "fichier": "main_avant.png",
+   "pose": [
+    14,
+    163
+   ],
+   "pivot": [
+    3,
+    9
+   ],
+   "parent": "avant_bras_avant"
+  },
+  "main_arriere": {
+   "fichier": "main_arriere.png",
+   "pose": [
+    72,
+    163
+   ],
+   "pivot": [
+    19,
+    9
+   ],
+   "parent": "avant_bras_arriere"
+  },
+  "pied_avant": {
+   "fichier": "pied_avant.png",
+   "pose": [
+    22,
+    312
+   ],
+   "pivot": [
+    19,
+    8
+   ],
+   "parent": "jambe_avant"
+  },
+  "pied_arriere": {
+   "fichier": "pied_arriere.png",
+   "pose": [
+    48,
+    312
+   ],
+   "pivot": [
+    19,
+    8
+   ],
+   "parent": "jambe_arriere"
+  },
+  "tete": {
+   "fichier": "tete.png",
+   "pose": [
+    31,
+    4
+   ],
+   "pivot": [
+    23,
+    50
+   ],
+   "parent": "torse"
+  },
+  "jambe_avant": {
+   "fichier": "jambe_avant.png",
+   "pose": [
+    27,
+    269
+   ],
+   "pivot": [
+    14,
+    -26
+   ],
+   "parent": "bassin"
+  },
+  "jambe_arriere": {
+   "fichier": "jambe_arriere.png",
+   "pose": [
+    53,
+    269
+   ],
+   "pivot": [
+    14,
+    -26
+   ],
+   "parent": "bassin"
+  },
+  "torse": {
+   "fichier": "torse.png",
+   "pose": [
+    23,
+    39
+   ],
+   "pivot": [
+    31,
+    106
+   ],
+   "parent": "bassin"
+  },
+  "bras_livre": {
+   "fichier": "bras_livre.png",
+   "pose": [
+    4,
+    68
+   ],
+   "pivot": [
+    20,
+    0
+   ],
+   "parent": "torse"
+  },
+  "tete_face": {
+   "fichier": "tete_face.png",
+   "pose": [
+    35,
+    4
+   ],
+   "pivot": [
+    19,
+    50
+   ],
+   "parent": "torse"
+  },
+  "bras_croises": {
+   "fichier": "bras_croises.png",
+   "pose": [
+    15,
+    66
+   ],
+   "pivot": [
+    13,
+    48
+   ],
+   "parent": "torse"
+  },
+  "yeux_fermes": {
+   "fichier": "yeux_fermes.png",
+   "pose": [
+    45,
+    23
+   ],
+   "pivot": [
+    13,
+    9
+   ],
+   "parent": "tete"
+  },
+  "yeux_fermes_face": {
+   "fichier": "yeux_fermes_face.png",
+   "pose": [
+    37,
+    21
+   ],
+   "pivot": [
+    13,
+    10
+   ],
+   "parent": "tete_face"
+  },
+  "main_avant_pointe": {
+   "fichier": "main_avant_pointe.png",
+   "pose": [
+    14,
+    163
+   ],
+   "pivot": [
+    3,
+    9
+   ],
+   "parent": "avant_bras_avant"
+  },
+  "main_avant_poing": {
+   "fichier": "main_avant_poing.png",
+   "pose": [
+    14,
+    163
+   ],
+   "pivot": [
+    3,
+    9
+   ],
+   "parent": "avant_bras_avant"
+  }
+ },
+ "_doc": "Généré par cA1/pied/decouper_pied.py (contrat v1). Coordonnées en px source (x2). Pièces marquées provisoire à remplacer.",
+ "ombre": {
+  "fichier": "ombre_contact.png",
+  "pose": [
+   -24,
+   317
+  ]
+ },
+ "poses_image": {
+  "agenouiller": {
+   "fichier": "pose_genoux.png",
+   "sol_px": [
+    168.5,
+    413.0
+   ],
+   "px_par_m": 400,
+   "fondu_s": 0.35,
+   "_doc": "CA1 02/12 (validé DA) : Sefa à genoux trois-quarts gauche, une image, ombre de contact comprise ; fondu court depuis le rig debout, jamais de miroir."
+  }
+ }
+}

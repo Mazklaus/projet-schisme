@@ -83,7 +83,43 @@
           "main_avant_pommeau",
           "outil_main"
         ]
+      },
+      "humain": {
+        "_doc": "Civils (Sefa v4, CA1 01/12) : bras_croises porte les deux bras entiers, de l'épaule aux mains ; bras_arriere est caché aussi.",
+        "cache": [
+          "bras_avant",
+          "bras_arriere",
+          "avant_bras_avant",
+          "avant_bras_arriere",
+          "main_arriere",
+          "main_avant",
+          "main_avant_pointe",
+          "main_avant_poing",
+          "main_avant_pommeau"
+        ]
       }
+    },
+    "livre_sous_bras": {
+      "_doc": "Livre sous le bras (Sefa v4, CA1 01/12) : bras_livre (bras entier, avant-bras plié) et livre_main remplacent le bras avant. Posture tenue (figurant qui prend des notes, archiviste).",
+      "duree": 1.2,
+      "son": "fin",
+      "tenir": true,
+      "os": {
+        "torse": 1,
+        "tete": 4
+      },
+      "montre": [
+        "bras_livre",
+        "livre_main"
+      ],
+      "cache": [
+        "bras_avant",
+        "avant_bras_avant",
+        "main_avant",
+        "main_avant_pointe",
+        "main_avant_poing",
+        "main_avant_pommeau"
+      ]
     },
     "main_epaule": {
       "duree": 2.0,
