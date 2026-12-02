@@ -114,6 +114,7 @@ uniform float sat_max = 1.0;
 uniform float cj_accord = 0.0;
 uniform vec3 cj_teinte = vec3(0.90, 0.94, 1.0);
 uniform float cj_valeur = 1.0;
+uniform float cj_plancher = 0.0;
 const float SPEC_GARDE = 0.6;
 const float SPEC_GENOU = 0.16;
 // Blanc os des Astartes (data/blanc_os.json) : ivoire chaud un peu désaturé sur les blancs, et
@@ -136,6 +137,11 @@ varying float monde_x;
 uniform float cle_ombre = 0.0;
 // Valeur vue maximale du liseré au point le plus clair (DA 01/12 : 0,30).
 uniform float cle_pic = 0.30;
+// Largeur du liseré en px de pièce (2 par défaut ; plus large pour une figure petite à l'écran).
+uniform float cle_rim_px = 2.0;
+// Part du liseré ramenée à la teinte de cle_couleur à luminance égale (0 = addition pure : sur l'os
+// clair, l'ambre ajouté sortait presque blanc, DA 02/12 Dremm à l'aube).
+uniform float cle_rim_teinte = 0.0;
 const float TETE_RELEVE = 0.04;
 // Liseré de la clé, ajouté au fragment : la passe light() ne doit pas le rééclairer (pic doré).
 varying vec3 v_rim;
@@ -213,7 +219,14 @@ void fragment() {
 		// Teinte visée après le CanvasModulate (sa couleur est compensée), valeur relevée (DA :
 		// dos p50 ≈ 0,10–0,12).
 		vec3 tc = cj_teinte * comp_canvas;
-		vec3 cible = l4 * cj_valeur * tc / dot(tc, vec3(0.2126, 0.7152, 0.0722));
+		// Plancher (DA 02/12, citadelle à l'aube : pas de noirs francs) : valeur vue minimale,
+		// approchée en douceur (les creux remontent, les clairs ne bougent pas).
+		float lv4 = l4 * cj_valeur;
+		float pl = cj_plancher * dot(comp_canvas, vec3(0.2126, 0.7152, 0.0722));
+		if (pl > 0.0) {
+			lv4 += pl * exp(-lv4 / pl);
+		}
+		vec3 cible = lv4 * tc / dot(tc, vec3(0.2126, 0.7152, 0.0722));
 		COLOR.rgb = mix(COLOR.rgb, cible, cj_accord * (1.0 - peau));
 	}
 	if (cle_ombre > 0.0 || cle_rim > 0.0) {
@@ -225,7 +238,7 @@ void fragment() {
 		// trop faibles et de signe variable pour ça (mesuré sur vaskar_enfant v4). DA 01/12 : 2 px
 		// au plus, interrompu, et un pic borné (pas de halo sur un coude).
 		vec2 pas = vec2(cle_cote * miroir_x * TEXTURE_PIXEL_SIZE.x, 0.0);
-		float vide = 1.0 - texture(TEXTURE, UV + pas * 2.0).a;
+		float vide = 1.0 - texture(TEXTURE, UV + pas * cle_rim_px).a;
 		float troncon = step(0.35, fract(sin(floor(UV.y / max(TEXTURE_PIXEL_SIZE.y, 1e-5) / 7.0) * 12.9898) * 43758.5453));
 		float cote_rim = max(smoothstep(0.15, 0.6, cx), piece_tete * smoothstep(-0.1, 0.15, cx));
 		float rim = cle_rim * cote_rim * vide * troncon;
@@ -238,6 +251,13 @@ void fragment() {
 		float l_base = dot(COLOR.rgb / comp_canvas, vec3(0.2126, 0.7152, 0.0722));
 		float marge = max(cle_pic - l_base, 0.0) / max(l_vue - l_base, 1e-4);
 		v_rim = ajout * min(marge, 1.0);
+		if (cle_rim_teinte > 0.0 && rim > 0.0) {
+			vec3 res = COLOR.rgb + v_rim;
+			vec3 cc = cle_couleur * comp_canvas;
+			vec3 teinte = dot(res, vec3(0.2126, 0.7152, 0.0722)) * cc / max(dot(cc, vec3(0.2126, 0.7152, 0.0722)), 1e-4);
+			res = mix(res, teinte, cle_rim_teinte * clamp(rim / max(cle_rim, 1e-4), 0.0, 1.0));
+			v_rim = res - COLOR.rgb;
+		}
 		COLOR.rgb += v_rim;
 	}
 }
@@ -369,7 +389,7 @@ static func peut_porter_peau(type_rig: String, piece: String) -> bool:
 static func cle_figures(d: Decor25D) -> Dictionary:
 	if d == null:
 		return {}
-	if d.has_meta("cle_figures"):
+	if d.has_meta("cle_figures") and String(d.get_meta("cle_figures_etat", "")) == d.etat:
 		return d.get_meta("cle_figures")
 	var res := {}
 	var reglages = null
@@ -377,11 +397,21 @@ static func cle_figures(d: Decor25D) -> Dictionary:
 		reglages = JSON.parse_string(FileAccess.get_file_as_string(CLE_FIGURES))
 	var f = reglages.get(d.id_decor) if typeof(reglages) == TYPE_DICTIONARY else null
 	var chemin := Decor25D.chemin_json(d.id_decor)
+	# « etats » : réglages propres à un état du décor (orvane_aube : à l'heure / en retard), par-dessus
+	# les communs ; « source_px » : source de la clé quand le décor n'a pas de « cle.position_px »
+	# (soleil peint du ciel).
+	if typeof(f) == TYPE_DICTIONARY and typeof(f.get("etats")) == TYPE_DICTIONARY \
+			and typeof(f.etats.get(d.etat)) == TYPE_DICTIONARY:
+		f = f.duplicate()
+		f.merge(f.etats[d.etat], true)
 	if typeof(f) == TYPE_DICTIONARY:
 		var j = JSON.parse_string(FileAccess.get_file_as_string(chemin)) if FileAccess.file_exists(chemin) else null
 		var c = j.get("cle") if typeof(j) == TYPE_DICTIONARY else null
 		if typeof(c) != TYPE_DICTIONARY:
 			c = {}
+		if typeof(f.get("source_px")) == TYPE_ARRAY and typeof(c.get("position_px")) != TYPE_ARRAY:
+			c = c.duplicate()
+			c["position_px"] = f.source_px
 		var k := (d.taille.y / 1080.0) if d.taille.y > 0.0 else 1.0
 		var a_source := typeof(c.get("position_px")) == TYPE_ARRAY
 		var coul = c.get("couleur", "#FFD08A")
@@ -393,14 +423,18 @@ static func cle_figures(d: Decor25D) -> Dictionary:
 			"couleur": Color(String(f.get("couleur", coul if typeof(coul) == TYPE_STRING else "#FFD08A"))),
 			"ombre_contact": float(f.get("ombre_contact", 1.0)),
 			"pic": float(f.get("pic", 0.30)),
+			"rim_px": float(f.get("rim_px", 2.0)),
+			"rim_teinte": float(f.get("rim_teinte", 0.0)),
 			# Accord de l'armure des Astartes (DA 01/12, Vaskar de dos) : part tirée vers « teinte »
 			# (os), à la valeur de chaque pixel × « valeur », et plafond de saturation.
 			"accord": float(f.get("accord", 0.0)),
 			"teinte": Color(String(f.get("teinte", "#DBCCAD"))),
 			"valeur": float(f.get("valeur", 1.0)),
 			"sat_max": float(f.get("sat_max", 1.0)),
+			"plancher": float(f.get("plancher", 0.0)),
 		}
 	d.set_meta("cle_figures", res)
+	d.set_meta("cle_figures_etat", d.etat)
 	return res
 
 
@@ -474,6 +508,8 @@ func _preparer() -> void:
 		materiau.set_shader_parameter("cle_ombre", _cle.ombre)
 		materiau.set_shader_parameter("cle_rim", _cle.rim)
 		materiau.set_shader_parameter("cle_pic", _cle.pic)
+		materiau.set_shader_parameter("cle_rim_px", float(_cle.get("rim_px", 2.0)))
+		materiau.set_shader_parameter("cle_rim_teinte", float(_cle.get("rim_teinte", 0.0)))
 		materiau.set_shader_parameter("cle_couleur", Vector3(cc.r, cc.g, cc.b))
 		_serrer_ombre_contact(float(_cle.ombre_contact))
 	if ombre_portee == null:
@@ -637,6 +673,7 @@ func actualiser() -> void:
 		materiau.set_shader_parameter("cj_accord", acc)
 		materiau.set_shader_parameter("cj_teinte", tcj)
 		materiau.set_shader_parameter("cj_valeur", vcj)
+		materiau.set_shader_parameter("cj_plancher", float(_cle.get("plancher", 0.0)) if acc == float(_cle.get("accord", -1.0)) else 0.0)
 
 
 ## Échelle du rig (pièces peintes en px source) pour sa taille réelle à y. 0 sans caméra.
