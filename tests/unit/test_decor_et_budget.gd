@@ -74,6 +74,16 @@ func test_blanc_os_par_decor_recouvre_les_reglages_communs() -> void:
 	assert_eq(float(commun.accord_force), float(Decor25D.blanc_os().accord_force))
 
 
+func test_blanc_os_par_etat_et_porteur_peint_d_orvane() -> void:
+	# DA 02/12 : le frère porteur du vox (calque 52) passe en os ; réglages par état du soleil.
+	assert_true(Decor25D.est_astartes_peint({"fichier": "calques/52_frere_porteur_vox.png"}))
+	var heure := Decor25D.blanc_os_du_decor("orvane_aube", "a_l_heure")
+	var retard := Decor25D.blanc_os_du_decor("orvane_aube", "en_retard")
+	assert_false(heure.has("etats"))
+	assert_ne(heure.teinte, retard.teinte, "chaque état a sa teinte")
+	assert_gt(float(heure.gain), 1.0)
+	assert_eq((heure.sat_blanc as Array).size(), 2)
+
 func test_vie_calques_du_jeu_appliquee() -> void:
 	# data/vie_calques.json (GD 01/12, cthonia) : le JSON du décor est synchronisé, la vie vient du jeu.
 	var calques := [{"fichier": "calques/40_personnages.png"}, {"fichier": "calques/46_halo_lampe.png"},
