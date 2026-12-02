@@ -584,9 +584,15 @@ func _poussiere(pos: Vector2) -> void:
 	p.initial_velocity_min = 60.0
 	p.initial_velocity_max = 220.0
 	p.gravity = Vector2(0, 30)
-	p.scale_amount_min = 8.0
-	p.scale_amount_max = 22.0
-	p.color = Color(0.6, 0.5, 0.4, 0.55)
+	# Bouffées douces (texture ronde floue) au lieu de carrés pleins : plus de pavés blancs pixelisés (DA 02/12).
+	p.texture = load("res://assets/tranche_ullanor/props/poussiere.png")
+	p.scale_amount_min = 0.35
+	p.scale_amount_max = 0.9
+	p.color = Color(0.6, 0.5, 0.4, 0.45)
+	var fondu := Gradient.new()
+	fondu.set_color(0, Color(1, 1, 1, 1))
+	fondu.set_color(1, Color(1, 1, 1, 0))
+	p.color_ramp = fondu
 	p.z_index = 50
 	bivouac.get_node("Monde").add_child(p)
 	p.emitting = true
