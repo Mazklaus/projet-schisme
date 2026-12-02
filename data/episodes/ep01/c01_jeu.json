@@ -173,13 +173,14 @@
             880
           ],
           "vers": [
-            1440,
-            840
+            1360,
+            700
           ],
           "duree": 1.2,
           "courbe": "sortie",
-          "echelle": 0.25,
-          "_point": "LD 02/12 (concordance c01_009) : Vaskar enfant s'arrête à droite de Dremm enfant peint (40_personnages, x 1170 à 1310, pieds vers y 670) ; à (1300, 800) le rig le couvrait entièrement."
+          "echelle": 0.45,
+          "_point": "LD 02/12 (DA, concordance « Dremm le tire d'un coup ») : Vaskar enfant est tiré jusqu'à Dremm enfant peint (40_personnages), à sa hauteur, sur les éboulis, et aussi grand que lui (échelle 0,45 avec le rig v5). La pose au contact (tiré par la main, marque sombre à la tempe) est commandée à CA1 (poses_image à brancher).",
+          "regard": "gauche"
         },
         {
           "id": "dremm_enfant",
