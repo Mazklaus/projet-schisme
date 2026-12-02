@@ -2368,7 +2368,46 @@ func _construire_ecran_fin(titre: String, rappel: String) -> Control:
 		StyleBoxCartouche.habiller(b)
 		b.pressed.connect(d[1])
 		boutons.add_child(b)
+	# Annonce de l'épisode suivant (GD 02/12) : « ÉPISODE 2 · LE NOM · À VENIR » entre deux filets,
+	# ou un bouton pour enchaîner quand l'épisode suivant est jouable.
+	var annonce := ChapitreJouable.annonce_suivante(fin, int(ep.get("numero", 1)),
+		Catalogue.suivant(Jeu.etat.episode, Jeu.etat.chapitre))
+	if not annonce.is_empty():
+		var sep := Control.new()
+		sep.custom_minimum_size.y = 4
+		vb.add_child(sep)
+		var a := StyleSchisme.surtitre(annonce.texte, 18, 70.0)
+		a.name = "Annonce"
+		vb.add_child(a)
+		if annonce.jouable:
+			var b := Button.new()
+			b.name = "EpisodeSuivant"
+			b.text = annonce.bouton
+			b.custom_minimum_size = Vector2(290, 62)
+			StyleBoxCartouche.habiller(b)
+			var s: Dictionary = annonce.suivant
+			b.pressed.connect(func(): Jeu.aller_au_chapitre(s.episode, s.chapitre))
+			boutons.add_child(b)
 	return centre
+
+
+## Annonce de l'épisode suivant sur l'écran de fin : ecran_fin.annonce du cartons.json
+## ({numero, titre}), sinon l'épisode suivant du catalogue. Jouable seulement si le catalogue
+## enchaîne sur un autre épisode. Rend {} quand il n'y a rien à annoncer.
+static func annonce_suivante(fin: Dictionary, numero: int, suivant: Dictionary) -> Dictionary:
+	var a: Dictionary = fin.get("annonce", {})
+	var ep_suivant := {}
+	if not suivant.is_empty():
+		ep_suivant = Catalogue.episode(suivant.episode)
+	var n := int(a.get("numero", ep_suivant.get("numero", numero + 1)))
+	var titre := String(a.get("titre", ep_suivant.get("titre", "")))
+	if titre.is_empty():
+		return {}
+	var jouable := not suivant.is_empty()
+	var texte := "ÉPISODE %d · %s" % [n, titre.to_upper()]
+	if not jouable:
+		texte += " · " + String(a.get("a_venir", "À VENIR"))
+	return {"texte": texte, "jouable": jouable, "bouton": "Épisode %d" % n, "suivant": suivant}
 
 
 # --------------------------------------------------------------------------- vox

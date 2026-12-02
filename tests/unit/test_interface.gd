@@ -47,3 +47,14 @@ func test_rappel_de_fin_par_cle_et_defaut() -> void:
 	var r := ChapitreJouable.rappel_depuis(c, {"a": 2.0})
 	assert_eq(r, "Deux" + NBSP + "?\nTrois.", "valeur flottante, défaut, clé sans valeur ignorée")
 	assert_eq(ChapitreJouable.rappel_depuis({}, {}), "")
+
+
+func test_annonce_de_l_episode_suivant() -> void:
+	var fin := {"annonce": {"numero": 2, "titre": "Le nom"}}
+	var a := ChapitreJouable.annonce_suivante(fin, 1, {})
+	assert_eq(a.texte, "ÉPISODE 2 · LE NOM · À VENIR")
+	assert_false(a.jouable)
+	var b := ChapitreJouable.annonce_suivante(fin, 1, {"episode": "ep01", "chapitre": "c01"})
+	assert_true(b.jouable, "épisode suivant au catalogue : bouton")
+	assert_eq(b.texte, "ÉPISODE 2 · LE NOM")
+	assert_eq(ChapitreJouable.annonce_suivante({}, 1, {}), {}, "rien à annoncer")
