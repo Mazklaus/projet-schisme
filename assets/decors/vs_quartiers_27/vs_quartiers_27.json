@@ -90,6 +90,15 @@
       "note": "distance : 6 à 40 m (valeur représentative ci-dessus)"
     },
     {
+      "fichier": "calques/31_trophees.png",
+      "normal": "calques/31_trophees_normal.png",
+      "auteur": "TP4 (méthode A)",
+      "distance_m": 12,
+      "lumiere": false,
+      "ambiance": false,
+      "contenu": "trophées sur le socle de la 2e statue de gauche (fiche LD 27) ; trou pour la plaque d'Ilse vers (460, 640)"
+    },
+    {
       "fichier": "calques/40_personnages.png",
       "auteur": "CA1 / kit Blender",
       "distance_m": 13.5,
@@ -113,7 +122,7 @@
       "fichier": "calques/41_serviteur.png",
       "normal": "calques/41_serviteur_normal.png",
       "auteur": "TP4 (méthode A)",
-      "distance_m": 6.4,
+      "distance_m": 4.6,
       "lumiere": false,
       "ambiance": false,
       "contenu": "serviteur avec plaque et mot (variante serviteur)"
@@ -122,10 +131,19 @@
       "fichier": "calques/41_serviteur_mot.png",
       "normal": "calques/41_serviteur_mot_normal.png",
       "auteur": "TP4 (méthode A)",
-      "distance_m": 6.4,
+      "distance_m": 4.6,
       "lumiere": false,
       "ambiance": false,
       "contenu": "serviteur avec un mot seulement (variante serviteur_mot)"
+    },
+    {
+      "fichier": "calques/42_caisse_armes.png",
+      "normal": "calques/42_caisse_armes_normal.png",
+      "auteur": "TP4 (méthode A)",
+      "distance_m": 6.9,
+      "lumiere": false,
+      "ambiance": false,
+      "contenu": "caisse d'armes ouverte devant l'armurerie (LD 02/12), devant 41_figurants, au-dessus de la bande de marche"
     },
     {
       "fichier": "calques/45_braises.png",

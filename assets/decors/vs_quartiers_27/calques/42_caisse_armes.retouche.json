@@ -1,0 +1,26 @@
+{
+ "calque": "42_caisse_armes",
+ "methode": "A",
+ "sortie": "42_caisse_armes.png",
+ "auteur": "TP4",
+ "date": "2026-12-02",
+ "force": 0.5,
+ "controle": 0.6,
+ "base_blender": "/mnt/project-files/etude-heresie/chaine-images/retouche/figurants_q27/scripts/caisse_armes.py (dir 1.90 6.87, caméra du décor)",
+ "profondeur": "rendu Blender (passe View Z), ControlNet profondeur",
+ "reglages": {
+  "graine": 13,
+  "largeur": 768,
+  "fiche": "/mnt/project-files/etude-heresie/chaine-images/retouche/figurants_q27/caisse_armes.retouche.json"
+ },
+ "contenu": "caisse d'armes ouverte devant l'armurerie, centrée vers (1250, 860) (LD 02/12, remplace le râtelier) : deux bolters et une épée tronçonneuse",
+ "apres": [
+  "armes ramenées en gris métal (l'img2img les avait faites en bois)",
+  "losange décoratif de la face effacé (aucun signe)",
+  "calque_figurant.py flou 0,5 contraste 0,95",
+  "ombre_blender.py 0,6",
+  "TP4 02/12 (DA) : caisse2.py, olive ramené vers le brun, reflet chaud du feu sur le bord haut du cerclage supérieur et l'arête gauche des cerclages verticaux"
+ ],
+ "4k": "agrandissement Lanczos ×2 du calque 1080",
+ "statut": "à valider DA (capture en jeu)"
+}
