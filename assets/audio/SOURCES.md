@@ -103,6 +103,7 @@ python3 tools/son/encoder_ogg.py /tmp/wav_e2 assets/audio
 | `amb_e2_tour` | `amb_tour` | 7003 | ch. 1, le flanc pendant qu'Horus monte à la tour | Boucle de 40 s : la bataille qui se tait par vagues, tirs lointains, vent en hauteur, feux |
 | `sfx_e2_teleport` | `sfx_teleport` | 7004 | ch. 1, l'éclair au sommet de la tour | L'air qui se charge, l'implosion, le tonnerre qui roule (8 s avec la réverbération) |
 | `sfx_e2_tir_unique` | `sfx_tir_unique` | 7005 | ch. 1, Horus tue l'« Empereur » | Un seul coup très loin et ses trois échos sur les façades |
+| `sfx_e2_chute_cape` | `sfx_chute_cape` | 7013–7014 | ch. 1, ciné 1.5 « La chute » : part à t = 4,0 | Le faux Empereur tombe de la tour, vu de loin, 4,5 s en accélérant : la cape claque de plus en plus vite (5 à 16 coups par seconde), l'air sourd monte avec la vitesse (+17 dB), puis coupure nette derrière les toits, sans impact ; 0,5 s de silence. 5 s |
 | `amb_e2_palais_soir` | `amb_palais_soir` | 7006 | ch. 1, le palais pris le soir (`palais_salle_trone`) | Boucle de 45 s : salle du trône vide, vent par les vitres brisées, fontaine qui goutte, pas lointains |
 | `sfx_e2_couronne` | `sfx_couronne` | 7007 | ch. 1, Dremm jette la couronne | L'or creux sur le marbre, les rebonds, la couronne qui tourne sur sa tranche |
 | `amb_e2_navettes` | `amb_navettes` | 7008 | ch. 2, arrivée des civils (`vs_grand_hangar`) | Boucle de 50 s : turbines, foule civile sans mots, malles, signal de bord à deux tons (aucune annonce parlée) |
