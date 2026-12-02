@@ -15,8 +15,12 @@ extends SceneTree
 ##   - choix : à chaque passe, l'option la moins prise à ce choix. Les passes suivantes rejouent le
 ##     chapitre en accéléré et ne capturent que les lignes nouvelles (branches), jusqu'à ne plus en
 ##     trouver ;
-##   - QTE d'Ullanor (phase « libre ») : la première passe laisse faire le silence (obéir), la suivante
-##     soulève la poutre.
+##   - QTE d'Ullanor (phase « libre ») : la première passe laisse faire le silence (obéir), les
+##     suivantes soulèvent la poutre (le choix minuté qui suit est alors couvert comme les autres).
+## Seconde partie (« inverse » : true) : la première passe soulève la poutre, et chaque choix prend
+## l'option la moins prise de plus grand rang (la dernière d'abord) ; « choix » : {"<nœud>": rang}
+## impose l'option de la première passe à un nœud (ex. {"choix": 0} : sortir Ilse). Les drapeaux
+## de la première passe passent au chapitre suivant : la partie suit donc ces décisions.
 
 ## Temps de lecture d'une réplique (s) : au moins LECTURE_MIN, au plus LECTURE_MAX.
 const LECTURE_MIN := 0.9
@@ -247,9 +251,18 @@ func _traiter(boite: Node) -> void:
 			while pris.size() < options.size():
 				pris.append(0)
 			var i := 0
-			for k in options.size():
-				if int(pris[k]) < int(pris[i]):
-					i = k
+			var impose = _travail.get("choix", {}).get(String(lecteur.noeud))
+			if _passe == 0 and impose != null and int(impose) < options.size():
+				i = int(impose)
+			elif bool(_travail.get("inverse", false)):
+				i = options.size() - 1
+				for k in range(options.size() - 1, -1, -1):
+					if int(pris[k]) < int(pris[i]):
+						i = k
+			else:
+				for k in options.size():
+					if int(pris[k]) < int(pris[i]):
+						i = k
 			pris[i] = int(pris[i]) + 1
 			Engine.time_scale = 1.0 if _passe == 0 else ACCELERE
 			if is_instance_valid(_scene) and boite.visible:
@@ -262,15 +275,23 @@ func _explorer(phase: String) -> void:
 	var joueur: Node2D = sc.get("joueur")
 	if phase == "libre":
 		# QTE d'Ullanor : une passe laisse le silence décider, la suivante soulève la poutre.
-		var essais := int(_qte_essayee.get(_chapitre, 0))
-		if "qte" in sc and essais == 1:
-			_qte_essayee[_chapitre] = 2
-			sc.set("qte", 1.0)
+		# Soulever : le joueur tient « interagir » au pied de la poutre jusqu'au choix (la jauge
+		# redescend sans la touche : poser qte à 1 ne suffisait pas, la QTE n'était jamais réussie).
+		var lever: bool = "qte" in sc and _passe != (1 if bool(_travail.get("inverse", false)) else 0)
+		_qte_essayee[_chapitre] = 2 if lever else maxi(int(_qte_essayee.get(_chapitre, 0)), 1)
+		if lever:
+			var poutre = sc.get_script().get_script_constant_map().get("POUTRE")
+			if poutre is Vector2:
+				var lim: Rect2 = joueur.limites
+				joueur.position = Vector2(poutre.x, clampf(poutre.y, lim.position.y, lim.end.y))
+			Input.action_press("interagir")
+			var t0 := Time.get_ticks_msec()
+			while is_instance_valid(sc) and sc.get("phase") == "libre" and Time.get_ticks_msec() - t0 < 8000:
+				await process_frame
+			Input.action_release("interagir")
 		else:
-			if essais == 0:
-				_qte_essayee[_chapitre] = 1
 			joueur.position.x = joueur.limites.end.x
-		await create_timer(1.0).timeout
+			await create_timer(1.0).timeout
 		return
 	var pois: Dictionary = sc.get("pois")
 	var vus: Dictionary = sc.get("pois_vus")

@@ -5,6 +5,12 @@ en planches par décor (QA et DA : une ligne qui décrit ce que l'image ne montr
     python3 tools/concordance_episode.py ep01 --sortie /mnt/project-files/etude-heresie/qa-suivi/concordance
         [--godot ~/godot/godot] [--chapitres c02,c04] [--passes 4]
 
+Seconde partie, ajoutée à la concordance existante (mêmes planches, même index) :
+    python3 tools/concordance_episode.py ep01 --sortie … --partie B --inverse --choix choix=0
+--inverse : la QTE est réussie d'abord et chaque choix prend sa dernière option d'abord ; --choix <nœud>=<rang>
+impose une option à la première passe (ex. choix=0 : sortir Ilse à Ullanor). Les drapeaux suivent la partie,
+d'où des branches que la première (état par défaut) n'atteint pas. Seules les lignes nouvelles sont ajoutées.
+
 Le banc tools/ci/concordance_episode.gd joue chaque chapitre avec le moteur du jeu (xvfb-run, opengl3) :
 répliques, narration (>), choix et cartons, gros plans de la régie, exploration (chaque point d'intérêt,
 puis la sortie de la zone). Les branches des choix sont couvertes par des passes en accéléré qui ne
@@ -80,10 +86,11 @@ def trouver_godot(choix=None):
     sys.exit("Godot introuvable : --godot <binaire> ou variable GODOT")
 
 
-def jouer(racine, ep, chapitres, passes, godot, dossier_png):
+def jouer(racine, ep, chapitres, passes, godot, dossier_png, inverse=False, choix=None):
     travail = Path(dossier_png) / "travail.json"
     travail.write_text(json.dumps({"episode": ep, "sortie": str(Path(dossier_png).resolve()),
-                                   "chapitres": chapitres, "passes": passes}), encoding="utf-8")
+                                   "chapitres": chapitres, "passes": passes, "inverse": inverse,
+                                   "choix": choix or {}}), encoding="utf-8")
     journal("import du projet")
     for _ in range(2):  # deux passes : voir capturer_episode.rendre
         subprocess.run([godot, "--headless", "--path", str(racine), "--import"], check=False,
@@ -107,7 +114,8 @@ def jouer(racine, ep, chapitres, passes, godot, dossier_png):
 
 def legende(l):
     """(ligne grise, texte principal, est narration) d'une ligne capturée."""
-    ou = f"{l['chapitre']} › {l['noeud']}" + (f" · plan {l['plan']}" if l.get("plan") else "")
+    ou = f"{l['chapitre']} › {l['noeud']}" + (f" · plan {l['plan']}" if l.get("plan") else "") \
+        + (f" · partie {l['partie']}" if l.get("partie", "A") != "A" else "")
     if l["type"] == "choix":
         return ou, "CHOIX : " + l["texte"], False
     if l["type"] in ("carton", "titre"):
@@ -159,11 +167,16 @@ def planches(racine, lignes, dossier_images, sortie):
     return resultat
 
 
-def page(sortie, ep, sha, lignes, fichiers, noeuds, vus, erreurs, echecs):
+def page(sortie, ep, sha, lignes, fichiers, noeuds, vus, erreurs, echecs, parties=None):
+    parties = parties or [{"partie": "A", "date": f"{datetime.datetime.now():%d/%m/%Y à %H:%M}", "sha": sha,
+                           "regles": "état par défaut, QTE laissée au silence, premières options d'abord"}]
     L = [f"# Concordance image-narration {ep}", "",
-         f"Partie jouée par le moteur le {datetime.datetime.now():%d/%m/%Y à %H:%M} UTC, main @ {sha}. "
-         f"{len(lignes)} lignes capturées, chacune à l'instant où le joueur la lit (réplique entière affichée, "
-         "caméra et gestes en cours).", "",
+         f"{len(lignes)} lignes capturées par le moteur, chacune à l'instant où le joueur la lit (réplique "
+         "entière affichée, caméra et gestes en cours).", ""]
+    for p in parties:
+        n = sum(1 for l in lignes if l.get("partie", "A") == p["partie"])
+        L.append(f"- Partie {p['partie']} ({p['date']} UTC, main @ {p['sha']}) : {p['regles']}, {n} lignes.")
+    L += ["",
          "À lire décor par décor : chaque ligne doit décrire ce que montre son image (lieu, personnages présents, "
          "posture, objets nommés). Les lignes de narration (>) et les cartons sont en italique sous l'image.", "",
          "## Planches par décor", "", "| Décor | Chapitres | Lignes | Planches |", "|---|---|---|---|"]
@@ -202,28 +215,69 @@ def main(argv=None):
     ap.add_argument("--godot")
     ap.add_argument("--chapitres", default="", help="ids séparés par des virgules (défaut : tous)")
     ap.add_argument("--passes", type=int, default=4, help="passes par chapitre au plus (branches des choix)")
+    ap.add_argument("--partie", help="nom d'une partie ajoutée à la concordance existante (ex. B)")
+    ap.add_argument("--inverse", action="store_true", help="QTE réussie et dernières options d'abord")
+    ap.add_argument("--choix", action="append", default=[], metavar="NŒUD=RANG",
+                    help="option imposée à la première passe (répétable)")
     a = ap.parse_args(argv)
     racine = Path(a.racine).resolve()
     sortie = Path(a.sortie or racine / "qa" / "concordance") / a.episode
     sha = subprocess.run(["git", "-C", str(racine), "rev-parse", "--short", "HEAD"],
                          capture_output=True, text=True).stdout.strip() or "local"
     chapitres = [c for c in a.chapitres.split(",") if c]
+    choix = {k: int(v) for k, v in (x.split("=", 1) for x in a.choix)}
+    partie = a.partie or "A"
+    regles = ("QTE réussie d'abord, dernières options d'abord" if a.inverse
+              else "état par défaut, QTE laissée au silence, premières options d'abord")
+    if choix:
+        regles += ", imposé : " + ", ".join(f"{k}={v}" for k, v in choix.items())
     with tempfile.TemporaryDirectory() as tmp:
-        d, erreurs = jouer(racine, a.episode, chapitres, a.passes, trouver_godot(a.godot), tmp)
+        d, erreurs = jouer(racine, a.episode, chapitres, a.passes, trouver_godot(a.godot), tmp, a.inverse, choix)
         sortie.parent.mkdir(parents=True, exist_ok=True)
         neuf = Path(tempfile.mkdtemp(prefix=f".{a.episode}_", dir=sortie.parent))
         (neuf / "images").mkdir()
-        lignes = d.get("lignes", [])
-        for l in lignes:
+        prefixe = "" if partie == "A" else f"{sur(partie)}_"
+        nouvelles = []
+        for l in d.get("lignes", []):
             src = Path(tmp) / l["image"]
+            l["partie"] = partie
+            l["image"] = prefixe + src.name
             if src.is_file():
                 Image.open(src).convert("RGB").resize((1280, 720), Image.LANCZOS).save(
-                    neuf / "images" / (src.stem + ".jpg"), quality=86)
+                    neuf / "images" / (prefixe + src.stem + ".jpg"), quality=86)
+            nouvelles.append(l)
+        parties = [{"partie": partie, "date": f"{datetime.datetime.now():%d/%m/%Y à %H:%M}", "sha": sha,
+                    "regles": regles}]
+        lignes = nouvelles
+        if a.partie and (sortie / "lignes.json").is_file():
+            # ajout à la concordance existante : ses lignes et images restent, seules les nouvelles s'ajoutent
+            ancien = json.loads((sortie / "lignes.json").read_text(encoding="utf-8"))
+            for f in (sortie / "images").glob("*.jpg"):
+                if not f.name.startswith(prefixe or "\0"):
+                    shutil.copy2(f, neuf / "images" / f.name)
+            gardees = [l for l in ancien.get("lignes", []) if l.get("partie", "A") != partie]
+            connues = {(l["chapitre"], l["noeud"], l["type"], l["texte"]) for l in gardees}
+            lignes = gardees + [l for l in nouvelles
+                                if (l["chapitre"], l["noeud"], l["type"], l["texte"]) not in connues]
+            rang = {p["partie"]: i for i, p in enumerate(ancien.get("parties", [{"partie": "A"}]))}
+            rang.setdefault(partie, len(rang))
+            lignes = [l for _, l in sorted(enumerate(lignes), key=lambda il: (
+                il[1]["chapitre"], rang.get(il[1].get("partie", "A"), 0), il[0]))]
+            parties = [p for p in ancien.get("parties", []) if p["partie"] != partie] or \
+                [{"partie": "A", "date": "(première)", "sha": "?",
+                  "regles": "état par défaut, QTE laissée au silence, premières options d'abord"}]
+            parties.append({"partie": partie, "date": f"{datetime.datetime.now():%d/%m/%Y à %H:%M}", "sha": sha,
+                            "regles": regles})
+            for c, ns in ancien.get("noeuds_vus", {}).items():
+                d.setdefault("noeuds_vus", {}).setdefault(c, {}).update(ns)
+            d["echecs"] = ancien.get("echecs", []) + d.get("echecs", [])
+        d["lignes"], d["parties"] = lignes, parties
         fichiers = planches(racine, lignes, neuf / "images", neuf)
     noeuds = noeuds_dlg(racine, a.episode)
     if chapitres:
         noeuds = {c: n for c, n in noeuds.items() if c in chapitres}
-    page(neuf, a.episode, sha, lignes, fichiers, noeuds, d.get("noeuds_vus", {}), erreurs, d.get("echecs", []))
+    page(neuf, a.episode, sha, lignes, fichiers, noeuds, d.get("noeuds_vus", {}), erreurs, d.get("echecs", []),
+         d.get("parties"))
     (neuf / "lignes.json").write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
     # remplacement d'un bloc : jamais de dossier à moitié écrit pour qui lit pendant la génération
     if sortie.exists():
