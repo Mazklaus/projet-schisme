@@ -67,16 +67,16 @@
       "auteur": "CA1",
       "distance_m": 30,
       "mode": "additif",
-      "contenu": "LA LUMIÈRE : cœur blanc, halo, rais ; aucune forme. À déplacer avec la Light2D."
+      "contenu": "LA LUMIÈRE : cœur blanc, halo doux et diffus avec poussière éclairée, sans rayons (DA 02/12) ; aucune forme. À déplacer avec la Light2D."
     },
     {
       "fichier": "calques/40_soldats.png",
       "auteur": "CA1",
       "distance_m": 10,
-      "contenu": "fantassins de l'Unification sur le parapet de sacs (casque à bord, masque, manteau long, fusil à baïonnette) : debout pétrifiés, un genou à terre, recroquevillés tête baissée. Brèche x 900 à 1150 : place du jeune Krenn (personnage jouable, hors calque).",
+      "contenu": "guerriers de Terra de l'Âge des luttes sur le parapet de sacs (armure composite, casques à crête, lances et fusils laser) : debout pétrifiés, un genou à terre, recroquevillés. Brèche x 900 à 1150 : place du jeune Krenn (personnage jouable, hors calque).",
       "normal": "calques/40_soldats_normal.png",
       "ombre": "calques/40_soldats_ombre.png",
-      "statut": "v2 CA1 modelé (albédo sans lumière cuite, éclairé par la Light2D mobile de l Empereur ; ombre statique pour la source à 1240, 520), peint à la main, validé en jeu par la DA (Terra v4) : pas de passe TP2"
+      "statut": "v2 CA1 modelé (albédo sans lumière cuite, éclairé par la Light2D mobile de l Empereur ; ombre statique pour la source à 1240, 520), peint à la main, validé en jeu par la DA (Terra v4) : pas de passe TP2 ; 02/12 TP3 (retour DA/GD) : repeint en img2img 0,82 sur la base CA1, lumière douce cuite, normale refaite"
     },
     {
       "fichier": "calques/50_tranchee.png",
