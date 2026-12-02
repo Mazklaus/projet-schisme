@@ -28,5 +28,13 @@
     "gauche",
     "droite"
   ],
+  "frere": [
+    "gauche",
+    "droite"
+  ],
+  "frere_4": [
+    "gauche",
+    "droite"
+  ],
   "miroir_tolere": []
 }
