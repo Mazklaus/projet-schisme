@@ -293,6 +293,10 @@
         }
       },
       "_note_derriere_figures": "Lead 02/12, demande LD : braseros, frères peints du mur et feu derrière les rigs (les frères peints se dessinaient sur Vaskar dans la bande de marche) ; avant-plan, liseré et particules restent devant."
+    },
+    "palais_6319": {
+      "distance_reference_m": 57,
+      "_note_reference": "Lead 02/12, demande LD : palais (57 m) à la profondeur 1 ; cour 0,93, tour 0,33, avant-plan plafonné à 2. Sans cette clé la référence tombait sur l'avant-plan à 2 m et tout restait fixe à l'écran, la tour sortait du cadre à z1,6."
     }
   },
   "_maquette_ep02": "02/12 Lead (programme du GD) : décors de l'ép. 2 importés en maquette pour rendre l'ép. 2 jouable. Être listé ici ne vaut aucun statut : hors pret_jeu et hors fini tant que la DA et le GD ne les ont pas validés en jeu."
