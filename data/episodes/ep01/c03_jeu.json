@@ -76,7 +76,9 @@
           ],
           "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Sefa entre Vaskar et l'Astartes du fond (fiche LD 25 ; DA et GD 02/12 : avancée devant le rang, à 5 px sous les pieds de Vaskar (890), pour s'afficher devant les Astartes, sa plaque avec elle) ; rig de Sefa (#205), qui s'agenouille au nœud plaques_rang (pose demandée à CA1 par la DA) ; les plaques au sol sont peintes par TP4 dans 40_personnages"
         }
-      ]
+      ],
+      "boite": "haut",
+      "_boite": "Boîte en haut au pont (GD 02/12) : les plaques au sol et Sefa à genoux sont dans le bas de l'image (y 860-900), sous la plaque de la boîte."
     },
     "plaques_ramasser": {
       "figures": [
@@ -95,7 +97,8 @@
           "debut_s": 1.4,
           "_note": "pose image accroupir du rig de Vaskar (CA1 02/12, branchée par Gameplay) une fois arrivé ; le @geste repos du .dlg le relève"
         }
-      ]
+      ],
+      "boite": "haut"
     },
     "quartiers_civils": {
       "figures": [
@@ -124,6 +127,9 @@
           "regard": "gauche"
         }
       ]
+    },
+    "plaques_rang": {
+      "boite": "haut"
     }
   },
   "accroche": {

@@ -211,3 +211,34 @@ func test_vaskar_accroupir_image_a_l_echelle_du_rig() -> void:
 	assert_true(r.jouer_geste("accroupir"))
 	r.avancer(1.0)
 	assert_almost_eq(im.modulate.a, 1.0, 0.01)
+
+
+func test_rigs_provisoires_ep02() -> void:
+	# GD 02/12 : Akhenet et Venn en rigs provisoires (kit 5b), casque porté, jamais le visage du
+	# rig source ; Akhenet (Thousand Sons) hors de l'accord os.
+	for nom in ["venn", "akhenet"]:
+		var r := RigPersonnage.charger("res://assets/personnages/%s/pied" % nom)
+		assert_not_null(r, nom)
+		if r == null:
+			continue
+		assert_true(r.casque_porte, "%s : casque porté" % nom)
+		assert_false(r.pieces.has("casque_main"), "%s : pas de casque sous le bras" % nom)
+		r.jouer_geste("casque_sous_bras")
+		r._variantes("", "", true)
+		assert_true(r.pieces.tete_casque.visible, "%s : sans casque_main, le casque reste" % nom)
+		assert_false(r.pieces.tete.visible)
+		assert_true(CJ.a_vue(nom, "gauche"), "%s : vue gauche" % nom)
+		r.free()
+	var a := RigPersonnage.charger("res://assets/personnages/akhenet/pied")
+	assert_false(IntegrationFigure.armure_os(a), "Akhenet : armure rouge, pas d'accord os")
+	a.free()
+	var v := RigPersonnage.charger("res://assets/personnages/venn/pied")
+	assert_true(IntegrationFigure.armure_os(v))
+	v.free()
+
+
+func test_gestes_ep02() -> void:
+	var g: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/anim/gestes.json")).gestes
+	assert_true(g.has("viser"), "venn_crise : Venn lève son bolter")
+	assert_true(g.viser.astartes.has("oscillation"), "ses mains tremblent")
+	assert_true(g.has("ouvrir_main"), "choix_akhenet : la paume ouverte")

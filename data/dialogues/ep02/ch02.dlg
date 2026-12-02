@@ -94,6 +94,7 @@ VENN: Il connaît mon nom, Hol. Il connaît mon nom.
 // ================================================================ 4. Le choix : C2
 === venn_crise
 @plan serre:venn
+@geste venn viser
 // MONTRER : Venn lève son bolter vers le brouillard, puis vers Vaskar ; ses mains tremblent ; puis il le baisse.
 @attendre 3
 VENN: Ne le dis pas. Je t'en supplie. Ne le dis à personne.
@@ -108,7 +109,7 @@ VENN: Ne le dis pas. Je t'en supplie. Ne le dis à personne.
 ~ relation_venn += 1
 ~ relation_krenn += 0
 ~ trait_vaskar_fraternite += 1
-@geste vaskar main_epaule
+@geste vaskar tendre_main
 > Vaskar pose la main sur le bolter. Venn le lâche.
 VASKAR: Je te ramène. On ne laisse personne dans le brouillard.
 VENN: Il n'y a plus de voix. Elle est partie quand tu m'as touché.

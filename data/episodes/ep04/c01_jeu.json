@@ -1,0 +1,150 @@
+{
+ "_doc": "Zones du chapitre 1 de l'ép. 4 (Game Designer, 02/12, gd-points-par-decor.md). Positions provisoires sur le cadre 1920 (sol y 1000), à recaler par le Level Designer. Règle : l'obligatoire est au bout du chemin (à droite) et ce qu'il lance termine la zone.",
+ "quartiers_audience": {
+  "_points": "Zone 1a : Krenn au râtelier (obligatoire) lance l'arme, l'ordre, puis les coursives ; filet 90 s.",
+  "decor": "vs_quartiers_27",
+  "depart": [
+   200,
+   1000
+  ],
+  "limites": [
+   140,
+   940,
+   1640,
+   110
+  ],
+  "pois": {
+   "poi_cuivre": [
+    300,
+    1000
+   ],
+   "poi_trophees_auretia": [
+    625,
+    1000
+   ],
+   "poi_plaque_ilse": [
+    950,
+    1000
+   ],
+   "poi_dremm_ordre": [
+    1275,
+    1000
+   ],
+   "poi_krenn_arme": [
+    1600,
+    1000
+   ]
+  },
+  "obligatoires": [
+   "poi_krenn_arme"
+  ],
+  "conditions": {
+   "poi_plaque_ilse": "choix_ep01_plaque == 1"
+  },
+  "declencheurs": [
+   {
+    "apres": [],
+    "max_s": 90,
+    "noeud": "poi_krenn_arme"
+   }
+  ]
+ },
+ "coursives": {
+  "_points": "Zone 1b : le frère blessé (petit choix minuté) est un point sur le chemin ; l'écoutille prépare la fuite ; la garde qui se rend (obligatoire, au bout) lance C1 ; filet 150 s.",
+  "decor": "vs_coursives_service",
+  "depart": [
+   200,
+   1000
+  ],
+  "limites": [
+   140,
+   940,
+   1640,
+   110
+  ],
+  "pois": {
+   "poi_alarme": [
+    300,
+    1000
+   ],
+   "coursives_venn": [
+    517,
+    1000
+   ],
+   "poi_vox_coursives": [
+    733,
+    1000
+   ],
+   "poi_cuivre_mort": [
+    950,
+    1000
+   ],
+   "frere_blesse": [
+    1167,
+    1000
+   ],
+   "poi_ecoutille": [
+    1383,
+    1000
+   ],
+   "garde_reddition": [
+    1600,
+    1000
+   ]
+  },
+  "obligatoires": [
+   "garde_reddition"
+  ],
+  "conditions": {
+   "coursives_venn": "vivant_venn and choix_ep02_venn == 3"
+  },
+  "declencheurs": [
+   {
+    "apres": [],
+    "max_s": 150,
+    "noeud": "garde_reddition"
+   }
+  ]
+ },
+ "quartiers_nuit": {
+  "_points": "Zone 1c : les Dixièmes (obligatoires) lancent la rumeur puis la déclaration ; filet 90 s.",
+  "decor": "vs_quartiers_27_nuit",
+  "depart": [
+   200,
+   1000
+  ],
+  "limites": [
+   140,
+   940,
+   1640,
+   110
+  ],
+  "pois": {
+   "poi_bolter_propre": [
+    300,
+    1000
+   ],
+   "poi_veille_krenn": [
+    950,
+    1000
+   ],
+   "poi_dixiemes": [
+    1600,
+    1000
+   ]
+  },
+  "obligatoires": [
+   "poi_dixiemes"
+  ],
+  "conditions": {
+   "poi_veille_krenn": "choix_ep03_veille == 2"
+  },
+  "declencheurs": [
+   {
+    "apres": [],
+    "max_s": 90,
+    "noeud": "poi_dixiemes"
+   }
+  ]
+ }
+}

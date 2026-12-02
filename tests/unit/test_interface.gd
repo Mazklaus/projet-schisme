@@ -58,3 +58,30 @@ func test_annonce_de_l_episode_suivant() -> void:
 	assert_true(b.jouable, "épisode suivant au catalogue : bouton")
 	assert_eq(b.texte, "ÉPISODE 2 · LE NOM")
 	assert_eq(ChapitreJouable.annonce_suivante({}, 1, {}), {}, "rien à annoncer")
+
+
+func test_narration_nue_et_dispositions() -> void:
+	var d := FormatDialogue.analyser("=== a\n> Le pont.\nDREMM: Le rang.\n* x -> b\n* y -> b\n=== b\nA: b")
+	var boite := BoiteDialogue.new()
+	add_child_autofree(boite)
+	boite.lancer(LecteurDialogue.new(d), "a")
+	assert_true(boite._nu, "narration sans plaque")
+	assert_true(boite._panneau.nue)
+	boite._texte.visible_ratio = 1.0
+	boite._suivant()
+	assert_false(boite._nu, "réplique sur la plaque")
+	assert_true(boite._cartouche.visible)
+	boite.disposition = "discrete"
+	boite.lancer(LecteurDialogue.new(d), "a")
+	boite._texte.visible_ratio = 1.0
+	boite._suivant()
+	assert_true(boite._nu, "ciné discrète : réplique nue")
+	assert_false(boite._cartouche.visible)
+	assert_string_contains(boite._texte.text, "DREMM")
+	boite._texte.visible_ratio = 1.0
+	boite._suivant()
+	assert_false(boite._nu, "le choix garde la plaque")
+	boite.disposition = "haut"
+	assert_eq(boite._panneau.anchor_top, 0.0, "plaque en haut")
+	boite.disposition = "nimporte"
+	assert_eq(boite.disposition, "bas")
