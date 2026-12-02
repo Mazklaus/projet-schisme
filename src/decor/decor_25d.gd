@@ -1106,7 +1106,8 @@ func appliquer_etat(nom: String, duree := 0.0) -> void:
 			var ci: Array = k.couleur_intensite_par_etat[nom]
 			teinte = Color(ci[0])
 			teinte.a = float(ci[1])
-		calques[i].visible = true
+		# Calque masqué par la mise en scène du nœud (Sefa seule) : l'état ne le rend pas.
+		calques[i].visible = not calques[i].has_meta("masque_mise_en_scene")
 		if t:
 			t.tween_property(image, "modulate", cible, duree)
 			t.tween_property(image, "self_modulate", teinte, duree)

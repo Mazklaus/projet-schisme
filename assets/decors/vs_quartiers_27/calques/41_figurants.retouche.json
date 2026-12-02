@@ -1,0 +1,24 @@
+{
+ "calque": "41_figurants",
+ "methode": "A",
+ "sortie": "41_figurants.png",
+ "auteur": "TP4",
+ "date": "2026-12-02",
+ "force": 0.55,
+ "controle": 0.6,
+ "base_blender": "/mnt/project-files/etude-heresie/chaine-images/retouche/figurants_q27/scripts/astartes_A2.py (kit 5b v4c, LUMIERE brasero_g/brasero_d), caisse.py, posés par poser.py (fiche LD 27, px/m = 0,5878 (y-600))",
+ "reglages": {
+  "armurerie": "R3 graine 13 (fiche R3.retouche.json)",
+  "des": "D3 graine 21 (fiche D3_g21.retouche.json)"
+ },
+ "apres": [
+  "finir_R3.py : lentilles des casques en vert-gris mat (40,42,34), disque d'épaulière effacé (pas de signe lisible)",
+  "calque_figurant.py flou 0,6 contraste 0,9",
+  "bord_R.py : liseré clair retiré partout sauf 2 px côté brasero (gauche)",
+  "armurerie : ceinturons décalés (frère de gauche penché genoux fléchis, frère de droite accroupi, frère de dos en retrait à y 808)"
+ ],
+ "contenu": "joueurs de dés autour d'une caisse de munitions (gauche) et trois frères à l'armurerie (droite)",
+ "profondeur": "rendu Blender (passe View Z 7 à 9 m) recollé par poser.py, ControlNet profondeur",
+ "4k": "agrandissement Lanczos ×2 du calque 1080",
+ "statut": "à valider DA (captures en jeu)"
+}

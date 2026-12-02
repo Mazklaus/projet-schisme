@@ -130,6 +130,8 @@ func jouer(m: Dictionary, decor_courant: Node2D, parent_effets: Node2D = null) -
 			f = decor.get_node_or_null("Calque_" + String(nom))
 		if f is CanvasItem and is_instance_valid(f) and f.visible:
 			f.visible = false
+			# Un changement d'état du décor rend ses calques visibles : il respecte ce marqueur.
+			f.set_meta("masque_mise_en_scene", true)
 			_masques.append(f)
 	for e in _liste(m.get("particules")):
 		_programmer(e, _particules.bind(e), false)
@@ -219,6 +221,7 @@ func nettoyer() -> void:
 	_images_animees.clear()
 	for f in _masques:
 		if is_instance_valid(f):
+			f.remove_meta("masque_mise_en_scene")
 			f.visible = true
 	_masques.clear()
 	for n in _effets:

@@ -1,0 +1,28 @@
+{
+ "methode": "A",
+ "sortie": "calques/20_titans.png",
+ "date": "2026-12-02T12:30",
+ "auteur": "TP3",
+ "force": 0.62,
+ "controle": 0.6,
+ "graines": {
+  "gauche": 62,
+  "droite": 61
+ },
+ "profondeur": "chaine-images/retouche/ullanor_titans/r_g_profondeur.png, r_d_profondeur.png (Depth-Anything sur la base nettoyée)",
+ "base_blender": "tranche-verticale/calques/20_titans.png (rendu Blender de la tranche + peindre_plan), sauvegardé dans tranche-verticale/avant_titans_methodeA_2026-12-02/",
+ "pretraitement": "prep.py : 1080 peint agrandi en 4k (le 4k livré était une maquette en aplats), alpha lissé (gauss 5 px 4k) pour supprimer les marches de voxels, couleur médiane 5 ; un Titan par recadrage 800 px",
+ "invite": "colossal walking battle titan war engine, massive armoured carapace of uneven riveted metal plates, heavy rivets, weathered gilded bronze with chipped paint and soot, battle scars, warm light on the lit side and deep cool shadow on the other side",
+ "post": "assembler.py : silhouette = alpha lissé de la base, éclats clairs des pieds bridés, 1080 = réduction du 4k",
+ "raison": "DA et GD 02/12 : Titans lus comme des blocs en escalier (voxels) ; méthode A, plaques, rivets, usure, silhouette conservée",
+ "reglages": {
+  "force": 0.62,
+  "controle": 0.6,
+  "lumiere": 10,
+  "couleur": 0.7,
+  "largeur": 1280,
+  "fond": "9A7864"
+ },
+ "silhouette_v2": "DA 02/12 v2 : silhouette.py (tête basse au centre sous la carapace, bras-armes courts arrêtés à mi-jambe, bannière retirée : un seul passage entre les jambes, pieds larges blindés) puis img2img 0,5 graine 71 (controle 0,65) ; assembler2.py",
+ "note": " | v4 02/12 : bras courts (canon et poing à mi-jambe), pieds larges, img2img 0,5 graine 71 (lot3.sh, assembler3.py)"
+}

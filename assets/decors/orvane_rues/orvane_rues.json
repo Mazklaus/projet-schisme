@@ -136,7 +136,8 @@
         "aube",
         "matin"
       ],
-      "methode_a": "TP4 (méthode A) ; variante nuit : 35_barricade_nuit.png"
+      "methode_a": "TP4 (méthode A) ; variante nuit : 35_barricade_nuit.png",
+      "derriere_figures": true
     },
     {
       "fichier": "calques/35_barricade_nuit.png",
@@ -145,7 +146,8 @@
       "normal": "calques/35_barricade_normal.png",
       "eclaire": true,
       "etat": "nuit",
-      "methode_a": "TP4 : brasero, flaque sur les pavés et ciel froid peints"
+      "methode_a": "TP4 : brasero, flaque sur les pavés et ciel froid peints",
+      "derriere_figures": true
     },
     {
       "fichier": "calques/37_brume.png",
@@ -157,7 +159,8 @@
         "aube": 0.9,
         "matin": 0.6
       },
-      "note": "nappe et voile de fond de rue, masqués par la profondeur (façades proches nettes) ; sous les personnages"
+      "note": "nappe et voile de fond de rue, masqués par la profondeur (façades proches nettes) ; sous les personnages",
+      "derriere_figures": true
     },
     {
       "fichier": "calques/45_fenetres_allumees.png",
@@ -169,7 +172,8 @@
         "aube_naissante": 0.6,
         "aube": 0.1,
         "matin": 0.0
-      }
+      },
+      "derriere_figures": true
     },
     {
       "fichier": "calques/46_feu.png",
@@ -196,7 +200,8 @@
         "aube": 0.25,
         "matin": 0.12
       },
-      "auteur": "TP4 (boucle peinte, braises et étincelles)"
+      "auteur": "TP4 (boucle peinte, braises et étincelles)",
+      "derriere_figures": true
     },
     {
       "fichier": "calques/50_avant_plan.png",
@@ -391,5 +396,6 @@
   "boucles": [
     "brasero_boucle"
   ],
-  "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus"
+  "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus",
+  "_note_derriere_figures": "Lead 02/12, demande LD : barricade, brume, fenêtres et feu du fond derrière les rigs (la barricade de nuit se dessinait sur le torse de Vaskar) ; 50_avant_plan, 51_lisere et 90_particules restent devant (vrais avant-plans)."
 }
