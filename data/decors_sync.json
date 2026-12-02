@@ -731,9 +731,10 @@
  },
  "ullanor_plaque": {
   "fichiers": {
-   "calques/10_fond.png": "b94cf1208dc634e1f8c6e8cfcc85337c",
-   "calques/15_sol.png": "09725d731266225f7bfa26ca3c3cb035",
-   "calques/15_sol_normal.png": "fd965c3ce05a2421fbbf4ff2823d7f69",
+   "calques/10_fond.png": "0a91229f82d470b75067c0e68ba733f6",
+   "calques/15_sol.png": "59cbf0915388920c35cb6aeedccad286",
+   "calques/15_sol.retouche.json": "558b620e7850e68775deac98537efb63",
+   "calques/15_sol_normal.png": "24487192ca67e15eae2c36eb6306456a",
    "calques/20_armure.png": "34c1f434d0c51c90c3ee4b70eeb4705b",
    "calques/20_armure.retouche.json": "1abe38edc59f6dc3282c417ef430b45e",
    "calques/20_armure_normal.png": "7a12deb5b16904314c18271731041d27",
