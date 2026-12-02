@@ -273,16 +273,17 @@
             436,
             238
           ],
-          "vitesse_px_s": 4.0,
+          "vitesse_px_s": 1.6,
           "tangage_px": 2.0,
           "periode_s": 9.0,
           "phase": 0.0,
-          "arret_x": 615,
-          "retour_x": 615,
+          "arret_x": 530,
+          "retour_x": 530,
           "_note": "relevé de 20 px (tour fine de gauche) ; DA 02/12 : approche lente, arrêt vers 60–70 s, puis tient sa position (recul de 0 à 20 px derrière l'arrêt, 30 px avant le donjon)",
-          "freinage_px": 150,
+          "freinage_px": 60,
           "tenue_px": 10,
-          "tenue_periode_s": 22
+          "tenue_periode_s": 22,
+          "_note_bornes": "Lead 02/12 (retour DA) : en retard, le plan de la citadelle zoome (x1,2) et la parallaxe décale le transport de +150 px vers le mât : arrêt à 530 pour rester à 28 px à gauche du mât à l'écran. Vitesse 1,6 px/s et freinage 60 px pour garder l'arrêt vers 60 s."
         },
         {
           "sprite": "calques/60_vaisseau_2_en_retard.png",

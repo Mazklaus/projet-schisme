@@ -1,0 +1,41 @@
+{
+  "entree": "ciel_ullanor_nuit_pt.png",
+  "sortie": "calques/00_ciel.png",
+  "date": "2026-12-02T10:05:31",
+  "modeles": [
+    "Lykon/dreamshaper-xl-lightning",
+    "diffusers/controlnet-depth-sdxl-1.0-small",
+    "madebyollin/sdxl-vae-fp16-fix"
+  ],
+  "invite": ", night sky over a vast desert, thin high clouds and drifting smoke from many campfires lit orange from below on the horizon, dark blue overhead, faint stars, haze, painterly, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+  "invite_negative": "text, letters, glyphs, symbols, cross, eagle, skull, people, figures, buildings, mountains, planets, moon, birds, aircraft, ships, lens flare, cartoon, flat, smooth, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+  "reglages": {
+    "modele": "xl",
+    "preset": "night sky over a vast desert, thin high clouds and drifting smoke from many campfires lit orange from below on the horizon, dark blue overhead, faint stars, haze, painterly",
+    "invite": "",
+    "force": 0.7,
+    "pas": 8,
+    "cfg": 2.0,
+    "controle": 0.3,
+    "largeur": 1536,
+    "profondeur": "",
+    "fond": "3C322A",
+    "marge": 0.08,
+    "alpha_nouveau": false,
+    "lumiere": 10.0,
+    "couleur": 0.7,
+    "composantes": false,
+    "masque": "",
+    "proteger": "",
+    "origine": "",
+    "negatif": "text, letters, glyphs, symbols, cross, eagle, skull, people, figures, buildings, mountains, planets, moon, birds, aircraft, ships, lens flare, cartoon, flat, smooth",
+    "identite": "",
+    "identite_force": 0.6,
+    "graines": "61"
+  },
+  "statut": "essai",
+  "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
+  "methode": "retouche",
+  "post": "ciel_post.py (chaine-images/retouche/ullanor_ciels) : pré-texture amp 0,22, img2img 0,7, étoiles inventées enlevées et étoiles d'origine remises, bande moyenne à 60 %, lumière basse fréquence de l'original à 60 %, sous l'horizon (y > 595) repris de l'original",
+  "auteur_post": "TP3 02/12 (programme GD : ciels peints)"
+}

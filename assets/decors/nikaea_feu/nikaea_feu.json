@@ -80,5 +80,9 @@
     "bases": "calques/**/base_plate/ (1080 et 4k)",
     "note": "ne pas relancer cA2/nikaea_calques.py (écraserait la retouche)"
   },
-  "4k": "calques/4k/ (mêmes noms ; retouche agrandie sur l'alpha 4k)"
+  "4k": "calques/4k/ (mêmes noms ; retouche agrandie sur l'alpha 4k)",
+  "boucles": [
+    "brasero_boucle"
+  ],
+  "_note_boucles": "Sound Designer 02/12, méthode A : le feu visible (calques 44, 45, 90) porte sa boucle ; amb_e2_nikaea_feu ne le mixe pas"
 }

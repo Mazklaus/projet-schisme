@@ -416,7 +416,7 @@
    "calques/51_lisere.png": "14c4d01382d41d9c7cc112db04326ee4",
    "calques/60_brume.png": "7c55823fcb35e152cc7dbbcf97278c68",
    "calques/90_braises.png": "489aa3dc9dfeb22820baa7e961a7d086",
-   "nikaea_feu.json": "7bf2ed0281d4ea4ea32bcb0290fbbbcf"
+   "nikaea_feu.json": "bc119b09861caad00d4239c0c92004dd"
   },
   "source": "episode-02/nikaea_feu"
  },
@@ -487,7 +487,7 @@
    "calques/70_fumees_a_l_heure.png": "2aa067afc968dc49d5d76d4ea6a51a42",
    "calques/70_fumees_en_retard.png": "3f8f12c655f7001eb9b6d63301cba9e6",
    "calques/90_particules.png": "4bef41d1ab55ad7309f3feaf42eed720",
-   "orvane_aube.json": "9179fa3fbd98139142d86b68988c56ff"
+   "orvane_aube.json": "1787a4f5cfc8b542e3a1a0114a0d851b"
   },
   "source": "episode-01/orvane_aube"
  },
@@ -866,24 +866,29 @@
  },
  "ullanor_nuit": {
   "fichiers": {
-   "calques/00_ciel.png": "187b42f3dc546e3f1d227a341055265d",
+   "calques/00_ciel.png": "601aeb477c902b25f4b47ae1e8749a80",
+   "calques/00_ciel.retouche.json": "f80273c6f283eb77ce0783ec90a1233f",
    "calques/10_fond.peint.json": "d1de157362e5f5f5fe8610f0f4f4a93d",
    "calques/10_fond.png": "6f7381dc4c816d254768a01805586f3c",
    "calques/10_fond.retouche.json": "af85d54b7e0c6f33e1adef45943eafa1",
-   "calques/20_titans.png": "f2327bd390c11e0c0eaec8d639aa04fd",
-   "calques/20_titans.retouche.json": "46796d46295d1399d3c2c3a2dd13e3e3",
+   "calques/10_fond_normal.png": "c43f7fd7da32f116e4adbfaedbdf1e46",
+   "calques/20_titans.png": "693d2069f57a5dc853ea3aceff399170",
+   "calques/20_titans.retouche.json": "b3ea6761f4926b760e27c419ad868b8e",
+   "calques/20_titans_normal.png": "f6995ef24713c44d97da30e905004f04",
    "calques/25_poussiere.png": "3cc27c67d3b946aae0fdfc7d7cd8f8d0",
-   "calques/30_voie.peint.json": "263ec201e7bb79c1a10b62e33fafc0f3",
-   "calques/30_voie.png": "fd1fd92790653b7f3b1d14b86c07e566",
+   "calques/30_voie.peint.json": "9ed821ed8f397d7230084d4873c8482a",
+   "calques/30_voie.png": "12f33254b1ef0bc7aa4319f69faafcf0",
    "calques/30_voie.retouche.json": "f867a0ffe407abc738c9547939cb4858",
+   "calques/30_voie_normal.png": "d5a9fe84a5be9664e5376df72a8afd0f",
    "calques/30_voie_ombre.png": "19313f9c3d2454be9724988ce5054efa",
-   "calques/31_foule.peint.json": "2a964ecaf3547bc7dcac63033914356e",
-   "calques/31_foule.png": "88bb030025bb8cb0b32fb258a9fafd18",
-   "calques/31_foule.retouche.json": "a43029e586cc3d5a682490e4f1f271cc",
+   "calques/31_foule.png": "8098c87c2a537ba45713590334575e99",
+   "calques/31_foule.retouche.json": "aca04290b52b429654b2bfa36779519f",
+   "calques/31_foule_normal.png": "81a7d0b792bed30c2d21279b75762791",
    "calques/32_feux.png": "5955ca605f8832fc4dd59a7dd34ff16b",
    "calques/35_dais.peint.json": "0005918d09553150b6bfd2cc0e40200a",
    "calques/35_dais.png": "5693f5267d687cab27076023a423dcb6",
    "calques/35_dais.retouche.json": "aa0840b598163132e83ca29101521a1a",
+   "calques/35_dais_normal.png": "ec7a13d7a79f23a97ca48016628f8cb3",
    "calques/50_avant_plan.png": "953650d41a235f3220282d4a993116ca",
    "calques/50_avant_plan.retouche.json": "7451d5aa34e419e3ca85c6ba454b29c9",
    "calques/90_particules.png": "0c6d8030c02058df3146eb1ff485718c",
@@ -910,18 +915,19 @@
  },
  "ullanor_plaque": {
   "fichiers": {
-   "calques/10_fond.png": "b94cf1208dc634e1f8c6e8cfcc85337c",
-   "calques/15_sol.png": "09725d731266225f7bfa26ca3c3cb035",
-   "calques/15_sol_normal.png": "fd965c3ce05a2421fbbf4ff2823d7f69",
+   "calques/10_fond.png": "0a91229f82d470b75067c0e68ba733f6",
+   "calques/15_sol.png": "59cbf0915388920c35cb6aeedccad286",
+   "calques/15_sol.retouche.json": "558b620e7850e68775deac98537efb63",
+   "calques/15_sol_normal.png": "24487192ca67e15eae2c36eb6306456a",
    "calques/20_armure.png": "34c1f434d0c51c90c3ee4b70eeb4705b",
    "calques/20_armure.retouche.json": "1abe38edc59f6dc3282c417ef430b45e",
    "calques/20_armure_normal.png": "7a12deb5b16904314c18271731041d27",
-   "calques/30_plaque.png": "df1e1b0cf4e3241ae0b160af6520f022",
+   "calques/30_plaque.png": "2afc0db76718dbe7e2baa64b091b9886",
    "calques/30_plaque.retouche.json": "f17f38835a75b85f8a73e1abbb010bfc",
    "calques/30_plaque_normal.png": "4edba75769e0bc8e608ae0383c33d0bb",
    "calques/45_eclat.png": "7a251a5662475c618239378e9923ab9b",
    "calques/90_particules.png": "8d43e4b2d8f96d999a632cfe6f904936",
-   "ullanor_plaque.json": "ce9c6cad16990c35aa5f842a95e6bfae"
+   "ullanor_plaque.json": "a7d68c36a4fdc9e1df3ed9ef451d0cac"
   },
   "source": "episode-01/ullanor_plaque"
  },
@@ -938,7 +944,7 @@
    "calques/46_lumens.png": "8def0c1ec990a29674f86fd70289b6df",
    "calques/50_avant_plan.png": "cf023b11c2a7fe1fe1c294bff76a72ab",
    "calques/51_lisere.png": "2e0d57c3f69bedf280d11880fab62b41",
-   "vs_ateliers.json": "26f6491e1958d1ab5764a89a79d81b50"
+   "vs_ateliers.json": "8dadef17c0d9867527b7d07fba5d0aee"
   },
   "source": "episode-02/vs_ateliers"
  },
@@ -1094,7 +1100,7 @@
    "calques/bannieres_oeil/35_bannieres_ombre.png": "c55a090d1a243ba8055e724e856f4194",
    "calques/bannieres_oeil/46_lumens.png": "c137fe08ac0a070bc7e468270108078e",
    "calques/bannieres_oeil/47_faisceaux.png": "d06496f9ad3cee7ca4ec73bcdeba0ba4",
-   "vs_grand_hangar.json": "c4dc59c2afcf44824bd8a793c048fedf"
+   "vs_grand_hangar.json": "3b5be76c57325b467b750018b80d6101"
   },
   "source": "episode-02/vs_grand_hangar"
  },
