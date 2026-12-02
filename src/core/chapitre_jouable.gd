@@ -345,15 +345,23 @@ const ECART_VISAGE := 0.08
 const GAIN_VISAGE_MAX := 3.0
 
 
-func _accorder_visage(tete_x: float, cle: String, peint := false, tete_y := Vector2(CRANE_CIBLE, MENTON_CIBLE)) -> void:
-	var mat := _ecran_buste.material as ShaderMaterial
-	var h := float(_vue_buste.size.y)
-	var w := float(_vue_buste.size.x)
-	# Tête : du crâne au menton tels que posés par construire_sprite_buste ; centre du visage.
+## Ellipse du visage en UV de l'écran du buste (x, y du centre, demi-largeur, demi-hauteur) :
+## du crâne au menton tels que posés par construire_sprite_buste. Jeu et banc de captures.
+static func ellipse_visage(tete_x: float, taille: Vector2, tete_y := Vector2(CRANE_CIBLE, MENTON_CIBLE)) -> Vector4:
 	var cy := (tete_y.x + tete_y.y) * 0.5
 	var demi_h := (tete_y.y - tete_y.x) * 0.5
-	var demi_w := demi_h * h / w / RAPPORT_TETE * 0.8
-	mat.set_shader_parameter("visage", Vector4(tete_x / w, cy, demi_w, demi_h))
+	var demi_w := demi_h * taille.y / taille.x / RAPPORT_TETE * 0.8
+	return Vector4(tete_x / taille.x, cy, demi_w, demi_h)
+
+
+func _accorder_visage(tete_x: float, cle: String, peint := false, tete_y := Vector2(CRANE_CIBLE, MENTON_CIBLE)) -> void:
+	var mat := _ecran_buste.material as ShaderMaterial
+	var w := float(_vue_buste.size.x)
+	var ev := ellipse_visage(tete_x, Vector2(_vue_buste.size), tete_y)
+	var cy := ev.y
+	var demi_w := ev.z
+	var demi_h := ev.w
+	mat.set_shader_parameter("visage", ev)
 	mat.set_shader_parameter("gain_visage", 1.0)
 	if peint:
 		return  # buste méthode A : lumière et valeurs peintes, ni exposition ni gain de visage
@@ -673,11 +681,17 @@ uniform float exposition = 1.0;
 // Visage : remonté seul (ellipse en UV, bord adouci) pour ne pas passer sous l'armure.
 uniform vec4 visage = vec4(0.5, 0.3, 0.1, 0.15);
 uniform float gain_visage = 1.0;
+// Teinte de la seule peau (masque de couleur) : peau d'un buste peint accordée à une scène froide
+// sans teinter le vêtement (DA 02/12, émissaire à la barricade).
+uniform vec3 teinte_visage = vec3(1.0);
 // Liseré de contre-jour : arête de la silhouette tournée vers la source (hors plafond).
 uniform vec3 lisere_couleur = vec3(1.0, 0.91, 0.69);
 uniform vec2 lisere_dir = vec2(-1.0, 0.0);
 uniform float lisere_force = 0.0;
 uniform float lisere_px = 3.0;
+// Hauteur (UV de l'écran) sous laquelle le liseré s'éteint en douceur (DA 02/12 : émissaire, haut
+// du corps seulement). Défaut : partout.
+uniform float lisere_y_max = 2.0;
 varying vec4 modulation;
 void vertex() {
 	modulation = COLOR;
@@ -687,6 +701,13 @@ void fragment() {
 	vec3 u = t.rgb / max(t.a, 0.0001) * teinte * exposition;
 	vec2 dv = (UV - visage.xy) / visage.zw;
 	u *= mix(1.0, gain_visage, 1.0 - smoothstep(0.7, 1.0, length(dv)));
+	// Peau (teinte_visage) : pixels chauds R ≥ G ≥ B de saturation moyenne, pas l'ellipse (la tête
+	// d'un buste peint n'y tombe pas toujours) ; le vêtement et les cheveux gris n'y entrent pas.
+	vec3 c0 = t.rgb / max(t.a, 0.0001);
+	float mx0 = max(c0.r, max(c0.g, c0.b));
+	float sat0 = (mx0 - min(c0.r, min(c0.g, c0.b))) / max(mx0, 0.001);
+	float peau = step(c0.b, c0.g) * step(c0.g, c0.r) * smoothstep(0.12, 0.22, sat0) * (1.0 - smoothstep(0.65, 0.8, sat0));
+	u *= mix(vec3(1.0), teinte_visage, peau);
 	float L = dot(u, vec3(0.2126, 0.7152, 0.0722));
 	float k = 0.75 * plafond;
 	if (L > k) {
@@ -697,6 +718,7 @@ void fragment() {
 		vec2 pas = lisere_dir * TEXTURE_PIXEL_SIZE;
 		float bord = max(1.0 - texture(TEXTURE, UV + pas * lisere_px).a,
 				0.6 * (1.0 - texture(TEXTURE, UV + pas * lisere_px * 0.5).a));
+		bord *= 1.0 - smoothstep(lisere_y_max - 0.05, lisere_y_max + 0.05, UV.y);
 		u += lisere_couleur * lisere_force * bord;
 	}
 	COLOR = vec4(u * t.a * modulation.rgb, t.a) * modulation.a;
@@ -883,22 +905,42 @@ static func appliquer_accord_buste(mat: ShaderMaterial, accord: Dictionary, pers
 	if peint:
 		# Buste méthode A (CA1 30/11) : déjà éclairé dans la peinture. Ni assombrissement ni liseré ;
 		# l'accord de teinte de scène reste (DA 30/11 : humain à 75 %, sinon froid et gris sur l'ambre).
-		mat.set_shader_parameter("teinte", teinte_buste(accord, perso))
+		# Le fond peut imposer « teinte_peint », « teinte_visage_peint » (+ « teinte_visage_force »),
+		# « exposition_peint » et « lisere_peint » (DA 02/12).
+		mat.set_shader_parameter("teinte", accord.get("teinte_peint", teinte_buste(accord, perso)))
 		mat.set_shader_parameter("plafond", 10.0)
-		mat.set_shader_parameter("exposition", 1.0)
-		mat.set_shader_parameter("lisere_force", 0.0)
+		mat.set_shader_parameter("exposition", float(accord.get("exposition_peint", 1.0)))
+		var tv: Color = accord.get("teinte_visage_peint", Color.WHITE)
+		mat.set_shader_parameter("teinte_visage", Vector3(tv.r, tv.g, tv.b))
+		var lp: Dictionary = accord.get("lisere_peint", {})
+		mat.set_shader_parameter("lisere_force", float(lp.get("force", 0.0)))
+		if not lp.is_empty():
+			_regler_lisere_buste(mat, lp)
 		return
 	mat.set_shader_parameter("teinte", teinte_buste(accord, perso))
+	mat.set_shader_parameter("teinte_visage", Vector3.ONE)
 	mat.set_shader_parameter("plafond", float(accord.get("plafond", 10.0)))
 	mat.set_shader_parameter("exposition", float(accord.get("exposition", 1.0)))
 	var lis: Dictionary = accord.get("lisere", {})
 	mat.set_shader_parameter("lisere_force", float(lis.get("force", 0.0)))
 	if not lis.is_empty():
-		var c := Color(String(lis.get("couleur", "#FFE8B0")))
-		mat.set_shader_parameter("lisere_couleur", Vector3(c.r, c.g, c.b))
-		var dl: Array = lis.get("direction", [-1.0, 0.0])
-		mat.set_shader_parameter("lisere_dir", Vector2(dl[0], dl[1]).normalized())
-		mat.set_shader_parameter("lisere_px", float(lis.get("px", 3.0)))
+		_regler_lisere_buste(mat, lis)
+
+
+## Couleur mêlée au blanc à « force », ramenée à une luminance de 1 (multiplicateur de teinte).
+static func _teinte_unitaire(hex: String, force: float) -> Color:
+	var c := Color(1, 1, 1).lerp(Color(hex), force)
+	var l := maxf(c.get_luminance(), 0.01)
+	return Color(c.r / l, c.g / l, c.b / l)
+
+
+static func _regler_lisere_buste(mat: ShaderMaterial, lis: Dictionary) -> void:
+	var c := Color(String(lis.get("couleur", "#FFE8B0")))
+	mat.set_shader_parameter("lisere_couleur", Vector3(c.r, c.g, c.b))
+	var dl: Array = lis.get("direction", [-1.0, 0.0])
+	mat.set_shader_parameter("lisere_dir", Vector2(dl[0], dl[1]).normalized())
+	mat.set_shader_parameter("lisere_px", float(lis.get("px", 3.0)))
+	mat.set_shader_parameter("lisere_y_max", float(lis.get("y_max", 2.0)))
 
 
 static func accord_du_fond(racine: Node2D, cle: String) -> Dictionary:
@@ -947,6 +989,16 @@ static func accord_du_fond(racine: Node2D, cle: String) -> Dictionary:
 		"chroma": chroma, "force_teinte_reglee": reg.has("force_teinte")}
 	if reg.has("mediane_cible"):
 		r.mediane_cible = float(reg.mediane_cible)
+	# Bustes peints (méthode A) : teinte imposée et liseré propres (DA 02/12, émissaire à la
+	# barricade : visage orangé dans une scène froide).
+	if reg.has("teinte_peint"):
+		r.teinte_peint = _teinte_unitaire(String(reg.teinte_peint), 1.0)
+	if reg.has("teinte_visage_peint"):
+		r.teinte_visage_peint = _teinte_unitaire(String(reg.teinte_visage_peint), float(reg.get("teinte_visage_force", 1.0)))
+	if typeof(reg.get("lisere_peint")) == TYPE_DICTIONARY:
+		r.lisere_peint = reg.lisere_peint
+	if reg.has("exposition_peint"):
+		r.exposition_peint = float(reg.exposition_peint)
 	_accords[cle] = r
 	return r
 
