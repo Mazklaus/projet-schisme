@@ -240,3 +240,39 @@ class SpritesRig(unittest.TestCase):
             self.assertEqual(ve.sprites(r, "frere_1"), "animé")
             self.assertEqual(ve.sprites(r, "frere_2"), "provisoire", "kit pas encore livré")
             self.assertEqual(ve.sprites(r, "dremm"), "provisoire")
+
+
+class TestRolesGeneriques(Base):
+    """Locuteurs sans fiche propre (« FRÈRE 3 ») rattachés à une fiche générique : un seul buste partagé,
+    pas de plan large propre (le thermomètre animé ne bouge pas)."""
+
+    def setUp(self):
+        super().setUp()
+        ecrire(f"{self.r}/data/personnages.json", {"personnages": {
+            "vaskar": {"affiliation": "Luna Wolves"},
+            "frere": {"affiliation": "Luna Wolves", "generique": True, "buste": "frere",
+                      "locuteurs": ["FRÈRE", "FRÈRE 3", "FRÈRE DE LA LOGE"]}}})
+        ecrire(f"{self.r}/data/episodes/ep09/gros_plans.json", {"scenes": [
+            {"chapitre": "c01", "decor": "salle_gros_plan",
+             "cotes": {"FRÈRE 3": "gauche", "FRÈRE DE LA LOGE": "gauche", "INCONNU": "gauche"}}]})
+
+    def test_resolution(self):
+        reg = json.load(open(f"{self.r}/data/personnages.json", encoding="utf-8"))["personnages"]
+        idx = ve.index_locuteurs(reg)
+        self.assertEqual(ve.dossier_buste(reg, idx, "FRÈRE 3"), "frere")
+        self.assertEqual(ve.dossier_buste(reg, idx, "Vaskar"), "vaskar")
+        self.assertEqual(ve.dossier_buste(reg, idx, "INCONNU"), "inconnu")
+
+    def test_un_buste_par_fiche(self):
+        r = self.analyser()
+        par = {x["perso"]: x for x in r["sans_buste"]}
+        self.assertTrue({"frere", "inconnu"} <= set(par))
+        self.assertFalse({"frère 3", "frère de la loge"} & set(par))
+        self.assertTrue(par["frere"]["generique"] and par["frere"]["registre"])
+        self.assertEqual(par["frere"]["locuteurs"], ["frère 3", "frère de la loge"])
+        self.assertFalse(par["inconnu"]["registre"])
+        png(f"{self.r}/assets/personnages/frere/buste_gauche_A_neutre.png")
+        png(f"{self.r}/assets/personnages/frere/buste_droite_A_neutre.png")
+        restants = {x["perso"] for x in self.analyser()["sans_buste"]}
+        self.assertIn("inconnu", restants)
+        self.assertNotIn("frere", restants)

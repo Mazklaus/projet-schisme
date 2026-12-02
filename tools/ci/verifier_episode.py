@@ -545,6 +545,26 @@ def bustes(dossier_persos, perso):
     }
 
 
+def index_locuteurs(registre):
+    """Locuteur en minuscules (« frère 3 ») → clé de sa fiche : la clé elle-même, puis ses « locuteurs »."""
+    idx = {}
+    for cle, fiche in registre.items():
+        for nom in (fiche.get("locuteurs", []) if isinstance(fiche, dict) else []):
+            idx.setdefault(str(nom).strip().lower(), cle)
+    for cle in registre:
+        idx[cle] = cle
+    return idx
+
+
+def dossier_buste(registre, locuteurs, perso):
+    """Dossier des bustes d'un locuteur (Personnages.dossier_buste du jeu) : « buste » de sa fiche, sa clé,
+    sinon son nom en minuscules."""
+    cle = locuteurs.get(perso.strip().lower())
+    if cle is None:
+        return perso.lower()
+    return str(registre[cle].get("buste", cle))
+
+
 def symetrique(registre, perso):
     """Un personnage peut être miroité s'il est civil ou déclaré « symetrique » dans le registre."""
     p = registre.get(perso, {})
@@ -654,10 +674,22 @@ def analyser(ep, racine, dossier_dlg=None, sequencier=None, decors_ext=()):
             if p.startswith("serre:"):
                 gros.setdefault(p.split(":", 1)[1].lower(), []).append(
                     f"{os.path.basename(n['fichier'])} › {n['noeud']}")
+    # un buste par dossier : les rôles génériques (« frère 3 », « frère de la loge ») partagent celui de leur fiche
+    locuteurs = index_locuteurs(registre)
+    par_dossier = {}
     for perso in sorted(gros):
-        b = bustes(persos_dir, perso)
-        ligne = {"perso": perso, "ou": gros[perso][:3], "nb": len(gros[perso]),
-                 "registre": perso in registre, "symetrique": symetrique(registre, perso)}
+        d = par_dossier.setdefault(dossier_buste(registre, locuteurs, perso), {"locuteurs": [], "ou": []})
+        d["locuteurs"].append(perso)
+        d["ou"] += gros[perso]
+    for dossier in sorted(par_dossier):
+        x = par_dossier[dossier]
+        cle = locuteurs.get(x["locuteurs"][0], x["locuteurs"][0])
+        perso = cle if cle in registre else x["locuteurs"][0]
+        b = bustes(persos_dir, dossier)
+        ligne = {"perso": perso, "ou": x["ou"][:3], "nb": len(x["ou"]),
+                 "registre": cle in registre, "symetrique": symetrique(registre, cle),
+                 "locuteurs": [l for l in x["locuteurs"] if l != perso], "dossier": dossier,
+                 "generique": bool(registre.get(cle, {}).get("generique"))}
         if not (b["gauche"] or b["droite"] or b["unique"]):
             resultat["sans_buste"].append(ligne)
         elif b["gauche"] != b["droite"]:
@@ -707,7 +739,8 @@ def analyser(ep, racine, dossier_dlg=None, sequencier=None, decors_ext=()):
                     larges.setdefault(nom, set()).add(cid)
     for n in noeuds:
         for loc in n["locuteurs"]:
-            if loc.lower() in registre:
+            # un rôle générique (frère de la 27e) n'a pas de plan large propre : figurant de kit
+            if loc.lower() in registre and not registre[loc.lower()].get("generique"):
                 larges.setdefault(loc.lower(), set()).add(chapitre_du_fichier(n["fichier"]))
     resultat["sprites"] = [{"nom": k, "etat": sprites(racine, k), "chapitres": sorted(v)} for k, v in sorted(larges.items())]
 
@@ -848,6 +881,10 @@ def rapport_md(r):
         L += ["### Personnages en gros plan sans buste", "", "| Personnage | Gros plans |", "|---|---|"]
         for x in r["sans_buste"]:
             reg = "" if x["registre"] else " (absent de data/personnages.json)"
+            if x.get("generique"):
+                reg += f" (générique, buste partagé assets/personnages/{x['dossier']}/)"
+            if x.get("locuteurs"):
+                reg += " : " + ", ".join(f"`{l}`" for l in x["locuteurs"])
             L.append(f"| `{x['perso']}`{reg} | {'; '.join(x['ou'])}" + (f" (+{x['nb'] - len(x['ou'])})" if x['nb'] > len(x['ou']) else "") + " |")
         L.append("")
     if r["un_seul_cote"]:

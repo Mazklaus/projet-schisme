@@ -803,7 +803,7 @@ static func exposition_du_fond(cle: String) -> float:
 
 
 ## Personnages des bustes en armure (accord Astartes) quand leur rig ne le dit pas.
-const BUSTES_ASTARTES := ["dremm", "vaskar", "krenn", "varo", "horus"]
+const BUSTES_ASTARTES := ["dremm", "vaskar", "krenn", "varo", "horus", "frere"]
 ## Part de la teinte du fond prise par un buste d'Astartes devant une source chaude (DA 30/11).
 const ACCORD_BUSTE_CHAUD := 0.5
 ## Plus faible canal de la teinte d'un humain, en part du plus fort (chroma plafonnée sur la peau).
@@ -838,7 +838,7 @@ static func exposition_mesuree(img: Image, accord: Dictionary) -> float:
 
 
 static func buste_astartes(perso: String) -> bool:
-	var p := perso.to_lower()
+	var p := Personnages.dossier_buste(perso)
 	var chemin := "%s/%s/pied/rig.json" % [RegieGrosPlans.DOSSIER_PERSOS, p]
 	if FileAccess.file_exists(chemin):
 		var d = JSON.parse_string(FileAccess.get_file_as_string(chemin))
