@@ -447,6 +447,8 @@ static func cle_figures(d: Decor25D) -> Dictionary:
 			"rim_px": float(f.get("rim_px", 2.0)),
 			"rim_teinte": float(f.get("rim_teinte", 0.0)),
 			"rim_seuil": float(f.get("rim_seuil", 0.0)),
+			# Part du liseré de lumière (normales, light()) gardée : 1 = inchangé.
+			"lisere_lumiere": float(f.get("lisere_lumiere", 1.0)),
 			# Accord de l'armure des Astartes (DA 01/12, Vaskar de dos) : part tirée vers « teinte »
 			# (os), à la valeur de chaque pixel × « valeur », et plafond de saturation.
 			"accord": float(f.get("accord", 0.0)),
@@ -543,6 +545,9 @@ func _preparer() -> void:
 		materiau.set_shader_parameter("cle_rim_teinte", float(_cle.get("rim_teinte", 0.0)))
 		materiau.set_shader_parameter("cle_rim_seuil", float(_cle.get("rim_seuil", 0.0)))
 		materiau.set_shader_parameter("cle_couleur", Vector3(cc.r, cc.g, cc.b))
+		# Salle sombre (DA 02/12, pont) : le liseré des normales sortait blanc et en créneaux ; il
+		# cède la place au liseré de clé (2 px, interrompu, gris-bleu).
+		materiau.set_shader_parameter("lisere", LISERE_FORCE * float(_cle.get("lisere_lumiere", 1.0)))
 		_serrer_ombre_contact(float(_cle.ombre_contact))
 	if ombre_portee == null:
 		ombre_portee = Sprite2D.new()
