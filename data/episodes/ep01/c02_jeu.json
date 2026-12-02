@@ -490,7 +490,18 @@
           0.0
         ]
       ],
-      "_note": "LD 02/12 : le serviteur de TP4 (calque 41_serviteur, plaque et mot) n'existe que pendant le message (états du décor, Lead #320)."
+      "_note": "LD 02/12 : le serviteur de TP4 (calque 41_serviteur, plaque et mot) n'existe que pendant le message (états du décor, Lead #320).",
+      "figures": [
+        {
+          "id": "vaskar",
+          "vers": [
+            960,
+            905
+          ],
+          "duree": 1.5,
+          "_note": "LD 02/12 (DA) : Vaskar s'écarte à droite des joueurs de dés (A à 580, B à 785) et laisse le dallage au serviteur, vers (520, 880), entre Dremm et lui."
+        }
+      ]
     },
     "mot_connu": {
       "etats": [
