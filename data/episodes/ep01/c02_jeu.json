@@ -8,12 +8,12 @@
         940
       ],
       "poi_joueurs": [
-        760,
-        900
+        470,
+        935
       ],
       "poi_rumeur": [
-        1180,
-        910
+        1010,
+        925
       ],
       "poi_krenn": [
         1330,
@@ -55,7 +55,7 @@
         "_note": "LD 02/12 (demande DA) : Krenn assis au bolter v6 de CA1, au premier plan à droite, sur sa caisse devant le grand coffre ; il est tourné vers la gauche, d'où arrive Vaskar. Le point poi_krenn est à sa gauche."
       }
     },
-    "_note_points": "LD 02/12 : poi_trophees passe à (240, 940), à gauche du socle où les trophées sont peints (400 à 560, 600 à 710) ; Vaskar les regarde à droite. poi_krenn passe à (1330, 950), à gauche de Krenn assis."
+    "_note_points": "LD 02/12 : poi_trophees passe à (240, 940), à gauche du socle où les trophées sont peints (400 à 560, 600 à 710) ; Vaskar les regarde à droite. poi_krenn passe à (1330, 950), à gauche de Krenn assis. poi_joueurs (470, 935) et poi_rumeur (1010, 925) : à gauche des groupes que TP4 peint (dés vers x 575-705, armurerie vers x 1200-1330), pour que Vaskar ne les cache pas et les regarde à droite."
   },
   "unification": {
     "decor": "terra_unification",
@@ -375,19 +375,19 @@
           "id": "vaskar",
           "perso": "vaskar",
           "de": [
-            610,
-            755
+            590,
+            910
           ],
-          "_point": "LD 02/12 : à la profondeur de Dremm (760) ; à 700, la perspective le rendait de la taille des frères du brasero (« comme un enfant », DA)"
+          "_point": "LD 02/12 : au premier plan à gauche, face à Krenn assis à droite (le brasero entre eux) ; à 700 il paraissait « comme un enfant » (DA), et le milieu gauche est laissé aux joueurs de dés peints par TP4"
         },
         {
           "id": "dremm",
           "perso": "dremm",
           "de": [
-            470,
-            760
+            430,
+            905
           ],
-          "_point": "point de rig (GD 30/11) ; recalé par le LD le 30/11 après les quatre frères 5b au brasero : Vaskar et Dremm à gauche, face au brasero"
+          "_point": "LD 02/12 : au premier plan, à gauche de Vaskar, regard à droite vers Krenn"
         }
       ]
     },
