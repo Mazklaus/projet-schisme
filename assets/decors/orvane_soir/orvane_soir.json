@@ -144,7 +144,8 @@
       "eclaire": true,
       "normal": "calques/38_braseros_normal.png",
       "etat": "soir",
-      "methode_a": "TP4 (méthode A) ; variante crépuscule : 38_braseros_crepuscule.png"
+      "methode_a": "TP4 (méthode A) ; variante crépuscule : 38_braseros_crepuscule.png",
+      "derriere_figures": true
     },
     {
       "fichier": "calques/38_braseros_crepuscule.png",
@@ -152,7 +153,8 @@
       "eclaire": true,
       "normal": "calques/38_braseros_normal.png",
       "etat": "crepuscule",
-      "methode_a": "TP4 (méthode A)"
+      "methode_a": "TP4 (méthode A)",
+      "derriere_figures": true
     },
     {
       "fichier": "calques/40_personnages.png",
@@ -160,7 +162,8 @@
       "normal": "calques/40_personnages_normal.png",
       "eclaire": true,
       "note": "mur des morts (fiche LD 22 v3) : le graveur de dos au pied du mur, deux poings levés (ciseau, maillet), et trois frères tête nue tournés vers le mur, peints en méthode A (TP4 01/12). Les rigs (Dremm, soldat) passent devant.",
-      "methode_a": "TP4 (méthode A), planche v3 vue par la DA le 01/12"
+      "methode_a": "TP4 (méthode A), planche v3 vue par la DA le 01/12",
+      "derriere_figures": true
     },
     {
       "fichier": "calques/46_feu.png",
@@ -184,7 +187,8 @@
           "calques/46_feu_f07.png"
         ],
         "ips": 10
-      }
+      },
+      "derriere_figures": true
     },
     {
       "fichier": "calques/50_avant_plan.png",
@@ -301,5 +305,6 @@
     }
   ],
   "pret_jeu": true,
-  "pret_jeu_accord": "Validé DA sur capture en jeu, accord GD et autorisation de l'utilisateur, 2026-11-30"
+  "pret_jeu_accord": "Validé DA sur capture en jeu, accord GD et autorisation de l'utilisateur, 2026-11-30",
+  "_note_derriere_figures": "Lead 02/12, demande LD : braseros, frères peints du mur et feu derrière les rigs (les frères peints se dessinaient sur Vaskar dans la bande de marche) ; avant-plan, liseré et particules restent devant."
 }

@@ -112,7 +112,15 @@ def json_cible(src: pathlib.Path, ident: str, m: dict, extras: list) -> dict:
             plan["calques"] = [c for c in plan["calques"] if c not in gabarits]
             retires = plan.get("calques_retires") if isinstance(plan.get("calques_retires"), list) else []
             plan["calques_retires"] = retires + [dict(c, retrait="gabarit (règle GD 30/11), retiré à la synchro") for c in gabarits]
-    return fusion(plan, m.get("surcharges", {}).get(ident, {}))
+    sur = dict(m.get("surcharges", {}).get(ident, {}))
+    # « calques_par_fichier » : {fichier: {clé: valeur}} fusionné dans le calque de ce fichier
+    # (les listes ne se fusionnent pas ; ex. derriere_figures sur orvane_rues, LD 02/12).
+    par_fichier = sur.pop("calques_par_fichier", {})
+    plan = fusion(plan, sur)
+    for c in plan.get("calques", []):
+        if isinstance(c, dict) and c.get("fichier") in par_fichier:
+            c.update(par_fichier[c["fichier"]])
+    return plan
 
 
 def rel_calque(src: pathlib.Path, f: pathlib.Path) -> str:

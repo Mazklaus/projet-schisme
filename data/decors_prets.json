@@ -229,7 +229,25 @@
       "boucles": [
         "brasero_boucle"
       ],
-      "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus"
+      "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus",
+      "calques_par_fichier": {
+        "calques/35_barricade.png": {
+          "derriere_figures": true
+        },
+        "calques/35_barricade_nuit.png": {
+          "derriere_figures": true
+        },
+        "calques/37_brume.png": {
+          "derriere_figures": true
+        },
+        "calques/45_fenetres_allumees.png": {
+          "derriere_figures": true
+        },
+        "calques/46_feu.png": {
+          "derriere_figures": true
+        }
+      },
+      "_note_derriere_figures": "Lead 02/12, demande LD : barricade, brume, fenêtres et feu du fond derrière les rigs (la barricade de nuit se dessinait sur le torse de Vaskar) ; 50_avant_plan, 51_lisere et 90_particules restent devant (vrais avant-plans)."
     },
     "vs_grand_hangar": {
       "boucles": [
@@ -248,6 +266,23 @@
         "brasero_boucle"
       ],
       "_note_boucles": "Sound Designer 02/12, méthode A : le feu visible (calques 44, 45, 90) porte sa boucle ; amb_e2_nikaea_feu ne le mixe pas"
+    },
+    "orvane_soir": {
+      "calques_par_fichier": {
+        "calques/38_braseros.png": {
+          "derriere_figures": true
+        },
+        "calques/38_braseros_crepuscule.png": {
+          "derriere_figures": true
+        },
+        "calques/40_personnages.png": {
+          "derriere_figures": true
+        },
+        "calques/46_feu.png": {
+          "derriere_figures": true
+        }
+      },
+      "_note_derriere_figures": "Lead 02/12, demande LD : braseros, frères peints du mur et feu derrière les rigs (les frères peints se dessinaient sur Vaskar dans la bande de marche) ; avant-plan, liseré et particules restent devant."
     }
   },
   "_maquette_ep02": "02/12 Lead (programme du GD) : décors de l'ép. 2 importés en maquette pour rendre l'ép. 2 jouable. Être listé ici ne vaut aucun statut : hors pret_jeu et hors fini tant que la DA et le GD ne les ont pas validés en jeu."
