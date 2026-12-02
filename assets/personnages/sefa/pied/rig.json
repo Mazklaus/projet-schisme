@@ -271,5 +271,17 @@
    -24,
    317
   ]
+ },
+ "poses_image": {
+  "agenouiller": {
+   "fichier": "pose_genoux.png",
+   "sol_px": [
+    168.5,
+    413.0
+   ],
+   "px_par_m": 400,
+   "fondu_s": 0.35,
+   "_doc": "CA1 02/12 (validé DA) : Sefa à genoux trois-quarts gauche, une image, ombre de contact comprise ; fondu court depuis le rig debout, jamais de miroir."
+  }
  }
 }

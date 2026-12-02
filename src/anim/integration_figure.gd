@@ -382,6 +382,9 @@ func _preparer() -> void:
 			if c is Sprite2D:
 				(c as Sprite2D).use_parent_material = true
 				(c as Sprite2D).light_mask = s.light_mask
+	for s_pose in rig.images_pose.values():
+		(s_pose as Sprite2D).material = materiau
+		(s_pose as Sprite2D).light_mask = Decor25D.MASQUE_LUMIERE | Decor25D.MASQUE_PERSONNAGES
 	if rig.ombre == null:
 		var o := Sprite2D.new()
 		o.name = "Ombre"
