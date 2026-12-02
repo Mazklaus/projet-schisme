@@ -688,6 +688,14 @@ static func depuis_guide(g: Dictionary, dossier: String) -> Dictionary:
 			var t := Color(amb.couleur) * float(amb.get("gain", 1.0))
 			t.a = 1.0
 			c.teinte = t.to_html()
+		# « teinte » propre au calque (DA 02/12, loge : figures peintes hors ambiance réchauffées
+		# vers la salle orange) : multiplie la teinte d'ambiance s'il y en a une.
+		if k.has("teinte"):
+			var tc := Color(String(k.teinte))
+			if c.has("teinte"):
+				tc = tc * Color(String(c.teinte))
+			tc.a = 1.0
+			c.teinte = tc.to_html()
 		# « exposition » : gain du calque (un mur peint trop sombre qu'on doit lire dans la pénombre).
 		if float(k.get("exposition", 1.0)) != 1.0:
 			c.exposition = float(k.exposition)
