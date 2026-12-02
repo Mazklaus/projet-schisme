@@ -174,13 +174,13 @@
             880
           ],
           "vers": [
-            1392,
-            635
+            1360,
+            700
           ],
           "duree": 1.2,
           "courbe": "sortie",
-          "echelle": 0.65,
-          "_point": "LD 02/12 (DA, concordance « Dremm le tire d'un coup ») : Vaskar enfant est tiré jusqu'à Dremm enfant peint (40_personnages), à sa hauteur, sur les éboulis, et aussi grand que lui (échelle 0,45 avec le rig v5). La pose au contact (tiré par la main, marque sombre à la tempe) est commandée à CA1 (poses_image à brancher).",
+          "echelle": 0.45,
+          "_point": "LD 02/12 (DA) : Vaskar enfant au sol, à côté de Dremm peint et à sa taille (0,45) ; pose peinte « tiré » (CA1) ; point de prise commun avec la main de Dremm (TP4) : (1320, 560) px du décor, sous la lanterne",
           "regard": "gauche",
           "geste": "tendre_main"
         },
