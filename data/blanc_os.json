@@ -52,17 +52,17 @@
     0.4,
     0.6
    ],
-   "teinte": "#F4FFE4",
-   "desaturation": 0.85,
+   "teinte": "#ECFFF0",
+   "desaturation": 1.0,
    "accord_force": 0.0,
-   "sat_max": 0.16,
-   "gain": 1.4,
+   "sat_max": 0.1,
+   "gain": 1.05,
    "etats": {
     "a_l_heure": {
-     "teinte": "#E2FFDE"
+     "teinte": "#E2FFEE"
     }
    },
-   "_note": "DA 02/12 : le frère porteur du vox (calque 52, kit peint sombre et tan) passe en os comme Dremm et Vaskar. Teinte verdie : le soleil d'aube (#E8B48A) la réchauffe ensuite ; vue 38–39°, sat p50 0,25–0,28, p99 0,66."
+   "_note": "DA 02/12 : le frère porteur du vox (calque 52, frère générique 5b v2 de TP2, brut) passe en os comme Dremm et Vaskar. Teinte verdie et bleuie : le soleil d'aube (#E8B48A) la réchauffe ensuite ; vue 35–40°, sat p50 0,17–0,21, p99 ≤ 0,62."
   }
  }
 }
