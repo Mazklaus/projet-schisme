@@ -120,7 +120,8 @@
 
 === regard_froid
 ~ choix_ep03_regard = 2
-@musique stop 0.5
+@musique e3_horus_coupe 0
+// Son (GD 02/12) : les deux premières notes d'Horus, puis le vide ; coupe sèche de 2,8 s, la musique s'arrête seule.
 // La clameur s'éteint autour de lui (Sound Designer : variante silencieuse de l'ambiance de l'aube).
 @ambiance e3_temple_aube_silence 0.5
 @plan serre:vaskar

@@ -359,12 +359,49 @@ def sfx_vox_cris():
     return np.stack([y, y], 1)
 
 
+def sfx_chute_cape():
+    """La chute (ciné 1.5) : le faux Empereur tombe du sommet de la tour, vu de loin, en 4,5 s qui
+    accélèrent. La cape claque de plus en plus vite et l'air monte avec la vitesse ; il passe
+    derrière les toits et plus rien : pas d'impact, la coupe est nette. Le son part à t = 4,0 de
+    la ciné ; 4,5 s puis 0,5 s de silence."""
+    r = nouveau_hasard(7013)
+    T = 4.5
+    n = mk(T + 0.5)
+    t = np.arange(n) / SR
+    s = np.clip(t / T, 0, 1)
+    v = 0.08 + 0.92 * s                                                                # vitesse (courbe « entree » : accélérée)
+    souffle = np.zeros(n)                                                               # l'air autour du corps, sourd et grave
+    for lo, hi, a in ((60, 300, 1.0), (200, 700, 0.6), (500, 1400, 0.35)):
+        souffle += filtre(bruit(r, n), lo=lo, hi=hi) * a * v ** (1.5 + hi / 1400)       # les aigus n'arrivent qu'avec la vitesse
+    souffle *= 0.22
+    cape = np.zeros(n)                                                                  # les claquements : de 5 à 16 par seconde
+    tc = 0.05
+    while tc < T:
+        vv = 0.08 + 0.92 * tc / T
+        kk = mk(r.uniform(0.04, 0.08))
+        tt = np.arange(kk) / SR
+        coup = filtre(bruit(r, kk), lo=r.uniform(140, 220), hi=r.uniform(1200, 2000)) * np.exp(-tt * r.uniform(45, 75))
+        coup[:mk(0.004)] *= np.linspace(0, 1, mk(0.004))
+        place(cape, coup * r.uniform(0.5, 1.0) * (0.15 + 0.85 * vv) ** 1.5, tc)
+        if r.random() < 0.35:                                                           # le pli qui rebat juste après
+            place(cape, coup[: kk // 2] * 0.4, tc + r.uniform(0.015, 0.03))
+        tc += 1.0 / (5 + 11 * vv) * r.uniform(0.7, 1.3)
+    cape = filtre(cape, hi=3500) * 0.9                                                  # de loin : pas de brillance
+    st = st_de(souffle + cape, 1.6, 0.35, 7014, 3500, n)
+    st[:mk(0.4)] *= np.linspace(0, 1, mk(0.4))[:, None] ** 2                           # il bascule : rien d'abord
+    k = mk(T)                                                                           # derrière les toits : plus rien
+    st[k - mk(0.06):k] *= np.linspace(1, 0, mk(0.06))[:, None]
+    st[k:] = 0.0
+    return st
+
+
 if __name__ == "__main__":
     sauver("amb_e2_cour_or", amb_cour_or(), crete=0.6, rms_db=-27, finir=False)
     sauver("amb_e2_cour_or_assaut", amb_cour_or_assaut(), crete=0.85, rms_db=-22, finir=False)
     sauver("amb_e2_tour", amb_tour(), crete=0.6, rms_db=-27, finir=False)
     sauver("sfx_e2_teleport", sfx_teleport(), crete=0.85)
     sauver("sfx_e2_tir_unique", sfx_tir_unique(), crete=0.85)
+    sauver("sfx_e2_chute_cape", sfx_chute_cape(), crete=0.7, finir=False)
     sauver("amb_e2_palais_soir", amb_palais_soir(), crete=0.5, rms_db=-31, finir=False)
     sauver("sfx_e2_couronne", sfx_couronne(), crete=0.7)
     sauver("amb_e2_navettes", amb_navettes(), crete=0.6, rms_db=-26, finir=False)

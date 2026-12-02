@@ -470,6 +470,82 @@
     "repos": {
       "duree": 0.1,
       "os": {}
+    },
+    "viser": {
+      "_doc": "Viser (Venn, ép. 2 ch. 2, venn_crise) : les deux bras tendus devant, mains au poing (arme tenue), buste en garde ; « oscillation » : les mains tremblent. Tenu jusqu'au @geste repos (il baisse l'arme).",
+      "duree": 2.0,
+      "son": "ample",
+      "tenir": true,
+      "main": "poing",
+      "os": {
+        "bras_avant": -84,
+        "avant_bras_avant": -6,
+        "bras_arriere": -70,
+        "avant_bras_arriere": -20,
+        "torse": -4,
+        "tete": -2
+      },
+      "oscillation": {
+        "bras_avant": [
+          1.6,
+          7.0
+        ],
+        "bras_arriere": [
+          1.4,
+          6.3
+        ],
+        "avant_bras_avant": [
+          1.2,
+          8.0
+        ]
+      },
+      "astartes": {
+        "montre": [
+          "bras_tendu",
+          "bras_tendu_arriere"
+        ],
+        "cache": [
+          "bras_avant",
+          "avant_bras_avant",
+          "main_avant",
+          "main_avant_pointe",
+          "main_avant_poing",
+          "main_avant_pommeau",
+          "bras_arriere",
+          "avant_bras_arriere",
+          "main_arriere"
+        ],
+        "os": {
+          "torse": -4,
+          "tete": -2,
+          "bras_avant": 6,
+          "bras_tendu_arriere": -25
+        },
+        "oscillation": {
+          "bras_tendu": [
+            1.6,
+            7.0
+          ],
+          "bras_tendu_arriere": [
+            1.4,
+            6.3
+          ]
+        }
+      }
+    },
+    "ouvrir_main": {
+      "_doc": "Main ouverte, paume vers le haut, à hauteur de poitrine, regard baissé dessus (Akhenet, ép. 2 ch. 5, choix_akhenet : la lumière bleue danse au-dessus de la paume). Tenu.",
+      "duree": 2.4,
+      "son": "fin",
+      "tenir": true,
+      "entree_s": 1.1,
+      "os": {
+        "bras_avant": -22,
+        "avant_bras_avant": -78,
+        "main_avant": -24,
+        "torse": -3,
+        "tete": 14
+      }
     }
   },
   "profils": {
