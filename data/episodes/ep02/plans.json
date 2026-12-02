@@ -459,5 +459,28 @@
         "courbe": "lineaire"
       }
     ]
+  },
+  "nikaea_large": {
+    "_note": "5.2 : les gradins qui se remplissent, 6 s (composition 02 §5.2).",
+    "decor": "nikaea_amphitheatre",
+    "sequence": [
+      {
+        "position": [
+          960,
+          540
+        ],
+        "zoom": 1.0,
+        "duree": 0
+      },
+      {
+        "position": [
+          960,
+          530
+        ],
+        "zoom": 1.05,
+        "duree": 6.0,
+        "courbe": "lineaire"
+      }
+    ]
   }
 }

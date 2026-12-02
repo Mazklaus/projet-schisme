@@ -59,5 +59,43 @@
     "noeud": "sanguinius"
    }
   ]
+ },
+ "mises_en_scene": {
+  "sanguinius": {
+   "figures": [
+    {
+     "id": "dremm",
+     "perso": "dremm",
+     "de": [
+      560,
+      790
+     ],
+     "_point": "LD 02/12 : à gauche du point d'impact (820, 740), regard à droite vers Sanguinius ; dans le cadre sanguinius_sol"
+    },
+    {
+     "id": "krenn",
+     "perso": "krenn",
+     "de": [
+      1090,
+      760
+     ],
+     "regard": "gauche",
+     "_point": "LD 02/12 : à droite de l'impact, tourné vers lui (vue pied_gauche) ; hocher sur sa réplique"
+    }
+   ]
+  },
+  "ilse_reaffectee": {
+   "figures": [
+    {
+     "id": "krenn",
+     "perso": "krenn",
+     "de": [
+      330,
+      995
+     ],
+     "_point": "LD 02/12 : dans la tranchée, à gauche de Vaskar (520, 1000), regard à droite vers lui"
+    }
+   ]
+  }
  }
 }

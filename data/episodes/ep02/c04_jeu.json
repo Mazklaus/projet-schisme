@@ -141,5 +141,61 @@
     "noeud": "evac_blesse"
    }
   ]
+ },
+ "mises_en_scene": {
+  "loge_invite_dedans": {
+   "figures": [
+    {
+     "id": "dremm",
+     "perso": "dremm",
+     "de": [
+      1180,
+      690
+     ],
+     "_point": "LD 02/12 : à la table de la loge, comme à l'ép. 1"
+    },
+    {
+     "id": "vaskar",
+     "perso": "vaskar",
+     "de": [
+      1400,
+      716
+     ],
+     "_point": "LD 02/12 : à droite de Dremm, comme à l'ép. 1"
+    }
+   ]
+  },
+  "ce_qu_il_a_vu": {
+   "figures": [
+    {
+     "id": "dremm",
+     "perso": "dremm",
+     "de": [
+      340,
+      915
+     ],
+     "_point": "LD 02/12 : au sol au premier plan à gauche, comme retour_krenn de l'ép. 1"
+    },
+    {
+     "id": "vaskar",
+     "perso": "vaskar",
+     "de": [
+      640,
+      912
+     ],
+     "_point": "LD 02/12 : à droite de Dremm, au premier plan"
+    },
+    {
+     "id": "krenn",
+     "perso": "krenn",
+     "de": [
+      1300,
+      905
+     ],
+     "regard": "gauche",
+     "_point": "LD 02/12 : face à eux à droite (vue pied_gauche) : « Quelqu'un a volé, pourtant. »"
+    }
+   ]
+  }
  }
 }

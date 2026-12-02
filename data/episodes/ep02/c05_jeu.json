@@ -60,5 +60,46 @@
    }
   ],
   "personnage": "akhenet"
+ },
+ "mises_en_scene": {
+  "concile": {
+   "figures": [
+    {
+     "id": "akhenet",
+     "perso": "akhenet",
+     "de": [
+      300,
+      1000
+     ],
+     "_point": "LD 02/12 : au premier plan des gradins, à gauche, regard à droite vers l'arène (POV d'Akhenet) ; à recaler sur la maquette des gradins"
+    }
+   ]
+  },
+  "loup_lier": {
+   "figures": [
+    {
+     "id": "akhenet",
+     "perso": "akhenet",
+     "de": [
+      560,
+      740
+     ],
+     "_point": "LD 02/12 : au feu, à gauche du Loup (762, 714), regard à droite vers lui (composition 02 §5.3)"
+    }
+   ]
+  },
+  "choix_akhenet": {
+   "figures": [
+    {
+     "id": "akhenet",
+     "perso": "akhenet",
+     "de": [
+      690,
+      663
+     ],
+     "_point": "LD 02/12 : seul dans la tente, au gabarit (composition 02 §5.5)"
+    }
+   ]
+  }
  }
 }

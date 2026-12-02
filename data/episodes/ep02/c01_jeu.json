@@ -47,6 +47,14 @@
      815,
      922
     ]
+   },
+   "krenn": {
+    "nom": "krenn",
+    "position": [
+     1404,
+     740
+    ],
+    "_note": "LD 02/12 : Krenn au bout de la table (gabarit d'un frère, composition 02 §1.2) ; croiser_bras dans poi_dremm_briefing"
    }
   }
  },
@@ -157,6 +165,42 @@
      801
     ]
    }
+  }
+ },
+ "mises_en_scene": {
+  "ralliement": {
+   "figures": [
+    {
+     "id": "vaskar",
+     "perso": "vaskar",
+     "de": [
+      600,
+      925
+     ],
+     "vue": "dos",
+     "regard": "d",
+     "_point": "LD 02/12 : de dos, face à la baie (composition 02 §1.1)"
+    },
+    {
+     "id": "krenn",
+     "perso": "krenn",
+     "de": [
+      820,
+      910
+     ],
+     "_point": "LD 02/12 : devant la verrière, regard à droite vers la baie ; tete_levee sur « La maison »"
+    },
+    {
+     "id": "dremm",
+     "perso": "dremm",
+     "de": [
+      1066,
+      915
+     ],
+     "regard": "gauche",
+     "_point": "LD 02/12 : adossé au meneau comme à galerie_fin de l'ép. 1, tourné vers ses frères"
+    }
+   ]
   }
  }
 }
