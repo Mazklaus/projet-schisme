@@ -65,7 +65,7 @@
       "fichier": "calques/00_exterieur_arrivee.png",
       "auteur": "CA2",
       "distance_m": 10000.0,
-      "contenu": "dehors de la baie à l'arrivée : étoiles, Orvane, halo du soleil d'arrivée (derrière le verre sale du 20_pont)",
+      "contenu": "dehors de la baie à l'arrivée : étoiles, Ullanor (monde aride, sans mer) que la barge quitte, halo du soleil (derrière la vitre de 20_pont, 40 % de transmission)",
       "etats": [
         "arrivee"
       ]
@@ -74,7 +74,7 @@
       "fichier": "calques/00_exterieur_orbite.png",
       "auteur": "CA2",
       "distance_m": 10000.0,
-      "contenu": "le noir, étoiles, limbe d'Orvane avec atmosphère : plein cadre, recadré pour la nouvelle baie (derrière le verre sale du 20_pont)",
+      "contenu": "le noir, étoiles, limbe d'Orvane (monde-ruche gris-brun, sans mer) avec atmosphère : plein cadre (derrière la vitre de 20_pont, 40 % de transmission)",
       "note": "distance : infini m (valeur représentative ci-dessus)",
       "etats": [
         "orbite"
