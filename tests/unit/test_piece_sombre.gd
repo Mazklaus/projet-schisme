@@ -23,3 +23,12 @@ func test_salle_claire_inchangee() -> void:
 func test_plafond_saturation_armure() -> void:
 	assert_almost_eq(IntegrationFigure.sat_max_armure(0.0), 0.28, 0.001, "salle claire : os et lune, jamais kaki")
 	assert_eq(IntegrationFigure.sat_max_armure(1.0), 1.0, "pièce sombre : l'ambre de la lampe reste libre")
+
+
+func test_peau_seulement_sur_la_tete_des_astartes() -> void:
+	# L'ivoire saturé de la vue gauche de Dremm passait pour de la peau (DA 01/12).
+	assert_true(IntegrationFigure.peut_porter_peau("astartes", "tete"))
+	assert_true(IntegrationFigure.peut_porter_peau("astartes", "tete_face"))
+	assert_false(IntegrationFigure.peut_porter_peau("astartes", "torse"))
+	assert_false(IntegrationFigure.peut_porter_peau("astartes", "main_avant"))
+	assert_true(IntegrationFigure.peut_porter_peau("humain", "main_avant"))

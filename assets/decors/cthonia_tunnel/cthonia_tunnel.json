@@ -88,7 +88,9 @@
       "auteur": "CA2",
       "distance_m": 2.3,
       "contenu": "le tas de l'éboulement (plus haut à gauche, passage à droite vers la lampe) ET le mur d'éboulis qui bouche le fond derrière Dremm : une seule sortie, vers la lampe",
-      "note": "distance : 1,4 à 3,2 m (valeur représentative ci-dessus)"
+      "note": "distance : 1,4 à 3,2 m (valeur représentative ci-dessus)",
+      "volume_ca2": "passe de volume CA2 validée DA 01/12 20:00 : face claire côté lanterne, tranche sombre bas/gauche, ombres portées et de contact, cerne dissous côté lumière, valeur qui baisse vers la gauche et le bas, éclats et gravier dans les fentes du bas ; normales par pierre (biseau côté lanterne). Script cA2/finition/cthonia_gravats_volume.py ; sauvegarde calques/avant_volume_gravats_2026-12-01/",
+      "pied_ca2": "pied du tas (retouche GD 01/12 20:08) : pierres qui débordent sur le contour bas, éventail de gravats sur le sol, poussière en lavis qui fond le pied dans le plancher (l'alpha déborde un peu sur le sol). Script cA2/finition/cthonia_gravats_pied.py ; sauvegarde calques/avant_pied_gravats_2026-12-01/"
     },
     {
       "fichier": "calques/40_personnages.png",
@@ -149,6 +151,7 @@
     "apercu.png",
     "apercu_grille.png (contrôle de la grille)"
   ],
-  "statut": "essai v2 (corrections DA : galerie basse et brute, plein cadre, fond bouché)",
-  "pret_jeu": true
+  "statut": "fini (accord GD : validé DA en jeu, flash-back lavis sépia ; autorisation nominative de l'utilisateur 02/12)",
+  "pret_jeu": true,
+  "pret_jeu_note": "02/12 Lead : pret_jeu sur accord du GD et autorisation nominative de l'utilisateur (02/12 01:48Z)"
 }

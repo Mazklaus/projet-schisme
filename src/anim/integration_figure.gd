@@ -42,6 +42,11 @@ const CONTRE_JOUR := Color(0.07, 0.075, 0.095)
 const MARGE_FROID := 1.5
 ## Force gardée par une figure entièrement devant le ciel (contre-jour).
 const CONTRE_JOUR_FORCE := 0.7
+## Part de l'accord gris-bleu commun des Astartes en contre-jour plein (DA 01/12 : dos ≈ 215°,
+## saturation ≤ 0,12 dans les ombres, quelle que soit la couleur des pièces du rig).
+const CJ_ACCORD := 0.85
+const CJ_VALEUR := 1.6
+const CJ_TEINTE := Vector3(0.90, 0.94, 1.0)
 ## Gain des Light2D sur les rigs (shader : gain_lumiere) et sa part gardée dans une salle très sombre.
 const GAIN_LUMIERE := 2.0
 ## Force d'ambiance gardée par une figure dont la lampe principale est dans son dos.
@@ -62,6 +67,9 @@ const SOMBRE_SPEC_SEUIL := 0.42
 ## tirait vers le kaki olive dans barge_quartiers_27). En pièce sombre, le plafond se lève pour
 ## garder l'ambre de la lampe (codicier).
 const SAT_MAX_ASTARTES := 0.28
+## Demi-largeur d'une figure de face ou de trois quarts, en part de sa hauteur (lumière clé).
+const DEMI_LARGEUR_FIGURE := 0.17
+const CLE_FIGURES := "res://data/cle_figures.json"
 ## CanvasModulate de référence (salle claire) : au-dessus, la carte peinte vaut la valeur vue.
 const CANVAS_REFERENCE := 0.85
 ## Plancher de force d'ambiance des figures dans un décor « plein_air » (DA 01/12).
@@ -100,6 +108,13 @@ uniform float spec_seuil = 0.62;
 // Saturation maximale de l'armure après l'accord de scène (DA 01/12 : « os et lune, jamais kaki ») ;
 // 1 = libre (humains, pièce sombre où la lampe ambre colore la figure).
 uniform float sat_max = 1.0;
+// Accord de contre-jour (DA 01/12, galerie de fin : Dremm brun kaki, Vaskar gris violacé devant la
+// même baie) : la silhouette perd sa couleur propre et prend un gris-bleu neutre commun, à la
+// valeur de chaque pixel. 0 hors contre-jour ; la peau est épargnée.
+uniform float cj_accord = 0.0;
+uniform vec3 cj_teinte = vec3(0.90, 0.94, 1.0);
+uniform float cj_valeur = 1.0;
+uniform float cj_plancher = 0.0;
 const float SPEC_GARDE = 0.6;
 const float SPEC_GENOU = 0.16;
 // Blanc os des Astartes (data/blanc_os.json) : ivoire chaud un peu désaturé sur les blancs, et
@@ -116,15 +131,47 @@ uniform float crasse_force = 0.45;
 uniform float pieds_y = 0.0;
 uniform float hauteur = 1.0;
 varying float monde_y;
+varying float monde_x;
+// Lumière clé latérale d'un décor (data/cle_figures.json, DA 01/12 : Vaskar enfant à cthonia,
+// lanterne à droite) : liseré chaud côté source, côté opposé assombri. 0 = inactif.
+uniform float cle_ombre = 0.0;
+// Valeur vue maximale du liseré au point le plus clair (DA 01/12 : 0,30).
+uniform float cle_pic = 0.30;
+// Largeur du liseré en px de pièce (2 par défaut ; plus large pour une figure petite à l'écran).
+uniform float cle_rim_px = 2.0;
+// Part du liseré ramenée à la teinte de cle_couleur à luminance égale (0 = addition pure : sur l'os
+// clair, l'ambre ajouté sortait presque blanc, DA 02/12 Dremm à l'aube).
+uniform float cle_rim_teinte = 0.0;
+const float TETE_RELEVE = 0.04;
+// Liseré de la clé, ajouté au fragment : la passe light() ne doit pas le rééclairer (pic doré).
+varying vec3 v_rim;
+uniform float cle_rim = 0.0;
+uniform vec3 cle_couleur = vec3(1.0, 0.82, 0.54);
+// Côté de la source (+1 : à droite de la figure à l'écran, -1 : à gauche).
+uniform float cle_cote = 1.0;
+uniform float cle_centre_x = 0.0;
+uniform float cle_demi_largeur = 1.0;
+// Signe de l'échelle x du rig : le côté « source » de la texture s'inverse en miroir.
+uniform float miroir_x = 1.0;
 uniform float peau_force = 1.0;
+// Pièce qui peut porter de la peau (1) ou non (0) : sur un Astartes, seule la tête. Sans ça, l'ivoire
+// plus saturé de la vue gauche de Dremm passait pour de la peau : ni plafond, ni accord, teinte
+// chaude du visage (DA 01/12, galerie de fin).
+instance uniform float peut_peau = 1.0;
+// Pièce de tête : le liseré de la clé prend tout son profil côté source (DA 01/12, Vaskar de dos :
+// la tête étroite tombait sous le seuil de position dans la figure).
+instance uniform float piece_tete = 0.0;
 // Saturation minimale de la peau : plus haute pour un Astartes (l'ivoire teinté n'est pas de la peau).
 uniform float peau_sat_min = 0.18;
 const float PEAU_ACCORD = 0.3;
 const float PEAU_VALEUR = 1.5;
 void vertex() {
-	monde_y = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).y;
+	vec2 mv = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
+	monde_y = mv.y;
+	monde_x = mv.x;
 }
 void fragment() {
+	v_rim = vec3(0.0);
 	COLOR = texture(TEXTURE, UV) * COLOR;
 	if (os_force > 0.0) {
 		float lh = dot(COLOR.rgb, vec3(0.2126, 0.7152, 0.0722));
@@ -151,7 +198,7 @@ void fragment() {
 	vec3 c2 = COLOR.rgb;
 	float mx2 = max(c2.r, max(c2.g, c2.b));
 	float sat2 = (mx2 - min(c2.r, min(c2.g, c2.b))) / max(mx2, 0.001);
-	float peau = step(c2.b, c2.g) * step(c2.g, c2.r) * smoothstep(peau_sat_min, peau_sat_min + 0.12, sat2) * (1.0 - smoothstep(0.65, 0.8, sat2)) * smoothstep(0.36, 0.48, mx2);
+	float peau = peut_peau * step(c2.b, c2.g) * step(c2.g, c2.r) * smoothstep(peau_sat_min, peau_sat_min + 0.12, sat2) * (1.0 - smoothstep(0.65, 0.8, sat2)) * smoothstep(0.36, 0.48, mx2);
 	// Accord de la peau calculé sur l'ambiance de scène, puis la même compensation du
 	// CanvasModulate que l'armure (sinon visage brique sous #121010).
 	vec3 a0 = ambiance / max(comp_canvas, vec3(0.001));
@@ -167,19 +214,71 @@ void fragment() {
 			COLOR.rgb = mix(c3, mix(vec3(l3), c3, sat_max / s3), 1.0 - peau);
 		}
 	}
+	if (cj_accord > 0.0) {
+		float l4 = dot(COLOR.rgb, vec3(0.2126, 0.7152, 0.0722));
+		// Teinte visée après le CanvasModulate (sa couleur est compensée), valeur relevée (DA :
+		// dos p50 ≈ 0,10–0,12).
+		vec3 tc = cj_teinte * comp_canvas;
+		// Plancher (DA 02/12, citadelle à l'aube : pas de noirs francs) : valeur vue minimale,
+		// approchée en douceur (les creux remontent, les clairs ne bougent pas).
+		float lv4 = l4 * cj_valeur;
+		float pl = cj_plancher * dot(comp_canvas, vec3(0.2126, 0.7152, 0.0722));
+		if (pl > 0.0) {
+			lv4 += pl * exp(-lv4 / pl);
+		}
+		vec3 cible = lv4 * tc / dot(tc, vec3(0.2126, 0.7152, 0.0722));
+		COLOR.rgb = mix(COLOR.rgb, cible, cj_accord * (1.0 - peau));
+	}
+	if (cle_ombre > 0.0 || cle_rim > 0.0) {
+		// Position dans la largeur de la figure : -1 loin de la source, +1 côté source.
+		float cx = clamp((monde_x - cle_centre_x) / max(cle_demi_largeur, 1.0), -1.0, 1.0) * cle_cote;
+		COLOR.rgb *= 1.0 - cle_ombre * smoothstep(-0.15, 0.75, -cx);
+		// Liseré : bord de la pièce tourné vers la source (alpha voisin vide de ce côté), sur la
+		// moitié de la figure côté source seulement. Les normales peintes des rigs humains sont
+		// trop faibles et de signe variable pour ça (mesuré sur vaskar_enfant v4). DA 01/12 : 2 px
+		// au plus, interrompu, et un pic borné (pas de halo sur un coude).
+		vec2 pas = vec2(cle_cote * miroir_x * TEXTURE_PIXEL_SIZE.x, 0.0);
+		float vide = 1.0 - texture(TEXTURE, UV + pas * cle_rim_px).a;
+		float troncon = step(0.35, fract(sin(floor(UV.y / max(TEXTURE_PIXEL_SIZE.y, 1e-5) / 7.0) * 12.9898) * 43758.5453));
+		float cote_rim = max(smoothstep(0.15, 0.6, cx), piece_tete * smoothstep(-0.1, 0.15, cx));
+		float rim = cle_rim * cote_rim * vide * troncon;
+		// Tête côté source relevée de TETE_RELEVE (valeur vue), pour que le profil se lise.
+		COLOR.rgb += comp_canvas * TETE_RELEVE * piece_tete * smoothstep(-0.3, 0.3, cx) * step(0.001, cle_rim) * COLOR.a;
+		// Compensé du CanvasModulate comme l'ambiance (sinon le liseré disparaît dans le noir) ;
+		// valeur vue plafonnée à cle_pic au point le plus clair.
+		vec3 ajout = cle_couleur * comp_canvas * rim * COLOR.a;
+		float l_vue = dot((COLOR.rgb + ajout) / comp_canvas, vec3(0.2126, 0.7152, 0.0722));
+		float l_base = dot(COLOR.rgb / comp_canvas, vec3(0.2126, 0.7152, 0.0722));
+		float marge = max(cle_pic - l_base, 0.0) / max(l_vue - l_base, 1e-4);
+		v_rim = ajout * min(marge, 1.0);
+		if (cle_rim_teinte > 0.0 && rim > 0.0) {
+			vec3 res = COLOR.rgb + v_rim;
+			vec3 cc = cle_couleur * comp_canvas;
+			vec3 teinte = dot(res, vec3(0.2126, 0.7152, 0.0722)) * cc / max(dot(cc, vec3(0.2126, 0.7152, 0.0722)), 1e-4);
+			res = mix(res, teinte, cle_rim_teinte * clamp(rim / max(cle_rim, 1e-4), 0.0, 1.0));
+			v_rim = res - COLOR.rgb;
+		}
+		COLOR.rgb += v_rim;
+	}
 }
 void light() {
-	vec3 albedo = COLOR.rgb / max(ambiance, vec3(0.02));
+	vec3 albedo = max(COLOR.rgb - v_rim, vec3(0.0)) / max(ambiance, vec3(0.02));
+	// Contre-jour : l'albédo relu ici retrouvait l'ivoire chaud des pièces (COLOR / ambiance bleue),
+	// et la lampe de baie le dorait en brun kaki (DA 01/12, Dremm à la galerie de fin).
+	float la_cj = dot(albedo, vec3(0.2126, 0.7152, 0.0722));
+	albedo = mix(albedo, la_cj * cj_teinte / dot(cj_teinte, vec3(0.2126, 0.7152, 0.0722)), cj_accord);
 	float ndl = max(dot(NORMAL, LIGHT_DIRECTION), 0.0);
 	vec2 n2 = NORMAL.xy;
 	float bord = pow(1.0 - clamp(NORMAL.z, 0.0, 1.0), durete);
 	float cote = length(n2) > 0.001 ? max(dot(normalize(n2), normalize(LIGHT_DIRECTION.xy + vec2(0.0001))), 0.0) : 0.0;
 	// Dans l'ombre peinte, le soleil ne garde que le liseré de contre-jour (silhouette, retour DA).
 	float part = LIGHT_IS_DIRECTIONAL ? soleil : 1.0 - 0.7 * contre_jour;
+	// En contre-jour, la baie éclaire surtout les arêtes (liseré froid), la face à moitié.
+	part *= 1.0 - 0.5 * cj_accord;
 	float part_lisere = LIGHT_IS_DIRECTIONAL ? max(soleil, LISERE_OMBRE * (1.0 - 0.75 * froid)) : 1.0 + 0.6 * contre_jour;
 	vec3 lc = LIGHT_COLOR.rgb;
 	if (!LIGHT_IS_DIRECTIONAL) {
-		lc = mix(vec3(dot(lc, vec3(0.2126, 0.7152, 0.0722))), lc, lampe_chroma);
+		lc = mix(vec3(dot(lc, vec3(0.2126, 0.7152, 0.0722))), lc, max(lampe_chroma, cj_accord * contre_jour));
 	}
 	LIGHT = vec4(albedo * lc * LIGHT_ENERGY * gain_lumiere * (part * ndl + part_lisere * lisere * bord * cote), LIGHT_COLOR.a);
 }
@@ -197,6 +296,7 @@ var ombre_portee: Sprite2D
 var _camera: Dictionary = {}
 var _ambiance_canvas: CanvasModulate
 var _lumieres: Array = []
+var _cle: Dictionary = {}
 var _dernier_echantillon := Vector2(INF, INF)
 var _ambiance_locale := Color.WHITE
 var _soleil := 1.0
@@ -275,6 +375,69 @@ static func camera_du_decor(d: Decor25D) -> Dictionary:
 	return cam
 
 
+## Pièce dont la peau est traitée comme telle : toutes chez un humain (mains, visage), la tête
+## seule chez un Astartes (gantelets, armure ivoire : jamais de la peau).
+static func peut_porter_peau(type_rig: String, piece: String) -> bool:
+	if type_rig != "astartes":
+		return true
+	return piece.begins_with("tete") or piece.begins_with("yeux")
+
+
+## Lumière clé latérale pour les figures (data/cle_figures.json, source à la « cle » du décor) : {position (px du
+## décor), ombre (part retirée côté opposé), rim (force du liseré), couleur, ombre_contact
+## (largeur de l'ombre de contact, 1 = inchangée)}. Vide si le décor n'en demande pas.
+static func cle_figures(d: Decor25D) -> Dictionary:
+	if d == null:
+		return {}
+	if d.has_meta("cle_figures") and String(d.get_meta("cle_figures_etat", "")) == d.etat:
+		return d.get_meta("cle_figures")
+	var res := {}
+	var reglages = null
+	if FileAccess.file_exists(CLE_FIGURES):
+		reglages = JSON.parse_string(FileAccess.get_file_as_string(CLE_FIGURES))
+	var f = reglages.get(d.id_decor) if typeof(reglages) == TYPE_DICTIONARY else null
+	var chemin := Decor25D.chemin_json(d.id_decor)
+	# « etats » : réglages propres à un état du décor (orvane_aube : à l'heure / en retard), par-dessus
+	# les communs ; « source_px » : source de la clé quand le décor n'a pas de « cle.position_px »
+	# (soleil peint du ciel).
+	if typeof(f) == TYPE_DICTIONARY and typeof(f.get("etats")) == TYPE_DICTIONARY \
+			and typeof(f.etats.get(d.etat)) == TYPE_DICTIONARY:
+		f = f.duplicate()
+		f.merge(f.etats[d.etat], true)
+	if typeof(f) == TYPE_DICTIONARY:
+		var j = JSON.parse_string(FileAccess.get_file_as_string(chemin)) if FileAccess.file_exists(chemin) else null
+		var c = j.get("cle") if typeof(j) == TYPE_DICTIONARY else null
+		if typeof(c) != TYPE_DICTIONARY:
+			c = {}
+		if typeof(f.get("source_px")) == TYPE_ARRAY and typeof(c.get("position_px")) != TYPE_ARRAY:
+			c = c.duplicate()
+			c["position_px"] = f.source_px
+		var k := (d.taille.y / 1080.0) if d.taille.y > 0.0 else 1.0
+		var a_source := typeof(c.get("position_px")) == TYPE_ARRAY
+		var coul = c.get("couleur", "#FFD08A")
+		res = {
+			# Sans « cle.position_px » au décor, pas de côté : ni liseré ni ombre latérale.
+			"position": Vector2(float(c.position_px[0]), float(c.position_px[1])) * k if a_source else Vector2.ZERO,
+			"ombre": float(f.get("ombre", 0.0)) if a_source else 0.0,
+			"rim": float(f.get("rim", 0.0)) if a_source else 0.0,
+			"couleur": Color(String(f.get("couleur", coul if typeof(coul) == TYPE_STRING else "#FFD08A"))),
+			"ombre_contact": float(f.get("ombre_contact", 1.0)),
+			"pic": float(f.get("pic", 0.30)),
+			"rim_px": float(f.get("rim_px", 2.0)),
+			"rim_teinte": float(f.get("rim_teinte", 0.0)),
+			# Accord de l'armure des Astartes (DA 01/12, Vaskar de dos) : part tirée vers « teinte »
+			# (os), à la valeur de chaque pixel × « valeur », et plafond de saturation.
+			"accord": float(f.get("accord", 0.0)),
+			"teinte": Color(String(f.get("teinte", "#DBCCAD"))),
+			"valeur": float(f.get("valeur", 1.0)),
+			"sat_max": float(f.get("sat_max", 1.0)),
+			"plancher": float(f.get("plancher", 0.0)),
+		}
+	d.set_meta("cle_figures", res)
+	d.set_meta("cle_figures_etat", d.etat)
+	return res
+
+
 func _preparer() -> void:
 	taille_m = float(TAILLE_M.get(rig.type_rig, 1.70))
 	_camera = camera_du_decor(decor)
@@ -303,10 +466,17 @@ func _preparer() -> void:
 		var s: Sprite2D = rig.pieces[n]
 		s.material = materiau
 		s.light_mask = Decor25D.MASQUE_LUMIERE | Decor25D.MASQUE_PERSONNAGES
+		var pp := 1.0 if peut_porter_peau(rig.type_rig, String(n)) else 0.0
+		s.set_instance_shader_parameter("peut_peau", pp)
+		s.set_instance_shader_parameter("piece_tete", 1.0 if String(n).begins_with("tete") else 0.0)
 		for c in s.get_children():
 			if c is Sprite2D:
 				(c as Sprite2D).use_parent_material = true
 				(c as Sprite2D).light_mask = s.light_mask
+				(c as Sprite2D).set_instance_shader_parameter("peut_peau", pp)
+	for s_pose in rig.images_pose.values():
+		(s_pose as Sprite2D).material = materiau
+		(s_pose as Sprite2D).light_mask = Decor25D.MASQUE_LUMIERE | Decor25D.MASQUE_PERSONNAGES
 	if rig.ombre == null:
 		var o := Sprite2D.new()
 		o.name = "Ombre"
@@ -332,6 +502,16 @@ func _preparer() -> void:
 		k.scale = Vector2(wk, wk * (0.26 if rig.type_rig == "astartes" else 0.24)) / 256.0
 		rig.add_child(k)
 		rig.move_child(k, mini(2, rig.get_child_count() - 1))
+	_cle = cle_figures(decor)
+	if not _cle.is_empty():
+		var cc: Color = _cle.couleur
+		materiau.set_shader_parameter("cle_ombre", _cle.ombre)
+		materiau.set_shader_parameter("cle_rim", _cle.rim)
+		materiau.set_shader_parameter("cle_pic", _cle.pic)
+		materiau.set_shader_parameter("cle_rim_px", float(_cle.get("rim_px", 2.0)))
+		materiau.set_shader_parameter("cle_rim_teinte", float(_cle.get("rim_teinte", 0.0)))
+		materiau.set_shader_parameter("cle_couleur", Vector3(cc.r, cc.g, cc.b))
+		_serrer_ombre_contact(float(_cle.ombre_contact))
 	if ombre_portee == null:
 		ombre_portee = Sprite2D.new()
 		ombre_portee.name = "OmbrePortee"
@@ -441,6 +621,13 @@ func actualiser() -> void:
 		_ambiance_locale = ambiance_locale(p)
 	var amb := _ambiance_locale
 	var gain := GAIN_LUMIERE
+	# Éclairage déjà peint dans les pièces (rig.json « eclairage_peint », CA1 01/12 : l'émissaire
+	# en nuit) : pas d'accord de valeur ni de teinte au décor, seulement la compensation du
+	# CanvasModulate ; les Light2D gardent « gain_peint » de leur gain.
+	var peint := rig.has_meta("eclairage_peint")
+	if peint:
+		amb = Color.WHITE
+		gain *= float(rig.get_meta("eclairage_peint"))
 	if is_instance_valid(_ambiance_canvas) and _ambiance_canvas.visible:
 		var c := _ambiance_canvas.color
 		amb = Color(amb.r / maxf(c.r, 0.05), amb.g / maxf(c.g, 0.05), amb.b / maxf(c.b, 0.05))
@@ -453,7 +640,10 @@ func actualiser() -> void:
 	if rig.type_rig == "astartes":
 		materiau.set_shader_parameter("spec_seuil", lerpf(0.62, SOMBRE_SPEC_SEUIL, _sombre))
 		materiau.set_shader_parameter("lampe_chroma", lerpf(LAMPE_CHROMA_ASTARTES, SOMBRE_LAMPE_CHROMA, _sombre * (1.0 - _dos)))
-		materiau.set_shader_parameter("sat_max", sat_max_armure(_sombre * (1.0 - _dos)))
+		var smax := sat_max_armure(_sombre * (1.0 - _dos))
+		if not _cle.is_empty():
+			smax = minf(smax, float(_cle.sat_max))
+		materiau.set_shader_parameter("sat_max", smax)
 	# Les ombres en multiplication suivent la compensation du CanvasModulate (sinon rectangle noir).
 	var noyau := rig.get_node_or_null(^"OmbreNoyau") as CanvasItem
 	if noyau and rig.ombre:
@@ -462,9 +652,28 @@ func actualiser() -> void:
 	materiau.set_shader_parameter("soleil", _soleil)
 	materiau.set_shader_parameter("froid", _froid)
 	materiau.set_shader_parameter("pieds_y", rig.global_position.y)
+	if not _cle.is_empty():
+		var source: Vector2 = _cle.position
+		materiau.set_shader_parameter("cle_cote", 1.0 if source.x >= p.x else -1.0)
+		materiau.set_shader_parameter("cle_centre_x", rig.global_position.x)
+		materiau.set_shader_parameter("cle_demi_largeur", rig.hauteur() * absf(rig.global_scale.y) * DEMI_LARGEUR_FIGURE)
+		materiau.set_shader_parameter("miroir_x", signf(rig.scale.x) if rig.scale.x != 0.0 else 1.0)
 	materiau.set_shader_parameter("hauteur", rig.hauteur() * absf(rig.global_scale.y))
 	var ciel_cj := smoothstep(0.1, 0.5, _contre_jour)
 	materiau.set_shader_parameter("contre_jour", maxf(ciel_cj, _dos * (1.0 - ciel_cj)))
+	if rig.type_rig == "astartes":
+		var acc := ciel_cj * CJ_ACCORD * (1.0 - _soleil)
+		var tcj := CJ_TEINTE
+		var vcj := CJ_VALEUR
+		if not _cle.is_empty() and float(_cle.accord) > acc:
+			acc = float(_cle.accord)
+			var t: Color = _cle.teinte
+			tcj = Vector3(t.r, t.g, t.b)
+			vcj = float(_cle.valeur)
+		materiau.set_shader_parameter("cj_accord", acc)
+		materiau.set_shader_parameter("cj_teinte", tcj)
+		materiau.set_shader_parameter("cj_valeur", vcj)
+		materiau.set_shader_parameter("cj_plancher", float(_cle.get("plancher", 0.0)) if acc == float(_cle.get("accord", -1.0)) else 0.0)
 
 
 ## Échelle du rig (pièces peintes en px source) pour sa taille réelle à y. 0 sans caméra.
@@ -817,3 +1026,21 @@ static func tache() -> Texture2D:
 		t.height = 256
 		_tache = t
 	return _tache
+
+
+## Ombre de contact plus serrée (« ombre_contact » < 1 de la clé du décor) : ombre du rig.json et
+## noyau rétrécis en largeur autour des pieds.
+func _serrer_ombre_contact(f: float) -> void:
+	if is_equal_approx(f, 1.0) or rig == null:
+		return
+	if rig.ombre and rig.ombre.texture and not rig.ombre.has_meta("serree"):
+		var o := rig.ombre
+		var w := o.texture.get_size().x * o.scale.x
+		var cx := (o.position.x + w * 0.5) if not o.centered else o.position.x
+		o.scale.x *= f
+		o.position.x = (cx - w * f * 0.5) if not o.centered else cx
+		o.set_meta("serree", true)
+	var k := rig.get_node_or_null(^"OmbreNoyau") as Sprite2D
+	if k and not k.has_meta("serree"):
+		k.scale.x *= f
+		k.set_meta("serree", true)

@@ -1,7 +1,7 @@
 {
   "nom": "orvane_barricade",
   "lieu": "Orvane, l'avenue de la citadelle barrée (ép. 1 ch. 4 §3, l'émissaire)",
-  "statut": "essai v1, en revue DA",
+  "statut": "pret_jeu (accord GD, validé DA ; autorisation nominative de l'utilisateur 02/12)",
   "resolution": [
     1920,
     1080
@@ -60,7 +60,7 @@
     {
       "fichier": "calques/33_feux.png",
       "ordre": 33,
-      "fusion": "additif",
+      "fusion": "normal",
       "emissif": true,
       "anim": "boucle de 8 images à 9 i/s (moteur : « boucle »)",
       "note": "braseros DERRIÈRE la barricade",
@@ -76,7 +76,8 @@
           "calques/33_feux_f07.png"
         ],
         "ips": 9
-      }
+      },
+      "note_fusion": "01/12 Lead (retour DA) : peint par TP3 pour un mélange alpha ; en additif (moteur depuis #214) les feux sortaient blancs et laiteux"
     },
     {
       "fichier": "calques/35_barricade.png",
@@ -84,6 +85,16 @@
       "normal": "calques/35_barricade_normal.png",
       "eclaire": true,
       "note": "meubles, porte, roue, sacs, drapeau du gouverneur (pourpre, bande blanche) ; à animer : le drapeau ondule"
+    },
+    {
+      "fichier": "calques/36_taches.png",
+      "ordre": 36,
+      "fusion": "additif",
+      "ambiance": false,
+      "suit_feux": true,
+      "intensite": 0.75,
+      "auteur": "TP3 (01/12), projection des jours de 35_barricade sur le pavé",
+      "note_lead": "01/12 Lead (décision GD) : additif hors ambiance, modulé par le scintillement moyen des braseros ; les ombres du moteur restent inactives"
     },
     {
       "fichier": "calques/45_fenetres_allumees.png",
@@ -116,7 +127,7 @@
     {
       "nom": "brasero_1",
       "type": "PointLight2D",
-      "couleur": "#E07A3A",
+      "couleur": "#E07A2E",
       "position_px": [
         882,
         615
@@ -124,13 +135,21 @@
       "energie": 1.4,
       "rayon_px": 900,
       "hauteur_normal_px": -200,
-      "scintillement": true,
-      "note": "derrière la barricade : contre-jour. Les normales doivent faire mordre la lumière sur les arêtes hautes, pas sur la face avant"
+      "scintillement": 0.15,
+      "note": "derrière la barricade : contre-jour. Les normales doivent faire mordre la lumière sur les arêtes hautes, pas sur la face avant",
+      "suit_boucle": "33_feux",
+      "derive_px": 3,
+      "ombres": [
+        "35_barricade"
+      ],
+      "note_lead": "01/12 Lead (DA, fini) : scintillement ±15 % calé sur les images de 33_feux, dérive 3 px, ombres portées par 35_barricade (occulteurs tirés de son alpha)",
+      "gain_porteurs": 1.8,
+      "hauteur_porteurs_px": 200.0
     },
     {
       "nom": "brasero_2",
       "type": "PointLight2D",
-      "couleur": "#E07A3A",
+      "couleur": "#E07A2E",
       "position_px": [
         1182,
         614
@@ -138,13 +157,21 @@
       "energie": 1.4,
       "rayon_px": 900,
       "hauteur_normal_px": -200,
-      "scintillement": true,
-      "note": "derrière la barricade : contre-jour. Les normales doivent faire mordre la lumière sur les arêtes hautes, pas sur la face avant"
+      "scintillement": 0.15,
+      "note": "derrière la barricade : contre-jour. Les normales doivent faire mordre la lumière sur les arêtes hautes, pas sur la face avant",
+      "suit_boucle": "33_feux",
+      "derive_px": 3,
+      "ombres": [
+        "35_barricade"
+      ],
+      "note_lead": "01/12 Lead (DA, fini) : scintillement ±15 % calé sur les images de 33_feux, dérive 3 px, ombres portées par 35_barricade (occulteurs tirés de son alpha)",
+      "gain_porteurs": 1.8,
+      "hauteur_porteurs_px": 200.0
     },
     {
       "nom": "brasero_3",
       "type": "PointLight2D",
-      "couleur": "#E07A3A",
+      "couleur": "#E07A2E",
       "position_px": [
         1376,
         614
@@ -152,8 +179,16 @@
       "energie": 1.4,
       "rayon_px": 900,
       "hauteur_normal_px": -200,
-      "scintillement": true,
-      "note": "derrière la barricade : contre-jour. Les normales doivent faire mordre la lumière sur les arêtes hautes, pas sur la face avant"
+      "scintillement": 0.15,
+      "note": "derrière la barricade : contre-jour. Les normales doivent faire mordre la lumière sur les arêtes hautes, pas sur la face avant",
+      "suit_boucle": "33_feux",
+      "derive_px": 3,
+      "ombres": [
+        "35_barricade"
+      ],
+      "note_lead": "01/12 Lead (DA, fini) : scintillement ±15 % calé sur les images de 33_feux, dérive 3 px, ombres portées par 35_barricade (occulteurs tirés de son alpha)",
+      "gain_porteurs": 1.8,
+      "hauteur_porteurs_px": 200.0
     },
     {
       "nom": "projecteur_stormbird",
@@ -173,7 +208,7 @@
   "regles": "pas d'Œil d'Horus, aucun texte lisible, aucune image officielle ; personnages non alignés",
   "source": "etude-heresie/cA2/or_barricade_calques.py [--4k]",
   "pret_jeu": true,
-  "pret_jeu_note": "décor v2 validé DA en jeu (30/11) ; personnages à venir (gabarits)",
+  "pret_jeu_note": "02/12 Lead : pret_jeu sur accord du GD et autorisation nominative de l'utilisateur (02/12 01:48Z)",
   "calques_retires": [
     {
       "calque": {

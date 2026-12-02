@@ -20,7 +20,7 @@ const ORDRE := [
 	"bras_tendu_arriere", "bras_arriere", "avant_bras_arriere", "main_arriere", "epauliere_arriere", "cuisse_arriere",
 	"jambe_arriere", "pied_arriere", "cape", "arme_dos", "bassin", "arme_fourreau", "torse", "tete", "tete_face", "tete_casque",
 	"yeux_fermes", "yeux_fermes_face", "cuisse_avant", "jambe_avant", "pied_avant", "bras_avant",
-	"avant_bras_avant", "main_avant", "main_avant_pointe", "main_avant_poing", "main_avant_pommeau", "casque_main", "bras_croises", "mains_graver", "bras_tendu", "arme_levee", "arme_main",
+	"avant_bras_avant", "main_avant", "main_avant_pointe", "main_avant_poing", "main_avant_pommeau", "casque_main", "bras_croises", "bras_livre", "livre_main", "mains_graver", "bras_tendu", "arme_levee", "arme_main",
 	"epauliere_avant",
 ]
 ## Variantes : même os que leur pièce de base pour les angles, une seule visible à la fois.
@@ -95,6 +95,13 @@ var _pieces_de_geste: Array = []
 var _pieces_cachees: Array = []
 ## Ombre de contact (Sprite2D « Ombre ») et CanvasModulate de la scène, à compenser.
 var ombre: Sprite2D
+## Poses peintes d'un bloc (rig.json « poses_image » : {geste: {fichier, sol_px, px_par_m,
+## fondu_s}}), Sefa à genoux : le geste ne plie pas le squelette, on passe du rig à l'image par un
+## fondu court (pas de mi-descente, DA 02/12), et le geste suivant (repos) fait le fondu inverse.
+const TAILLE_HUMAIN_M := 1.70
+var images_pose: Dictionary = {}
+var _pose_image := ""
+var _fondu_duree := 0.35
 var _ambiance: CanvasModulate
 var _hauteur := 0.0
 ## Marques héraldiques (rig.json « heraldique » : fichiers de calques) : jamais en miroir (règle GD
@@ -210,6 +217,16 @@ static func appliquer_choix(d: Dictionary, choix: Dictionary) -> Dictionary:
 
 func construire(d: Dictionary, dossier: String) -> void:
 	perso = StringName(d.get("perso", ""))
+	# Côté vers lequel regarde tete_face (« g » / « d ») : figures { "regard": … } des fiches LD.
+	if d.has("regard_tete_face"):
+		set_meta("regard_tete_face", String(d.regard_tete_face))
+	# Lumière de la scène déjà peinte dans les pièces : IntegrationFigure ne fait pas l'accord de
+	# valeur au décor (valeur = part du gain des Light2D gardée, true = 0).
+	var ep = d.get("eclairage_peint", false)
+	if typeof(ep) == TYPE_BOOL and ep:
+		set_meta("eclairage_peint", 0.0)
+	elif typeof(ep) in [TYPE_FLOAT, TYPE_INT]:
+		set_meta("eclairage_peint", float(ep))
 	name = String(perso) if perso != &"" else "Rig"
 	type_rig = String(d.get("type", "humain"))
 	sens = -1.0 if String(d.get("vue", "")).ends_with("gauche") else 1.0
@@ -298,6 +315,27 @@ func construire(d: Dictionary, dossier: String) -> void:
 	for n in pieces:
 		if not n in sans_teinte:
 			pieces[n].self_modulate = teinte
+	var poses = d.get("poses_image", {})
+	if typeof(poses) == TYPE_DICTIONARY:
+		for g in poses:
+			var pd: Dictionary = poses[g]
+			var chemin := dossier.path_join(String(pd.fichier))
+			if not (ResourceLoader.exists(chemin) or FileAccess.file_exists(chemin)):
+				continue
+			var im := Sprite2D.new()
+			im.name = "Pose_" + String(g)
+			im.texture = _texture(chemin)
+			im.centered = false
+			# Échelle du rig (px de planche par mètre, la figure faisant TAILLE_HUMAIN_M) sur celle
+			# de l'image ; l'ancre au sol de l'image tombe aux pieds du rig.
+			var k := (_hauteur / float(pd.get("taille_m", TAILLE_HUMAIN_M))) / float(pd.get("px_par_m", 400.0))
+			var sol := _vec(pd.get("sol_px", [0, 0]))
+			im.scale = Vector2(k, k)
+			im.position = -sol * k
+			im.visible = false
+			im.set_meta("fondu_s", float(pd.get("fondu_s", 0.35)))
+			add_child(im)
+			images_pose[String(g)] = im
 	var calques: Dictionary = d.get("calques", {})
 	var heraldiques: Array = d.get("heraldique", [])
 	_heraldiques.clear()
@@ -323,6 +361,10 @@ func construire(d: Dictionary, dossier: String) -> void:
 	_gestes = _lire_gestes()
 	profil = PROFIL_HUMAIN.duplicate()
 	profil.merge(_gestes.get("profils", {}).get(type_rig, {}), true)
+	# rig.json « profil » : réglages propres au personnage (robe longue de l'émissaire : pas courts,
+	# sinon les souliers sortent sur les côtés de la robe).
+	if typeof(d.get("profil")) == TYPE_DICTIONARY:
+		profil.merge(d.profil, true)
 	_entree = float(profil.entree_s)
 	_sortie = float(profil.sortie_s)
 	for g0 in _gestes.get("gestes", {}).values():
@@ -400,6 +442,14 @@ func gestes_connus() -> Array:
 ## Lance un geste (nom de data/anim/gestes.json). « repos » relâche un geste tenu.
 ## Renvoie false si le geste est inconnu.
 func jouer_geste(nom: String) -> bool:
+	if images_pose.has(nom):
+		_vers_pose_image(nom)
+		evenement_anim.emit(StringName("geste_" + nom), perso)
+		var gi: Dictionary = _gestes.get("gestes", {}).get(nom, {})
+		_son_geste(nom, String(gi.get("son", "")))
+		return true
+	if not _pose_image.is_empty():
+		_vers_pose_image("")
 	var g: Dictionary = _gestes.get("gestes", {}).get(nom, {})
 	if g.is_empty():
 		push_warning("Rig %s : geste inconnu « %s »" % [perso, nom])
@@ -418,6 +468,43 @@ func jouer_geste(nom: String) -> bool:
 	evenement_anim.emit(StringName("geste_" + nom), perso)
 	_son_geste(nom, String(g.get("son", "")))
 	return true
+
+
+## Fondu du rig vers l'image de pose « nom » ("" : retour au rig), avancé dans avancer() (pas
+## fixe des captures compris). L'image n'est jamais retournée : sur un rig en miroir, elle
+## compense le signe de l'échelle.
+func _vers_pose_image(nom: String) -> void:
+	if nom == _pose_image:
+		return
+	var nouvelle: Sprite2D = images_pose.get(nom)
+	var ancienne: Sprite2D = images_pose.get(_pose_image)
+	_fondu_duree = float((nouvelle if nouvelle else ancienne).get_meta("fondu_s", 0.35))
+	_pose_image = nom
+	if nouvelle:
+		var sx := signf(scale.x if scale.x != 0.0 else 1.0)
+		nouvelle.scale.x = absf(nouvelle.scale.x) * sx
+		nouvelle.position.x = -absf(nouvelle.position.x) * sx
+		if not nouvelle.visible:
+			nouvelle.modulate.a = 0.0
+			nouvelle.visible = true
+
+
+func _avancer_fondu_pose(delta: float) -> void:
+	if images_pose.is_empty():
+		return
+	var pas := delta / maxf(_fondu_duree, 0.01)
+	var corps_cible := 0.0 if images_pose.has(_pose_image) else 1.0
+	for g in images_pose:
+		var im: Sprite2D = images_pose[g]
+		if not im.visible:
+			continue
+		im.modulate.a = move_toward(im.modulate.a, 1.0 if g == _pose_image else 0.0, pas)
+		if im.modulate.a <= 0.0 and g != _pose_image:
+			im.visible = false
+	for c in pieces.values():
+		c.modulate.a = move_toward(c.modulate.a, corps_cible, pas)
+	if ombre:
+		ombre.modulate.a = move_toward(ombre.modulate.a, corps_cible, pas)
 
 
 ## Pose une posture de fond (nom d'un geste, de préférence « tenir ») et la prend tout de suite.
@@ -495,6 +582,7 @@ func _process(delta: float) -> void:
 
 ## Avance l'animation de delta secondes (appelée chaque image, et par les tests).
 func avancer(delta: float) -> void:
+	_avancer_fondu_pose(delta)
 	_temps += delta
 	if not _heraldiques.is_empty():
 		actualiser_heraldique()
@@ -656,18 +744,37 @@ static func poids_marche(phi: float) -> float:
 	return 8.0 * s * s * s - 3.0
 
 
+## Voile noir de la scène (ChapitreJouable) : les pas s'éteignent avec l'image pendant un fondu au
+## noir, et se taisent sous le noir complet (QA 01/12 : pas de Vaskar entendus jusqu'au carton).
+static var voile: CanvasItem
+
+
+## Gain (0 à 1) des pas selon le voile noir : 1 sans voile, 0 sous le noir.
+static func gain_pas() -> float:
+	if not is_instance_valid(voile) or not voile.is_visible_in_tree():
+		return 1.0
+	return clampf(1.0 - voile.modulate.a, 0.0, 1.0)
+
+
 func _appui() -> void:
 	evenement_anim.emit(&"pas", perso)
 	# Hors de l'arbre (joueur retiré pendant une ciné), pas de chemin absolu : pas de son.
 	var son: Node = get_node_or_null(^"/root/Son") if is_inside_tree() else null
-	if son:
-		son.bruitage("pas_armure" if type_rig == "astartes" else "pas_civil")
+	var g := gain_pas()
+	if son and g > 0.05:
+		son.bruitage("pas_armure" if type_rig == "astartes" else "pas_civil", linear_to_db(g))
 
 
 ## Angles d'un geste pour ce rig : ceux du geste, remplacés par son bloc propre au type
 ## (« astartes »: {"os": …}) s'il existe, sinon réduits par l'ampleur du profil.
 func os_du_geste(g: Dictionary) -> Dictionary:
 	var propre: Dictionary = g.get(type_rig, {})
+	# Vue gauche : bloc « <type>_gauche » (main_epaule : le bras vers le voisin est bras_arriere,
+	# celui de devant passe derrière le torse). Angles dans la convention des autres vues.
+	if sens < 0.0:
+		var gauche: Dictionary = g.get(type_rig + "_gauche", {})
+		if gauche.has("os"):
+			return gauche.os
 	if propre.has("os"):
 		return propre.os
 	var k := float(profil.gestes)

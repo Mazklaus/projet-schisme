@@ -1,0 +1,275 @@
+{
+ "perso": "vaskar_enfant",
+ "type": "humain",
+ "vue": "pied",
+ "planche": [
+  87,
+  276
+ ],
+ "pieds": [
+  43,
+  267
+ ],
+ "pieces": {
+  "avant_bras_avant": {
+   "fichier": "avant_bras_avant.png",
+   "pose": [
+    4,
+    93
+   ],
+   "pivot": [
+    13,
+    13
+   ],
+   "parent": "bras_avant"
+  },
+  "avant_bras_arriere": {
+   "fichier": "avant_bras_arriere.png",
+   "pose": [
+    51,
+    93
+   ],
+   "pivot": [
+    15,
+    13
+   ],
+   "parent": "bras_arriere"
+  },
+  "bassin": {
+   "fichier": "bassin.png",
+   "pose": [
+    19,
+    124
+   ],
+   "pivot": [
+    23,
+    20
+   ],
+   "parent": null
+  },
+  "bras_avant": {
+   "fichier": "bras_avant.png",
+   "pose": [
+    9,
+    70
+   ],
+   "pivot": [
+    11,
+    -2
+   ],
+   "parent": "torse"
+  },
+  "bras_arriere": {
+   "fichier": "bras_arriere.png",
+   "pose": [
+    49,
+    70
+   ],
+   "pivot": [
+    16,
+    -2
+   ],
+   "parent": "torse"
+  },
+  "cuisse_avant": {
+   "fichier": "cuisse_avant.png",
+   "pose": [
+    16,
+    132
+   ],
+   "pivot": [
+    17,
+    16
+   ],
+   "parent": "bassin"
+  },
+  "cuisse_arriere": {
+   "fichier": "cuisse_arriere.png",
+   "pose": [
+    36,
+    132
+   ],
+   "pivot": [
+    16,
+    16
+   ],
+   "parent": "bassin"
+  },
+  "main_avant": {
+   "fichier": "main_avant.png",
+   "pose": [
+    8,
+    143
+   ],
+   "pivot": [
+    7,
+    8
+   ],
+   "parent": "avant_bras_avant"
+  },
+  "main_arriere": {
+   "fichier": "main_arriere.png",
+   "pose": [
+    58,
+    143
+   ],
+   "pivot": [
+    12,
+    8
+   ],
+   "parent": "avant_bras_arriere"
+  },
+  "outil_main": {
+   "fichier": "outil_main.png",
+   "pose": [
+    9,
+    147
+   ],
+   "pivot": [
+    6,
+    4
+   ],
+   "parent": "main_avant"
+  },
+  "pied_avant": {
+   "fichier": "pied_avant.png",
+   "pose": [
+    17,
+    248
+   ],
+   "pivot": [
+    16,
+    8
+   ],
+   "parent": "jambe_avant"
+  },
+  "pied_arriere": {
+   "fichier": "pied_arriere.png",
+   "pose": [
+    37,
+    248
+   ],
+   "pivot": [
+    15,
+    8
+   ],
+   "parent": "jambe_arriere"
+  },
+  "tete": {
+   "fichier": "tete.png",
+   "pose": [
+    19,
+    4
+   ],
+   "pivot": [
+    23,
+    53
+   ],
+   "parent": "torse"
+  },
+  "jambe_avant": {
+   "fichier": "jambe_avant.png",
+   "pose": [
+    18,
+    192
+   ],
+   "pivot": [
+    15,
+    9
+   ],
+   "parent": "cuisse_avant"
+  },
+  "jambe_arriere": {
+   "fichier": "jambe_arriere.png",
+   "pose": [
+    37,
+    192
+   ],
+   "pivot": [
+    15,
+    9
+   ],
+   "parent": "cuisse_arriere"
+  },
+  "torse": {
+   "fichier": "torse.png",
+   "pose": [
+    10,
+    49
+   ],
+   "pivot": [
+    32,
+    80
+   ],
+   "parent": "bassin"
+  },
+  "tete_face": {
+   "fichier": "tete_face.png",
+   "pose": [
+    23,
+    4
+   ],
+   "pivot": [
+    19,
+    53
+   ],
+   "parent": "torse"
+  },
+  "bras_croises": {
+   "fichier": "bras_croises.png",
+   "pose": [
+    7,
+    70
+   ],
+   "pivot": [
+    18,
+    34
+   ],
+   "parent": "torse"
+  },
+  "yeux_fermes": {
+   "fichier": "yeux_fermes.png",
+   "pose": [
+    29,
+    26
+   ],
+   "pivot": [
+    15,
+    6
+   ],
+   "parent": "tete"
+  },
+  "main_avant_pointe": {
+   "fichier": "main_avant_pointe.png",
+   "pose": [
+    8,
+    143
+   ],
+   "pivot": [
+    7,
+    8
+   ],
+   "parent": "avant_bras_avant"
+  },
+  "main_avant_poing": {
+   "fichier": "main_avant_poing.png",
+   "pose": [
+    8,
+    143
+   ],
+   "pivot": [
+    7,
+    8
+   ],
+   "parent": "avant_bras_avant"
+  }
+ },
+ "_doc": "Généré par cA1/pied/decouper_pied.py (contrat v1). Coordonnées en px source (x2). Pièces marquées provisoire à remplacer.",
+ "ombre": {
+  "fichier": "ombre_contact.png",
+  "pose": [
+   -20,
+   251
+  ]
+ }
+}

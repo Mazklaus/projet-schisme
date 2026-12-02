@@ -1000,8 +1000,17 @@ func poser_figures_de_plan(liste, d: Node2D) -> int:
 	for e in liste:
 		if typeof(e) != TYPE_DICTIONARY:
 			continue
-		var perso := String(e.get("perso", ""))
 		var trajet := points_du_trajet(e)
+		if trajet.is_empty() and e.has("id"):
+			# Figure déjà en scène (posée par un nœud précédent) : geste, regard, vue, trajet.
+			if typeof(e.get("si")) == TYPE_STRING and not MiseEnScene.condition_vraie(String(e.si), Jeu.etat.drapeaux):
+				continue
+			if mise_en_scene:
+				mise_en_scene._programmer(e, modifier_figure.bind(String(e.id), e), true)
+			else:
+				modifier_figure(String(e.id), e)
+			continue
+		var perso := String(e.get("perso", ""))
 		if perso.is_empty() or trajet.is_empty():
 			continue
 		if typeof(e.get("si")) == TYPE_STRING and not MiseEnScene.condition_vraie(String(e.si), Jeu.etat.drapeaux):
@@ -1019,8 +1028,10 @@ func poser_figures_de_plan(liste, d: Node2D) -> int:
 				or (est_joueur and joueur.visible and phase == "jeu"):
 			continue
 		var ech = e.get("echelle", 1.0)
-		var spec := spec_figure({"nom": perso, "geste": e.get("geste", ""), "miroir": e.get("miroir", false),
-			"regard": e.get("regard", ""), "vue": e.get("vue", ""), "posture": e.get("posture", ""),
+		var spec := spec_figure({"nom": perso, "geste": "" if e.get("geste", "") == "marche" else e.get("geste", ""), "miroir": e.get("miroir", false),
+			"regard": e.get("regard", ""), "posture": e.get("posture", ""),
+			# « de_dos »: true (LD) = vue « dos » ; sans vue de dos livrée, le trois-quarts.
+			"vue": e.get("vue", "dos" if bool(e.get("de_dos", false)) else ""),
 			"boucle": e.boucle if typeof(e.get("boucle")) == TYPE_ARRAY else [],
 			"echelle": float(ech[0]) if typeof(ech) == TYPE_ARRAY else (float(ech) if ech != null else 1.0)})
 		var f := _figure(perso, String(spec.vue))
@@ -1097,6 +1108,10 @@ func _lancer_figure(f: Node2D, e: Dictionary, trajet: Array) -> void:
 	for i in range(1, trajet.size()):
 		longueur += (trajet[i] as Vector2).distance_to(trajet[i - 1])
 	var t := f.create_tween()
+	# « geste »: "marche" (LD) : le rig marche le long du trajet et s'arrête au bout.
+	var marche: bool = f is RigPersonnage and String(e.get("geste", "")) == "marche"
+	if marche:
+		(f as RigPersonnage).marche = 1.0
 	if e.get("boucle") == true:
 		t.set_loops()
 		t.tween_callback(_placer_figure_de_plan.bind(f, trajet[0]))
@@ -1104,6 +1119,8 @@ func _lancer_figure(f: Node2D, e: Dictionary, trajet: Array) -> void:
 		var seg := (trajet[i] as Vector2).distance_to(trajet[i - 1])
 		var d_seg := duree * (seg / longueur if longueur > 0.0 else 1.0 / (trajet.size() - 1))
 		t.tween_method(func(p: Vector2): _placer_figure_de_plan(f, p), trajet[i - 1], trajet[i], d_seg)
+	if marche and e.get("boucle") != true:
+		t.tween_callback(func(): if is_instance_valid(f): (f as RigPersonnage).marche = 0.0)
 
 
 static func _placer_figure_de_plan(f: Node2D, p: Vector2) -> void:
@@ -1279,6 +1296,7 @@ func _construire_ui() -> void:
 	# apparaître avant le premier @decor ou @plan du chapitre (QA : 2 s du Triomphe avant l'archive).
 	_voile_noir.modulate.a = 1.0
 	_ui.add_child(_voile_noir)
+	RigPersonnage.voile = _voile_noir
 	_invite = Label.new()
 	_invite.add_theme_font_size_override("font_size", 26)
 	_invite.add_theme_font_override("font", StyleSchisme.texte(500))
@@ -1462,10 +1480,18 @@ func orienter(args: Array) -> void:
 	var voulue := "gauche" if gauche else ""
 	if vue_actuelle == voulue:
 		return
+	changer_vue(ancien, qui, voulue)
+
+
+## Remplace un rig en scène par celui d'une autre vue (pied_<vue>), à la même place : même parent,
+## groupes, intégration et facteur d'échelle. Rend le nouveau rig, ou l'ancien sans cette vue.
+func changer_vue(ancien: RigPersonnage, qui: String, voulue: String) -> RigPersonnage:
+	if not voulue.is_empty() and not a_vue(qui, voulue):
+		return ancien
 	var nouveau := _figure(qui, voulue)
 	if not (nouveau is RigPersonnage):
 		nouveau.free()
-		return
+		return ancien
 	nouveau.set_meta("vue", voulue)
 	nouveau.name = ancien.name
 	nouveau.position = ancien.position
@@ -1485,6 +1511,42 @@ func orienter(args: Array) -> void:
 		if props[k] == ancien:
 			props[k] = nouveau
 	ancien.queue_free()
+	return nouveau
+
+
+## Entrée « figures » sans point (fiches LD) : agit sur la figure « id » déjà en scène.
+## « de_dos » / « vue » : bascule de vue ; « regard » g|d : la tête tournée (tete_face, côté donné
+## par rig.json « regard_tete_face »), ou le retour de face ; « geste » : geste du rig ;
+## « vers » : trajet depuis sa place sur « duree » s, en marchant.
+func modifier_figure(id: String, e: Dictionary) -> void:
+	var f = props.get(id)
+	if not (f is RigPersonnage):
+		push_warning("figures : « %s » n'est pas en scène (%s)" % [id, e])
+		return
+	var rig := f as RigPersonnage
+	var qui := String(rig.get_meta("perso", id))
+	var vue := String(e.get("vue", "dos" if bool(e.get("de_dos", false)) else rig.get_meta("vue", "")))
+	if vue != String(rig.get_meta("vue", "")):
+		rig = changer_vue(rig, qui, vue)
+		rig.set_meta("perso", qui)
+	var regard := String(e.get("regard", "")).to_lower().left(1)
+	if regard in ["g", "d"]:
+		var cote := String(rig.get_meta("regard_tete_face", "d" if vue == "dos" else ""))
+		if rig.pieces.has("tete_face") and not cote.is_empty():
+			rig.prendre_posture("tete_face" if regard == cote else "")
+		elif String(e.regard).length() > 1:
+			orienter([qui, e.regard])
+	var geste := String(e.get("geste", ""))
+	if not geste.is_empty() and geste != "marche":
+		rig.jouer_geste(geste)
+	var vers = e.get("vers")
+	if typeof(vers) == TYPE_ARRAY and vers.size() >= 2:
+		var pt := MiseEnScene.point(vers)
+		var t := rig.create_tween()
+		rig.marche = 1.0
+		t.tween_method(func(p: Vector2): _placer_figure_de_plan(rig, p), rig.position, pt,
+			maxf(float(e.get("duree", 3.0)), 0.05))
+		t.tween_callback(func(): if is_instance_valid(rig): rig.marche = 0.0)
 
 
 ## Dossier du personnage découpé (rig.json + pièces, contrat de découpe v1).
@@ -1591,13 +1653,17 @@ static func spec_figure(v) -> Dictionary:
 		"nom": String(o.get("nom", "")),
 		"geste": String(o.get("geste", "")),
 		"miroir": bool(o.get("miroir", false)) or String(o.get("regard", "")) == "gauche",
-		"vue": String(o.get("vue", "")),
+		"vue": String(o.get("vue", "dos" if bool(o.get("de_dos", false)) else "")),
 		"decalage": dec if typeof(dec) == TYPE_ARRAY and dec.size() >= 2 else [0, 0],
 		"echelle": float(o.get("echelle", 1.0)),
 		"position": pos if typeof(pos) == TYPE_ARRAY and pos.size() >= 2 else [0, 0],
 		"posture": String(o.get("posture", "")),
 		"boucle": o.get("boucle", []) if typeof(o.get("boucle")) == TYPE_ARRAY else [],
 	}
+	# De dos, « regard »: "d" (CA1 01/12, Vaskar au briefing) : la tête tournée vers sa droite,
+	# tete_face de la vue dos, tenue en posture de fond.
+	if spec.vue == "dos" and String(o.get("regard", "")) in ["d", "droite"] and spec.posture.is_empty():
+		spec.posture = "tete_face"
 	return resoudre_regard(spec)
 
 
@@ -1752,7 +1818,7 @@ func monde_de(d: Node2D) -> Node2D:
 		m = Node2D.new()
 		m.name = "Monde"
 		m.y_sort_enabled = true
-		m.z_index = 10
+		m.z_index = Decor25D.Z_MONDE_FIGURES
 		d.add_child(m)
 	return m
 
@@ -2181,6 +2247,9 @@ func _suivre_aide_deplacement() -> void:
 func _finir() -> void:
 	if phase == "ecran_fin":
 		return
+	# Plus de marche ni de pas une fois le chapitre clos (QA 01/12, passage ch. 4 → ch. 5).
+	if joueur:
+		joueur.actif = false
 	var suivant := Jeu.clore_chapitre()
 	if not suivant.is_empty() and suivant.episode == Jeu.etat.episode:
 		Jeu.aller_au_chapitre(suivant.episode, suivant.chapitre)

@@ -31,6 +31,12 @@
       "fichier": "30_sol.png",
       "normales": "30_sol_normal.png",
       "profondeur": 1.0
+    },
+    {
+      "fichier": "35_figurants.png",
+      "normales": "35_figurants_normal.png",
+      "profondeur": 1.0,
+      "note": "TP4 01/12, méthode A : technaugure (680,870) tourné vers la trappe, frères de la 27e épars (x 1500-1800 : un à genoux, un de dos casqué, un de profil vers le feu), fiche LD 20 ; passent derrière les rigs"
     }
   ],
   "camera": {

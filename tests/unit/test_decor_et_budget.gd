@@ -59,3 +59,26 @@ func test_calques_alignes_dans_le_cadre_de_reference() -> void:
 	for c in d.calques:
 		var decalage := (Vector2.ONE - c.scroll_scale) * coin + c.scroll_offset
 		assert_almost_eq(decalage.length(), 0.0, 0.01, c.name)
+
+
+func test_blanc_os_par_decor_recouvre_les_reglages_communs() -> void:
+	# DA 01/12 : Astartes du pont peints sombres (blancs vers 0,3) : seuil abaissé, accord coupé.
+	var b := Decor25D.blanc_os_du_decor("barge_pont_embarquement")
+	assert_eq(b.get("decor"), "barge_pont_embarquement")
+	assert_lt(float(b.seuil_blanc[1]), 0.65)
+	assert_eq(float(b.accord_force), 0.0)
+	assert_eq((b.exclure_px as Array).size(), 4)
+	assert_lte(float(b.sat_max), 0.30, "DA : sat p99 ≤ 0,30 sur l'armure")
+	var commun := Decor25D.blanc_os_du_decor("decor_sans_bloc")
+	assert_false(commun.has("decor"))
+	assert_eq(float(commun.accord_force), float(Decor25D.blanc_os().accord_force))
+
+
+func test_vie_calques_du_jeu_appliquee() -> void:
+	# data/vie_calques.json (GD 01/12, cthonia) : le JSON du décor est synchronisé, la vie vient du jeu.
+	var calques := [{"fichier": "calques/40_personnages.png"}, {"fichier": "calques/46_halo_lampe.png"},
+		{"fichier": "calques/20_galerie.png"}]
+	Decor25D.appliquer_vie_calques(calques, "cthonia_tunnel")
+	assert_true(calques[0].has("vie"), "respiration de Dremm enfant")
+	assert_true(bool(calques[1].get("suivre_lumiere", false)), "halo qui suit la lampe")
+	assert_false(calques[2].has("vie"))

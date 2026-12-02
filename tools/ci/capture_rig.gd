@@ -73,7 +73,10 @@ func _preparer() -> void:
 		rig.position = Vector2(f.position[0], f.position[1])
 		rig.process_mode = Node.PROCESS_MODE_DISABLED  # avancé à pas fixe ci-dessous
 		monde.add_child(rig)
-		IntegrationFigure.integrer(rig, decor)
+		var integ := IntegrationFigure.integrer(rig, decor)
+		# « echelle » : le facteur posé par le LD dans le chapitre (ex. Vaskar enfant 0.55 dans cthonia).
+		if integ and f.has("echelle"):
+			integ.facteur = float(f.echelle)
 		_figures[nom] = rig
 	decor.appliquer_rebond(amb.color)
 	var soleil := PostSoleil.new()
@@ -107,9 +110,10 @@ func _process(_d: float) -> bool:
 			for nom in _figures:
 				var i := IntegrationFigure.de(_figures[nom])
 				if i:
-					print("INTEGRATION %s : échelle %.3f, ambiance %s, soleil %.2f, ombre portée %s" % [nom,
+					print("INTEGRATION %s : échelle %.3f, ambiance %s, soleil %.2f, ombre portée %s, contre-jour %.2f, accord cj %.2f" % [nom,
 						absf(_figures[nom].scale.y), i.materiau.get_shader_parameter("ambiance"), float(i.materiau.get_shader_parameter("soleil")),
-						i.ombre_portee.visible])
+						i.ombre_portee.visible, float(i.materiau.get_shader_parameter("contre_jour")),
+						float(i.materiau.get_shader_parameter("cj_accord")) if i.materiau.get_shader_parameter("cj_accord") != null else 0.0])
 			print("CAPTURE %d images dans %s" % [_n, _t.sortie])
 			quit()
 			return true

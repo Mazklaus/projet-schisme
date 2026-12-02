@@ -38,7 +38,8 @@
         "main_avant",
         "main_avant_pointe",
         "main_avant_poing",
-        "main_avant_pommeau"
+        "main_avant_pommeau",
+        "outil_main"
       ]
     },
     "croiser_bras": {
@@ -65,10 +66,26 @@
         "main_avant",
         "main_avant_pointe",
         "main_avant_poing",
-        "main_avant_pommeau"
+        "main_avant_pommeau",
+        "outil_main"
       ],
       "astartes": {
         "_doc": "Bloc bras_croises 5b (CA1/Tools 30/11) : les épaules 5b sont trop larges, le bloc porte aussi les bras rapprochés de 16 à 20 cm ; les deux bras sont cachés, les épaulières restent.",
+        "cache": [
+          "bras_avant",
+          "bras_arriere",
+          "avant_bras_avant",
+          "avant_bras_arriere",
+          "main_arriere",
+          "main_avant",
+          "main_avant_pointe",
+          "main_avant_poing",
+          "main_avant_pommeau",
+          "outil_main"
+        ]
+      },
+      "humain": {
+        "_doc": "Civils (Sefa v4, CA1 01/12) : bras_croises porte les deux bras entiers, de l'épaule aux mains ; bras_arriere est caché aussi.",
         "cache": [
           "bras_avant",
           "bras_arriere",
@@ -82,6 +99,28 @@
         ]
       }
     },
+    "livre_sous_bras": {
+      "_doc": "Livre sous le bras (Sefa v4, CA1 01/12) : bras_livre (bras entier, avant-bras plié) et livre_main remplacent le bras avant. Posture tenue (figurant qui prend des notes, archiviste).",
+      "duree": 1.2,
+      "son": "fin",
+      "tenir": true,
+      "os": {
+        "torse": 1,
+        "tete": 4
+      },
+      "montre": [
+        "bras_livre",
+        "livre_main"
+      ],
+      "cache": [
+        "bras_avant",
+        "avant_bras_avant",
+        "main_avant",
+        "main_avant_pointe",
+        "main_avant_poing",
+        "main_avant_pommeau"
+      ]
+    },
     "main_epaule": {
       "duree": 2.0,
       "son": "ample",
@@ -91,6 +130,16 @@
         "main_avant": 40,
         "torse": -6,
         "tete": 8
+      },
+      "astartes_gauche": {
+        "_doc": "Vue gauche (DA 01/12, galerie de fin) : le bras vers le voisin est bras_arriere ; la main se pose sur l'épaulière de Vaskar à 136 px.",
+        "os": {
+          "bras_arriere": -80,
+          "avant_bras_arriere": -35,
+          "main_arriere": 30,
+          "torse": -6,
+          "tete": 8
+        }
       }
     },
     "saluer": {
@@ -170,7 +219,8 @@
         "main_avant",
         "main_avant_pointe",
         "main_avant_poing",
-        "main_avant_pommeau"
+        "main_avant_pommeau",
+        "outil_main"
       ]
     },
     "graver_assise": {
@@ -215,7 +265,8 @@
         "main_avant",
         "main_avant_pointe",
         "main_avant_poing",
-        "main_avant_pommeau"
+        "main_avant_pommeau",
+        "outil_main"
       ]
     },
     "accroupi": {
