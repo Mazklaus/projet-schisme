@@ -1,0 +1,16 @@
+{
+ "calque": "37_mains_varo",
+ "methode": "rendu 5b CA1 (scene_5b) puis accord 2D",
+ "sortie": "37_mains_varo.png",
+ "auteur": "CA1",
+ "date": "2026-12-02",
+ "force": 0.0,
+ "base": "/mnt/project-files/etude-heresie/cA1/codicier_fini/varo_assis/ (rendu scene_5b, POSE_varo / POS_varo : torse 42, épaules -28, coudes -20, figure à 6,6 m)",
+ "profondeur": "rendu scene_5b de Varo (même passe que 25_personnages_fond)",
+ "apres": [
+  "accord_varo3.py : mains ramenées à la valeur des gantelets, ambre côté lanterne",
+  "mains_apercu.py : avant-bras et mains découpés au-dessus du plateau, ombre de contact"
+ ],
+ "statut": "validé DA 02/12 15h21 (Varo assis v3b)",
+ "note_lead": "fiche posée par le Lead d'après le LISEZMOI de CA1 (pas d'img2img sur ce calque, force 0)"
+}

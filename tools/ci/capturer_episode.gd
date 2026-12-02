@@ -185,4 +185,9 @@ func _poser_gros_plan(t: Dictionary) -> String:
 	var sp: Sprite2D = _cj.construire_sprite_buste(chemin, tete, cote, perso)
 	sp.position.x += float(scene_gp.get("decalage_x", {}).get(perso.to_upper(), 0.0))
 	vue.add_child(sp)
+	# Ellipse du visage, comme le jeu (teinte_visage, gain_visage) : sinon le défaut, au centre.
+	var tx := float(tete.x) + float(scene_gp.get("decalage_x", {}).get(perso.to_upper(), 0.0))
+	var ev: Vector4 = _cj.ellipse_visage(tx, Vector2(vue.size), sp.get_meta("tete_y")) if sp.has_meta("tete_y") \
+		else _cj.ellipse_visage(tx, Vector2(vue.size))
+	ecran.material.set_shader_parameter("visage", ev)
 	return ""

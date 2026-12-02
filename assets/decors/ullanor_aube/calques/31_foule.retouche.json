@@ -1,25 +1,25 @@
 {
-  "entree": "ullanor_aube/t00.png",
+  "entree": "ullanor_aube/calques/_maquette/31_foule.png",
   "sortie": "calques/31_foule.png",
-  "date": "2026-11-27T20:37:51",
+  "date": "2026-12-02T10:13:03",
   "modeles": [
     "Lykon/dreamshaper-xl-lightning",
     "diffusers/controlnet-depth-sdxl-1.0-small",
     "madebyollin/sdxl-vae-fp16-fix"
   ],
   "invite": ", distant ranks of armoured space marine legionaries in silhouette, regiments in formation, plain banners on poles, crested helmets, dust on legs, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
-  "invite_negative": "faces, eyes, glowing eyes, text, letters, symbols, emblem, colour, bright, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+  "invite_negative": "faces, eyes, glowing eyes, text, letters, symbols, emblem, cross, colour, bright, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
   "reglages": {
     "modele": "xl",
     "preset": "distant ranks of armoured space marine legionaries in silhouette, regiments in formation, plain banners on poles, crested helmets, dust on legs",
     "invite": "",
-    "force": 0.5,
+    "force": 0.65,
     "pas": 8,
     "cfg": 2.0,
-    "controle": 0.6,
-    "largeur": 1024,
+    "controle": 0.5,
+    "largeur": 1536,
     "profondeur": "",
-    "fond": "8A6A48",
+    "fond": "6A5040",
     "marge": 0.08,
     "alpha_nouveau": false,
     "lumiere": 10.0,
@@ -28,16 +28,13 @@
     "masque": "",
     "proteger": "",
     "origine": "",
-    "negatif": "faces, eyes, glowing eyes, text, letters, symbols, emblem, colour, bright",
+    "negatif": "faces, eyes, glowing eyes, text, letters, symbols, emblem, cross, colour, bright",
     "identite": "",
     "identite_force": 0.6,
     "graines": "61"
   },
-  "statut": "fige",
+  "statut": "essai",
   "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
-  "source": "calques/31_foule.png (CA1, 27/11 20:36)",
-  "pretraitement": "tuiles de 300 px (recouvrement 40, y 620-800), retouche à 0,5 graine 61, recollées",
-  "choix": "DA 27/11 20:35 (foule à 0,5) (31_foule_ullanor_aube)",
-  "installe": "2026-11-29T23:02:23",
-  "note_4k": "4k = agrandissement provisoire du 1080 peint, à refaire au lot 4k de fin"
+  "methode": "retouche",
+  "post": "foule.py (chaine-images/retouche/ullanor_ciels) : bande y 600-820 en tuiles de 320 px (recouvrement 64, fondu linéaire), force 0,65, graine 61, fond 6A5040, alpha d'origine ; 4k = agrandissement du 1080 (programme GD 02/12)"
 }

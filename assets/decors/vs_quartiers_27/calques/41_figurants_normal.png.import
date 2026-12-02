@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cplvopoanelwr"
-path="res://.godot/imported/25_personnages_fond_ombre.png-34d0d49d0e297dfca11eb79c8ded1f37.ctex"
+uid="uid://ccckeesvt6uaw"
+path="res://.godot/imported/41_figurants_normal.png-2705f94abb4860121f2dbd59293b7b04.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/decors/barge_quartiers_codicier/calques/25_personnages_fond_ombre.png"
-dest_files=["res://.godot/imported/25_personnages_fond_ombre.png-34d0d49d0e297dfca11eb79c8ded1f37.ctex"]
+source_file="res://assets/decors/vs_quartiers_27/calques/41_figurants_normal.png"
+dest_files=["res://.godot/imported/41_figurants_normal.png-2705f94abb4860121f2dbd59293b7b04.ctex"]
 
 [params]
 

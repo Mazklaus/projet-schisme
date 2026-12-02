@@ -1,11 +1,15 @@
 {
- "calque": "40_main_archiviste",
- "decor": "archive",
- "auteur": "CA2",
- "date": "2026-11-30",
- "methode": "blender (main_archiviste.py : main en maillage skin subdivisé, mitaine de laine, manche à revers, ombre portée de la lampe dans l'alpha)",
- "statut": "provisoire_volume",
- "note": "remplace l'aplat de CA1 (retour DA via le Lead). La DA prévoit que CA1 peigne la main sur ce gabarit : ce calque sert de base de volume et d'ombre.",
- "sources": "cA2/finition/main_archiviste.py ; rendu 4k ech 96",
- "sauvegarde": "archive/avant_main_volume_2026-11-30/"
+ "methode": "A",
+ "force": 0.7,
+ "sortie": "40_main_archiviste.png",
+ "methode_detail": "img2img SDXL Lightning + ControlNet profondeur (retoucher.py) sur la main recadrée en 4k (x 0-1760, y 1400-1920), rendu remonté x^0,45 pour peindre dans le sombre puis redescendu ; passe 1 bras/manche/doigts force 0,7 ; passe 2 mitaine force 0,62 gardée sur la laine de la passe plat seulement ; tache d'encre au bout de l'index ; ombre portée et alpha de la base inchangés (assembler_main.py)",
+ "force_detail": {"main": 0.7, "mitaine": 0.62},
+ "controle": 0.6,
+ "graine": 13,
+ "profondeur": "chaine-images/finition-ep01/archive/main/40_main_archiviste_profondeur_calque.png",
+ "base_blender": "chaine-images/finition-ep01/archive/main/40_main_archiviste_eclaire.png (4k) + 40_main_archiviste_plat.png (masque peau/laine), main_archiviste.py",
+ "invite": "an old man's right forearm and hand resting flat, palm down, fingers relaxed, aged thin wrinkled skin with veins, knuckles and liver spots, black ink stain on the tip of the index finger, fingerless mitten of dark knitted wool with visible knit stitches, long sleeve of dark coarse wool with a turned cuff and frayed threads, warm lamplight from the right catching the fingertips and the top of the sleeve, deep shadow underneath",
+ "negatif": "face, eyes, head, ring, jewellery, glove covering fingers, extra fingers, six fingers, claws, metal, armour, text, letters, candle, flame, glowing",
+ "valeurs": "main p50 0,00 p99 0,16 (valeurs du rendu gardées)",
+ "valide": "en attente CA2"
 }

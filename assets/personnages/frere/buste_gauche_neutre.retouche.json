@@ -1,0 +1,15 @@
+{
+ "methode": "A : kit 5b v4c casqué + peindre_5b + finitions + casque Mk II v3",
+ "force": 0.68,
+ "profondeur": "/home/user/essais/bustes_gen/frere/buste_g_prof.png (TP2, rendu Blender)",
+ "base_blender": "chaine-images/retouche/figures/bustes_generiques_ep01/_outils/vues_buste_gen.py (copie TP2 de cA1/gros_plans/bustes_5b_v8/vues_buste_5b.py, plastron v8)",
+ "camera": "150 mm, 600 px/m, ±20° (buste_g = gauche, buste_d = droite), comme les bustes CA1",
+ "casque": "Mk II v3 (DA 02/12 11h28, refus en jeu de la v2.1) : casque monté de 4 cm avec gorgerin et filet or ; plus d'arcade (fentes-sourcils) ; lentilles en amande plus petites, coin extérieur en pointe relevé, enfoncées (cuvette d'ombre, lèvre claire dessous), cerclage fin os sombre (68,62,52), vert-gris mat ; fentes du museau prises au masque rendu (trous ronds peints effacés) ; fente de joue du kit et filet de jonction qui dépassaient sur les flancs effacés (orbites.py v4) ; v3b (DA 11h57) : fentes du museau allongées d'un tiers (orbites.py FENTES_LONG=1,33)",
+ "cote": "gauche, peint (pas de miroir)",
+ "valide": "vue gauche validée DA 02/12 11h57 ; v3b en attente DA (vue droite en miroir, fentes allongées)",
+ "detail": "detail.py (DA 02/12 10h40) : salissure AO #8C8270, joints sur les cassures, éclats épars ; médiane ≈0,44, p99 ≤ 0,64",
+ "methode_detail": "kit 5b v4c (Astartes générique, casqué, cie_2 (escouade de Vaskar), graine 13) + peindre_5b (force corps 0,68, tête 0,74 avec TETE_COUPE=1) + finitions série v3b (or lissé, valeurs os, nettoyage des signes, bavures d'or effacées)",
+ "force_detail": "corps 0,68 ; casque_peint 0,5 / contrôle 0,75",
+ "sortie": "bustes_generiques_ep01/frere/buste_gauche_neutre.png",
+ "usure": "éraflure et bosse sur la crête"
+}
