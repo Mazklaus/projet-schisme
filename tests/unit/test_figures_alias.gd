@@ -123,3 +123,40 @@ func test_main_epaule_vue_gauche_prend_le_bras_arriere() -> void:
 	assert_false(d.os_du_geste(g).has("bras_arriere"), "vue droite : geste habituel")
 	r.free()
 	d.free()
+
+
+func test_emissaire_installe_sans_miroir_eclairage_peint() -> void:
+	# CA1 01/12 : vue face (pied_gauche) par défaut, vue de dos, éclairage nuit déjà peint.
+	var r := RigPersonnage.charger("res://assets/personnages/emissaire/pied")
+	assert_not_null(r)
+	assert_eq(r.sens, -1.0, "vue pied_gauche : l'avant est à gauche")
+	assert_eq(String(r.get_meta("regard_tete_face", "")), "g")
+	assert_true(r.has_meta("eclairage_peint"))
+	assert_lt(float(r.profil.marche), 1.0, "pas courts sous la robe")
+	assert_true(r.pieces.has("tete_face"))
+	r.free()
+	var dos := RigPersonnage.charger("res://assets/personnages/emissaire/pied_dos")
+	assert_not_null(dos)
+	dos.free()
+	assert_true(ChapitreJouable.a_vue("emissaire", "dos"))
+
+
+func test_sefa_agenouiller_fondu_vers_l_image_peinte() -> void:
+	# DA 02/12 : pas de mi-descente, fondu court du rig debout vers l'image à genoux, et retour.
+	var r := RigPersonnage.charger("res://assets/personnages/sefa/pied")
+	assert_not_null(r)
+	add_child_autofree(r)
+	assert_true(r.images_pose.has("agenouiller"))
+	var im: Sprite2D = r.images_pose.agenouiller
+	assert_true(r.jouer_geste("agenouiller"))
+	r.avancer(1.0)
+	assert_almost_eq(im.modulate.a, 1.0, 0.01)
+	assert_almost_eq(r.pieces.torse.modulate.a, 0.0, 0.01)
+	assert_true(r.jouer_geste("repos"))
+	r.avancer(1.0)
+	assert_false(im.visible)
+	assert_almost_eq(r.pieces.torse.modulate.a, 1.0, 0.01)
+	# Sur un rig en miroir, l'image garde son sens peint.
+	r.scale.x = -1.0
+	r.jouer_geste("agenouiller")
+	assert_lt(im.scale.x, 0.0)

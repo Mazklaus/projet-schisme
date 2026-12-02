@@ -42,7 +42,10 @@
     },
     "figurants": {
       "poi_ilse_grave": "ilse",
-      "poi_sefa_note": "sefa"
+      "poi_sefa_note": {
+        "nom": "sefa",
+        "posture": "livre_sous_bras"
+      }
     },
     "conditions": {
       "poi_ilse_grave": "vivant_ilse"

@@ -116,6 +116,9 @@ uniform float vitesse = 1.0;
 uniform float os_force = 0.0;
 uniform vec4 os_teinte : source_color = vec4(0.902, 0.863, 0.769, 1.0);
 uniform float os_desat = 0.25;
+uniform vec2 blanc_seuil = vec2(0.30, 0.65);
+uniform vec4 os_exclure = vec4(0.0);
+uniform float os_sat_max = 1.0;
 uniform float crasse_px = 70.0;
 uniform float crasse_force = 0.55;
 uniform vec4 crasse : source_color = vec4(0.62, 0.56, 0.46, 1.0);
@@ -152,11 +155,18 @@ void fragment() {
 		float l = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
 		float mx = max(c.r, max(c.g, c.b));
 		float sat = (mx - min(c.r, min(c.g, c.b))) / max(mx, 0.001);
-		float blanc = smoothstep(0.30, 0.65, l) * (1.0 - smoothstep(0.10, 0.28, sat));
+		float blanc = smoothstep(blanc_seuil.x, blanc_seuil.y, l) * (1.0 - smoothstep(0.10, 0.28, sat));
+		vec2 px = UV * taille_px;
+		if (os_exclure.z > 0.0 && px.x >= os_exclure.x && px.x < os_exclure.x + os_exclure.z
+				&& px.y >= os_exclure.y && px.y < os_exclure.y + os_exclure.w) {
+			blanc = 0.0;
+		}
 		vec3 t = mix(c.rgb, vec3(l), os_desat) * os_teinte.rgb;
 		float sale = h > 0.0 ? (1.0 - smoothstep(0.0, crasse_px, h * taille_px.y)) * crasse_force : 0.0;
 		t = mix(t, t * crasse.rgb, sale);
 		t = mix(t, t * accord.rgb, accord_force);
+		{ float tm = max(t.r, max(t.g, t.b)); float ts = (tm - min(t.r, min(t.g, t.b))) / max(tm, 0.001);
+		  if (ts > os_sat_max) { t = mix(vec3(tm), t, os_sat_max / ts); } }
 		{ float lt = max(dot(t, vec3(0.2126, 0.7152, 0.0722)), 0.001); float g = plafond * 0.7; float lp = lt < g ? lt : g + (plafond - g) * (1.0 - exp(-(lt - g) / (plafond - g))); t *= lp / lt; }
 		c.rgb = mix(c.rgb, t, blanc * os_force);
 		if (lisere > 0.0 && c.a > 0.5) {
@@ -299,6 +309,32 @@ static func chemin_json(id: String, dossier_decors := DOSSIER) -> String:
 	return dossier.path_join("decor.json")
 
 
+## Animations de calques gérées par le jeu (data/vie_calques.json), le JSON du décor étant
+## synchronisé depuis l'étude : {id_decor: {nom_de_calque: {"vie": {...}, "suivre_lumiere": true}}}.
+## « vie » est celle des calques vivants (souffle, drapeaux…) ; « suivre_lumiere » : le calque
+## (halo additif) suit le scintillement de la lumière la plus proche.
+const VIE_CALQUES := "res://data/vie_calques.json"
+
+
+static func appliquer_vie_calques(calques: Array, id: String) -> void:
+	if not FileAccess.file_exists(VIE_CALQUES):
+		return
+	var tout = JSON.parse_string(FileAccess.get_file_as_string(VIE_CALQUES))
+	var r = tout.get(id) if typeof(tout) == TYPE_DICTIONARY else null
+	if typeof(r) != TYPE_DICTIONARY:
+		return
+	for c in calques:
+		if typeof(c) != TYPE_DICTIONARY or not c.has("fichier"):
+			continue
+		var nom := String(c.fichier).get_file().get_basename()
+		var reglage = r.get(nom)
+		if typeof(reglage) != TYPE_DICTIONARY:
+			continue
+		for cle in ["vie", "suivre_lumiere"]:
+			if reglage.has(cle):
+				c[cle] = reglage[cle]
+
+
 ## Lit et valide le JSON d'un décor (l'un ou l'autre format), ramené au format moteur.
 ## Renvoie {"erreurs": [...]} si invalide.
 static func lire(id: String, dossier_decors := DOSSIER) -> Dictionary:
@@ -312,6 +348,7 @@ static func lire(id: String, dossier_decors := DOSSIER) -> Dictionary:
 		d = depuis_planche(d, chemin.get_base_dir())
 	if typeof(d) == TYPE_DICTIONARY and typeof(d.get("calques")) == TYPE_ARRAY:
 		d.calques = sans_gabarits(d.calques, id)
+		appliquer_vie_calques(d.calques, id)
 	var erreurs := valider(d)
 	if not erreurs.is_empty():
 		return {"erreurs": erreurs}
@@ -362,6 +399,12 @@ static func depuis_planche(g: Dictionary, dossier: String) -> Dictionary:
 			c.ombre = k.ombre
 		if String(k.get("fusion", "")).contains("additif"):
 			c.melange = "addition"
+		if k.get("ambiance", true) == false:
+			c.hors_ambiance = true
+		if k.get("suit_feux", false):
+			# Lumière peinte des feux (36_taches de la barricade, GD 01/12) : suit le scintillement
+			# moyen des lumières qui scintillent.
+			c.suit_feux = true
 		if k.get("derriere_figures", false):
 			c.derriere_figures = true
 		if typeof(k.get("fenetre")) == TYPE_STRING and ResourceLoader.exists(dossier.path_join(k.fenetre)):
@@ -844,7 +887,7 @@ func construire() -> void:
 	set_meta("rebond", d.get("rebond", {}))
 	peint_sans_ambiance = bool(d.get("peint_sans_ambiance", false))
 	for i in mini(calques.size(), d.calques.size()):
-		for cle_c in ["rebond", "hors_ambiance"]:
+		for cle_c in ["rebond", "hors_ambiance", "suit_feux"]:
 			if d.calques[i].get(cle_c, false):
 				calques[i].set_meta(cle_c, true)
 	set_meta("rais_force", float(d.get("rais_force", 1.0)))
@@ -1372,6 +1415,11 @@ static func _tache(taille: int, coeur: float) -> GradientTexture2D:
 func _process(_delta: float) -> void:
 	# Scintillement des feux : bruit lent et propre à chaque lumière.
 	var t := Time.get_ticks_msec() / 1000.0
+	if not has_meta("calques_suivis_lies"):
+		set_meta("calques_suivis_lies", true)
+		_lier_calques_a_la_lumiere()
+	var somme_f := 0.0
+	var n_f := 0
 	for l in lumieres():
 		if l is PointLight2D and l.has_meta("scintillement"):
 			var e: float = l.get_meta("energie")
@@ -1386,6 +1434,8 @@ func _process(_delta: float) -> void:
 				var dv: float = l.get_meta("derive_px")
 				l.position = l.get_meta("position_base") + Vector2(sin(t * 2.3 + ph), sin(t * 3.1 + ph * 1.3)) * dv
 			l.energy = e * f
+			somme_f += f
+			n_f += 1
 			if l.has_meta("jumelle") and is_instance_valid(l.get_meta("jumelle")):
 				var j: PointLight2D = l.get_meta("jumelle")
 				j.energy = l.energy * float(j.get_meta("gain", 1.0))
@@ -1394,6 +1444,17 @@ func _process(_delta: float) -> void:
 				var h: Sprite2D = l.get_meta("halo")
 				var b: Color = h.get_meta("modulate_base")
 				h.modulate = Color(b.r * f, b.g * f, b.b * f, 1.0)
+			for img in l.get_meta("calques_suivis", []):
+				if is_instance_valid(img):
+					var bc: Color = img.get_meta("modulate_base")
+					img.modulate = Color(bc.r * f, bc.g * f, bc.b * f, bc.a)
+	if n_f > 0:
+		var fm := somme_f / n_f
+		for c in calques:
+			if c.has_meta("suit_feux"):
+				var img := c.get_node_or_null(^"Image") as CanvasItem
+				if img:
+					img.self_modulate = Color(fm, fm, fm, img.self_modulate.a)
 
 
 ## Ombres portées d'un feu : occulteurs tirés de l'alpha des calques « ombres » (35_barricade),
@@ -1572,6 +1633,8 @@ func _creer_calque(dossier: String, k: Dictionary, index: int) -> Parallax2D:
 		# ~×15 sous #121010) amplifierait aussi les halos Light2D et écrêterait la flamme en
 		# jaune-vert ; hors de toute lumière, le jeu rend les couleurs du fichier.
 		sprite.light_mask = 0
+	if bool(k.get("suivre_lumiere", false)):
+		sprite.set_meta("suivre_lumiere", true)
 	if typeof(k.get("boucle")) == TYPE_DICTIONARY:
 		_boucler(sprite, dossier, k.boucle, String(couche.name))
 	if k.has("teinte"):
@@ -1785,10 +1848,32 @@ static func blanc_os() -> Dictionary:
 	return _blanc_os
 
 
-static func appliquer_blanc_os(m: ShaderMaterial) -> void:
+## Blanc os d'un décor : les réglages communs, recouverts par le bloc « decors » de
+## data/blanc_os.json pour ce décor (le JSON du décor est synchronisé, on n'y écrit pas).
+## « seuil_blanc » [bas, haut] : luminance du calque où l'armure commence et finit d'être
+## traitée (un calque peint sombre, éclairé ensuite par le décor, a ses blancs vers 0,3) ;
+## « exclure_px » [x, y, l, h] : zone du calque laissée telle quelle (civils peints au milieu) ;
+## « sat_max » : plafond de saturation de l'armure traitée (avant l'éclairage du décor).
+static func blanc_os_du_decor(id: String) -> Dictionary:
 	var b := blanc_os()
+	var par_decor = b.get("decors", {})
+	if b.is_empty() or typeof(par_decor) != TYPE_DICTIONARY or typeof(par_decor.get(id)) != TYPE_DICTIONARY:
+		return b
+	var r := b.duplicate()
+	r.merge(par_decor[id], true)
+	r["decor"] = id
+	return r
+
+
+static func appliquer_blanc_os(m: ShaderMaterial, reglages := {}) -> void:
+	var b: Dictionary = reglages if not reglages.is_empty() else blanc_os()
 	if b.is_empty():
 		return
+	var seuil = b.get("seuil_blanc", [0.30, 0.65])
+	m.set_shader_parameter("blanc_seuil", Vector2(float(seuil[0]), float(seuil[1])))
+	m.set_shader_parameter("os_sat_max", float(b.get("sat_max", 1.0)))
+	var ex = b.get("exclure_px", [0, 0, 0, 0])
+	m.set_shader_parameter("os_exclure", Vector4(float(ex[0]), float(ex[1]), float(ex[2]), float(ex[3])))
 	m.set_shader_parameter("os_force", float(b.get("force", 1.0)))
 	m.set_shader_parameter("os_teinte", Color(String(b.get("teinte", "#E6DCC4"))))
 	m.set_shader_parameter("os_desat", float(b.get("desaturation", 0.25)))
@@ -1857,7 +1942,7 @@ static func materiau_os_sprite(nom: String) -> ShaderMaterial:
 ## centile « plafond_centile » de ce calque, liseré venant de la clé (position_px, couleur).
 ## Le résultat reste en méta « accord_os » pour les figurants posés ensuite (accorder_sprite).
 func _accorder_blanc_os(d: Dictionary) -> void:
-	var b := blanc_os()
+	var b := blanc_os_du_decor(id_decor)
 	if b.is_empty():
 		return
 	var ref: Image = null
@@ -1914,6 +1999,8 @@ func _accorder_blanc_os(d: Dictionary) -> void:
 		if spr and spr.material is ShaderMaterial and spr.material.shader == _shader_foule:
 			_regler_accord(spr.material, acc, b)
 			spr.material.set_shader_parameter("source_px", acc.source_px)
+			if b.has("decor"):
+				appliquer_blanc_os(spr.material, b)
 
 
 static func _regler_accord(m: ShaderMaterial, acc: Dictionary, b: Dictionary) -> void:
@@ -2194,3 +2281,32 @@ static func couleur_guide(v) -> Color:
 		if pct:
 			c = c.lerp(Color(trouves[1].get_string()), float(pct.get_string(1)) / 100.0)
 	return c
+
+
+## Calques « suivre_lumiere » (data/vie_calques.json : 46_halo_lampe de cthonia) : rattachés à la
+## lumière scintillante la plus proche du centre de leurs pixels, ils en suivent l'intensité.
+func _lier_calques_a_la_lumiere() -> void:
+	var sources := lumieres().filter(func(l): return l is PointLight2D and l.has_meta("scintillement"))
+	if sources.is_empty():
+		return
+	for img in find_children("Image", "Sprite2D", true, false):
+		if not img.has_meta("suivre_lumiere"):
+			continue
+		var centre := (img as Sprite2D).global_position + Vector2(taille) / 2.0
+		var tex := (img as Sprite2D).texture
+		var diff: Texture2D = (tex as CanvasTexture).diffuse_texture if tex is CanvasTexture else tex
+		if diff:
+			var im := diff.get_image()
+			if im and im.is_compressed():
+				im.decompress()
+			if im:
+				var r := im.get_used_rect()
+				centre = (img as Sprite2D).global_position + Vector2(r.get_center()) * Vector2(taille) / Vector2(im.get_size())
+		var proche: Node2D = sources[0]
+		for l in sources:
+			if (l as Node2D).global_position.distance_to(centre) < proche.global_position.distance_to(centre):
+				proche = l
+		img.set_meta("modulate_base", img.modulate)
+		var liste: Array = proche.get_meta("calques_suivis", [])
+		liste.append(img)
+		proche.set_meta("calques_suivis", liste)

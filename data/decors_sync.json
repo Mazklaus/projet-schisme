@@ -123,8 +123,8 @@
    "calques/30_navette.png": "1b72f79f26a2df7e9929aaae2e41fc6f",
    "calques/30_navette.retouche.json": "5d1e914df5ba14de1dad721a2c7d5730",
    "calques/30_navette_normal.png": "4a142fa5ba3cb58c64f20a1d0d93a1cc",
-   "calques/40_personnages.png": "b6c343540f79f4a711a4a4d4637e18d8",
-   "calques/40_personnages.retouche.json": "303b93bc7645e6e1090b259e3d4ea05b",
+   "calques/40_personnages.png": "eaf3d9ae56d8a068472e5498e55da723",
+   "calques/40_personnages.retouche.json": "313f0226e68a39390f1b5c5e6d98c098",
    "calques/40_personnages_ombre.png": "de8bebff8ed2db40047feaed9fb628d6",
    "calques/90_particules.png": "e1398217ba8a8e7c957ed731616a2e11",
    "calques/gabarit_40_personnages.png": "0161eaf2327fd9be16bbe9ebe0be79fd"
@@ -301,7 +301,7 @@
    "calques/50_avant_plan_normal.png": "c0eddd20b971843ba12d3d2a3c0e0786",
    "calques/90_poussiere.png": "0f9b688a7cd523fefd4d0e6abc50fd43",
    "calques/gabarit_40_personnages.png": "4e134eb35d1f6462a897c519b4bda241",
-   "cthonia_tunnel.json": "d5188e81aeec22f22e490f3e11ff5a90"
+   "cthonia_tunnel.json": "412b5d24fdd6e21065e34ff14c8d5bc3"
   },
   "source": "episode-01/cthonia_tunnel"
  },
@@ -343,7 +343,7 @@
    "calques/70_fumees_a_l_heure.png": "2aa067afc968dc49d5d76d4ea6a51a42",
    "calques/70_fumees_en_retard.png": "3f8f12c655f7001eb9b6d63301cba9e6",
    "calques/90_particules.png": "4bef41d1ab55ad7309f3feaf42eed720",
-   "orvane_aube.json": "e009937c477b26d75a26bb31728cf099"
+   "orvane_aube.json": "49703795d38a8c63f9260d6f679e3190"
   },
   "source": "episode-01/orvane_aube"
  },
@@ -380,6 +380,8 @@
    "calques/35_barricade.retouche.json": "d1af2037683206e12ea64687035bffba",
    "calques/35_barricade_normal.png": "10cecbe194ccb1ff6b07d73dc8fbda8f",
    "calques/35_barricade_ombre.png": "46230c6bd5307a2239c4e9d702882b3b",
+   "calques/36_taches.png": "37d5fa69d894fa07096c5686dd372bca",
+   "calques/36_taches.retouche.json": "2cb9521b15ddc1ac329270da6ca94afc",
    "calques/45_fenetres_allumees.png": "f0a47f340800d787595d6cce6cf65588",
    "calques/50_avant_plan.png": "90905a41f3f147bfc3330ad461944bd1",
    "calques/50_avant_plan.retouche.json": "97183c91829476c4ff3e0eb3aaa42693",
@@ -388,7 +390,7 @@
    "calques/90_particules.png": "93aefdb779fa436ae3f1bdc353692199",
    "calques/gabarit_34_civils.png": "8384a68024bf39ffc8560f03bfe264d9",
    "calques/gabarit_40_personnages.png": "47de686bc7b7741c2324d250880ecaa6",
-   "orvane_barricade.json": "f6b4ab1f5b8736022ce9dd7050befae7"
+   "orvane_barricade.json": "5b6558ed37eb8ae09effcfc9fabb0769"
   },
   "source": "episode-01/orvane_barricade"
  },
@@ -655,7 +657,7 @@
    "calques/40_main_ilse.png": "08d1004aaaadff9227766634259349d2",
    "calques/50_avant_plan.png": "b14c4bd9093c8c9429b8e5837ce7f5ce",
    "calques/50_avant_plan.retouche.json": "7848515a90b68a1329d2b133266034a3",
-   "ullanor_eboulement.json": "5b54f3a709135836f18cebc927d5debd"
+   "ullanor_eboulement.json": "8b8fb6736a7720210ff8dfb059f584e7"
   },
   "source": "episode-01/ullanor_eboulement"
  },

@@ -474,6 +474,9 @@ func _preparer() -> void:
 				(c as Sprite2D).use_parent_material = true
 				(c as Sprite2D).light_mask = s.light_mask
 				(c as Sprite2D).set_instance_shader_parameter("peut_peau", pp)
+	for s_pose in rig.images_pose.values():
+		(s_pose as Sprite2D).material = materiau
+		(s_pose as Sprite2D).light_mask = Decor25D.MASQUE_LUMIERE | Decor25D.MASQUE_PERSONNAGES
 	if rig.ombre == null:
 		var o := Sprite2D.new()
 		o.name = "Ombre"
@@ -618,6 +621,13 @@ func actualiser() -> void:
 		_ambiance_locale = ambiance_locale(p)
 	var amb := _ambiance_locale
 	var gain := GAIN_LUMIERE
+	# Éclairage déjà peint dans les pièces (rig.json « eclairage_peint », CA1 01/12 : l'émissaire
+	# en nuit) : pas d'accord de valeur ni de teinte au décor, seulement la compensation du
+	# CanvasModulate ; les Light2D gardent « gain_peint » de leur gain.
+	var peint := rig.has_meta("eclairage_peint")
+	if peint:
+		amb = Color.WHITE
+		gain *= float(rig.get_meta("eclairage_peint"))
 	if is_instance_valid(_ambiance_canvas) and _ambiance_canvas.visible:
 		var c := _ambiance_canvas.color
 		amb = Color(amb.r / maxf(c.r, 0.05), amb.g / maxf(c.g, 0.05), amb.b / maxf(c.b, 0.05))

@@ -1344,13 +1344,13 @@
             890,
             880
           ],
-          "echelle": 0.11,
-          "teinte": "#8CC8E0",
-          "opacite": 0.65,
+          "echelle": 0.14,
+          "teinte": "#A8DCF0",
+          "opacite": 0.8,
           "lignes": false,
           "allume_s": 0.5,
           "sur_plan": "hololithe_horus",
-          "_note": "horus_holo de CA2 (figure v3b seule, 1024 px, lignes et teinte dans l'image) : 0,11 donne environ 110 px dans le décor, 170 px à l'écran au zoom 1,5 (Lead 30/11)",
+          "_note": "horus_holo de CA2 (figure v3b seule, 1024 px, lignes et teinte dans l'image) ; DA 02/12 : échelle 0,14 (environ 140 px dans le décor) et plus clair, base sur la lentille du porteur (fiche LD 26)",
           "son": "hololithe_allume"
         },
         {
@@ -1368,13 +1368,13 @@
             890,
             880
           ],
-          "echelle": 0.11,
-          "teinte": "#8CC8E0",
-          "opacite": 0.65,
+          "echelle": 0.14,
+          "teinte": "#A8DCF0",
+          "opacite": 0.8,
           "lignes": false,
           "allume_s": 0.5,
           "sur_plan": "hololithe_horus",
-          "_note": "horus_holo de CA2 (figure v3b seule, 1024 px, lignes et teinte dans l'image) : 0,11 donne environ 110 px dans le décor, 170 px à l'écran au zoom 1,5 (Lead 30/11)",
+          "_note": "horus_holo de CA2 (figure v3b seule, 1024 px, lignes et teinte dans l'image) ; DA 02/12 : échelle 0,14 (environ 140 px dans le décor) et plus clair, base sur la lentille du porteur (fiche LD 26)",
           "son": "hololithe_allume"
         },
         {
