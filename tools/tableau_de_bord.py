@@ -124,7 +124,7 @@ def nettoyer(captures):
 
 
 def page(sortie, ep, build, sha, commits, code_capt, code_suivi):
-    dossier = sortie / "captures" / build
+    dossier = sortie / ("captures" if ep == "ep01" else f"captures_{ep}") / build
     rapport = (dossier / "rapport.md").read_text(encoding="utf-8") if (dossier / "rapport.md").is_file() else ""
     resume = next((l for l in rapport.splitlines() if l.startswith("Référence")), "")
     suivi = (sortie / f"suivi_{ep}.md").read_text(encoding="utf-8") if (sortie / f"suivi_{ep}.md").is_file() else ""
@@ -135,8 +135,8 @@ def page(sortie, ep, build, sha, commits, code_capt, code_suivi):
     if len(commits) > 15:
         L.append(f"- … et {len(commits) - 15} autres")
     L += ["", "## Captures", "", resume, "",
-          f"Planches avant/après : captures/{build}/planche_*.jpg (changés et nouveaux en tête). "
-          f"Rapport complet : captures/{build}/rapport.md.", ""]
+          f"Planches avant/après : {dossier.parent.name}/{build}/planche_*.jpg (changés et nouveaux en tête). "
+          f"Rapport complet : {dossier.parent.name}/{build}/rapport.md.", ""]
     if code_capt:
         L += ["**Le rendu a signalé des échecs** : voir la section « Échecs du rendu » du rapport.", ""]
     if code_suivi:
@@ -170,7 +170,8 @@ def main(argv=None):
         return 0
     commits = commits or []
     env = dict(os.environ, SCHISME_SANS_DEBUG="1", GODOT=trouver_godot(a.godot))
-    captures = sortie / "captures"
+    # une série de builds par épisode : la référence avant/après et le ménage (IMAGES_GARDEES) restent par épisode
+    captures = sortie / ("captures" if a.episode == "ep01" else f"captures_{a.episode}")
     captures.mkdir(exist_ok=True)
     build = datetime.datetime.now().strftime("%Y%m%d-%H%M") + "_" + sha[:7]
     (captures / build).mkdir(exist_ok=True)
