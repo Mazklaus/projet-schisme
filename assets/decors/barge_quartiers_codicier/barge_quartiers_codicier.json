@@ -119,16 +119,14 @@
     },
     {
       "fichier": "calques/25_personnages_fond.png",
-      "auteur": "CA1 (rendu 5b) / TP2 (5b, 01/12)",
+      "auteur": "CA1 (Varo assis v3b, validé DA 02/12)",
       "distance_m": 6.85,
-      "contenu": "Aun Varo assis derrière le pupitre, de trois quarts, penché, mains vers le livre ; capuchon psychique bleu à trois cristaux, liserés librarius bleus (coupé à la taille par le calque 35)",
-      "ombre": "calques/25_personnages_fond_ombre.png",
+      "contenu": "Aun Varo assis derrière le pupitre, tête inclinée vers le livre, paupières baissées ; capuchon psychique repeint en coque derrière la tête, liseré ambre ; avant-bras et mains dans 37_mains_varo",
       "note_lead": "placé après 30_bibliotheque le 30/11 : les rayonnages peints passaient devant Varo et le rendaient translucide (DA)",
-      "normal": "calques/25_personnages_fond_normal.png",
-      "ombre_note": "TP4 30/11 (contrat §6, GD) : l'ombre de contact cuite dans le calque passe dans 25_personnages_fond_ombre (multiplication, rendu identique) ; normales tirées de la profondeur du rendu CA1 (varo_prof). Si le calque est réexporté : relancer chaine-images/retouche/couches_codicier.py. Ancienne note : calques/40_personnages_ombre.png (multiply, noir + alpha, À PLACER SOUS 25 : ombres de Varo et de Vaskar vers la gauche, depuis la lumen et le couloir)",
       "lumiere": false,
       "ambiance": false,
-      "note_lumiere": "01/12 Lead : hors Light2D et hors ambiance, le jeu rend les valeurs du fichier (TP2 5b, p90 0,29)"
+      "note_lumiere": "01/12 Lead : hors Light2D et hors ambiance, le jeu rend les valeurs du fichier (TP2 5b, p90 0,29)",
+      "note_v3b": "Lead 02/12 : posé sans gain moteur, sans les anciens _normal et _ombre (ne collent plus à la pose, CA1) ; anciens fichiers dans calques/avant_varo_v3b_2026-12-02/"
     },
     {
       "fichier": "calques/35_pupitre.png",
@@ -148,6 +146,15 @@
       "lumiere": false,
       "ambiance": false,
       "note_lumiere": "lumière de la lumen peinte dans le fichier (page chaude, côté gauche dans l'ombre) ; hors Light2D et hors ambiance comme 40_personnages ; valeurs calées sur capture en jeu"
+    },
+    {
+      "fichier": "calques/37_mains_varo.png",
+      "auteur": "CA1 (Varo assis v3b, validé DA 02/12)",
+      "distance_m": 6.85,
+      "lumiere": false,
+      "ambiance": false,
+      "contenu": "avant-bras et mains de Varo posés sur le plateau, avec leur ombre de contact ; au-dessus de 35_pupitre et 36_lutrin, sous 40_personnages",
+      "note_lead": "même distance que 25_personnages_fond pour que les bras suivent le corps"
     },
     {
       "fichier": "calques/40_personnages.png",
