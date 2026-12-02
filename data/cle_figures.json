@@ -70,5 +70,23 @@
     "teinte": "#D6C69A",
     "valeur": 0.9,
     "peau_valeur": 0.72
+  },
+  "ullanor_bivouac": {
+    "accord": 0.85,
+    "teinte": "#D2C0A4",
+    "valeur": 3.0,
+    "sat_max": 0.26,
+    "plancher": 0.12,
+    "rim": 0.8,
+    "couleur": "#E8A070",
+    "rim_teinte": 1.0,
+    "rim_seuil": 0.15,
+    "rim_px": 3.0,
+    "pic": 0.5,
+    "source_px": [
+      3300,
+      520
+    ],
+    "note": "QA/DA 02/12 (scène 7, éboulement du bivouac) : Dremm et Vaskar sortaient vert-noir en contre-jour du crépuscule (v50 0,08-0,09, 25-30°). Accord os 0,85 vers #D2C0A4 à valeur ×3 (le contre-jour du ciel garde la figure sombre), sat_max 0,26, plancher 0,12 : 34°, sat 0,23, v50 0,17-0,19 (frère peint de 35_figurants : 0,20). Liseré #E8A070 côté soleil couchant (source_px 3300, 520 = lumière CleBivouac de la tranche : le décor n'a pas de cle.position_px)."
   }
 }
