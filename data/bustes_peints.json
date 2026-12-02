@@ -28,5 +28,13 @@
     "gauche",
     "droite"
   ],
+  "varo": [
+    "gauche",
+    "droite"
+  ],
+  "emissaire": [
+    "gauche",
+    "droite"
+  ],
   "miroir_tolere": []
 }
