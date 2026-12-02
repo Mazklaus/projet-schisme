@@ -72,10 +72,10 @@
           "id": "sefa",
           "perso": "sefa",
           "de": [
-            1112,
+            1132,
             862
           ],
-          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Sefa entre Vaskar et l'Astartes du fond (fiche LD 25, 01/12) ; rig de Sefa (#205), qui s'agenouille au nœud plaques_rang (pose demandée à CA1 par la DA) ; les plaques au sol sont peintes par TP4 dans 40_personnages"
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Sefa entre Vaskar et l'Astartes du fond (fiche LD 25 ; GD 02/12 : décalée de 20 px vers la droite, pour ne plus toucher la jambe de Vaskar) ; rig de Sefa (#205), qui s'agenouille au nœud plaques_rang (pose demandée à CA1 par la DA) ; les plaques au sol sont peintes par TP4 dans 40_personnages"
         }
       ]
     },
