@@ -234,7 +234,7 @@
  },
  "barge_quartiers_codicier": {
   "fichiers": {
-   "barge_quartiers_codicier.json": "c62107d16b597591862ef3d81e9bd25f",
+   "barge_quartiers_codicier.json": "31b38fe1e2d8dd10bff427271cf04fb8",
    "calques/10_voute.png": "6c152c9ed43e52d33a7d17b4924cd905",
    "calques/10_voute_normal.png": "08a4221254f8de95230ac23d454e51d0",
    "calques/20_salle.png": "a4de13e171c23e99527b19b48916d346",
@@ -246,8 +246,8 @@
    "calques/30_bibliotheque.png": "6812c3073556639a91597a7e5d812158",
    "calques/30_bibliotheque.retouche.json": "8648eb25b5c6ed67c5f6dfc09b974b64",
    "calques/30_bibliotheque_normal.png": "25c35e4ddbfc4418440557391276e444",
-   "calques/35_pupitre.png": "e2a2e7d51dd9c02fe7d5de87a6ea70d1",
-   "calques/35_pupitre.retouche.json": "cc228f7117eee25949a5ae65006d2331",
+   "calques/35_pupitre.png": "1212adbcf2ad97b2f49daf161a1a5c12",
+   "calques/35_pupitre.retouche.json": "dcaf2f68bf79d2750b5ab2464925032b",
    "calques/35_pupitre_normal.png": "72772c16dbb2d12f96e969fd58cd7bc3",
    "calques/36_lutrin.png": "4ea2d66dac0e51cb58ae8c6ab6239b86",
    "calques/36_lutrin.retouche.json": "b19e2d8ce57e12fa6f150de0ea38c469",

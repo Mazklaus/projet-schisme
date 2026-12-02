@@ -133,10 +133,7 @@
       "auteur": "CA2 / TP2 (v2)",
       "contenu": "pupitre, livre ouvert, encrier, socle de la lumen découpé de la même 20_salle retouchée (alpha de la découpe éclairée CA2) : à poser devant les personnages qui passent derrière",
       "retouche": "calques/35_pupitre.retouche.json",
-      "distance_m": 5.6,
-      "lumiere": false,
-      "ambiance": false,
-      "note_lumiere_0212": "Lead 02/12 (CA1, DA) : hors Light2D et hors ambiance comme 36, 37 et 40 ; la lumen (#FFB868) s'ajoutait à la lumière peinte et brûlait la page de droite en vert citron"
+      "distance_m": 5.6
     },
     {
       "fichier": "calques/36_lutrin.png",
