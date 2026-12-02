@@ -209,6 +209,9 @@ void fragment() {
 	float mx2 = max(c2.r, max(c2.g, c2.b));
 	float sat2 = (mx2 - min(c2.r, min(c2.g, c2.b))) / max(mx2, 0.001);
 	float peau = peut_peau * step(c2.b, c2.g) * step(c2.g, c2.r) * smoothstep(peau_sat_min, peau_sat_min + 0.12, sat2) * (1.0 - smoothstep(0.65, 0.8, sat2)) * smoothstep(0.36, 0.48, mx2);
+	// Pièce visage d'un Astartes : peau d'office, la pièce décide et non la teinte (DA 02/12, pont :
+	// le visage désaturé par CA1 passait sous peau_sat_min et prenait l'ambiance bleue, mauve).
+	peau = max(peau, piece_visage);
 	// Accord de la peau calculé sur l'ambiance de scène, puis la même compensation du
 	// CanvasModulate que l'armure (sinon visage brique sous #121010).
 	vec3 a0 = ambiance / max(comp_canvas, vec3(0.001));
