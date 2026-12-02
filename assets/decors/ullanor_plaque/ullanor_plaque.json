@@ -15,6 +15,7 @@
  "generateur": "cA2/ullanor_plaque_calques.py [--4k]",
  "statut": "en revue DA, puis retouche TP2 (force ~0,5)",
  "version": 2,
+ "sans_ombre": true,
  "description": "Insert au ras du sol, personne dans le cadre : le bas de l'armure Mk II crème de Vaskar (sabaton, cheville, jambière à bourrelets et rivets) posée sur son râtelier ; contre la jambière, appuyée en biais dans la poussière, la plaque de blindage martelée et cabossée, gravée au poinçon de lignes de noms illisibles ; une rayure fraîche brille sur la dernière ligne. Quelqu'un l'a posée et il est parti. Fond : ullanor_aube flou (citadelle dans le voile, la Légion en rang). Soleil rasant de la gauche : ombres longues vers la droite, gravures qui accrochent la lumière. Pas d'Œil.",
  "convention": "comme l'archive : calques ÉCLAIRÉS (soleil cuit) + normales OpenGL (Y+) pour la Light2D qui peut relancer ; 45_eclat en additif",
  "cle": {
