@@ -168,10 +168,20 @@
       "parallaxe": 0.03
     },
     {
-      "fichier": "calques/60_vaisseaux.png",
+      "fichier": "calques/60_vaisseaux_a_l_heure.png",
       "derriere_figures": true,
       "ordre": 60,
-      "anim": "trois vaisseaux d'assaut en orbite lente autour de la citadelle (silhouettes originales, découpables en sprites)"
+      "anim": "trois vaisseaux d'assaut en orbite lente autour de la citadelle (silhouettes originales, découpables en sprites)",
+      "etat": "a_l_heure",
+      "note": "transports v2 de CA2 (02/12, validés DA sur planche) : liseré orienté vers le soleil de l'état"
+    },
+    {
+      "fichier": "calques/60_vaisseaux_en_retard.png",
+      "derriere_figures": true,
+      "ordre": 60,
+      "anim": "trois vaisseaux d'assaut en orbite lente autour de la citadelle (silhouettes originales, découpables en sprites)",
+      "etat": "en_retard",
+      "note": "transports v2 de CA2 (02/12, validés DA sur planche) : liseré orienté vers le soleil de l'état"
     },
     {
       "fichier": "calques/70_fumees_a_l_heure.png",
@@ -266,6 +276,10 @@
         "en_retard": 0.35
       },
       "retrait": "01/12 Lead : liseré de l'ancien toit, ne suit plus le bord de 50_toit méthode A (traits clairs visibles en jeu) ; à repeindre sur le nouveau bord si la DA le veut"
+    },
+    {
+      "fichier": "calques/60_vaisseaux.png",
+      "retrait": "02/12 Lead : remplacé par 60_vaisseaux_a_l_heure / _en_retard de CA2 (v2) ; sauvegarde : calques/avant_vaisseaux_0212/"
     }
   ]
 }

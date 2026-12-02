@@ -339,11 +339,12 @@
    "calques/51_lisere.png": "dcf6af65d8282bfb1d86e8b9e0242072",
    "calques/52_frere_porteur_vox.png": "b3de6399ac640839e59565f8cc094e51",
    "calques/52_frere_porteur_vox_ombre.png": "59447b4dc85de9f2c9477e0da3729e43",
-   "calques/60_vaisseaux.png": "86ac3f342913bda261e9de92abd487d5",
+   "calques/60_vaisseaux_a_l_heure.png": "93e6ce853e414db705e019668cf00c0d",
+   "calques/60_vaisseaux_en_retard.png": "78e7ae6ce35cadcac1a5ea1d8312efa9",
    "calques/70_fumees_a_l_heure.png": "2aa067afc968dc49d5d76d4ea6a51a42",
    "calques/70_fumees_en_retard.png": "3f8f12c655f7001eb9b6d63301cba9e6",
    "calques/90_particules.png": "4bef41d1ab55ad7309f3feaf42eed720",
-   "orvane_aube.json": "49703795d38a8c63f9260d6f679e3190"
+   "orvane_aube.json": "0d0ed5d10cc48ec609dcf96a85a82615"
   },
   "source": "episode-01/orvane_aube"
  },
