@@ -74,10 +74,12 @@
       "ordre": 12,
       "fusion": "mélange (alpha)",
       "intensite_par_etat": {
-        "a_l_heure": 0.9,
-        "en_retard": 0.4
+        "a_l_heure": 0.55,
+        "en_retard": 0.3
       },
-      "note": "brume de vallée au pied de la butte"
+      "couleur": "#B4BCC8",
+      "note": "brume de vallée au pied de la butte",
+      "note_lead": "02/12 Lead (DA, ctl_13b) : anneau blanc autour de la butte ; intensité baissée (0,9/0,4 → 0,55/0,3) et teinte grise froide en multiplication"
     },
     {
       "fichier": "calques/20_ville_a_l_heure.png",
