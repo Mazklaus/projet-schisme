@@ -3,273 +3,286 @@
  "type": "humain",
  "vue": "pied",
  "planche": [
-  87,
-  276
+  261,
+  828
  ],
  "pieds": [
-  43,
-  267
+  129,
+  801
  ],
  "pieces": {
   "avant_bras_avant": {
    "fichier": "avant_bras_avant.png",
    "pose": [
-    4,
-    93
+    12,
+    279
    ],
    "pivot": [
-    13,
-    13
+    39,
+    39
    ],
    "parent": "bras_avant"
   },
   "avant_bras_arriere": {
    "fichier": "avant_bras_arriere.png",
    "pose": [
-    51,
-    93
+    153,
+    279
    ],
    "pivot": [
-    15,
-    13
+    45,
+    39
    ],
    "parent": "bras_arriere"
   },
   "bassin": {
    "fichier": "bassin.png",
    "pose": [
-    19,
-    124
+    57,
+    372
    ],
    "pivot": [
-    23,
-    20
+    69,
+    60
    ],
    "parent": null
   },
   "bras_avant": {
    "fichier": "bras_avant.png",
    "pose": [
-    9,
-    70
+    27,
+    210
    ],
    "pivot": [
-    11,
-    -2
+    33,
+    -6
    ],
    "parent": "torse"
   },
   "bras_arriere": {
    "fichier": "bras_arriere.png",
    "pose": [
-    49,
-    70
+    147,
+    210
    ],
    "pivot": [
-    16,
-    -2
+    48,
+    -6
    ],
    "parent": "torse"
   },
   "cuisse_avant": {
    "fichier": "cuisse_avant.png",
    "pose": [
-    16,
-    132
+    48,
+    396
    ],
    "pivot": [
-    17,
-    16
+    51,
+    48
    ],
    "parent": "bassin"
   },
   "cuisse_arriere": {
    "fichier": "cuisse_arriere.png",
    "pose": [
-    36,
-    132
+    108,
+    396
    ],
    "pivot": [
-    16,
-    16
+    48,
+    48
    ],
    "parent": "bassin"
   },
   "main_avant": {
    "fichier": "main_avant.png",
    "pose": [
-    8,
-    143
+    24,
+    429
    ],
    "pivot": [
-    7,
-    8
+    21,
+    24
    ],
    "parent": "avant_bras_avant"
   },
   "main_arriere": {
    "fichier": "main_arriere.png",
    "pose": [
-    58,
-    143
+    174,
+    429
    ],
    "pivot": [
-    12,
-    8
+    36,
+    24
    ],
    "parent": "avant_bras_arriere"
   },
   "outil_main": {
    "fichier": "outil_main.png",
    "pose": [
-    9,
-    147
+    27,
+    441
    ],
    "pivot": [
-    6,
-    4
+    18,
+    12
    ],
    "parent": "main_avant"
   },
   "pied_avant": {
    "fichier": "pied_avant.png",
    "pose": [
-    17,
-    248
+    51,
+    744
    ],
    "pivot": [
-    16,
-    8
+    48,
+    24
    ],
    "parent": "jambe_avant"
   },
   "pied_arriere": {
    "fichier": "pied_arriere.png",
    "pose": [
-    37,
-    248
+    111,
+    744
    ],
    "pivot": [
-    15,
-    8
+    45,
+    24
    ],
    "parent": "jambe_arriere"
   },
   "tete": {
    "fichier": "tete.png",
    "pose": [
-    19,
-    4
+    57,
+    12
    ],
    "pivot": [
-    23,
-    53
+    69,
+    159
    ],
    "parent": "torse"
   },
   "jambe_avant": {
    "fichier": "jambe_avant.png",
    "pose": [
-    18,
-    192
+    54,
+    576
    ],
    "pivot": [
-    15,
-    9
+    45,
+    27
    ],
    "parent": "cuisse_avant"
   },
   "jambe_arriere": {
    "fichier": "jambe_arriere.png",
    "pose": [
-    37,
-    192
+    111,
+    576
    ],
    "pivot": [
-    15,
-    9
+    45,
+    27
    ],
    "parent": "cuisse_arriere"
   },
   "torse": {
    "fichier": "torse.png",
    "pose": [
-    10,
-    49
+    30,
+    147
    ],
    "pivot": [
-    32,
-    80
+    96,
+    240
    ],
    "parent": "bassin"
   },
   "tete_face": {
    "fichier": "tete_face.png",
    "pose": [
-    23,
-    4
+    69,
+    12
    ],
    "pivot": [
-    19,
-    53
+    57,
+    159
    ],
    "parent": "torse"
   },
   "bras_croises": {
    "fichier": "bras_croises.png",
    "pose": [
-    7,
-    70
+    21,
+    210
    ],
    "pivot": [
-    18,
-    34
+    54,
+    102
    ],
    "parent": "torse"
   },
   "yeux_fermes": {
    "fichier": "yeux_fermes.png",
    "pose": [
-    29,
-    26
+    87,
+    78
    ],
    "pivot": [
-    15,
-    6
+    45,
+    18
    ],
    "parent": "tete"
   },
   "main_avant_pointe": {
    "fichier": "main_avant_pointe.png",
    "pose": [
-    8,
-    143
+    24,
+    429
    ],
    "pivot": [
-    7,
-    8
+    21,
+    24
    ],
    "parent": "avant_bras_avant"
   },
   "main_avant_poing": {
    "fichier": "main_avant_poing.png",
    "pose": [
-    8,
-    143
+    24,
+    429
    ],
    "pivot": [
-    7,
-    8
+    21,
+    24
    ],
    "parent": "avant_bras_avant"
   }
  },
- "_doc": "Généré par cA1/pied/decouper_pied.py (contrat v1). Coordonnées en px source (x2). Pièces marquées provisoire à remplacer.",
+ "_doc": "Généré par cA1/pied/decouper_pied.py (contrat v1). Coordonnées en px source (x2). Pièces marquées provisoire à remplacer. v5 Cthonia (CA1 02/12) : tout x3 (planche, pieds, poses, pivots) et lavis sépia ; afficher à l'échelle v4 / 3.",
  "ombre": {
   "fichier": "ombre_contact.png",
   "pose": [
-   -20,
-   251
+   -60,
+   753
   ]
+ },
+ "poses_image": {
+  "tendre_main": {
+   "fichier": "pose_tire.png",
+   "sol_px": [
+    254.7,
+    550.0
+   ],
+   "px_par_m": 400,
+   "fondu_s": 0.2,
+   "taille_m": 1.28,
+   "_doc": "CA1 02/12 : Vaskar enfant tiré par le poignet par Dremm (c01 cthonia_main), trois-quarts vers la gauche, bras tendu vers le haut, pas trébuchant, marque sombre à la tempe ; lavis sépia comme le rig v5. Jamais de miroir."
+  }
  }
 }

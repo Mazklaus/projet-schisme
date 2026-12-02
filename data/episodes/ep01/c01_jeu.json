@@ -3,23 +3,25 @@
   "cthonia": {
     "decor": "cthonia_tunnel",
     "depart": [
-      260,
-      930
+      440,
+      840
     ],
     "limites": [
-      160,
-      880,
-      1500,
-      120
+      380,
+      825,
+      820,
+      30
     ],
     "personnage": "vaskar_enfant",
-    "echelle": 0.55,
+    "echelle": 0.34,
     "declencheurs": [
       {
         "x": 1180,
         "noeud": "cthonia_proche"
       }
-    ]
+    ],
+    "_echelle_note": "Lead 02/12 : décor à caméra : « echelle » module la taille réelle en perspective (1,0 = 1,70 m), la résolution du rig n'y joue pas ; 0,75 comme les points de plan de Cthonia",
+    "_limites_note": "LD 02/12 (DA) : caméra à 0,45 m ; bande de marche sur le sol libre devant l'éboulis (y 825-855, et non sur sa face), arrêt à x 1200 avant l'éboulis ; échelle de zone 0,34 : l'enfant fait environ 350 px, un peu plus que Dremm peint (environ 260 px) qui est un peu plus loin"
   },
   "ouverture": {
     "pois": {
@@ -172,13 +174,15 @@
             880
           ],
           "vers": [
-            1440,
-            840
+            1360,
+            700
           ],
           "duree": 1.2,
           "courbe": "sortie",
-          "echelle": 0.75,
-          "_point": "LD 02/12 (concordance c01_009) : Vaskar enfant s'arrête à droite de Dremm enfant peint (40_personnages, x 1170 à 1310, pieds vers y 670) ; à (1300, 800) le rig le couvrait entièrement."
+          "echelle": 0.45,
+          "_point": "LD 02/12 (DA) : Vaskar enfant au sol, à côté de Dremm peint et à sa taille (0,45) ; pose peinte « tiré » (CA1) ; point de prise commun avec la main de Dremm (TP4) : (1320, 560) px du décor, sous la lanterne",
+          "regard": "gauche",
+          "geste": "tendre_main"
         },
         {
           "id": "dremm_enfant",
