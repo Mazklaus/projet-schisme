@@ -73,7 +73,10 @@ func _preparer() -> void:
 		rig.position = Vector2(f.position[0], f.position[1])
 		rig.process_mode = Node.PROCESS_MODE_DISABLED  # avancé à pas fixe ci-dessous
 		monde.add_child(rig)
-		IntegrationFigure.integrer(rig, decor)
+		var integ := IntegrationFigure.integrer(rig, decor)
+		# « echelle » : le facteur posé par le LD dans le chapitre (ex. Vaskar enfant 0.55 dans cthonia).
+		if integ and f.has("echelle"):
+			integ.facteur = float(f.echelle)
 		_figures[nom] = rig
 	decor.appliquer_rebond(amb.color)
 	var soleil := PostSoleil.new()

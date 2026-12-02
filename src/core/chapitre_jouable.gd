@@ -1279,6 +1279,7 @@ func _construire_ui() -> void:
 	# apparaître avant le premier @decor ou @plan du chapitre (QA : 2 s du Triomphe avant l'archive).
 	_voile_noir.modulate.a = 1.0
 	_ui.add_child(_voile_noir)
+	RigPersonnage.voile = _voile_noir
 	_invite = Label.new()
 	_invite.add_theme_font_size_override("font_size", 26)
 	_invite.add_theme_font_override("font", StyleSchisme.texte(500))
@@ -1752,7 +1753,7 @@ func monde_de(d: Node2D) -> Node2D:
 		m = Node2D.new()
 		m.name = "Monde"
 		m.y_sort_enabled = true
-		m.z_index = 10
+		m.z_index = Decor25D.Z_MONDE_FIGURES
 		d.add_child(m)
 	return m
 
@@ -2020,6 +2021,10 @@ func _quitter_jeu() -> void:
 
 
 func _process(delta: float) -> void:
+	# DA 01/12 : l'aide de déplacement ne reste pas sous une boîte de dialogue ni hors du jeu ;
+	# elle revient à la reprise de l'exploration tant que le joueur n'a pas bougé.
+	if _aide and _aide.visible and (boite.visible or phase != "jeu"):
+		_aide.hide()
 	if phase == "jeu":
 		_jeu(delta)
 
@@ -2163,8 +2168,9 @@ func _suivre_aide_deplacement() -> void:
 			var t := create_tween()
 			t.tween_property(_aide, "modulate:a", 0.0, 0.4)
 			t.tween_callback(_aide.hide)
-	elif not aide_vue and temps_jeu >= AIDE_DEPLACEMENT_S and not boite.visible:
+	elif not boite.visible and not _aide.visible and (aide_vue or temps_jeu >= AIDE_DEPLACEMENT_S):
 		aide_vue = true
+		_aide.modulate.a = 0.0
 		_aide.show()
 		create_tween().tween_property(_aide, "modulate:a", 1.0, 0.6)
 
@@ -2176,6 +2182,9 @@ func _suivre_aide_deplacement() -> void:
 func _finir() -> void:
 	if phase == "ecran_fin":
 		return
+	# Plus de marche ni de pas une fois le chapitre clos (QA 01/12, passage ch. 4 → ch. 5).
+	if joueur:
+		joueur.actif = false
 	var suivant := Jeu.clore_chapitre()
 	if not suivant.is_empty() and suivant.episode == Jeu.etat.episode:
 		Jeu.aller_au_chapitre(suivant.episode, suivant.chapitre)

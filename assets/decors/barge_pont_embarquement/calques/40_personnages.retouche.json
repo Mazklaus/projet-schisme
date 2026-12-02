@@ -75,6 +75,16 @@
    },
    "statut": "essai",
    "note": "passer statut a 'fige' quand la DA a choisi et le GD valide"
+  },
+  "correction_2026-12-01_plaques_sefa": {
+   "auteur": "TP4",
+   "date": "2026-12-01",
+   "demande": "DA et LD 01/12 (fiche mise-en-scene/25-pont-sefa-genoux.md) : plaques tombées de Sefa au sol, Sefa elle-même passe par son rig (CA1)",
+   "outil": "/home/user/outils/figurants/plaques.py (copie dans avant_tp4_plaques_2026-12-01/)",
+   "contenu": "6 plaques de blindage mates, éraflées, sans inscription ni chiffre, x 1068 à 1158, y 848 à 868, ombre de contact vers la gauche ; posées derrière la jambe de Vaskar, devant le pied de l'Astartes du fond ; peintes en 4k, 1080 réduit du 4k",
+   "sauvegarde": "avant_tp4_plaques_2026-12-01/",
+   "verification": "capture en jeu : plaques plus sombres que le sol, rien sous y 870",
+   "reprise_2026-12-02": "LD/DA : une plaque déplacée juste sous la main gauche de Sefa (rig CA1, main au sol vers 1141, 852) ; aucune plaque peinte vers (1100, 835), où sa main droite en tient déjà une"
   }
  },
  "post_traitement": "plastron du frère du milieu remis depuis la base (masque teinte jaune pâle, x 2240-2460, y 1180-1330 en 4k)",
@@ -204,5 +214,14 @@
   },
   "pose_lead": "01/12 Lead : posé (DA 15h55). Civils TP4 : liseré blanc sous les pieds et entre les jambes (reste d'alpha clair) repassé en ombre sombre (22,20,18) dans la zone x 740-960, y 790-885 (x2 en 4k). Avant : calques/avant_pont_v2_0112/.",
   "ombre_pilier_lead": "01/12 Lead (DA 15h58) : ombre longue du frère de gauche coupée au bord du pilier de premier plan (x < 388, fondu 8 px, y 700-950), elle tombait sur le pilier."
+ },
+ "correction_2026-12-01_plis_civils": {
+  "auteur": "TP4",
+  "methode": "A",
+  "date": "2026-12-01T20:26:20",
+  "quoi": "civils A et B (GD/DA : « figurines sans détail ») : plis verticaux du manteau (creux sombres), micro-contraste local, grain d'étoffe usée, coutures (dos, taille, emmanchures), usure claire aux genoux et aux poignets ; valeurs moyennes recalées par figure (A 47/48/50, B 58/48/40) ; Astartes intacts",
+  "outil": "chaine-images/retouche/figurants_ep01/outils/plis_civils.py (1080 échelle 1, 4k échelle 2)",
+  "sauvegarde": "calques/avant_tp4_plis_2026-12-01/",
+  "tete_civil_a": "DA 01/12 : calotte grise remplacée par cheveux courts sombres à mèches, oreille, nuque peau dans la pénombre, col arrondi qui se détache (tete_civil_a.py, peint en 4k x4, 1080 réduit)"
  }
 }

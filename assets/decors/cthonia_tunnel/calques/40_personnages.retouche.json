@@ -76,6 +76,31 @@
    "auteur": "TP3 pour TP2",
    "choix": "DA 27/11 20:08 (g63)",
    "installe": "2026-11-27T20:08:53"
+  },
+  {
+   "methode": "A",
+   "auteur": "TP4",
+   "date": "2026-12-01T19:40:53",
+   "sortie": "calques/40_personnages.png (+4k) : Dremm enfant remplacé",
+   "force": 0.7,
+   "profondeur": "passe Blender (complet_prof) de figurant_A.py, collée plein cadre (prof_plein.png)",
+   "base_blender": "outils/figurants/figurant_A.py FIG_ENFANT=1 FIG_ECHARPE=1 FIG_MECHES=1 FIG_MANTEAU=#5A5A54 FIG_POSE=hanche_g=-100,genou_g=105,hanche_d=75,genou_d=20,epaule_d=-195,coude_d=-5,ecarte_bras_d=50,epaule_g=-15,coude_g=0,ecarte_bras_g=80,torse=46,tete=-20 ; rot -22 ; collée sur le composite plat, poing (1284,381), pieds y 681, 300 px de haut",
+   "invite": "oil painting, a small thin child of about ten in a dark underground tunnel, lunging forward toward rough stones, one arm raised high with a closed fist gripping the handle of a lantern, other arm stretched toward the stones with open fingers, back leg extended, torso leaning forward, dark wool cap with unruly locks of black hair escaping on the forehead and nape, soft red wool scarf wrapped loosely around the neck with a loose knot, one end falling on the chest and the other trailing diagonally down the back, worn grey-green wool coat, dark trousers, sturdy dark leather boots, warm lantern light from below right, deep shadows",
+   "invite_negative": "text, letters, symbols, emblem, insignia, cross, logo, profile face, side view face, adult, beard, wrinkles, old man, mannequin, toy, plastic, doll, eye highlights, sandals, barefoot, bare feet, extra hand, extra arm, fist on chest",
+   "reglages": {
+    "modele": "xl",
+    "force": 0.7,
+    "controle": 0.5,
+    "pas": 8,
+    "largeur": 1024,
+    "graines": "31 (corps), 51 (jambe)",
+    "masque": "silhouette du rendu dilatée de 10 px"
+   },
+   "visage": "repeint à part (recadrage 100 px agrandi, force 0,45, graine 41) : lumière de la lampe à droite, yeux sans reflet",
+   "post": "calque_figurant.py (alpha silhouette +2 px, flou 0,6, contraste 0,9, ombre de contact) ; écharpe sortie en 42_echarpe_dremm (separer_echarpe.py), drap sombre inpaint dessous ; corps éclairci (gamma 0,72) pour l'albédo ; ombre portée de Dremm retirée de 40_personnages_ombre (DA 01/12 : traînée brune sur les rochers) ; seule reste l'ombre de contact sous les bottes, dans le calque 40",
+   "statut": "à valider DA",
+   "note": "exception GD 01/12 (personnage nommé repeint) ; sauvegarde calques/avant_tp4_dremm_2026-12-01/",
+   "reprises": "Reprises DA 01/12 soir : jambe arrière re-rendue (hanche_d=30, genou_d=95) et repeinte sous masque (force 0,6, graine 51) ; visage et mains repeints en aplats (peindre_peau.py : Kuwahara, micro-contraste 0,6, peau vers l'ocre C88A4E) ; poing fermé peint sur l'anse (poing_anse.py), fil de l'anse effacé dans le poing (45_lampe) ; alpha érodé de 3 px (frange) ; halo 46 réduit à 60 px sans brun"
   }
  ]
 }
