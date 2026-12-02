@@ -3,7 +3,7 @@ extends Control
 ## Affiche un LecteurDialogue : nom, réplique en machine à écrire, menu de choix.
 ##
 ## La boîte ne sait rien des cinés : chaque commande (@…) est émise par le signal `commande`.
-## La scène l'exécute puis appelle reprendre(). Visuel provisoire (placeholder).
+## La scène l'exécute puis appelle reprendre().
 
 signal commande(nom: String, args: Array)
 signal fini
@@ -27,6 +27,25 @@ const MARGE_BAS := 40.0
 ## Narrative v2) ; la plaque grandit vers le haut au besoin (choix).
 const HAUTEUR := 168.0
 const CHEVAUCHEMENT := 24.0
+## Disposition « haut » : la plaque se pose en haut de l'écran (le cartouche reste à cheval).
+const MARGE_HAUT := 56.0
+## Mode nu (narration, disposition « discrete ») : pas de plaque, texte centré sur un voile bas,
+## sous un filet — losange — filet. Largeur du texte : 1920 − 2 × MARGE_X_NUE.
+const MARGE_X_NUE := 330.0
+const VOILE := 470.0
+const VOILE_NU := 300.0
+const DISPOSITIONS := ["bas", "haut", "discrete"]
+
+## Disposition de la scène (clé « boite » d'une mise en scène du fichier jeu, GD 02/12) :
+##   bas      : plaque en bas (défaut) ; la narration seule passe en mode nu ;
+##   haut     : plaque en haut de l'écran, quand le bas de l'image porte l'action ;
+##   discrete : cinés dirigées, toutes les répliques en mode nu (nom en tête, en or).
+## Les choix gardent toujours la plaque.
+var disposition := "bas":
+	set(v):
+		disposition = v if v in DISPOSITIONS else "bas"
+		if is_node_ready():
+			_disposer()
 
 @export var caracteres_par_seconde := 45.0
 
@@ -50,6 +69,9 @@ var _suite: Chevron
 var _clignote := 0.0
 ## Type de l'événement précédent : un choix qui suit une réplique la garde au-dessus des options.
 var _precedent := ""
+## Ligne affichée sans plaque (mode nu).
+var _nu := false
+var _degrade_voile: GradientTexture2D
 
 
 func _ready() -> void:
@@ -66,6 +88,7 @@ func _ready() -> void:
 	gt.width = 4
 	gt.height = 128
 	_voile.texture = gt
+	_degrade_voile = gt
 	_voile.stretch_mode = TextureRect.STRETCH_SCALE
 	_voile.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_voile.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -101,6 +124,8 @@ func _ready() -> void:
 	_texte.add_theme_constant_override("shadow_offset_y", 1)
 	_texte.add_theme_constant_override("shadow_offset_x", 0)
 	_texte.add_theme_constant_override("line_separation", 4)
+	# Les lignes sont coupées sur le texte entier : un mot ne saute pas de ligne en s'écrivant.
+	_texte.visible_characters_behavior = TextServer.VC_CHARS_AFTER_SHAPING
 	_texte.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	vb.add_child(_texte)
 	_choix = VBoxContainer.new()
@@ -111,12 +136,9 @@ func _ready() -> void:
 	_trait.hide()
 	vb.add_child(_trait)
 	_suite = Chevron.new()
-	# Dans le coin bas droit de la plaque, à l'intérieur du double filet.
-	_suite.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	_suite.offset_left = -MARGE_X - 80
-	_suite.offset_top = -MARGE_BAS - 56
-	_suite.offset_right = -MARGE_X - 52
-	_suite.offset_bottom = -MARGE_BAS - 30
+	# Dans le coin bas droit de la plaque, à l'intérieur du double filet (placé dans _process).
+	_suite.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	_suite.size = Vector2(28, 26)
 	_suite.hide()
 	add_child(_suite)
 	# Cartouche du locuteur, à cheval sur le bord haut de la plaque.
@@ -143,6 +165,7 @@ func _ready() -> void:
 	hb.add_child(_vox)
 	_cartouche.hide()
 	add_child(_cartouche)
+	_disposer()
 	hide()
 
 
@@ -164,6 +187,10 @@ func reprendre() -> void:
 func _process(delta: float) -> void:
 	# Le cartouche suit le bord haut de la plaque, qui grandit vers le haut.
 	_cartouche.position.y = _panneau.position.y - _cartouche.size.y + CHEVAUCHEMENT
+	# Chevron : coin bas droit de la plaque, ou centré sous le texte en mode nu.
+	var fin_p := _panneau.position + _panneau.size
+	_suite.position = Vector2(_panneau.position.x + _panneau.size.x / 2.0 - 14.0, fin_p.y + 2.0) \
+		if _nu else fin_p + Vector2(-80, -56)
 	if _delai_total > 0.0:
 		var avant := ceili(_delai_restant)
 		_delai_restant -= delta
@@ -217,8 +244,12 @@ func _suivant() -> void:
 	_precedent = e.type
 	match e.type:
 		"replique":
+			_nu = BoiteDialogue.ligne_nue(e, disposition)
+			_disposer()
 			_poser_nom(e)
 			_texte.text = BoiteDialogue.texte_affiche(e)
+			if _nu and not e.personnage.is_empty():
+				_texte.text = BoiteDialogue.nom_en_tete(e) + _texte.text
 			# Narration (sans locuteur) : italique gris chaud ; répliques et vox : texte clair.
 			_texte.add_theme_color_override("default_color",
 				StyleSchisme.NARRATION if e.personnage.is_empty() else StyleSchisme.TEXTE)
@@ -230,6 +261,11 @@ func _suivant() -> void:
 				_nom.text = ""
 				_cartouche.hide()
 				_texte.text = ""
+			# Le choix reprend toujours la plaque ; la question nue y garde son nom en tête.
+			_nu = false
+			_disposer()
+			_cartouche.visible = not _nom.text.is_empty() and _panneau.visible \
+				and not _texte.text.begins_with("[font")
 			_texte.visible_ratio = 1.0
 			for o in e.options:
 				var b := OptionChoix.new()
@@ -282,7 +318,7 @@ func _poser_nom(e: Dictionary) -> void:
 	var n := BoiteDialogue.nom_affiche(e)
 	_nom.text = n.trim_suffix(SUFFIXE_VOX) if vox else n
 	_vox.visible = vox
-	_cartouche.visible = not n.is_empty() and _panneau.visible
+	_cartouche.visible = not n.is_empty() and _panneau.visible and not _nu
 	# Le cartouche se recale sur la largeur du nom.
 	_cartouche.reset_size()
 
@@ -290,7 +326,65 @@ func _poser_nom(e: Dictionary) -> void:
 func _montrer_plaque(v: bool) -> void:
 	_panneau.visible = v
 	_voile.visible = v
-	_cartouche.visible = v and not _nom.text.is_empty()
+	_cartouche.visible = v and not _nom.text.is_empty() and not _nu
+
+
+## Ligne sans plaque : la narration (ni locuteur ni vox), ou toute réplique en disposition discrète.
+static func ligne_nue(e: Dictionary, dispo: String) -> bool:
+	return dispo == "discrete" or (e.personnage.is_empty() and e.humeur != "vox")
+
+
+## Nom du locuteur en tête d'une ligne nue : capitales Cinzel en or clair.
+static func nom_en_tete(e: Dictionary) -> String:
+	return "[font=%s][font_size=23][color=#%s]%s[/color][/font_size][/font]\u00A0\u00A0 " % [
+		StyleSchisme.POLICE_TITRE, StyleSchisme.OR_CLAIR.to_html(false), nom_affiche(e).to_upper()]
+
+
+## Pose la plaque (ou le mode nu), le voile et l'alignement selon la disposition et la ligne.
+func _disposer() -> void:
+	var haut := disposition == "haut"
+	var bord := 0.0 if haut else 1.0
+	var mx := MARGE_X_NUE if _nu else MARGE_X
+	_panneau.anchor_left = 0.0
+	_panneau.anchor_right = 1.0
+	_panneau.anchor_top = bord
+	_panneau.anchor_bottom = bord
+	_panneau.offset_left = mx
+	_panneau.offset_right = -mx
+	# Mode nu : hauteur du seul texte ; plaque : deux lignes au moins, qui grandit au besoin.
+	var h := 0.0 if _nu else HAUTEUR
+	if haut:
+		_panneau.grow_vertical = Control.GROW_DIRECTION_END
+		_panneau.offset_top = MARGE_HAUT
+		_panneau.offset_bottom = MARGE_HAUT + h
+	else:
+		_panneau.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		_panneau.offset_bottom = -MARGE_BAS
+		_panneau.offset_top = -(MARGE_BAS + h)
+	_panneau.nue = _nu
+	_panneau.filet_en_bas = haut
+	var sb := _panneau.get_theme_stylebox("panel") as StyleBoxEmpty
+	if _nu:
+		sb.content_margin_left = 0
+		sb.content_margin_right = 0
+		sb.content_margin_top = 4 if haut else 24
+		sb.content_margin_bottom = 24 if haut else 4
+	else:
+		sb.content_margin_left = 64
+		sb.content_margin_right = 64
+		sb.content_margin_top = 40
+		sb.content_margin_bottom = 26
+	_texte.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER if _nu else HORIZONTAL_ALIGNMENT_LEFT
+	# Voile : du côté de la plaque, plus court en mode nu.
+	var hv := VOILE_NU if _nu else VOILE
+	_voile.anchor_top = bord
+	_voile.anchor_bottom = bord
+	_voile.offset_top = 0.0 if haut else -hv
+	_voile.offset_bottom = hv if haut else 0.0
+	_degrade_voile.fill_from = Vector2(0, 1) if haut else Vector2(0, 0)
+	_degrade_voile.fill_to = Vector2(0, 0) if haut else Vector2(0, 1)
+	if _nu:
+		_cartouche.hide()
 
 
 static func texte_affiche(e: Dictionary) -> String:
