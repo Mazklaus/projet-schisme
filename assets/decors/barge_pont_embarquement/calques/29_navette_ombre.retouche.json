@@ -1,0 +1,13 @@
+{
+ "methode": "main",
+ "auteur": "TP4",
+ "date": "2026-12-02T10:30:00",
+ "sortie": "29_navette_ombre.png (+ 4k/)",
+ "force": 0.0,
+ "base": "rapport Blender avec/sans navette (ombre portée exacte de la navette 30K), gardé comme dessin",
+ "operation": "ombre_peinte.py : bords tremblés au pinceau (déformation basse fréquence 2-3 px), intérieur adouci (Kuwahara), touches horizontales dans la profondeur de l'ombre ; le blanc (sans effet) reste blanc ; écart moyen 0,5 %",
+ "note": "couche de multiplication : pas d'img2img possible sur un rapport d'ombre, d'où la méthode main",
+ "outils": "avant_tp4_exterieurs_2026-12-02/outils/ombre_peinte.py",
+ "sauvegarde": "avant_tp4_exterieurs_2026-12-02/",
+ "statut": "à valider DA"
+}
