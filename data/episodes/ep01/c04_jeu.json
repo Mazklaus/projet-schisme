@@ -174,42 +174,6 @@
       "_note": "Mêmes figures que le briefing (mêmes id : le briefing ne les repose pas), sans Vaskar, joué par le joueur. Pénombre : l'hololithe est éteint.",
       "figures": [
         {
-          "id": "capitaine_0",
-          "perso": "frere_capitaine",
-          "de": [
-            540,
-            860
-          ],
-          "regard": "haut"
-        },
-        {
-          "id": "capitaine_1",
-          "perso": "frere_capitaine",
-          "de": [
-            700,
-            800
-          ],
-          "regard": "haut"
-        },
-        {
-          "id": "capitaine_3",
-          "perso": "frere_capitaine",
-          "de": [
-            1220,
-            800
-          ],
-          "regard": "haut"
-        },
-        {
-          "id": "capitaine_4",
-          "perso": "frere_capitaine",
-          "de": [
-            1380,
-            860
-          ],
-          "regard": "haut"
-        },
-        {
           "id": "dremm",
           "perso": "dremm",
           "de": [
@@ -232,7 +196,8 @@
           "duree": 0.0,
           "_note": "GD 02/12 (retour DA) : l'hololithe est éteint pendant l'entrée jouable ; il s'allume au nœud du briefing"
         }
-      ]
+      ],
+      "_capitaines": "LD 02/12 : les figures frere_capitaine sont retirées (capitaines peints par TP2 dans barge_briefing, états pur / rire / main)."
     },
     "briefing": {
       "plan": [
@@ -262,42 +227,6 @@
       ],
       "figures": [
         {
-          "id": "capitaine_0",
-          "perso": "frere_capitaine",
-          "de": [
-            540,
-            860
-          ],
-          "regard": "haut"
-        },
-        {
-          "id": "capitaine_1",
-          "perso": "frere_capitaine",
-          "de": [
-            700,
-            800
-          ],
-          "regard": "haut"
-        },
-        {
-          "id": "capitaine_3",
-          "perso": "frere_capitaine",
-          "de": [
-            1220,
-            800
-          ],
-          "regard": "haut"
-        },
-        {
-          "id": "capitaine_4",
-          "perso": "frere_capitaine",
-          "de": [
-            1380,
-            860
-          ],
-          "regard": "haut"
-        },
-        {
           "id": "dremm",
           "perso": "dremm",
           "de": [
@@ -325,22 +254,6 @@
           ],
           "de_dos": true,
           "regard": "d"
-        },
-        {
-          "id": "capitaine_*",
-          "geste": "rire",
-          "apres_ligne": 5
-        },
-        {
-          "id": "capitaine_1",
-          "geste": "main_epaule",
-          "cible": "dremm",
-          "apres_ligne": 5
-        },
-        {
-          "id": "capitaine_*",
-          "geste": "tete_face",
-          "apres_ligne": 7
         },
         {
           "id": "dremm",
@@ -412,7 +325,28 @@
           "anim": "hololithe",
           "_note": "DA 30/11 : le calque 45 (v3b) seul, animé par shader ; plus d'hologramme horus_holo"
         }
-      ]
+      ],
+      "etat_decor": [
+        {
+          "etat": "rire",
+          "duree_s": 0.3,
+          "apres_ligne": 5,
+          "_note": "LD 02/12 : capitaines peints par TP2 (40_capitaines_rire, validé DA 17h16) ; le rire suit le pari d'Horus (ligne 4), plan briefing_rire"
+        },
+        {
+          "etat": "main",
+          "duree_s": 0.3,
+          "apres_ligne": 6,
+          "_note": "LD 02/12 : cap.1 pose la main gauche sur l'épaulière droite de Dremm (40_capitaines_main sous Dremm, 52_main_epaule au-dessus) ; Dremm doit être à (880, 790), cf. ctl_26a"
+        },
+        {
+          "etat": "pur",
+          "duree_s": 0.4,
+          "apres_ligne": 7,
+          "_note": "LD 02/12 : retour à 40_capitaines_defaut, « Les capitaines ne rient plus et se redressent »"
+        }
+      ],
+      "_capitaines": "LD 02/12 : les figures frere_capitaine sont retirées (capitaines peints par TP2 dans barge_briefing, états pur / rire / main)."
     },
     "approche": {
       "calques": [
