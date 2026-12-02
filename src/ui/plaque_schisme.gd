@@ -31,6 +31,18 @@ var opacite := 0.94:
 		opacite = v
 		queue_redraw()
 var ornements := true
+## Sans plaque (narration, mode discret de la boîte) : seul un filet — losange — filet centré,
+## en haut (ou en bas si « filet_en_bas »), sépare le texte de l'image.
+var nue := false:
+	set(v):
+		nue = v
+		queue_redraw()
+var filet_en_bas := false:
+	set(v):
+		filet_en_bas = v
+		queue_redraw()
+## Demi-largeur du filet de la plaque nue.
+const DEMI_FILET := 230.0
 
 
 func _init(f := Forme.PLAQUE, marges := Vector4(64, 36, 64, 30)) -> void:
@@ -63,6 +75,9 @@ static func contour(r: Rect2, forme_: int, coin := COIN) -> PackedVector2Array:
 
 
 func _draw() -> void:
+	if nue:
+		_dessiner_filet_nu()
+		return
 	var r := Rect2(Vector2.ZERO, size)
 	var pts := contour(r, forme)
 	var uvs := PackedVector2Array()
@@ -96,3 +111,14 @@ func _draw() -> void:
 		var m := o + Vector2(11, 11) * s
 		draw_colored_polygon(PackedVector2Array([m + Vector2(0, -2.8), m + Vector2(2.8, 0),
 			m + Vector2(0, 2.8), m + Vector2(-2.8, 0)]), StyleSchisme.OR)
+
+
+func _dessiner_filet_nu() -> void:
+	var c := Vector2(size.x / 2.0, size.y - 4.0 if filet_en_bas else 4.0)
+	var ombre := Color(0, 0, 0, 0.55)
+	for d in [-1.0, 1.0]:
+		draw_line(c + Vector2(d * 14.0, 1.0), c + Vector2(d * DEMI_FILET, 1.0), ombre, 1.0)
+		draw_line(c + Vector2(d * 14.0, 0.0), c + Vector2(d * DEMI_FILET, 0.0), Color(StyleSchisme.OR_TERNI, 0.9), 1.0)
+	var r := 5.0
+	draw_colored_polygon(PackedVector2Array([c + Vector2(0, -r), c + Vector2(r, 0), c + Vector2(0, r),
+		c + Vector2(-r, 0)]), StyleSchisme.OR)

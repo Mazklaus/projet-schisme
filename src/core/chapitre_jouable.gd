@@ -952,8 +952,12 @@ static func accord_du_fond(racine: Node2D, cle: String) -> Dictionary:
 
 ## « mises_en_scene » du fichier jeu : ce que fait l'entrée dans un nœud, sans toucher au .dlg
 ## de la narration (ambiance, musique, effets animés). « ambiances » : l'ambiance de chaque décor.
+## « boite » : disposition de la boîte de dialogue pour ce nœud (bas, haut, discrete ; voir
+## BoiteDialogue.disposition) ; un nœud sans clé la remet en bas.
 func _mise_en_scene_du_noeud(noeud: String) -> void:
 	var m = zones.get("mises_en_scene", {}).get(noeud)
+	if boite:
+		boite.disposition = String(m.get("boite", "bas")) if typeof(m) == TYPE_DICTIONARY else "bas"
 	if typeof(m) != TYPE_DICTIONARY:
 		return
 	if m.has("musique"):

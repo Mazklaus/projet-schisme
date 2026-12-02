@@ -203,6 +203,30 @@ python3 tools/son/encoder_ogg.py /tmp/wav_e2b assets/audio
 | `amb_e2_ateliers` | `amb_ateliers` | 7260 | ch. 6, les ateliers (`vs_ateliers`) | Compresseurs, pistolets à peinture lointains, outils sur la céramite, serfs qui s'appellent sans mots. 50 s |
 | `sfx_peinture_boucle` | `peinture_boucle` | 7270 | cabine de peinture visible | Boucle de 5 s : pistolet qui souffle, compresseur |
 
+### Épisode 2, cinés et effets visibles (`tools/son/generer_cines_ep02.py`, graines 7300 à 7399)
+
+D'après les feuilles de temps du Level Designer (`etude-heresie/episode-02/mise-en-scene/04-feuilles-de-temps-son.md`, 02/12). Chaque son est lancé par la mise en scène qui le montre ; les `_boucle` tiennent tant que l'effet vit. Le vent est absent.
+
+```
+python3 tools/son/generer_cines_ep02.py /tmp/wav_cines_e2
+python3 tools/son/encoder_ogg.py /tmp/wav_cines_e2 assets/audio
+```
+
+| Fichier | Fonction | Graine | Utilisé par | Description |
+|---|---|---|---|---|
+| `sfx_e2_tonnerre_01`, `sfx_e2_tonnerre_02`, `sfx_e2_tonnerre_03` | `tonnerre` | 7300–7302 | ch. 3, `murder_epines` état `orage`, éclairs aléatoires (3.1, 3.2) | Tonnerre lointain et roulant, sans claquement : deux ou trois roulements qui se chevauchent, assez sourds pour passer sous la mêlée et sous `mus_e2_sanguinius`. 2,8 à 3,8 s (+ queue) |
+| `sfx_e2_impact_sanguinius` | `impact_sanguinius` | 7310 | ciné 3.2, à 4 s : Sanguinius touche le sol | Choc sourd qu'on sent plus qu'on n'entend, la terre qui retombe ; rien de métallique. 1,8 s |
+| `sfx_e2_bannieres` | `bannieres` | 7320 | ciné 6.2, au carton du nom (8 s) | Cinq bannières en cascade de 0,3 s : le tissu lourd qui file, un claquement chacune ; la dernière finit tendue, sans retombée. 3,5 s |
+| `sfx_e2_vs_approche` | `vs_approche` | 7330 | ch. 1.1, `barge_galerie`, à l'entrée de la zone | Le *Vengeful Spirit* emplit la baie : grave qui monte, masses qui glissent, verrière qui vibre ; pic vers 7 s, éteint en 2 s. 10 s |
+| `sfx_e2_vox_coupe` | `vox_coupe` | 7340 | ch. 1.3, `vs_salle_briefing`, 4 fois (0 / 0,9 / 1,8 / 2,7 s) | Clic du contact, porteuse vox coupée net. 0,55 s |
+| `sfx_e2_grondement` | `grondement` | 7350 | ch. 1.3, à 7,5 s, sous le tremblement | Le vaisseau entier qui gronde : montée lente sur 4,5 s, la coque qui travaille, pas de pic final. 5,2 s |
+| `sfx_e2_salut_01`, `sfx_e2_salut_02`, `sfx_e2_salut_03` | `salut` | 7360–7362 | ch. 3.5, `murder_ciel`, à chaque feu (toutes les 0,6 s) | Salve de salut très lointaine : détonation sourde et écho dans les nuages, superposable. 1,5 s |
+| `sfx_e2_porte_loge` | `porte_loge` | 7370 | ch. 4.3, `vs_cales_loge_porte`, état `fermee` | Porte de cale : glissement lourd sur rails puis deux verrous, sec. 2,1 s |
+| `sfx_e2_lampe_gresille` | `lampe_gresille` | 7380 | ch. 4.4, `xenobia_coursive_nuit`, déclencheur x 1150 | Bourdon électrique à 100 Hz, crépitements, trois micro-coupures ; démarre net. 1,3 s |
+| `sfx_e2_psy_boucle` | `psy_boucle` | 7390 | ch. 5.5, `nikaea_tente`, la flamme d'Akhenet | Bourdonnement froid et aigu (partiels presque purs autour de 880 Hz), une pulsation par seconde, sans crépitement. Boucle exacte de 5 s |
+| `sfx_e2_peinture_boucle` | `peinture_boucle` | 7395 | ch. 6.3, `vs_ateliers`, zone libre | Fond de zone : pistolets à peinture au loin, plusieurs cabines qui se chevauchent, compresseur ; filtré, sans sifflement au premier plan. Boucle de 9 s |
+| `sfx_e2_flotte_boucle` | `flotte_boucle` | 7393 | ch. 6.5, `vs_galerie` état `detour` | Les cinq vaisseaux qui tournent : grave massif qui pivote d'un côté à l'autre, sans montée. Boucle exacte de 6 s |
+
 ### Cinématiques du ch. 4 de l'épisode 1 (`tools/son/generer_cines_ep01.py`, graines 9500 à 9594)
 
 Calés sur la feuille de temps du Level Designer (30/11). Chaque son est porté par l'élément de mise en scène qui le déclenche (clé « son »), sauf `amb_ep04_respiration` (`@ambiance` du nœud).
