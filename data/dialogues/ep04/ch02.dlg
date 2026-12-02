@@ -1,0 +1,225 @@
+// Épisode 4, chapitre 2 « Neuf mois » : répliques, v0.1 (Narrative Designer, 27/11).
+// Structure : ep04-sequenciers.md v0.1. Clés : ep04-game-design.md v0.1.
+// Angron : une silhouette lointaine, sans réplique ni gros plan. Varvarus : une annonce au vox (canon).
+// C2 (arbitrage du GD) : intervenir ne mène qu'à une bousculade, sans mort entre Légions.
+
+// ================================================================ 0. L'archive
+=== archive_ep04_ch2
+@decor archive
+@plan archive_dent
+> Une dent de métal, limée.
+-> cites_usines
+
+// ================================================================ 1. Les cités-usines
+=== cites_usines
+@decor auretia_cites_usines
+@jeu
+> Des tours de cuivre. Des fumées qui ne retombent jamais.
+> Sur le flanc voisin, les World Eaters. Au loin, une silhouette immense qui ne s'arrête jamais.
+FRÈRE (vox): Eux, ils ne font pas de prisonniers.
+FRÈRE (vox): Ils ne font même pas de morts propres.
+-> FIN
+
+=== poi_tank
+> Un char de la Technocratie, brûlé, la tourelle ouverte. Personne n'en est sorti.
+VASKAR: Ils ont tenu jusqu'au bout.
+-> FIN
+
+=== poi_corps
+> Des soldats de cuivre, alignés le long d'un mur. Quelqu'un les a couchés avec soin.
+VASKAR: Pas nous. Nous, on ne les couche plus.
+-> FIN
+
+// ================================================================ 2. Les prisonniers : C2
+=== world_eaters
+@decor auretia_place
+> Sur une place, des prisonniers à genoux, les mains liées.
+> Des World Eaters passent entre les rangs. Ils ne s'arrêtent pas.
+FRÈRE: Hol. Ce ne sont pas nos ordres. Ce ne sont pas nos frères.
+* Intervenir -> we_intervenir
+* Le signaler par la voie hiérarchique -> we_signaler
+* Détourner les yeux -> we_detourner
+*! 8 -> we_detourner
+
+=== we_intervenir
+~ choix_ep04_world_eaters = 1
+~ relation_dremm -= 1
+~ trait_vaskar_compassion += 1
+~ trait_vaskar_obeissance += 0
+~ trait_vaskar_orgueil += 0
+~ ep04_pente += -1
+> Vaskar s'avance entre un World Eater et le prisonnier suivant.
+> Un choc d'épaules. Des armes qui se lèvent, de part et d'autre. Personne ne tire.
+WORLD EATER: Recule, petit loup.
+> Le World Eater recule d'un pas, avec un sourire. Il laisse le prisonnier.
+> Les autres sont déjà morts.
+-> varvarus
+
+=== we_signaler
+~ choix_ep04_world_eaters = 2
+~ relation_dremm += 0
+~ trait_vaskar_compassion += 0
+~ trait_vaskar_obeissance += 1
+~ trait_vaskar_orgueil += 0
+VASKAR (vox): Capitaine. Les World Eaters exécutent des prisonniers, place nord.
+DREMM (vox): Noté. Ce sont des alliés, Hol. Tiens ton secteur.
+-> varvarus
+
+=== we_detourner
+~ choix_ep04_world_eaters = 3
+~ relation_dremm += 0
+~ trait_vaskar_compassion += 0
+~ trait_vaskar_obeissance += 0
+~ trait_vaskar_orgueil += 1
+~ ep04_pente += 1
+> Vaskar regarde ailleurs. Derrière lui, les tirs continuent, un par un.
+-> varvarus
+
+// ================================================================ 3. Varvarus
+=== varvarus
+@decor auretia_cites_usines
+FRÈRE (vox): Le commandant Varvarus est mort. Le front de l'Armée recule.
+KRENN: Un homme de l'Armée. Ils ne le graveront nulle part.
+* Dire son nom à voix haute -> varvarus_nom
+* « Un mortel de moins. » -> varvarus_mortel
+* Ne rien dire -> varvarus_silence
+
+=== varvarus_nom
+~ trait_vaskar_compassion += 1
+~ trait_vaskar_orgueil += 0
+VASKAR: Hektor Varvarus.
+KRENN: Voilà. Quelqu'un l'aura dit.
+-> stc
+
+=== varvarus_mortel
+~ trait_vaskar_compassion += 0
+~ trait_vaskar_orgueil += 1
+VASKAR: Un mortel de moins.
+KRENN: Tu parles comme ton capitaine, maintenant.
+-> stc
+
+=== varvarus_silence
+~ trait_vaskar_compassion += 0
+~ trait_vaskar_orgueil += 0
+> Personne ne dit le nom.
+-> stc
+
+// ================================================================ 4. Les STC
+=== stc
+// CANON : les STC de la Technocratie passent à l'Adept Regulus et au Mechanicum.
+@decor auretia_salle_stc
+@plan stc_caisses
+> Une salle propre. Des caisses scellées passent à des prêtres en robe rouge.
+> Vaskar est de garde. Dans les caisses, il n'y a pas d'arme. Seulement des plans.
+-> loge
+
+// ================================================================ 5. La loge
+=== loge
+@decor vs_quartiers_27
+-> loge_pour [si choix_ep03_loge == 1]
+-> loge_contre [si choix_ep03_loge == 2]
+FRÈRE DE LA LOGE: Tu viens quand, Hol ? Pas si. Quand.
+-> loge_choix
+
+=== loge_pour
+DREMM (assurance): Le chapelain a demandé après toi. Il y a une place près de lui.
+DREMM: Tu as voté pour le temple. Ça ne s'oublie pas.
+-> loge_choix
+
+=== loge_contre
+> Deux frères de la loge passent devant Vaskar. L'un d'eux lui tourne le dos.
+DREMM: Ils se souviennent de ton vote. Tous.
+DREMM: Quand entreras-tu, Hol ? Vraiment ?
+-> loge_choix
+
+=== loge_choix
+* « Quand je serai prêt. » -> loge_pret
+* « Bientôt. » -> loge_bientot
+
+=== loge_pret
+~ trait_vaskar_doute += 1
+~ trait_vaskar_fraternite += 0
+VASKAR: Quand je serai prêt.
+DREMM: Personne n'est prêt. On entre, et on le devient.
+-> krenn
+
+=== loge_bientot
+~ trait_vaskar_doute += 0
+~ trait_vaskar_fraternite += 1
+VASKAR: Bientôt.
+DREMM: Bientôt. Je retiens le mot.
+-> krenn
+
+// ================================================================ 6. Krenn (variante)
+=== krenn
+-> krenn_cachee [si choix_ep02_epauliere == 1]
+-> krenn_denonce [si choix_ep02_epauliere == 3]
+> Krenn nettoie son vieux bolter, pièce par pièce. Il ne dit rien.
+-> sefa
+
+=== krenn_cachee
+KRENN: L'épaulière. Elle est toujours sous le plancher.
+KRENN: Un jour, il faudra la rendre à quelqu'un.
+-> sefa
+
+=== krenn_denonce
+KRENN: Frère Hol.
+> Rien d'autre. Il ne l'appelle plus que par son grade.
+-> sefa
+
+// ================================================================ 7. Sefa
+=== sefa
+@decor vs_quartiers_sefa
+> Sefa a changé de cachette pour ses plaques. Elle n'écrit plus à la vue de tous.
+-> sefa_chapelain [si connait_sefa_chapelain == true]
+SEFA: Un frère de la loge a demandé à lire mes plaques. Poliment.
+-> sefa_choix
+
+=== sefa_chapelain
+SEFA: Le frère en gris. Celui de Xenobia. Il a demandé à lire mes plaques.
+SEFA: Il souriait.
+-> sefa_choix
+
+=== sefa_choix
+SEFA (ecoute): Qu'est-ce que je fais ?
+* Les cacher avec elle -> plaques_cacher
+* Les garder toi-même -> plaques_garder
+* « Donnez-les-lui. » -> plaques_donner
+
+=== plaques_cacher
+~ choix_ep04_plaques = 1
+~ relation_sefa += 1
+~ trait_vaskar_doute += 1
+~ trait_vaskar_compassion += 0
+~ trait_vaskar_obeissance += 0
+VASKAR: Les quartiers de la 27e ont un plancher. Il y a déjà quelque chose dessous.
+SEFA: Alors ça fera deux secrets au même endroit.
+-> neuf_mois
+
+=== plaques_garder
+~ choix_ep04_plaques = 2
+~ relation_sefa += 1
+~ trait_vaskar_doute += 0
+~ trait_vaskar_compassion += 1
+~ trait_vaskar_obeissance += 0
+VASKAR: Donnez-les-moi. Personne ne fouille un Astartes.
+SEFA: Personne. Pour l'instant.
+-> neuf_mois
+
+=== plaques_donner
+~ choix_ep04_plaques = 3
+~ relation_sefa -= 1
+~ trait_vaskar_doute += 0
+~ trait_vaskar_compassion += 0
+~ trait_vaskar_obeissance += 1
+VASKAR: Donnez-les-lui. On ne refuse rien à la loge.
+SEFA: Je vois.
+> Elle range les plaques. Pas toutes, peut-être.
+-> neuf_mois
+
+// ================================================================ 8. Neuf mois
+=== neuf_mois
+@decor auretia_cites_usines
+@plan usines_eteintes
+@carton 5.5 La Technocratie a duré neuf mois. Ses plans, beaucoup plus.
+-> FIN

@@ -1,0 +1,96 @@
+// Épisode 4, chapitre 4 « La brèche » : répliques, v0.1 (Narrative Designer, 27/11). POV : Akhenet Sor.
+// Structure : ep04-sequenciers.md v0.1. Clés : ep04-game-design.md v0.1.
+// Le seul éclat de l'épisode : la lumière change de couleur. Ni Warp, ni toile, ni voix, ni démon à l'écran.
+// Terra n'est pas montrée : une seule phrase de l'archive. Magnus ne parle pas.
+
+// ================================================================ 0. Le sort
+=== sort
+@decor tizca_pyramide
+@plan pyramide_lumiere
+> La lumière monte dans la pyramide. Les miroirs la renvoient, de plus en plus haut.
+> Puis elle hésite. Elle baisse. Le sort va échouer.
+> Puis quelque chose répond.
+@lumiere couleur_fausse
+> La lumière devient trop forte. D'une couleur qui n'a pas de nom.
+-> sort_cercle [si choix_ep04_cercle == 1]
+// Défaut (garde ou refus) : il voit la lumière depuis dehors.
+@decor tizca_nuit
+> Dehors, au-dessus de la pyramide, la lumière n'a pas la bonne couleur.
+AKHENET: Ce n'est pas la sienne.
+-> silence
+
+=== sort_cercle
+@effet akhenet_yeux
+@plan serre:akhenet
+> Un instant, les yeux d'Akhenet ne sont plus les siens.
+AKHENET: Ce n'était pas lui. Ce qui a répondu, ce n'était pas lui.
+-> silence
+
+// ================================================================ 1. Le silence
+=== silence
+@decor tizca_pyramide
+@plan magnus_loin
+> Au centre, la silhouette rouge rouvre les yeux.
+> Elle ne dit rien. Personne n'ose parler à sa place.
+-> archive_breche
+
+// ================================================================ 2. L'archive
+=== archive_breche
+@decor archive
+@plan archive_cristal
+@carton 7.5 Sous le Palais, quelque chose s'est brisé, cette nuit-là. Personne ne m'a jamais dit quoi.
+-> nouvelle
+
+// ================================================================ 3. La nouvelle
+=== nouvelle
+@decor tizca_ville
+@titre 3 Des jours plus tard.
+FRÈRE THOUSAND SONS: L'Empereur n'a pas écouté. Il a renvoyé notre père.
+FRÈRE THOUSAND SONS: Le Roi Loup vient le chercher. Pour le ramener sur Terra.
+AKHENET: Le ramener.
+FRÈRE THOUSAND SONS: Seulement le ramener.
+-> attente
+
+// ================================================================ 4. L'attente : C4
+=== attente
+@decor tizca_nuit
+@jeu
+> Tizca, la nuit. Les pyramides brillent comme si de rien n'était.
+-> FIN
+
+=== jugement
+> Sur les remparts, des frères regardent le ciel. Personne ne sait ce qu'il attend.
+AKHENET: Que faire, en attendant un loup ?
+* Préparer les défenses de Tizca -> attente_defenses
+* Écrire à Bjarn -> attente_lettre
+* Faire confiance à l'Empereur -> attente_confiance
+
+=== attente_defenses
+~ choix_ep04_attente = 1
+~ trait_akhenet_fraternite += 1
+~ trait_akhenet_doute += 0
+~ trait_akhenet_obeissance += 0
+AKHENET: On fait l'inventaire des armes. Toutes. Ce soir.
+FRÈRE THOUSAND SONS: Contre qui ? Ce sont des frères.
+AKHENET: Justement.
+-> FIN
+
+=== attente_lettre
+~ choix_ep04_attente = 2
+~ trait_akhenet_fraternite += 0
+~ trait_akhenet_doute += 1
+~ trait_akhenet_obeissance += 0
+> Il écrit, lentement, en gothique bas. Ce que son père a voulu faire. Pourquoi.
+AKHENET: « Si on doit se battre, je te le dis en face. Mais lis d'abord ceci. »
+> La lettre part avec un vaisseau marchand. Rien ne dit qu'elle arrivera.
+-> FIN
+
+=== attente_confiance
+~ choix_ep04_attente = 3
+~ trait_akhenet_fraternite += 0
+~ trait_akhenet_doute += 0
+~ trait_akhenet_obeissance += 1
+AKHENET: Il nous jugera. Il ne nous frappera pas.
+FRÈRE THOUSAND SONS: Tu le crois ?
+AKHENET: Il faut bien que quelqu'un le croie.
+-> FIN

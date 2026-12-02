@@ -1,0 +1,116 @@
+// Épisode 4, chapitre 3 « Tizca » : répliques, v0.1 (Narrative Designer, 27/11). POV : Akhenet Sor.
+// Structure : ep04-sequenciers.md v0.1. Clés : ep04-game-design.md v0.1 (trait_akhenet_<nom>).
+// Chapitre parallèle, daté de l'année seulement. Magnus : de loin, une silhouette rouge, sans réplique inventée.
+// Ahriman et les capitaines des Thousand Sons : en arrière-plan, jamais nommés.
+
+// ================================================================ 0. L'archive
+=== archive_ep04_ch3
+@decor archive
+@plan archive_cristal
+> Un éclat de cristal, encore tiède sous la lampe.
+@carton 3.5 004.M31. Ailleurs, encore.
+-> tizca
+
+// ================================================================ 1. Tizca
+=== tizca
+@decor tizca_ville
+@jeu
+> Tizca. Des pyramides de cristal sous un soleil blanc. Des bibliothèques ouvertes sur la rue.
+AKHENET: Je suis revenu de Nikaea. La ville, elle, n'en a jamais entendu parler.
+-> FIN
+
+=== poi_bibliotheque
+> Une bibliothèque de cristal. Des enfants récitent les étoiles par cœur.
+AKHENET: Ils apprennent plus vite que nous. Ils n'ont pas encore peur.
+-> FIN
+
+=== poi_adepte
+> Un adepte, assis en tailleur, fait tourner une sphère de lumière au-dessus de ses mains.
+ADEPTE: Le décret parle des Librarius, frère. Pas de ce que nous sommes.
+-> FIN
+
+// ================================================================ 2. Le décret (variante)
+=== decret
+-> decret_garde [si choix_ep02_decret == 2]
+// Défaut (1) : Akhenet ne touche plus à son don.
+> Akhenet regarde un frère faire danser une lumière bleue. Il se détourne.
+AKHENET: J'ai promis. Pour lui. Je tiendrai.
+-> transe
+
+=== decret_garde
+> Seul, dans une galerie. Akhenet ouvre la main. La lumière bleue danse, puis il la cache.
+AKHENET: Personne ne l'a interdit ici. Pas vraiment.
+-> transe
+
+// ================================================================ 3. La transe
+=== transe
+@plan magnus_marches
+> En haut des marches de la grande pyramide, une silhouette rouge, immense. Immobile.
+> Leur père est sorti d'une longue transe. Il n'a encore parlé à personne.
+FRÈRE THOUSAND SONS: On dit qu'il a vu le Maître de Guerre. Qu'il l'a vu tomber.
+FRÈRE THOUSAND SONS: Et les astropathes ne passent plus. Une tempête, partout.
+AKHENET: Alors il ira lui-même. Il va toujours lui-même.
+-> pyramide
+
+// ================================================================ 4. La pyramide
+=== pyramide
+@decor tizca_pyramide
+@jeu
+> Des miroirs à perte de vue. Les adeptes entrent un à un et prennent place.
+> Au centre, très loin, le rouge de leur père.
+-> FIN
+
+// ================================================================ 5. Le cercle : C3
+=== cercle
+> Le cercle se forme. Un adepte tend la main vers Akhenet. Il reste une place.
+ADEPTE: Il a besoin de nous tous. Il veut prévenir Terra.
+-> cercle_serment [si choix_ep02_decret == 1]
+* Rejoindre le cercle -> cercle_rejoindre
+* Monter la garde dehors -> cercle_garde
+* Refuser au nom du décret -> cercle_refuser
+
+=== cercle_serment
+AKHENET: J'ai juré, à Nikaea. Devant les dix-huit.
+* Rejoindre le cercle -> cercle_rejoindre
+* Monter la garde dehors -> cercle_garde
+* Refuser au nom du décret -> cercle_refuser
+
+=== cercle_rejoindre
+~ choix_ep04_cercle = 1
+~ connait_akhenet_volonte = true
+~ trait_akhenet_orgueil += 1
+~ trait_akhenet_fraternite += 0
+~ trait_akhenet_obeissance += 0
+-> cercle_rejoindre_serment [si choix_ep02_decret == 1]
+> Akhenet prend la main tendue. La lumière bleue sort de lui sans qu'il l'appelle.
+@carton 3 Magnus le saura.
+-> FIN
+
+=== cercle_rejoindre_serment
+AKHENET: Pour lui, j'ai promis. Pour lui, je romps.
+> Il prend la main tendue. La lumière revient, comme si elle n'était jamais partie.
+@carton 3 Magnus le saura.
+-> FIN
+
+=== cercle_garde
+~ choix_ep04_cercle = 2
+~ connait_akhenet_volonte = false
+~ trait_akhenet_orgueil += 0
+~ trait_akhenet_fraternite += 1
+~ trait_akhenet_obeissance += 0
+AKHENET: Quelqu'un doit garder la porte. Allez.
+> Il sort. Derrière lui, les miroirs s'allument.
+@carton 3 Personne ne le saura.
+-> FIN
+
+=== cercle_refuser
+~ choix_ep04_cercle = 3
+~ connait_akhenet_volonte = false
+~ trait_akhenet_orgueil += 0
+~ trait_akhenet_fraternite += 0
+~ trait_akhenet_obeissance += 1
+AKHENET: Non. Le décret vaut aussi pour cette nuit.
+ADEPTE: Alors tu le laisses seul.
+> Akhenet sort de la pyramide sans se retourner.
+@carton 3 Personne ne le saura.
+-> FIN

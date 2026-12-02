@@ -1,0 +1,223 @@
+// Épisode 4, chapitre 1 « La Technocratie » : répliques, v0.1 (Narrative Designer, 27/11).
+// Structure : ep04-sequenciers.md v0.1. Clés : ep04-game-design.md v0.1 (numéro = place, défaut en dernier).
+// Horus ne tue personne à l'écran : la mort du Fabricator Consul reste hors champ (canon : sur son ordre).
+// Loken : seulement une rumeur chez les Dixièmes. La garde de la Brotherhood est anonyme.
+
+// ================================================================ 0. L'archive
+=== archive_ep04_ch1
+~ ep04_pente = 0
+@decor archive
+@plan archive_engrenage
+> Un engrenage de cuivre, noirci, gros comme une paume.
+@carton 5.5 004.M31. Une guerre pour une arme que personne n'a vue.
+-> pente_report
+
+// ================================================================ Report du palier de l'épisode 3 (non affiché)
+=== pente_report
+-> pente_report_plus [si choix_ep03_pente == 1]
+-> pente_report_moins [si choix_ep03_pente == 3]
+-> audience
+=== pente_report_plus
+~ ep04_pente += 1
+-> audience
+=== pente_report_moins
+~ ep04_pente += -1
+-> audience
+
+// ================================================================ 1. L'audience
+=== audience
+@decor vs_salle_audience
+@plan audience_loin
+> La délégation de la Technocratie auretienne. Des armures de cuivre, des visages fiers.
+> Au fond de la salle, très loin, le Maître de Guerre, sur son trône d'apparat.
+-> audience_dedans [si choix_ep03_pente == 1]
+-> audience_porte [si choix_ep03_pente == 3]
+// Défaut (lisière) : Vaskar est dans la coursive, il voit la salle par la porte.
+> Vaskar est dans la coursive. Par la porte, il voit le Consul s'incliner.
+-> salle_videe
+
+=== audience_dedans
+> La 27e forme la garde d'honneur. Vaskar est à vingt pas du trône.
+DREMM (assurance): Il nous a choisis, Hol. Après Davin, il nous a choisis.
+-> salle_videe
+
+=== audience_porte
+DREMM: Il a demandé que tu restes à la porte.
+VASKAR: Pourquoi ?
+DREMM: Il ne l'a pas dit.
+-> salle_videe
+
+// ================================================================ 2. La salle vidée
+=== salle_videe
+> Les portes se ferment. Un temps.
+> Quand elles se rouvrent, la salle est vide. Le Consul n'en ressort pas.
+* Regarder la porte qui se ferme -> videe_regarder
+* Ne rien demander -> videe_rien
+
+=== videe_regarder
+~ trait_vaskar_doute += 1
+~ trait_vaskar_obeissance += 0
+@plan serre:vaskar
+> Vaskar regarde la porte longtemps. Personne d'autre ne la regarde.
+-> arme
+
+=== videe_rien
+~ trait_vaskar_doute += 0
+~ trait_vaskar_obeissance += 1
+> Vaskar regarde droit devant lui. C'est ce qu'on attend d'un garde.
+-> arme
+
+=== arme
+@decor vs_quartiers_27
+DREMM: Ils cachaient une arme. Il ne la laissera pas en de telles mains.
+KRENN: Quelqu'un l'a vue, cette arme ?
+* « Le Maître de Guerre ne ment pas. » -> arme_orgueil
+* « Toi aussi, tu doutes ? » -> arme_fraternite
+* Ne rien dire -> arme_silence
+
+=== arme_orgueil
+~ choix_ep04_arme = 1
+~ trait_vaskar_orgueil += 1
+~ trait_vaskar_fraternite += 0
+VASKAR: Le Maître de Guerre ne ment pas, sergent.
+KRENN: Alors tant mieux. Ça fera un problème de moins.
+-> ordre
+
+=== arme_fraternite
+~ choix_ep04_arme = 2
+~ trait_vaskar_orgueil += 0
+~ trait_vaskar_fraternite += 1
+VASKAR: Toi aussi, tu doutes ?
+KRENN: Moi, je pose des questions. C'est tout ce qui me reste.
+-> ordre
+
+=== arme_silence
+~ choix_ep04_arme = 3
+~ trait_vaskar_orgueil += 0
+~ trait_vaskar_fraternite += 0
+> Krenn attend une réponse. Il n'en vient pas.
+-> ordre
+
+// ================================================================ 3. L'ordre
+=== ordre
+DREMM (vox): La garde du Consul, à bord. Toute la garde. Ordre du Maître de Guerre.
+-> ordre_trone [si choix_ep02_trone == 2]
+-> coursives
+
+=== ordre_trone
+> Vaskar (pensée) : Il aime ça.
+-> coursives
+
+// ================================================================ 4. Les coursives
+=== coursives
+@decor vs_coursives_service
+@jeu
+> Les coursives de service, sous l'alarme rouge. La guerre dans sa propre maison.
+FRÈRE (vox): Ils se battent bien. Pour des mortels, ils se battent bien.
+-> coursives_venn [si choix_ep02_venn == 3]
+-> FIN
+
+=== coursives_venn
+// Seulement si Venn a été couvert aux Whisperheads. Le seul signe : les yeux.
+> Devant, Venn avance plus vite que tous les autres.
+@plan serre:venn
+> Ses yeux ne clignent plus.
+-> FIN
+
+// Petit choix : le frère blessé (pendant le jeu).
+=== frere_blesse
+> Un frère de l'escouade, à terre, l'armure percée au flanc. Il tend la main.
+* Le porter -> blesse_porter
+* Continuer -> blesse_continuer
+*! 5 -> blesse_continuer
+
+=== blesse_porter
+~ trait_vaskar_fraternite += 1
+> Vaskar le hisse contre la paroi, à l'abri.
+FRÈRE: Des mortels. Par la Lune. Des mortels.
+-> FIN
+
+=== blesse_continuer
+~ trait_vaskar_fraternite += 0
+> Vaskar passe. Derrière lui, un autre frère s'arrête.
+-> FIN
+
+// ================================================================ 5. La garde qui se rend : C1
+=== garde_reddition
+> Au bout de la coursive, un garde de la Brotherhood jette son arme. Il retire son casque.
+> Un homme jeune.
+GARDE: Je n'ai rien fait. Aucun de nous n'a rien fait.
+-> garde_ton_sec [si trait_vaskar_obeissance >= 3]
+-> garde_ton_bas [si trait_vaskar_compassion >= 3]
+VASKAR: À genoux.
+-> garde_choix
+
+=== garde_ton_sec
+VASKAR: À genoux. Les mains derrière la tête.
+-> garde_choix
+
+=== garde_ton_bas
+VASKAR: À genoux. Doucement. Personne ne regarde.
+-> garde_choix
+
+=== garde_choix
+* Le faire prisonnier -> garde_prisonnier
+* Le laisser fuir par l'écoutille -> garde_fuite
+* Exécuter l'ordre -> garde_executer
+*! 8 -> garde_executer
+
+=== garde_prisonnier
+~ choix_ep04_garde = 1
+~ relation_dremm -= 1
+~ trait_vaskar_compassion += 1
+~ trait_vaskar_doute += 0
+~ trait_vaskar_obeissance += 0
+VASKAR: Debout. Tu viens avec moi. Le capitaine décidera.
+> Le garde se lève. Il ne croit pas encore qu'il est vivant.
+@carton 3 Dremm s'en souviendra.
+-> rumeur
+
+=== garde_fuite
+~ choix_ep04_garde = 2
+~ relation_dremm += 0
+~ trait_vaskar_compassion += 0
+~ trait_vaskar_doute += 1
+~ trait_vaskar_obeissance += 0
+~ ep04_pente += -1
+> Vaskar ouvre l'écoutille de maintenance. Il montre le noir, d'un signe de tête.
+VASKAR: Va. Et ne remonte jamais.
+@carton 3 Personne ne le saura.
+-> rumeur
+
+=== garde_executer
+~ choix_ep04_garde = 3
+~ relation_dremm += 1
+~ trait_vaskar_compassion += 0
+~ trait_vaskar_doute += 0
+~ trait_vaskar_obeissance += 1
+~ ep04_pente += 1
+> Un seul tir. Le casque roule jusqu'aux pieds de Vaskar.
+-> rumeur
+
+// ================================================================ 6. La rumeur
+=== rumeur
+@decor vs_quartiers_27
+> Plus tard. Des frères de la Dixième parlent bas, près du sas.
+FRÈRE DE LA DIXIÈME: Notre capitaine dit qu'il n'y a jamais eu d'arme.
+FRÈRE DE LA DIXIÈME: Il le dit tout bas. Mais il le dit.
+-> rumeur_prisonnier [si choix_ep04_garde == 1]
+-> declaration
+
+=== rumeur_prisonnier
+DREMM: Ton prisonnier. Ils l'ont exécuté quand même. Ordre du Maître de Guerre.
+@plan serre:vaskar
+> Dremm ne regarde pas Vaskar en le disant.
+-> declaration
+
+// ================================================================ 7. La déclaration de guerre
+=== declaration
+@decor vs_galerie
+@plan flotte_guerre
+> Une annonce sur tous les vox. La Technocratie a trahi. La flotte part.
+> Plus personne ne parle de l'arme.
+-> FIN
