@@ -218,6 +218,7 @@ static func appliquer_choix(d: Dictionary, choix: Dictionary) -> Dictionary:
 func construire(d: Dictionary, dossier: String) -> void:
 	perso = StringName(d.get("perso", ""))
 	# Côté vers lequel regarde tete_face (« g » / « d ») : figures { "regard": … } des fiches LD.
+	set_meta("vue_rig", String(d.get("vue", "")))
 	if d.has("regard_tete_face"):
 		set_meta("regard_tete_face", String(d.regard_tete_face))
 	# Lumière de la scène déjà peinte dans les pièces : IntegrationFigure ne fait pas l'accord de

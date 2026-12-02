@@ -200,3 +200,5 @@ func test_visage_astartes_hors_accord_os() -> void:
 	assert_false(IntegrationFigure.est_visage_astartes("astartes", "tete_casque"))
 	assert_false(IntegrationFigure.est_visage_astartes("astartes", "torse"))
 	assert_false(IntegrationFigure.est_visage_astartes("humain", "tete"))
+	assert_false(IntegrationFigure.est_visage_astartes("astartes", "tete", "pied_dos"), "de dos : nuque accordée")
+	assert_true(IntegrationFigure.est_visage_astartes("astartes", "tete_face", "pied_dos"))

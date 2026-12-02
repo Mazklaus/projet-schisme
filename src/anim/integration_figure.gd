@@ -388,8 +388,12 @@ static func camera_du_decor(d: Decor25D) -> Dictionary:
 ## Pièce dont la peau est traitée comme telle : toutes chez un humain (mains, visage), la tête
 ## seule chez un Astartes (gantelets, armure ivoire : jamais de la peau).
 ## Pièce de visage d'un Astartes, hors de l'accord os (le casque, lui, est de l'armure).
-static func est_visage_astartes(type_rig: String, piece: String) -> bool:
+## De dos, « tete » est la nuque et les cheveux : accordée (sinon une bague de peau rose au cou,
+## DA 02/12 sur Vaskar dos v3) ; tete_face (tête tournée) reste un visage.
+static func est_visage_astartes(type_rig: String, piece: String, vue_rig := "") -> bool:
 	if type_rig != "astartes":
+		return false
+	if piece == "tete" and vue_rig.ends_with("dos"):
 		return false
 	return piece in ["tete", "tete_face"] or piece.begins_with("yeux")
 
@@ -487,7 +491,7 @@ func _preparer() -> void:
 		var pp := 1.0 if peut_porter_peau(rig.type_rig, String(n)) else 0.0
 		s.set_instance_shader_parameter("peut_peau", pp)
 		s.set_instance_shader_parameter("piece_tete", 1.0 if String(n).begins_with("tete") else 0.0)
-		var visage := 1.0 if est_visage_astartes(rig.type_rig, String(n)) else 0.0
+		var visage := 1.0 if est_visage_astartes(rig.type_rig, String(n), String(rig.get_meta("vue_rig", ""))) else 0.0
 		s.set_instance_shader_parameter("piece_visage", visage)
 		for c in s.get_children():
 			if c is Sprite2D:
