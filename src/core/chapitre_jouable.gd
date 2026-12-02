@@ -2376,8 +2376,13 @@ func _construire_ecran_fin(titre: String, rappel: String) -> Control:
 		var sep := Control.new()
 		sep.custom_minimum_size.y = 4
 		vb.add_child(sep)
-		var a := StyleSchisme.surtitre(annonce.texte, 18, 70.0)
+		var a := StyleSchisme.surtitre(annonce.texte, 16, 70.0)
 		a.name = "Annonce"
+		# Promesse discrète, pas un second titre (DA 02/12) : or terni, un cran sous le surtitre,
+		# à 70 % ; pleine intensité seulement pour le bouton « Épisode N ».
+		for l in a.find_children("*", "Label", false, false):
+			l.add_theme_color_override("font_color", StyleSchisme.OR_TERNI)
+		a.modulate.a = 0.7
 		vb.add_child(a)
 		if annonce.jouable:
 			var b := Button.new()
