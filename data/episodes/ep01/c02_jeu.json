@@ -375,8 +375,8 @@
           "id": "vaskar",
           "perso": "vaskar",
           "de": [
-            590,
-            910
+            640,
+            912
           ],
           "_point": "LD 02/12 : au premier plan à gauche, face à Krenn assis à droite (le brasero entre eux) ; à 700 il paraissait « comme un enfant » (DA), et le milieu gauche est laissé aux joueurs de dés peints par TP4"
         },
@@ -384,10 +384,10 @@
           "id": "dremm",
           "perso": "dremm",
           "de": [
-            430,
-            905
+            340,
+            915
           ],
-          "_point": "LD 02/12 : au premier plan, à gauche de Vaskar, regard à droite vers Krenn"
+          "_point": "LD 02/12 : au sol au premier plan, à gauche de Vaskar, regard à droite vers Krenn ; écarté de 300 px pour ne pas se fondre avec Vaskar (DA)"
         }
       ]
     },
