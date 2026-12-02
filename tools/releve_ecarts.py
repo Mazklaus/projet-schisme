@@ -128,12 +128,13 @@ def ecrire(dossier, racine, d, narr, hors):
                  + l["texte"].replace("|", "/") + " |")
     L += ["", "## Répliques dont le locuteur n'est pas à l'écran", "",
           "Ni figure dans le cadre ni gros plan, hors vox : souvent un hors-champ voulu, parfois une figure "
-          "manquante.", "", "| Image | Décor | Chapitre › nœud | Locuteur | Dans le cadre | Réplique |",
-          "|---|---|---|---|---|---|"]
+          "manquante (ou peinte dans le décor : colonne « Décor peint »).", "",
+          "| Image | Décor | Chapitre › nœud | Locuteur | Dans le cadre | Décor peint | Réplique |",
+          "|---|---|---|---|---|---|---|"]
     for l in hors:
         L.append(f"| images/{Path(l['image']).stem}.jpg | {l.get('decor') or ''} | {l['chapitre']} › {l['noeud']} | "
                  f"{l['personnage']} | {', '.join(l.get('figures', [])) or '(personne)'} | "
-                 + l["texte"].replace("|", "/") + " |")
+                 f"{'oui' if l.get('peints') else 'non'} | " + l["texte"].replace("|", "/") + " |")
     (dossier / "ecarts.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     return fichiers
 
