@@ -356,6 +356,12 @@
           ],
           "_point": "point de rig (GD 30/11) calé par le LD ; Lead 30/11 : Vaskar retiré de la peinture de vs_galerie (aval DA), le rig est posé"
         }
+      ],
+      "etats": [
+        [
+          "orbite",
+          0.0
+        ]
       ]
     },
     "retour_krenn": {
@@ -465,6 +471,36 @@
         "sortie_s": 0.8,
         "_note": "Plan des trophées (choix_ep01_plaque == 2) : la plaque entre le croc d'ork et la bannière brûlée. TP2 v2b sur rendu CA1, commande GD 30/11."
       }
+    },
+    "depart_verriere": {
+      "etats": [
+        [
+          "arrachement",
+          1.5
+        ]
+      ],
+      "figures": [
+        {
+          "id": "dremm",
+          "perso": "dremm",
+          "de": [
+            1010,
+            820
+          ],
+          "_point": "point de rig (GD 30/11) calé par le LD ; Lead 30/11 : Vaskar retiré de la peinture de vs_galerie (aval DA), le rig est posé",
+          "regard": "gauche"
+        },
+        {
+          "id": "vaskar",
+          "perso": "vaskar",
+          "de": [
+            816,
+            820
+          ],
+          "_point": "point de rig (GD 30/11) calé par le LD ; Lead 30/11 : Vaskar retiré de la peinture de vs_galerie (aval DA), le rig est posé"
+        }
+      ],
+      "_note": "Lead 02/12 (CA2, flotte v2) : la flotte s'arrache, 10_flotte_verriere (tuyères à plein, traînées) remplace 10_flotte en fondu de 1,5 s"
     }
   },
   "depart": {

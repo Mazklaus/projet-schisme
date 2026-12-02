@@ -1,32 +1,14 @@
 {
-  "calque": "10_flotte",
-  "decor": "vs_galerie",
-  "statut": "fini_sans_peindre_plan",
-  "auteur": "TP4",
-  "date": "2026-11-30",
-  "methode": "A (base Blender CA2 vaisseau_or.py + img2img ControlNet profondeur, sans peindre_plan)",
-  "force": 0.5,
-  "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/vs_galerie/base3d_vaisseau_or/profondeur.png",
-  "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/vs_galerie/base3d_vaisseau_or/10_flotte_eclaire.png",
-  "reglages": {
-    "vaisseau_or": {
-      "force": 0.5,
-      "controle": 0.6,
-      "largeur": 1024,
-      "lumiere": 10,
-      "couleur": 0.6,
-      "graine": 81,
-      "invite": "colossal gothic battleship in space, hull of dark tarnished patinated gold and old brass, ram prow, buttressed flanks, stepped bridge towers, warm grazing light glinting on worn gold, deep shadows, oil painting, painterly"
-    },
-    "flotte_ivoire": {
-      "force": 0.0,
-      "note": "vaisseaux trop petits (60-110 px en 4k) : la diffusion à 0,4 les détruisait ; base recollée à 100 %, teinte légèrement tirée vers l'os ; v2 (CA2 30/11 19h) : brume légère sur les ivoire seuls (brume_ivoire.py : arêtes adoucies 30 %, contraste local -15 %, 15 % vers #141A24), vaisseau d'or inchangé"
-    }
-  },
-  "invite_negative": "spires, church, cathedral, cross, eagle, aquila, text, letters, skull, yellow, new light sources, glowing windows, neon, planet, 3d render, cgi, plastic, toy",
-  "post": "silhouettes et transparence = alpha de la base (inchangé) ; --proteger non utilisé (le masque de CA2 couvre toute la silhouette) ; v2 : brume_ivoire.py sur les ivoire (masque = alpha ivoire de la base, or exclu)",
-  "fichiers": {
-    "1080": "10_flotte.png",
-    "4k": "4k/10_flotte.png"
-  }
+ "methode": "A",
+ "force": 0.7,
+ "sortie": "calques/10_flotte.png",
+ "methode_detail": "chaque vaisseau recadré dans la base 4k et agrandi à 1024 px de large (_outils/decouper.py), img2img SDXL Lightning + ControlNet profondeur (passes4k/profondeur.png recadrée), lumière basse fréquence de la base (lumiere 16, couleur 0,7), graine 13 ; recollé dans la 4k par réduction Lanczos à l'alpha de la base (_outils/remonter.py) ; 1080 = 4k réduite par aire",
+ "controle": 0.7,
+ "graine": 13,
+ "base_blender": "chaine-images/finition-ep01/vs_galerie/flotte_v2/brut4k/rendu_interieur.png (CA2 02/12)",
+ "os": "croiseurs : valeur peinte, chroma de la base à 85 % (blanc os, pas de jaunissement), médiane ramenée à celle de la base",
+ "or": "vaisseau d'or peint tel quel (plaques inégales, contreforts), or patiné",
+ "tuyeres": "pixels ambre saturés de la base recollés à l'identique (R>150, R-B>90). PIÈGE : l'alpha de tout_proteger.png couvre 96 % des coques (RVB noir) : il n'a pas servi",
+ "valide": "en attente CA2",
+ "post_ca2": "états : 10_flotte (depart, en orbite, tuyères en braise) et 10_flotte_verriere (depart_verriere, tuyères à plein et traînées) par cA2/finition/flotte_galerie_finir.py"
 }
