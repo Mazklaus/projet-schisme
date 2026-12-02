@@ -26,7 +26,7 @@
     900
    ],
    "poi_dremm_briefing": [
-    900,
+    1400,
     950
    ]
   },
@@ -48,7 +48,8 @@
      922
     ]
    }
-  }
+  },
+  "_points": "Playtest GD 02/12 : obligatoire replacé au bout du chemin (règle §2 des synthèses), sinon les points au-delà sont perdus quand il lance la suite."
  },
  "assaut_palais": {
   "decor": "palais_6319",
@@ -116,7 +117,7 @@
  "soir_trone": {
   "decor": "palais_salle_trone",
   "depart": [
-   1750,
+   460,
    960
   ],
   "limites": [
@@ -157,6 +158,7 @@
      801
     ]
    }
-  }
+  },
+  "_points": "Playtest GD 02/12 : obligatoire replacé au bout du chemin (règle §2 des synthèses), sinon les points au-delà sont perdus quand il lance la suite."
  }
 }
