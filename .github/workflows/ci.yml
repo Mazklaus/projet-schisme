@@ -128,6 +128,23 @@ jobs:
           ~/godot/godot --headless -s res://tools/ci/parcours_ullanor.gd -- --choix=sortir 2>&1 | tee episode.log
           ~/godot/godot --headless -s res://tools/ci/parcours_episode.gd -- --episode=ep01 --chapitre=c02 --importer=0 --vitesse=8 --attendu=choix_ep01_ullanor,vivant_ilse,connait_ilse_sauveur,choix_ep01_loge 2>&1 | tee episode.log
           if grep -E "SCRIPT ERROR|^ERROR" episode.log; then exit 1; fi
+      - name: Parcours de l'épisode 2 (maquette, trois politiques, reprise de l'épisode 1)
+        run: |
+          set -o pipefail
+          # Valeurs attendues : Game Designer (etude-heresie/episode-02/equilibrage-ep02.md, §3).
+          declare -A V
+          V[premier]=choix_ep02_trone=1,choix_ep02_venn=1,choix_ep02_chapelain=1,choix_ep02_decret=2,choix_ep02_epauliere=1,vivant_venn=true,connait_sefa_voix=true,relation_krenn=2,relation_venn=1,relation_dremm=1,relation_sefa=1,relation_casse=1,relation_bjarn=1,trait_vaskar_obeissance=1,trait_vaskar_compassion=3,trait_vaskar_doute=2,trait_vaskar_fraternite=4,trait_vaskar_orgueil=1,trait_akhenet_fraternite=1,trait_akhenet_obeissance=0,trait_akhenet_orgueil=1
+          V[dernier]=choix_ep02_trone=3,choix_ep02_venn=2,choix_ep02_chapelain=3,choix_ep02_decret=1,choix_ep02_epauliere=2,vivant_venn=true,connait_sefa_voix=false,relation_krenn=1,relation_venn=-1,relation_dremm=0,relation_sefa=0,relation_casse=0,relation_bjarn=0,trait_vaskar_obeissance=3,trait_vaskar_compassion=1,trait_vaskar_doute=1,trait_vaskar_fraternite=0,trait_vaskar_orgueil=1,trait_akhenet_fraternite=0,trait_akhenet_obeissance=1,trait_akhenet_orgueil=0
+          V[silence]=choix_ep02_trone=3,choix_ep02_venn=2,choix_ep02_chapelain=3,choix_ep02_decret=1,choix_ep02_epauliere=2,vivant_venn=true,connait_sefa_voix=false,relation_krenn=1,relation_venn=-1,relation_dremm=0,relation_sefa=0,relation_casse=0,relation_bjarn=0,trait_vaskar_obeissance=3,trait_vaskar_compassion=1,trait_vaskar_doute=1,trait_vaskar_fraternite=0,trait_vaskar_orgueil=1,trait_akhenet_fraternite=0,trait_akhenet_obeissance=1,trait_akhenet_orgueil=0
+          for p in premier dernier silence; do
+            ~/godot/godot --headless -s res://tools/ci/parcours_episode.gd -- --episode=ep02 --politique=$p --vitesse=8 --valeurs=${V[$p]} 2>&1 | tee episode.log
+            if grep -E "SCRIPT ERROR|^ERROR" episode.log; then exit 1; fi
+          done
+          # Épisode 1 en premier (sauvegarde à l'emplacement 0), puis épisode 2 repris de cette sauvegarde.
+          # Traits cumulés des deux épisodes, relations plafonnées à ±3 (Game Designer, 02/12).
+          ~/godot/godot --headless -s res://tools/ci/parcours_episode.gd -- --episode=ep01 --politique=premier --vitesse=8 2>&1 | tee episode.log
+          ~/godot/godot --headless -s res://tools/ci/parcours_episode.gd -- --episode=ep02 --importer=0 --politique=premier --vitesse=8 --valeurs=choix_ep01_ullanor=1,choix_ep01_nom=1,vivant_ilse=true,connait_ilse_sauveur=true,connait_sefa_plaque=true,choix_ep02_trone=1,choix_ep02_decret=2,vivant_venn=true,relation_dremm=0,relation_ilse=2,relation_sefa=3,relation_krenn=2,relation_venn=1,relation_casse=1,relation_bjarn=1,trait_vaskar_compassion=6,trait_vaskar_doute=3,trait_vaskar_fraternite=7,trait_vaskar_obeissance=2,trait_vaskar_orgueil=3,trait_akhenet_fraternite=1,trait_akhenet_orgueil=1,trait_akhenet_obeissance=0 2>&1 | tee episode.log
+          if grep -E "SCRIPT ERROR|^ERROR" episode.log; then exit 1; fi
 
   export:
     name: Export Windows et Linux

@@ -55,5 +55,9 @@
   },
   "generateur": "cA2/ch4_calques.py [--4k]",
   "statut": "VALIDÉ DA, 4k produits",
-  "ombrage": "chaque calque solide a son _ombre.png (multiply, ombrage de facettes et ombres portées) et son _normal.png (normales réelles des facettes, OpenGL Y+)"
+  "ombrage": "chaque calque solide a son _ombre.png (multiply, ombrage de facettes et ombres portées) et son _normal.png (normales réelles des facettes, OpenGL Y+)",
+  "boucles": [
+    "e2_peinture_boucle"
+  ],
+  "_note_boucles": "Sound Designer 02/12, méthode A : les cabines et leur brume portent la boucle de fond de zone (feuille du LD, 6.3)"
 }

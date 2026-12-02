@@ -439,7 +439,8 @@
         "main_avant": -6,
         "torse": -4,
         "tete": -3
-      }
+      },
+      "astartes": {"_doc": "5b (LD 02/12, loge_entrer : main posée sur celles des autres) : bras tendu arrière (pièce à main ouverte) vers l'avant et un peu vers le bas, épaule avant immobile.", "montre": ["bras_tendu_arriere"], "cache": ["bras_arriere", "avant_bras_arriere", "main_arriere"], "os": {"torse": -6, "tete": -6, "bras_tendu_arriere": 20}}
     },
     "donner": {
       "_doc": "Donner un objet : le bras avant porte la main à hauteur de poitrine vers l'autre, buste incliné ; passager.",

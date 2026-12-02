@@ -463,6 +463,10 @@ static func cle_figures(d: Decor25D) -> Dictionary:
 			"sat_max": float(f.get("sat_max", 1.0)),
 			"plancher": float(f.get("plancher", 0.0)),
 			"peau_valeur": float(f.get("peau_valeur", 1.0)),
+			# Force de l'ombre portée projetée depuis la source de la clé quand aucune lampe du
+			# décor ne la donne (0 : aucune).
+			"portee": float(f.get("portee", 0.0)) if a_source else 0.0,
+			"portee_longueur": float(f.get("portee_longueur", 1.0)),
 		}
 	d.set_meta("cle_figures", res)
 	d.set_meta("cle_figures_etat", d.etat)
@@ -1026,15 +1030,25 @@ func _ombre_portee(p: Vector2) -> void:
 		if f > force:
 			force = f
 			meilleure = lum
-	if meilleure == null or force < 0.05:
+	# « portee » de la clé du décor (soleil peint sans PointLight2D, ex. bivouac au couchant, DA
+	# 02/12) : la source de la clé projette l'ombre à cette force quand aucune lampe ne le fait.
+	var source_cle: bool = not _cle.is_empty() and float(_cle.get("portee", 0.0)) > 0.0 and _cle.position != Vector2.ZERO
+	var depuis_cle: bool = (meilleure == null or force < 0.05) and source_cle
+	if depuis_cle:
+		force = float(_cle.portee)
+	elif meilleure == null or force < 0.05:
 		ombre_portee.visible = false
 		return
-	var lp2 := decor.to_local(meilleure.global_position) if decor else meilleure.global_position
+	var lp2: Vector2 = _cle.position if depuis_cle \
+		else (decor.to_local(meilleure.global_position) if decor else meilleure.global_position)
 	var dir := (p - lp2).normalized()
 	# Projetée au sol : l'axe de profondeur est écrasé à l'écran.
 	var d_sol := Vector2(dir.x, dir.y * 0.5).normalized()
 	var h := rig.hauteur()
 	var longueur := h * clampf(0.5 + force * 0.6, 0.5, 1.1)
+	if depuis_cle:
+		# Soleil bas (« portee_longueur » de la clé) : ombre plus longue, comme celles des caisses peintes.
+		longueur *= float(_cle.get("portee_longueur", 1.0))
 	var largeur := h * (0.30 if rig.type_rig == "astartes" else 0.24)
 	# Dans le repère du rig (miroir compris) : la tache de 256 px est mise à la taille voulue.
 	var d_loc := Vector2(d_sol.x * signf(rig.scale.x if rig.scale.x != 0.0 else 1.0), d_sol.y)

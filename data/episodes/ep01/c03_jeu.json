@@ -53,7 +53,8 @@
         "42_figurant_poete",
         "41_figurant_peintre",
         "frere_1",
-        "joueur"
+        "joueur",
+        "dremm"
       ]
     },
     "embarquement": {
@@ -62,19 +63,19 @@
           "id": "vaskar",
           "perso": "vaskar",
           "de": [
-            1050,
+            985,
             885
           ],
-          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Vaskar dans le rang de la haie, à la place du Vaskar peint que TP4 retire du calque 40 (GD 02/12 : Vaskar passe en rig au pont, fiche LD 25 v3) ; juste derrière Sefa (895), qui reste devant lui"
+          "_point": "LD 02/12 (DA : Sefa encore entre les jambes de Vaskar) : Vaskar recule d'un pas dans le rang, de 1050 à 985, pour ouvrir l'espace devant le rang où Sefa se tient ; plus tôt : rig à la place du Vaskar peint retiré par TP4 (fiche LD 25 v3)"
         },
         {
           "id": "sefa",
           "perso": "sefa",
           "de": [
-            1112,
-            895
+            1102,
+            900
           ],
-          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Sefa entre Vaskar et l'Astartes du fond (fiche LD 25 ; DA et GD 02/12 : avancée devant le rang, à 5 px sous les pieds de Vaskar (890), pour s'afficher devant les Astartes, sa plaque avec elle) ; rig de Sefa (#205), qui s'agenouille au nœud plaques_rang (pose demandée à CA1 par la DA) ; les plaques au sol sont peintes par TP4 dans 40_personnages"
+          "_point": "LD 02/12 (DA) : Sefa devant le rang, dans l'espace libre entre Vaskar et l'Astartes peint, et non plus devant la jambe de Vaskar ; à 900, devant les pieds du rang (885), à genoux près des plaques peintes vers (1141, 885) ; rig de Sefa (#205), à genoux au nœud plaques_rang"
         }
       ],
       "boite": "haut",

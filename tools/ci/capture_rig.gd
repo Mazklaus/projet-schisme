@@ -4,6 +4,7 @@ extends SceneTree
 ##   xvfb-run -a godot --rendering-driver opengl3 -s res://tools/ci/capture_rig.gd -- <travail.json>
 ## travail.json : {"decor": "orvane_soir", "etat": "soir", "sortie": "/dossier/absolu",
 ##   "figures": [{"nom": "ilse", "position": [1260, 910], "miroir": false, "vue": ""}],
+##   "sprites": [{"nom": "krenn_assis", "position": [x, y], "echelle": 1.8}],  (props de zone)
 ##   "gestes": [[0.8, "ilse", "graver"], [4.0, "ilse", "repos"]],
 ##   "duree": 6.0, "ips": 12, "camera": {"position": [x, y], "zoom": z} | null}
 ## Sortie : <sortie>/image_0000.png… (une image tous les 1/ips s de temps de jeu simulé).
@@ -78,6 +79,28 @@ func _preparer() -> void:
 		if integ and f.has("echelle"):
 			integ.facteur = float(f.echelle)
 		_figures[nom] = rig
+	# « sprites » : accessoires ou figures peintes posés comme les props de zone du chapitre
+	# ({"nom": "krenn_assis", "position": [x, y], "echelle": 1.8}), accordés comme en jeu.
+	for p in _t.get("sprites", []):
+		var nom_p := String(p.get("nom", ""))
+		var chemin: String = _cj.PROPS + nom_p + ".png"
+		if not ResourceLoader.exists(chemin):
+			printerr("ECHEC : pas de sprite pour %s" % nom_p)
+			quit(3)
+			return
+		var sp := Sprite2D.new()
+		sp.name = nom_p
+		var tex := CanvasTexture.new()
+		tex.diffuse_texture = load(chemin)
+		if ResourceLoader.exists(_cj.PROPS + nom_p + "_normal.png"):
+			tex.normal_texture = load(_cj.PROPS + nom_p + "_normal.png")
+		sp.texture = tex
+		sp.material = Decor25D.materiau_os_sprite(nom_p)
+		sp.offset = Vector2(0, -tex.diffuse_texture.get_height() / 2.0)
+		sp.scale = Vector2.ONE * _cj.echelle_prop(nom_p) * float(p.get("echelle", 1.0))
+		sp.position = Vector2(p.position[0], p.position[1])
+		monde.add_child(sp)
+		Decor25D.accorder_sprite(sp)
 	decor.appliquer_rebond(amb.color)
 	var soleil := PostSoleil.new()
 	root.add_child(soleil)

@@ -217,7 +217,17 @@
       "boucles": [
         "lumen_boucle"
       ],
-      "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus"
+      "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus",
+      "distance_reference_m": 3,
+      "calques_par_fichier": {
+        "calques/22_bolter.png": {
+          "distance_m": 5.0
+        },
+        "calques/23_drapeau.png": {
+          "distance_m": 5.0
+        }
+      },
+      "_note_reference": "Lead 02/12, demande LD/GD (concordance ép. 1) : étagères proches (3 m) à la profondeur 1, sinon la référence tombait sur l'avant-plan à 0,6 m et le fond restait quasi fixe (drapeau impossible à centrer). Bolter et drapeau posés sur le rayonnage du fond : 5,0 m comme 10_fond, pour ne plus glisser par rapport à lui."
     },
     "ullanor_nuit": {
       "boucles": [
@@ -229,7 +239,60 @@
       "boucles": [
         "brasero_boucle"
       ],
-      "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus"
+      "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus",
+      "calques_par_fichier": {
+        "calques/35_barricade.png": {
+          "derriere_figures": true
+        },
+        "calques/35_barricade_nuit.png": {
+          "derriere_figures": true
+        },
+        "calques/37_brume.png": {
+          "derriere_figures": true
+        },
+        "calques/45_fenetres_allumees.png": {
+          "derriere_figures": true
+        },
+        "calques/46_feu.png": {
+          "derriere_figures": true
+        }
+      },
+      "_note_derriere_figures": "Lead 02/12, demande LD : barricade, brume, fenêtres et feu du fond derrière les rigs (la barricade de nuit se dessinait sur le torse de Vaskar) ; 50_avant_plan, 51_lisere et 90_particules restent devant (vrais avant-plans)."
+    },
+    "vs_grand_hangar": {
+      "boucles": [
+        "champ_boucle"
+      ],
+      "_note_boucles": "Sound Designer 02/12, méthode A : le champ bleu de la bouche du hangar porte sa boucle"
+    },
+    "vs_ateliers": {
+      "boucles": [
+        "e2_peinture_boucle"
+      ],
+      "_note_boucles": "Sound Designer 02/12, méthode A : les cabines et leur brume portent la boucle de fond de zone (feuille du LD, 6.3)"
+    },
+    "nikaea_feu": {
+      "boucles": [
+        "brasero_boucle"
+      ],
+      "_note_boucles": "Sound Designer 02/12, méthode A : le feu visible (calques 44, 45, 90) porte sa boucle ; amb_e2_nikaea_feu ne le mixe pas"
+    },
+    "orvane_soir": {
+      "calques_par_fichier": {
+        "calques/38_braseros.png": {
+          "derriere_figures": true
+        },
+        "calques/38_braseros_crepuscule.png": {
+          "derriere_figures": true
+        },
+        "calques/40_personnages.png": {
+          "derriere_figures": true
+        },
+        "calques/46_feu.png": {
+          "derriere_figures": true
+        }
+      },
+      "_note_derriere_figures": "Lead 02/12, demande LD : braseros, frères peints du mur et feu derrière les rigs (les frères peints se dessinaient sur Vaskar dans la bande de marche) ; avant-plan, liseré et particules restent devant."
     },
     "palais_6319": {
       "distance_reference_m": 57,
