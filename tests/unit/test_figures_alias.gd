@@ -96,6 +96,21 @@ func test_vue_gauche_inverse_les_angles() -> void:
 	d.free()
 
 
+func test_de_dos_donne_la_vue_dos() -> void:
+	# « de_dos »: true (LD, c04 émissaire et briefing) : vue de dos si elle est livrée.
+	assert_eq(CJ.spec_figure({"nom": "vaskar", "de_dos": true}).vue, "dos")
+	assert_eq(CJ.spec_figure({"nom": "vaskar", "de_dos": true, "vue": "face"}).vue, "face", "« vue » explicite d'abord")
+	assert_eq(CJ.spec_figure({"nom": "vaskar"}).vue, "")
+
+
+func test_de_dos_regard_droite_tourne_la_tete() -> void:
+	# Briefing (CA1 01/12) : de dos, « regard »: "d" = tete_face de la vue dos, en posture.
+	assert_eq(CJ.spec_figure({"nom": "vaskar", "de_dos": true, "regard": "d"}).posture, "tete_face")
+	assert_eq(CJ.spec_figure({"nom": "vaskar", "de_dos": true}).posture, "")
+	assert_eq(CJ.spec_figure({"nom": "vaskar", "regard": "d"}).posture, "", "trois-quarts : inchangé")
+	assert_eq(CJ.spec_figure({"nom": "vaskar", "de_dos": true, "regard": "d", "posture": "assis"}).posture, "assis")
+
+
 func test_main_epaule_vue_gauche_prend_le_bras_arriere() -> void:
 	# Galerie de fin (DA 01/12) : en vue gauche, le bras vers Vaskar est bras_arriere.
 	var r := RigPersonnage.charger("res://assets/personnages/dremm/pied_gauche")

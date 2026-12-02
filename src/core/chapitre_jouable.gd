@@ -1020,7 +1020,9 @@ func poser_figures_de_plan(liste, d: Node2D) -> int:
 			continue
 		var ech = e.get("echelle", 1.0)
 		var spec := spec_figure({"nom": perso, "geste": e.get("geste", ""), "miroir": e.get("miroir", false),
-			"regard": e.get("regard", ""), "vue": e.get("vue", ""), "posture": e.get("posture", ""),
+			"regard": e.get("regard", ""), "posture": e.get("posture", ""),
+			# « de_dos »: true (LD) = vue « dos » ; sans vue de dos livrée, le trois-quarts.
+			"vue": e.get("vue", "dos" if bool(e.get("de_dos", false)) else ""),
 			"boucle": e.boucle if typeof(e.get("boucle")) == TYPE_ARRAY else [],
 			"echelle": float(ech[0]) if typeof(ech) == TYPE_ARRAY else (float(ech) if ech != null else 1.0)})
 		var f := _figure(perso, String(spec.vue))
@@ -1592,13 +1594,17 @@ static func spec_figure(v) -> Dictionary:
 		"nom": String(o.get("nom", "")),
 		"geste": String(o.get("geste", "")),
 		"miroir": bool(o.get("miroir", false)) or String(o.get("regard", "")) == "gauche",
-		"vue": String(o.get("vue", "")),
+		"vue": String(o.get("vue", "dos" if bool(o.get("de_dos", false)) else "")),
 		"decalage": dec if typeof(dec) == TYPE_ARRAY and dec.size() >= 2 else [0, 0],
 		"echelle": float(o.get("echelle", 1.0)),
 		"position": pos if typeof(pos) == TYPE_ARRAY and pos.size() >= 2 else [0, 0],
 		"posture": String(o.get("posture", "")),
 		"boucle": o.get("boucle", []) if typeof(o.get("boucle")) == TYPE_ARRAY else [],
 	}
+	# De dos, « regard »: "d" (CA1 01/12, Vaskar au briefing) : la tête tournée vers sa droite,
+	# tete_face de la vue dos, tenue en posture de fond.
+	if spec.vue == "dos" and String(o.get("regard", "")) in ["d", "droite"] and spec.posture.is_empty():
+		spec.posture = "tete_face"
 	return resoudre_regard(spec)
 
 

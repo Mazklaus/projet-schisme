@@ -1,5 +1,5 @@
 {
-  "_doc": "Lumière clé latérale des figures, par décor (lue par IntegrationFigure.cle_figures). La source est la « cle.position_px » du JSON du décor (synchronisé, non modifié ici). ombre : part retirée au côté opposé à la source ; rim : force du liseré côté source ; couleur : celle de la clé par défaut ; pic : valeur vue maximale du liseré au point le plus clair (0,30 par défaut) ; ombre_contact : largeur de l'ombre de contact (1 = inchangée).",
+  "_doc": "Lumière clé latérale des figures, par décor (lue par IntegrationFigure.cle_figures). La source est la « cle.position_px » du JSON du décor (synchronisé, non modifié ici). ombre : part retirée au côté opposé à la source ; rim : force du liseré côté source ; couleur : celle de la clé par défaut ; pic : valeur vue maximale du liseré au point le plus clair (0,30 par défaut) ; ombre_contact : largeur de l'ombre de contact (1 = inchangée). accord / teinte / valeur / sat_max : accord de l'armure des Astartes vers un os (part, teinte visée, gain de valeur, plafond de saturation).",
   "cthonia_tunnel": {
     "ombre": 0.35,
     "rim": 0.6,
@@ -7,5 +7,22 @@
     "couleur": "#D9A070",
     "pic": 0.38,
     "note": "DA 01/12 (Vaskar enfant) : liseré chaud côté lanterne (droite), côté gauche à -35 %, ombre de contact plus serrée ; DA 01/12 (2) : liseré orange de lanterne (≈ 30°), 2 px interrompu, pic ≤ 0,30"
+  },
+  "barge_briefing": {
+    "accord": 0.8,
+    "teinte": "#DCC4A0",
+    "valeur": 1.5,
+    "sat_max": 0.28,
+    "rim": 0.6,
+    "couleur": "#CCD6E8",
+    "pic": 0.38,
+    "note": "DA 01/12 (Vaskar de dos) : armure os 35–42°, sat ≤ 0,28 ; liseré froid 215–220° côté hololithe (épaulières, crâne), 2 px interrompu"
+  },
+  "orvane_barricade": {
+    "accord": 0.9,
+    "teinte": "#D6CCB4",
+    "valeur": 1.5,
+    "sat_max": 0.2,
+    "note": "DA 01/12 (Vaskar de dos) : armure os 35–42°, sat ≤ 0,28 (le feu la passait en orange brûlé)"
   }
 }
