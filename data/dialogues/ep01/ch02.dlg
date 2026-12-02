@@ -38,6 +38,7 @@ DREMM (assurance): Vers ses tours et ses conseils. Nous, on part vers tout le re
 -> FIN
 
 === poi_trophees
+@plan trophees_plaque
 > Des crocs d'ork, une lame xenos, un fragment de bannière brûlée. Chaque objet porte un nom de monde.
 VASKAR: Quarante mondes. Je me souviens de chacun.
 -> FIN
@@ -187,6 +188,7 @@ DREMM: Ils nous suivent. Ils nous suivront toujours.
 
 === plaque_rangee
 ~ choix_ep01_plaque = 2
+@plan trophees_plaque
 > Il la range avec les trophées. Entre un croc d'ork et une bannière brûlée.
 -> avant_loge
 
