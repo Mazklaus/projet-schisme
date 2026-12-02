@@ -26,7 +26,7 @@
     790
    ],
    "poi_kinebrach": [
-    1106,
+    1560,
     790
    ],
    "poi_fresque_interex": [
@@ -52,7 +52,8 @@
     "max_s": 180,
     "noeud": "salle_objets"
    }
-  ]
+  ],
+  "_points": "Playtest GD 02/12 : obligatoire replacé au bout du chemin (règle §2 des synthèses), sinon les points au-delà sont perdus quand il lance la suite."
  },
  "salle_objets": {
   "decor": "xenobia_salle_objets",
