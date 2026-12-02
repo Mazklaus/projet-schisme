@@ -157,6 +157,9 @@ uniform float cle_demi_largeur = 1.0;
 // Signe de l'échelle x du rig : le côté « source » de la texture s'inverse en miroir.
 uniform float miroir_x = 1.0;
 uniform float peau_force = 1.0;
+// Valeur de la peau relevée × ce facteur (clé « peau_valeur », DA 02/12, pont : en salle sombre,
+// le visage relevé sortait pâle à côté des visages peints du calque).
+uniform float peau_valeur = 1.0;
 // Pièce qui peut porter de la peau (1) ou non (0) : sur un Astartes, seule la tête. Sans ça, l'ivoire
 // plus saturé de la vue gauche de Dremm passait pour de la peau : ni plafond, ni accord, teinte
 // chaude du visage (DA 01/12, galerie de fin).
@@ -206,11 +209,14 @@ void fragment() {
 	float mx2 = max(c2.r, max(c2.g, c2.b));
 	float sat2 = (mx2 - min(c2.r, min(c2.g, c2.b))) / max(mx2, 0.001);
 	float peau = peut_peau * step(c2.b, c2.g) * step(c2.g, c2.r) * smoothstep(peau_sat_min, peau_sat_min + 0.12, sat2) * (1.0 - smoothstep(0.65, 0.8, sat2)) * smoothstep(0.36, 0.48, mx2);
+	// Pièce visage d'un Astartes : peau d'office, la pièce décide et non la teinte (DA 02/12, pont :
+	// le visage désaturé par CA1 passait sous peau_sat_min et prenait l'ambiance bleue, mauve).
+	peau = max(peau, piece_visage);
 	// Accord de la peau calculé sur l'ambiance de scène, puis la même compensation du
 	// CanvasModulate que l'armure (sinon visage brique sous #121010).
 	vec3 a0 = ambiance / max(comp_canvas, vec3(0.001));
 	float la = dot(a0, vec3(0.2126, 0.7152, 0.0722));
-	vec3 amb_peau = min(mix(vec3(la), a0, PEAU_ACCORD) * PEAU_VALEUR, vec3(1.0)) * comp_canvas;
+	vec3 amb_peau = min(mix(vec3(la), a0, PEAU_ACCORD) * PEAU_VALEUR * peau_valeur, vec3(1.0)) * comp_canvas;
 	COLOR.rgb *= mix(ambiance, amb_peau, peau * peau_force);
 	v_visage = piece_visage;
 	float hors_accord = max(peau, piece_visage);
@@ -456,6 +462,7 @@ static func cle_figures(d: Decor25D) -> Dictionary:
 			"valeur": float(f.get("valeur", 1.0)),
 			"sat_max": float(f.get("sat_max", 1.0)),
 			"plancher": float(f.get("plancher", 0.0)),
+			"peau_valeur": float(f.get("peau_valeur", 1.0)),
 		}
 	d.set_meta("cle_figures", res)
 	d.set_meta("cle_figures_etat", d.etat)
@@ -548,6 +555,7 @@ func _preparer() -> void:
 		# Salle sombre (DA 02/12, pont) : le liseré des normales sortait blanc et en créneaux ; il
 		# cède la place au liseré de clé (2 px, interrompu, gris-bleu).
 		materiau.set_shader_parameter("lisere", LISERE_FORCE * float(_cle.get("lisere_lumiere", 1.0)))
+		materiau.set_shader_parameter("peau_valeur", float(_cle.get("peau_valeur", 1.0)))
 		_serrer_ombre_contact(float(_cle.ombre_contact))
 	if ombre_portee == null:
 		ombre_portee = Sprite2D.new()

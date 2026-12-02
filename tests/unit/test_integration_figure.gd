@@ -192,6 +192,19 @@ func test_cle_figures_par_etat_et_source_du_soleil() -> void:
 	d.free()
 
 
+func test_cle_pont_accord_et_peau_valeur() -> void:
+	# LD/DA 02/12 : au pont, Vaskar en rig sortait plus blanc que les Astartes peints, visage pâle.
+	var d := Decor25D.new()
+	d.id_decor = "barge_pont_embarquement"
+	var c := IntegrationFigure.cle_figures(d)
+	assert_gt(float(c.accord), 0.0, "armure accordée à l'os des Astartes peints")
+	assert_lt(float(c.peau_valeur), 1.0, "visage moins relevé en salle sombre")
+	d.id_decor = "orvane_barricade"
+	d.remove_meta("cle_figures")
+	assert_eq(float(IntegrationFigure.cle_figures(d).peau_valeur), 1.0, "ailleurs inchangé")
+	d.free()
+
+
 func test_visage_astartes_hors_accord_os() -> void:
 	# DA 02/12 (Dremm vue gauche) : le visage sortait gris sous l'accord os ; le casque reste accordé.
 	assert_true(IntegrationFigure.est_visage_astartes("astartes", "tete"))
