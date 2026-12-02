@@ -32,7 +32,7 @@
   "identite_force": 0.6,
   "graines": "41"
  },
- "statut": "à valider DA (bras qui tire vers le poignet de Vaskar)",
+ "statut": "validé DA 02/12 21h12 (bras qui tire vers le poignet de Vaskar)",
  "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
  "installe": "episode-01/cthonia_tunnel/calques/40_personnages.png (+4k) après cA1/cthonia_tunnel/finition_lambeaux.py (bords déchirés, DA 27/11)",
  "retouches_locales": [
