@@ -1,7 +1,7 @@
 {
   "nom": "orvane_barricade",
   "lieu": "Orvane, l'avenue de la citadelle barrée (ép. 1 ch. 4 §3, l'émissaire)",
-  "statut": "essai v1, en revue DA",
+  "statut": "pret_jeu (accord GD, validé DA ; autorisation nominative de l'utilisateur 02/12)",
   "resolution": [
     1920,
     1080
@@ -208,7 +208,7 @@
   "regles": "pas d'Œil d'Horus, aucun texte lisible, aucune image officielle ; personnages non alignés",
   "source": "etude-heresie/cA2/or_barricade_calques.py [--4k]",
   "pret_jeu": true,
-  "pret_jeu_note": "décor v2 validé DA en jeu (30/11) ; personnages à venir (gabarits)",
+  "pret_jeu_note": "02/12 Lead : pret_jeu sur accord du GD et autorisation nominative de l'utilisateur (02/12 01:48Z)",
   "calques_retires": [
     {
       "calque": {

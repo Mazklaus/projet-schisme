@@ -237,6 +237,23 @@ func test_fumees_ondulent_sur_place_sans_bouger_en_bloc() -> void:
 	assert_null(img.material, "matériau d'origine rendu")
 
 
+func test_calque_a_fenetre_anime_le_drapeau_pas_la_fenetre() -> void:
+	var couche := Node2D.new()
+	couche.name = "Calque_36_etendard_croissant_a_l_heure"
+	var fenetre := Sprite2D.new()
+	fenetre.name = "Image"
+	var drapeau := Sprite2D.new()
+	drapeau.name = "Drapeau"
+	fenetre.add_child(drapeau)
+	couche.add_child(fenetre)
+	decor.add_child(couche)
+	mes.jouer({"calques": [{"calque": couche.name, "anim": "placer", "dy_px": 80}]}, decor)
+	assert_eq(drapeau.position, Vector2(0, 80), "le drapeau part caché sous la fenêtre")
+	assert_eq(fenetre.position, Vector2.ZERO, "la fenêtre reste fixe")
+	mes.nettoyer()
+	assert_eq(drapeau.position, Vector2.ZERO, "position rendue au nettoyage")
+
+
 func test_etat_decor_sans_decor_25d_ne_plante_pas() -> void:
 	mes.jouer({"etat_decor": [{"depuis": "avant_aube", "etat": "aube", "duree_s": 1}]}, decor)
 	assert_true(true, "décor sans états : ignoré")

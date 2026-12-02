@@ -20,7 +20,7 @@ const ORDRE := [
 	"bras_tendu_arriere", "bras_arriere", "avant_bras_arriere", "main_arriere", "epauliere_arriere", "cuisse_arriere",
 	"jambe_arriere", "pied_arriere", "cape", "arme_dos", "bassin", "arme_fourreau", "torse", "tete", "tete_face", "tete_casque",
 	"yeux_fermes", "yeux_fermes_face", "cuisse_avant", "jambe_avant", "pied_avant", "bras_avant",
-	"avant_bras_avant", "main_avant", "main_avant_pointe", "main_avant_poing", "main_avant_pommeau", "casque_main", "bras_croises", "mains_graver", "bras_tendu", "arme_levee", "arme_main",
+	"avant_bras_avant", "main_avant", "main_avant_pointe", "main_avant_poing", "main_avant_pommeau", "casque_main", "bras_croises", "bras_livre", "livre_main", "mains_graver", "bras_tendu", "arme_levee", "arme_main",
 	"epauliere_avant",
 ]
 ## Variantes : même os que leur pièce de base pour les angles, une seule visible à la fois.
@@ -656,12 +656,25 @@ static func poids_marche(phi: float) -> float:
 	return 8.0 * s * s * s - 3.0
 
 
+## Voile noir de la scène (ChapitreJouable) : les pas s'éteignent avec l'image pendant un fondu au
+## noir, et se taisent sous le noir complet (QA 01/12 : pas de Vaskar entendus jusqu'au carton).
+static var voile: CanvasItem
+
+
+## Gain (0 à 1) des pas selon le voile noir : 1 sans voile, 0 sous le noir.
+static func gain_pas() -> float:
+	if not is_instance_valid(voile) or not voile.is_visible_in_tree():
+		return 1.0
+	return clampf(1.0 - voile.modulate.a, 0.0, 1.0)
+
+
 func _appui() -> void:
 	evenement_anim.emit(&"pas", perso)
 	# Hors de l'arbre (joueur retiré pendant une ciné), pas de chemin absolu : pas de son.
 	var son: Node = get_node_or_null(^"/root/Son") if is_inside_tree() else null
-	if son:
-		son.bruitage("pas_armure" if type_rig == "astartes" else "pas_civil")
+	var g := gain_pas()
+	if son and g > 0.05:
+		son.bruitage("pas_armure" if type_rig == "astartes" else "pas_civil", linear_to_db(g))
 
 
 ## Angles d'un geste pour ce rig : ceux du geste, remplacés par son bloc propre au type

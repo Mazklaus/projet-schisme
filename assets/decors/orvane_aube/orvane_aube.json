@@ -74,10 +74,12 @@
       "ordre": 12,
       "fusion": "mélange (alpha)",
       "intensite_par_etat": {
-        "a_l_heure": 0.9,
-        "en_retard": 0.4
+        "a_l_heure": 0.55,
+        "en_retard": 0.3
       },
-      "note": "brume de vallée au pied de la butte"
+      "couleur": "#B4BCC8",
+      "note": "brume de vallée au pied de la butte",
+      "note_lead": "02/12 Lead (DA, ctl_13b) : anneau blanc autour de la butte ; intensité baissée (0,9/0,4 → 0,55/0,3) et teinte grise froide en multiplication"
     },
     {
       "fichier": "calques/20_ville_a_l_heure.png",
@@ -98,16 +100,60 @@
       "etat": "en_retard"
     },
     {
-      "fichier": "calques/35_drapeau_gouverneur.png",
-      "ordre": 35,
-      "anim": "descend le long du mât au début du plan",
-      "parallaxe": 0.03
+      "fichier": "calques/34_mat_drisse_a_l_heure.png",
+      "ordre": 34,
+      "parallaxe": 0.03,
+      "etat": "a_l_heure",
+      "anim": "statique (détouré derrière les créneaux)",
+      "auteur": "CA2 (rendu éclairé par état, validé DA 01/12)"
     },
     {
-      "fichier": "calques/36_etendard_croissant.png",
+      "fichier": "calques/34_mat_drisse_en_retard.png",
+      "ordre": 34,
+      "parallaxe": 0.03,
+      "etat": "en_retard",
+      "anim": "statique (détouré derrière les créneaux)",
+      "auteur": "CA2 (rendu éclairé par état, validé DA 01/12)"
+    },
+    {
+      "fichier": "calques/35_drapeau_gouverneur_a_l_heure.png",
+      "ordre": 35,
+      "parallaxe": 0.03,
+      "etat": "a_l_heure",
+      "anim": "descend le long du mât au début du plan",
+      "fenetre": "calques/37_fenetre_drapeaux.png",
+      "note_fenetre": "drapeau entier (sans réserve), découpé par la fenêtre fixe 37 derrière les créneaux ; les anims ne déplacent que le drapeau",
+      "auteur": "CA2 (rendu éclairé par état, validé DA 01/12)"
+    },
+    {
+      "fichier": "calques/35_drapeau_gouverneur_en_retard.png",
+      "ordre": 35,
+      "parallaxe": 0.03,
+      "etat": "en_retard",
+      "anim": "descend le long du mât au début du plan",
+      "fenetre": "calques/37_fenetre_drapeaux.png",
+      "note_fenetre": "drapeau entier (sans réserve), découpé par la fenêtre fixe 37 derrière les créneaux ; les anims ne déplacent que le drapeau",
+      "auteur": "CA2 (rendu éclairé par état, validé DA 01/12)"
+    },
+    {
+      "fichier": "calques/36_etendard_croissant_a_l_heure.png",
       "ordre": 36,
+      "parallaxe": 0.03,
+      "etat": "a_l_heure",
       "anim": "monte ensuite : la citadelle est prise (croissant de la Légion, pas d'Œil)",
-      "parallaxe": 0.03
+      "fenetre": "calques/37_fenetre_drapeaux.png",
+      "note_fenetre": "drapeau entier (sans réserve), découpé par la fenêtre fixe 37 derrière les créneaux ; les anims ne déplacent que le drapeau",
+      "auteur": "CA2 (rendu éclairé par état, validé DA 01/12)"
+    },
+    {
+      "fichier": "calques/36_etendard_croissant_en_retard.png",
+      "ordre": 36,
+      "parallaxe": 0.03,
+      "etat": "en_retard",
+      "anim": "monte ensuite : la citadelle est prise (croissant de la Légion, pas d'Œil)",
+      "fenetre": "calques/37_fenetre_drapeaux.png",
+      "note_fenetre": "drapeau entier (sans réserve), découpé par la fenêtre fixe 37 derrière les créneaux ; les anims ne déplacent que le drapeau",
+      "auteur": "CA2 (rendu éclairé par état, validé DA 01/12)"
     },
     {
       "fichier": "calques/46_feux.png",
@@ -123,11 +169,13 @@
     },
     {
       "fichier": "calques/60_vaisseaux.png",
+      "derriere_figures": true,
       "ordre": 60,
       "anim": "trois vaisseaux d'assaut en orbite lente autour de la citadelle (silhouettes originales, découpables en sprites)"
     },
     {
       "fichier": "calques/70_fumees_a_l_heure.png",
+      "derriere_figures": true,
       "ordre": 70,
       "anim": "colonnes qui montent et se couchent vers la droite",
       "parallaxe": 0.05,
@@ -136,6 +184,7 @@
     },
     {
       "fichier": "calques/70_fumees_en_retard.png",
+      "derriere_figures": true,
       "ordre": 70,
       "anim": "colonnes qui montent et se couchent vers la droite",
       "parallaxe": 0.05,
@@ -144,6 +193,7 @@
     },
     {
       "fichier": "calques/50_toit_a_l_heure.png",
+      "derriere_figures": true,
       "ordre": 50,
       "parallaxe": 1.0,
       "normal": "calques/50_toit_normal.png",
@@ -153,12 +203,23 @@
     },
     {
       "fichier": "calques/50_toit_en_retard.png",
+      "derriere_figures": true,
       "ordre": 50,
       "parallaxe": 1.0,
       "normal": "calques/50_toit_normal.png",
       "eclaire": true,
       "note": "toit, cheminées et linge au premier plan, noirs ; méthode A (TP3 01/12) : img2img 0,7/CN 0,5 sur la base v3, lumière reprise, ombres cuites par état",
       "etat": "en_retard"
+    },
+    {
+      "fichier": "calques/52_frere_porteur_vox.png",
+      "derriere_figures": true,
+      "ordre": 52,
+      "parallaxe": 1.0,
+      "contenu": "frère porteur du vox-hololithe sur le toit du premier plan (pieds vers 790, 1015), lentille du vox en (890, 880) sous la base de l'hologramme",
+      "auteur": "CA1 (rendu) / TP2 (figure 5b, 01/12), validé DA",
+      "ombre_note": "52_frere_porteur_vox_ombre.png reprise automatiquement sous la figure (4k : ombre agrandie par le Lead, TP2 n'a pas livré de 4k)",
+      "note_lead": "01/12 Lead : posé devant les toits, derrière les rigs (demande LD)"
     },
     {
       "fichier": "calques/90_particules.png",
@@ -187,6 +248,14 @@
   "source": "etude-heresie/cA2/or_aube_calques.py [--4k]",
   "note_methode_a": "Base 3D finition-ep01/orvane_aube/base3d_v3_4k ; img2img force 0,7 ControlNet profondeur 0,5 graine 51 ; ardoises du toit refaites en rangs (pas de grille) + img2img 0,45 masquée ; reprise de lumière rayon 10 ; découpe aux alphas de la base. Les calques portent l'atmosphère du rendu : revoir l'intensité de 12_brume et canvas_modulate (près du neutre) en jeu. Silhouette de la citadelle inchangée : le masque de l'étendard reste valable. Scripts : chaine-images/retouche/orvane_aube/methode_A/.",
   "calques_retires": [
+    {
+      "fichier": "calques/35_drapeau_gouverneur.png",
+      "retrait": "01/12 Lead : remplacé par les versions par état de CA2 (sauvegarde : calques/avant_etendards_0112/)"
+    },
+    {
+      "fichier": "calques/36_etendard_croissant.png",
+      "retrait": "01/12 Lead : idem"
+    },
     {
       "fichier": "calques/51_lisere.png",
       "ordre": 51,

@@ -155,6 +155,14 @@
       "methode_a": "TP4 (méthode A)"
     },
     {
+      "fichier": "calques/40_personnages.png",
+      "ordre": 40,
+      "normal": "calques/40_personnages_normal.png",
+      "eclaire": true,
+      "note": "mur des morts (fiche LD 22 v3) : le graveur de dos au pied du mur, deux poings levés (ciseau, maillet), et trois frères tête nue tournés vers le mur, peints en méthode A (TP4 01/12). Les rigs (Dremm, soldat) passent devant.",
+      "methode_a": "TP4 (méthode A), planche v3 vue par la DA le 01/12"
+    },
+    {
       "fichier": "calques/46_feu.png",
       "ordre": 46,
       "fusion": "additif",

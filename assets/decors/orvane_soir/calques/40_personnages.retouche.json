@@ -1,0 +1,28 @@
+{
+ "methode": "A",
+ "auteur": "TP4",
+ "date": "2026-12-01T22:10:00",
+ "sortie": "40_personnages.png (+ 40_personnages_normal.png ; 4k/ = agrandissement Lanczos x2)",
+ "force": 0.55,
+ "profondeur": "passes Blender complet_prof de chaque figure, collées plein cadre (blanc = près)",
+ "base_blender": "astartes_A.py (kit 5b v4c générique, LUMIERE=soir, soleil à droite) : graveur gx_160 de dos rot -160, deux poings levés (FIG_POSE torse=2,hanche=-6,genou=8,epaule_g=-178,coude_g=-8,epaule_d=-160,coude_d=-60), pieds (705, 918) ; fA rot -108 casque en main (TETE_BAS 26), pieds (1215, 770) ; fC rot -150 cie 2, pieds (1300, 748) ; fB rot -122, pieds (1390, 845) ; composés sur le plat crépuscule (fond_plat.py) par poser.py, valeur x0,6",
+ "reglages": {
+  "freres": {
+   "force": 0.55,
+   "controle": 0.6,
+   "graine": 13
+  },
+  "graveur": {
+   "force": 0.45,
+   "controle": 0.6,
+   "graine": 8,
+   "note": "ciseau et maillet de sculpteur trapu peints avant (outils_main.py) puis recollés après la diffusion, qui les effaçait"
+  }
+ },
+ "post": "calque_figurant.py ; alpha érodé de 1 px ; armure os chaud (teinte 38°, saturation x0,9 bornée 0,28-0,38, variante « chaud » retenue par la DA) ; côtés tournés vers le soleil réchauffés et liseré orange du soleil sur le bord droit des silhouettes ; têtes gardées ; ombres de contact par figure, rien sous y 920 (boîte de dialogue) ; jupe arrière du graveur repeinte en une seule plaque (jupe_graveur.py, DA 01/12 : effet « fesses »)",
+ "mesure": "calque seul : teinte médiane 37,5°, saturation médiane 0,39",
+ "contraintes": "fiche LD 22 v3 : graveur sous x 865 entre y 480 et 580 (max 864) ; entailles du LD entre (615, 330) et (860, 440), au-dessus du graveur ; aucun visage de face ; pas d'yeux lumineux ; ni texte, ni croix, ni T",
+ "outils": "/home/user/outils/figurants/ (astartes_A.py, calque_figurant.py, mesure_teinte.py) ; scripts du lot copiés dans chaine-images/retouche/figurants_ep01/outils_mur/",
+ "planche": "chaine-images/retouche/figurants_ep01/planche_mur_des_morts_v3.jpg",
+ "sauvegarde": "avant_tp4_mur_des_morts_2026-12-01/ (orvane_soir.json d'avant)"
+}

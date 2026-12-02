@@ -1,0 +1,11 @@
+{
+  "_doc": "Lumière clé latérale des figures, par décor (lue par IntegrationFigure.cle_figures). La source est la « cle.position_px » du JSON du décor (synchronisé, non modifié ici). ombre : part retirée au côté opposé à la source ; rim : force du liseré côté source ; couleur : celle de la clé par défaut ; pic : valeur vue maximale du liseré au point le plus clair (0,30 par défaut) ; ombre_contact : largeur de l'ombre de contact (1 = inchangée).",
+  "cthonia_tunnel": {
+    "ombre": 0.35,
+    "rim": 0.6,
+    "ombre_contact": 0.7,
+    "couleur": "#D9A070",
+    "pic": 0.38,
+    "note": "DA 01/12 (Vaskar enfant) : liseré chaud côté lanterne (droite), côté gauche à -35 %, ombre de contact plus serrée ; DA 01/12 (2) : liseré orange de lanterne (≈ 30°), 2 px interrompu, pic ≤ 0,30"
+  }
+}

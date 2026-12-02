@@ -146,3 +146,18 @@ func test_contre_jour_du_decor() -> void:
 	o.id_decor = "orvane_bloc"
 	add_child_autofree(o)
 	assert_eq(IntegrationFigure.contre_jour_du_decor(o), 1.0, "sans clé : pas de contre-jour imposé")
+
+
+func test_cle_figures_lue_du_decor() -> void:
+	var d := Decor25D.new()
+	d.id_decor = "cthonia_tunnel"
+	add_child_autofree(d)
+	var c := IntegrationFigure.cle_figures(d)
+	assert_false(c.is_empty(), "cthonia_tunnel demande la lumière clé latérale (DA 01/12)")
+	assert_almost_eq(float(c.ombre), 0.35, 0.001)
+	assert_lt(float(c.ombre_contact), 1.0)
+	assert_gt((c.position as Vector2).x, 900.0, "lanterne à droite de Vaskar enfant")
+	var d2 := Decor25D.new()
+	d2.id_decor = "orvane_rues"
+	add_child_autofree(d2)
+	assert_true(IntegrationFigure.cle_figures(d2).is_empty(), "absent de data/cle_figures.json, rien ne change")

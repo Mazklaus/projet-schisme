@@ -75,6 +75,16 @@
    },
    "statut": "essai",
    "note": "passer statut a 'fige' quand la DA a choisi et le GD valide"
+  },
+  "correction_2026-12-01_plaques_sefa": {
+   "auteur": "TP4",
+   "date": "2026-12-01",
+   "demande": "DA et LD 01/12 (fiche mise-en-scene/25-pont-sefa-genoux.md) : plaques tombées de Sefa au sol, Sefa elle-même passe par son rig (CA1)",
+   "outil": "/home/user/outils/figurants/plaques.py (copie dans avant_tp4_plaques_2026-12-01/)",
+   "contenu": "6 plaques de blindage mates, éraflées, sans inscription ni chiffre, x 1068 à 1158, y 848 à 868, ombre de contact vers la gauche ; posées derrière la jambe de Vaskar, devant le pied de l'Astartes du fond ; peintes en 4k, 1080 réduit du 4k",
+   "sauvegarde": "avant_tp4_plaques_2026-12-01/",
+   "verification": "capture en jeu : plaques plus sombres que le sol, rien sous y 870",
+   "reprise_2026-12-02": "LD/DA : une plaque déplacée juste sous la main gauche de Sefa (rig CA1, main au sol vers 1141, 852) ; aucune plaque peinte vers (1100, 835), où sa main droite en tient déjà une"
   }
  },
  "post_traitement": "plastron du frère du milieu remis depuis la base (masque teinte jaune pâle, x 2240-2460, y 1180-1330 en 4k)",
