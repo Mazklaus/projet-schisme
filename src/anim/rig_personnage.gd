@@ -656,12 +656,25 @@ static func poids_marche(phi: float) -> float:
 	return 8.0 * s * s * s - 3.0
 
 
+## Voile noir de la scène (ChapitreJouable) : les pas s'éteignent avec l'image pendant un fondu au
+## noir, et se taisent sous le noir complet (QA 01/12 : pas de Vaskar entendus jusqu'au carton).
+static var voile: CanvasItem
+
+
+## Gain (0 à 1) des pas selon le voile noir : 1 sans voile, 0 sous le noir.
+static func gain_pas() -> float:
+	if not is_instance_valid(voile) or not voile.is_visible_in_tree():
+		return 1.0
+	return clampf(1.0 - voile.modulate.a, 0.0, 1.0)
+
+
 func _appui() -> void:
 	evenement_anim.emit(&"pas", perso)
 	# Hors de l'arbre (joueur retiré pendant une ciné), pas de chemin absolu : pas de son.
 	var son: Node = get_node_or_null(^"/root/Son") if is_inside_tree() else null
-	if son:
-		son.bruitage("pas_armure" if type_rig == "astartes" else "pas_civil")
+	var g := gain_pas()
+	if son and g > 0.05:
+		son.bruitage("pas_armure" if type_rig == "astartes" else "pas_civil", linear_to_db(g))
 
 
 ## Angles d'un geste pour ce rig : ceux du geste, remplacés par son bloc propre au type
