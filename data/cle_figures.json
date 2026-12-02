@@ -63,6 +63,10 @@
     "rim_teinte": 1.0,
     "rim_seuil": 0.1,
     "lisere_lumiere": 0.2,
-    "note": "DA 02/12 (pont, salle sombre) : liseré de contre-jour 2 px, interrompu, côté baie seulement, gris-bleu, jamais blanc ; le liseré des normales (blanc, en créneaux) réduit à 20 %."
+    "note": "DA 02/12 (pont, salle sombre) : liseré de contre-jour 2 px, interrompu, côté baie seulement, gris-bleu, jamais blanc ; le liseré des normales (blanc, en créneaux) réduit à 20 %. DA/LD 02/12 (2) : Vaskar en rig plus blanc et plus contrasté que les Astartes peints du calque 40, visage pâle : accord os 0,7 vers #D6C69A (38°) à valeur ×0,9, peau relevée ×0,6 (mesures : armure p50 0,23 contre 0,21 peints, visage p50 0,175 contre 0,16).",
+    "accord": 0.7,
+    "teinte": "#D6C69A",
+    "valeur": 0.9,
+    "peau_valeur": 0.6
   }
 }
