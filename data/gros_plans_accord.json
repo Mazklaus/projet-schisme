@@ -61,18 +61,19 @@
       }
     },
     "orvane_barricade_gros_plan": {
-      "teinte_peint": "#9CB0DE",
-      "exposition_peint": 0.85,
+      "exposition_peint": 0.95,
       "lisere_peint": {
         "couleur": "#FFB070",
         "direction": [
           1.0,
           -0.15
         ],
-        "force": 0.5,
-        "px": 3
+        "force": 0.7,
+        "px": 4
       },
-      "_note": "DA 02/12 (buste v4 de l'émissaire, #312) : visage chaud et orangé dans une scène froide bleu nuit. Teinte froide imposée au buste peint, liseré chaud léger côté lumières (arrière-plan à droite)."
+      "_note": "DA 02/12 (buste v4 de l'émissaire, #312) : visage chaud et orangé dans une scène froide bleu nuit. v2 : seule la peau (masque de couleur R ≥ G ≥ B) est accordée, #BEE3FF : visage médian 0,71/0,51/0,42 → 0,58/0,51/0,46 ; le manteau garde sa teinte (la teinte pleine #9CB0DE le rendait bleu électrique et le visage gris-violet). Liseré ambre #FFB070 4 px côté lumières (droite).",
+      "teinte_visage_peint": "#BEE3FF",
+      "teinte_visage_force": 1.0
     }
   }
 }
