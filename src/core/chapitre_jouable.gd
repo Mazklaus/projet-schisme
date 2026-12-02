@@ -880,10 +880,14 @@ static func appliquer_accord_buste(mat: ShaderMaterial, accord: Dictionary, pers
 	if peint:
 		# Buste méthode A (CA1 30/11) : déjà éclairé dans la peinture. Ni assombrissement ni liseré ;
 		# l'accord de teinte de scène reste (DA 30/11 : humain à 75 %, sinon froid et gris sur l'ambre).
-		mat.set_shader_parameter("teinte", teinte_buste(accord, perso))
+		# Le fond peut imposer « teinte_peint », « exposition_peint » et « lisere_peint » (DA 02/12).
+		mat.set_shader_parameter("teinte", accord.get("teinte_peint", teinte_buste(accord, perso)))
 		mat.set_shader_parameter("plafond", 10.0)
-		mat.set_shader_parameter("exposition", 1.0)
-		mat.set_shader_parameter("lisere_force", 0.0)
+		mat.set_shader_parameter("exposition", float(accord.get("exposition_peint", 1.0)))
+		var lp: Dictionary = accord.get("lisere_peint", {})
+		mat.set_shader_parameter("lisere_force", float(lp.get("force", 0.0)))
+		if not lp.is_empty():
+			_regler_lisere_buste(mat, lp)
 		return
 	mat.set_shader_parameter("teinte", teinte_buste(accord, perso))
 	mat.set_shader_parameter("plafond", float(accord.get("plafond", 10.0)))
@@ -891,11 +895,15 @@ static func appliquer_accord_buste(mat: ShaderMaterial, accord: Dictionary, pers
 	var lis: Dictionary = accord.get("lisere", {})
 	mat.set_shader_parameter("lisere_force", float(lis.get("force", 0.0)))
 	if not lis.is_empty():
-		var c := Color(String(lis.get("couleur", "#FFE8B0")))
-		mat.set_shader_parameter("lisere_couleur", Vector3(c.r, c.g, c.b))
-		var dl: Array = lis.get("direction", [-1.0, 0.0])
-		mat.set_shader_parameter("lisere_dir", Vector2(dl[0], dl[1]).normalized())
-		mat.set_shader_parameter("lisere_px", float(lis.get("px", 3.0)))
+		_regler_lisere_buste(mat, lis)
+
+
+static func _regler_lisere_buste(mat: ShaderMaterial, lis: Dictionary) -> void:
+	var c := Color(String(lis.get("couleur", "#FFE8B0")))
+	mat.set_shader_parameter("lisere_couleur", Vector3(c.r, c.g, c.b))
+	var dl: Array = lis.get("direction", [-1.0, 0.0])
+	mat.set_shader_parameter("lisere_dir", Vector2(dl[0], dl[1]).normalized())
+	mat.set_shader_parameter("lisere_px", float(lis.get("px", 3.0)))
 
 
 static func accord_du_fond(racine: Node2D, cle: String) -> Dictionary:
@@ -944,6 +952,16 @@ static func accord_du_fond(racine: Node2D, cle: String) -> Dictionary:
 		"chroma": chroma, "force_teinte_reglee": reg.has("force_teinte")}
 	if reg.has("mediane_cible"):
 		r.mediane_cible = float(reg.mediane_cible)
+	# Bustes peints (méthode A) : teinte imposée et liseré propres (DA 02/12, émissaire à la
+	# barricade : visage orangé dans une scène froide).
+	if reg.has("teinte_peint"):
+		var tp := Color(String(reg.teinte_peint))
+		var ltp := maxf(tp.get_luminance(), 0.01)
+		r.teinte_peint = Color(tp.r / ltp, tp.g / ltp, tp.b / ltp)
+	if typeof(reg.get("lisere_peint")) == TYPE_DICTIONARY:
+		r.lisere_peint = reg.lisere_peint
+	if reg.has("exposition_peint"):
+		r.exposition_peint = float(reg.exposition_peint)
 	_accords[cle] = r
 	return r
 

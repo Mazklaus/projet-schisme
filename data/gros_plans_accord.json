@@ -59,6 +59,20 @@
         "force": 0.6,
         "px": 3
       }
+    },
+    "orvane_barricade_gros_plan": {
+      "teinte_peint": "#9CB0DE",
+      "exposition_peint": 0.85,
+      "lisere_peint": {
+        "couleur": "#FFB070",
+        "direction": [
+          1.0,
+          -0.15
+        ],
+        "force": 0.5,
+        "px": 3
+      },
+      "_note": "DA 02/12 (buste v4 de l'émissaire, #312) : visage chaud et orangé dans une scène froide bleu nuit. Teinte froide imposée au buste peint, liseré chaud léger côté lumières (arrière-plan à droite)."
     }
   }
 }
