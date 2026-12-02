@@ -2318,7 +2318,9 @@ static func _poser_sprite_en_plus(s: Sprite2D, b: Dictionary) -> void:
 		var k := Sprite2D.new()
 		k.name = "OmbreContact"
 		k.texture = IntegrationFigure.tache_noyau()
-		k.material = materiau_ombre()
+		# Mélange normal (tache sombre à alpha dégradé), pas le matériau d'ombre en
+		# multiplication : sans la compensation du CanvasModulate des rigs, il laissait un pavé
+		# rectangulaire plus large que le coffre (DA 02/12).
 		k.light_mask = 0
 		k.show_behind_parent = true
 		var w := float(s.texture.get_width()) * float(oc.get("largeur", 1.0))
