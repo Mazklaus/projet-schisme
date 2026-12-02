@@ -119,5 +119,18 @@
     "portee": 0.7,
     "peau_valeur": 1.4,
     "portee_longueur": 2.0
+  },
+  "vs_cales_loge": {
+    "ombre": 0.35,
+    "rim": 1.0,
+    "couleur": "#FF9A48",
+    "rim_teinte": 0.5,
+    "pic": 0.38,
+    "ombre_contact": 0.8,
+    "accord": 0.6,
+    "teinte": "#C8A27C",
+    "valeur": 1.6,
+    "plancher": 0.2,
+    "note": "LD 02/12 (scène 23, Dremm en rig debout près du brasero, GD/DA) : liseré orange côté feu, accord vers l'os chauffé des frères peints (v3d) ; valeur 1,6 et plancher 0,2 : sans eux, le rig sortait brun-olive très sombre à côté des figures peintes hors ambiance"
   }
 }
