@@ -242,3 +242,14 @@ func test_gestes_ep02() -> void:
 	assert_true(g.has("viser"), "venn_crise : Venn lève son bolter")
 	assert_true(g.viser.astartes.has("oscillation"), "ses mains tremblent")
 	assert_true(g.has("ouvrir_main"), "choix_akhenet : la paume ouverte")
+
+
+func test_tendre_main_astartes() -> void:
+	# LD 02/12 (loge_entrer) : sur le 5b, tendre_main montre le bras tendu (main ouverte), pas le
+	# bras humain qui partait vers le haut.
+	var r := RigPersonnage.charger("res://assets/personnages/vaskar/pied")
+	add_child_autofree(r)
+	assert_true(r.jouer_geste("tendre_main"))
+	r.avancer(2.0)
+	assert_true(r.pieces.bras_tendu_arriere.visible)
+	assert_false(r.pieces.bras_arriere.visible)
