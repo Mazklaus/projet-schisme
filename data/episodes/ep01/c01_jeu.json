@@ -172,12 +172,13 @@
             880
           ],
           "vers": [
-            1300,
-            800
+            1440,
+            840
           ],
           "duree": 1.2,
           "courbe": "sortie",
-          "echelle": 0.75
+          "echelle": 0.75,
+          "_point": "LD 02/12 (concordance c01_009) : Vaskar enfant s'arrête à droite de Dremm enfant peint (40_personnages, x 1170 à 1310, pieds vers y 670) ; à (1300, 800) le rig le couvrait entièrement."
         },
         {
           "id": "dremm_enfant",
@@ -217,12 +218,13 @@
             880
           ],
           "vers": [
-            1300,
-            800
+            1440,
+            840
           ],
           "duree": 3.0,
           "courbe": "lineaire",
-          "echelle": 0.75
+          "echelle": 0.75,
+          "_point": "LD 02/12 (concordance c01_009) : Vaskar enfant s'arrête à droite de Dremm enfant peint (40_personnages, x 1170 à 1310, pieds vers y 670) ; à (1300, 800) le rig le couvrait entièrement."
         },
         {
           "id": "dremm_enfant",
@@ -266,11 +268,12 @@
           "id": "vaskar_enfant",
           "perso": "vaskar_enfant",
           "de": [
-            1300,
-            800
+            1440,
+            840
           ],
           "echelle": 0.75,
-          "regard": "haut"
+          "regard": "haut",
+          "_point": "LD 02/12 (concordance c01_009) : Vaskar enfant s'arrête à droite de Dremm enfant peint (40_personnages, x 1170 à 1310, pieds vers y 670) ; à (1300, 800) le rig le couvrait entièrement."
         },
         {
           "id": "dremm_enfant",
