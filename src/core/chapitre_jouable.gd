@@ -689,6 +689,9 @@ uniform vec3 lisere_couleur = vec3(1.0, 0.91, 0.69);
 uniform vec2 lisere_dir = vec2(-1.0, 0.0);
 uniform float lisere_force = 0.0;
 uniform float lisere_px = 3.0;
+// Hauteur (UV de l'écran) sous laquelle le liseré s'éteint en douceur (DA 02/12 : émissaire, haut
+// du corps seulement). Défaut : partout.
+uniform float lisere_y_max = 2.0;
 varying vec4 modulation;
 void vertex() {
 	modulation = COLOR;
@@ -715,6 +718,7 @@ void fragment() {
 		vec2 pas = lisere_dir * TEXTURE_PIXEL_SIZE;
 		float bord = max(1.0 - texture(TEXTURE, UV + pas * lisere_px).a,
 				0.6 * (1.0 - texture(TEXTURE, UV + pas * lisere_px * 0.5).a));
+		bord *= 1.0 - smoothstep(lisere_y_max - 0.05, lisere_y_max + 0.05, UV.y);
 		u += lisere_couleur * lisere_force * bord;
 	}
 	COLOR = vec4(u * t.a * modulation.rgb, t.a) * modulation.a;
@@ -936,6 +940,7 @@ static func _regler_lisere_buste(mat: ShaderMaterial, lis: Dictionary) -> void:
 	var dl: Array = lis.get("direction", [-1.0, 0.0])
 	mat.set_shader_parameter("lisere_dir", Vector2(dl[0], dl[1]).normalized())
 	mat.set_shader_parameter("lisere_px", float(lis.get("px", 3.0)))
+	mat.set_shader_parameter("lisere_y_max", float(lis.get("y_max", 2.0)))
 
 
 static func accord_du_fond(racine: Node2D, cle: String) -> Dictionary:
