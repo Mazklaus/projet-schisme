@@ -57,7 +57,12 @@ DREMM: Il ne l'a pas dit.
 // ================================================================ 2. La salle vidée
 === salle_videe
 @plan portes_audience
-// MONTRER : les portes se ferment ; un temps ; elles se rouvrent sur une salle vide. Le Consul n'en ressort pas.
+// MONTRER : les portes se ferment sur la délégation.
+// Son (Sound Designer, 02/12) : le silence ne peut pas être dans la boucle ; on coupe l'ambiance, puis on la relance.
+@ambiance stop 0.5
+@attendre 2
+// MONTRER : elles se rouvrent sur une salle vide. Le Consul n'en ressort pas.
+@ambiance e4_salle_audience 1
 * Regarder la porte qui se ferme -> videe_regarder
 * Ne rien demander -> videe_rien
 
