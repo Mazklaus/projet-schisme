@@ -117,8 +117,12 @@ uniform float os_force = 0.0;
 uniform vec4 os_teinte : source_color = vec4(0.902, 0.863, 0.769, 1.0);
 uniform float os_desat = 0.25;
 uniform vec2 blanc_seuil = vec2(0.30, 0.65);
+// Saturation au-delà de laquelle un pixel n'est plus un « blanc » (kit peint en tan sombre : plus haut).
+uniform vec2 blanc_sat = vec2(0.10, 0.28);
 uniform vec4 os_exclure = vec4(0.0);
 uniform float os_sat_max = 1.0;
+// Gain de valeur de l'os (kit peint sombre : relevé vers la valeur des rigs en os, DA 02/12).
+uniform float os_gain = 1.0;
 uniform float crasse_px = 70.0;
 uniform float crasse_force = 0.55;
 uniform vec4 crasse : source_color = vec4(0.62, 0.56, 0.46, 1.0);
@@ -155,13 +159,13 @@ void fragment() {
 		float l = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
 		float mx = max(c.r, max(c.g, c.b));
 		float sat = (mx - min(c.r, min(c.g, c.b))) / max(mx, 0.001);
-		float blanc = smoothstep(blanc_seuil.x, blanc_seuil.y, l) * (1.0 - smoothstep(0.10, 0.28, sat));
+		float blanc = smoothstep(blanc_seuil.x, blanc_seuil.y, l) * (1.0 - smoothstep(blanc_sat.x, blanc_sat.y, sat));
 		vec2 px = UV * taille_px;
 		if (os_exclure.z > 0.0 && px.x >= os_exclure.x && px.x < os_exclure.x + os_exclure.z
 				&& px.y >= os_exclure.y && px.y < os_exclure.y + os_exclure.w) {
 			blanc = 0.0;
 		}
-		vec3 t = mix(c.rgb, vec3(l), os_desat) * os_teinte.rgb;
+		vec3 t = mix(c.rgb, vec3(l), os_desat) * os_teinte.rgb * os_gain;
 		float sale = h > 0.0 ? (1.0 - smoothstep(0.0, crasse_px, h * taille_px.y)) * crasse_force : 0.0;
 		t = mix(t, t * crasse.rgb, sale);
 		t = mix(t, t * accord.rgb, accord_force);
@@ -280,6 +284,7 @@ static var _shader_vivant: Shader
 
 var taille := Vector2.ZERO
 var calques: Array[Parallax2D] = []
+var _flotte: Array[Sprite2D] = []
 
 
 func _ready() -> void:
@@ -409,6 +414,10 @@ static func depuis_planche(g: Dictionary, dossier: String) -> Dictionary:
 			c.derriere_figures = true
 		if typeof(k.get("fenetre")) == TYPE_STRING and ResourceLoader.exists(dossier.path_join(k.fenetre)):
 			c.fenetre = k.fenetre
+		if typeof(k.get("flotte")) == TYPE_ARRAY:
+			# Transports qui dérivent (orvane_aube, DA 02/12) : un sprite par vaisseau, voir _poser_flotte.
+			c.flotte = k.flotte.filter(func(v): return typeof(v) == TYPE_DICTIONARY \
+					and ResourceLoader.exists(dossier.path_join(String(v.get("sprite", "")))))
 		for cle in ["etat", "intensite_par_etat", "couleur_intensite_par_etat", "modulate_par_etat", "boucle"]:
 			if k.has(cle):
 				c[cle] = k[cle]
@@ -983,6 +992,7 @@ func appliquer_etat(nom: String, duree := 0.0) -> void:
 		push_warning("Décor %s : état inconnu « %s »" % [id_decor, nom])
 		return
 	etat = nom
+	_blanc_os_de_l_etat()
 	var t: Tween = create_tween().set_parallel() if duree > 0.0 else null
 	var d := lire(id_decor, dossier_decors)
 	for i in calques.size():
@@ -1415,6 +1425,8 @@ static func _tache(taille: int, coeur: float) -> GradientTexture2D:
 func _process(_delta: float) -> void:
 	# Scintillement des feux : bruit lent et propre à chaque lumière.
 	var t := Time.get_ticks_msec() / 1000.0
+	if has_meta("flotte_depart_s"):
+		_animer_flotte(t)
 	if not has_meta("calques_suivis_lies"):
 		set_meta("calques_suivis_lies", true)
 		_lier_calques_a_la_lumiere()
@@ -1657,8 +1669,98 @@ func _creer_calque(dossier: String, k: Dictionary, index: int) -> Parallax2D:
 		couche.add_child(ombre)
 	if k.has("fenetre"):
 		_poser_fenetre(couche, sprite, dossier.path_join(k.fenetre))
+	if typeof(k.get("flotte")) == TYPE_ARRAY and not k.flotte.is_empty():
+		_poser_flotte(sprite, dossier, k.flotte)
 	add_child(couche)
 	return couche
+
+
+## Flotte qui dérive (60_vaisseaux d'orvane_aube, DA 02/12) : le calque complet reste l'« Image »
+## (états, budget, secours) mais n'est plus dessiné ; chaque vaisseau est un sprite enfant, qui
+## hérite du modulate de l'état, posé à son coin et déplacé par position_vol().
+func _poser_flotte(sprite: Sprite2D, dossier: String, flotte: Array) -> void:
+	sprite.self_modulate.a = 0.0
+	sprite.material = null
+	for v in flotte:
+		var s := Sprite2D.new()
+		var tex := CanvasTexture.new()
+		tex.diffuse_texture = load(dossier.path_join(String(v.sprite)))
+		s.texture = tex
+		s.centered = false
+		s.light_mask = sprite.light_mask
+		s.set_meta("vol", v)
+		s.name = "Vaisseau_%s" % String(v.sprite).get_file().get_basename()
+		s.position = position_vol(v, 0.0, Vector2(tex.diffuse_texture.get_size()), taille.x)
+		sprite.add_child(s)
+		_flotte.append(s)
+	# INF : départ pris à la première image (une valeur négative est un départ légitime).
+	set_meta("flotte_depart_s", INF)
+
+
+## Position d'un vaisseau au temps t (s) : il avance vers la droite à vitesse_px_s depuis coin_px.
+## « arret_x » : coin gauche où il s'arrête en freinant (il ne croise pas l'obstacle qui suit) ;
+## sinon il sort entièrement du cadre, attend pause_s, rentre par la gauche et s'arrête à
+## « retour_x » (ou reboucle si retour_x est nul). Tangage vertical sinusoïdal, sans saut.
+static func position_vol(v: Dictionary, t: float, taille_sprite: Vector2, largeur: float) -> Vector2:
+	var x0 := float(v.coin_px[0])
+	var y0 := float(v.coin_px[1])
+	var vit := maxf(float(v.get("vitesse_px_s", 2.0)), 0.01)
+	var w := taille_sprite.x
+	var x := x0
+	if v.get("arret_x") != null:
+		var fr := float(v.get("freinage_px", 60.0))
+		x = _approche(x0, float(v.arret_x), vit, t, fr)
+		if v.has("tenue_px"):
+			# Tient sa position face au vent (DA 02/12) : recul lent de 0 à 2 × tenue_px derrière
+			# l'arrêt, jamais devant, qui s'installe pendant le freinage.
+			var d := float(v.arret_x) - x0
+			var f := minf(fr, d)
+			var tl := t - (d - f) / vit
+			if tl > 0.0 and f > 0.0:
+				var montee := 1.0 - exp(-tl * vit / f)
+				var per_t := maxf(float(v.get("tenue_periode_s", 22.0)), 0.1)
+				x -= float(v.tenue_px) * (1.0 - cos(TAU * tl / per_t)) * montee
+	else:
+		var te := (largeur - x0) / vit
+		if t < te:
+			x = x0 + vit * t
+		else:
+			var t2 := t - te - float(v.get("pause_s", 6.0))
+			if t2 < 0.0:
+				x = largeur
+			elif v.get("retour_x") != null:
+				x = _approche(-w, float(v.retour_x), vit, t2, float(v.get("freinage_px", 60.0)))
+			else:
+				var traversee := (largeur + w) / vit
+				var t3 := fmod(t2, traversee + float(v.get("pause_s", 6.0)))
+				x = -w + vit * t3 if t3 < traversee else largeur
+	var per := maxf(float(v.get("periode_s", 8.0)), 0.1)
+	var y := y0 + float(v.get("tangage_px", 0.0)) * sin(TAU * t / per + float(v.get("phase", 0.0)))
+	return Vector2(x, y)
+
+
+## Avance de xs vers xt à vitesse constante, puis freine sur les « freinage » derniers pixels
+## (vitesse continue, arrêt asymptotique).
+static func _approche(xs: float, xt: float, vit: float, t: float, freinage: float) -> float:
+	var d := xt - xs
+	if d <= 0.0:
+		return xs
+	var f := minf(freinage, d)
+	var t1 := (d - f) / vit
+	if t < t1:
+		return xs + vit * t
+	return xt - f * exp(-(t - t1) * vit / f)
+
+
+func _animer_flotte(t: float) -> void:
+	var t0: float = get_meta("flotte_depart_s")
+	if is_inf(t0):
+		t0 = t
+		set_meta("flotte_depart_s", t0)
+	for s in _flotte:
+		if is_instance_valid(s):
+			var d: Texture2D = (s.texture as CanvasTexture).diffuse_texture
+			s.position = position_vol(s.get_meta("vol"), t - t0, Vector2(d.get_size()), taille.x)
 
 
 ## Fenêtre de découpe fixe (étendards d'orvane_aube, CA2 01/12) : alpha = 1 - décor devant.
@@ -1854,13 +1956,18 @@ static func blanc_os() -> Dictionary:
 ## traitée (un calque peint sombre, éclairé ensuite par le décor, a ses blancs vers 0,3) ;
 ## « exclure_px » [x, y, l, h] : zone du calque laissée telle quelle (civils peints au milieu) ;
 ## « sat_max » : plafond de saturation de l'armure traitée (avant l'éclairage du décor).
-static func blanc_os_du_decor(id: String) -> Dictionary:
+## « etats » d'un bloc de décor : réglages par état (la lumière du soleil change la teinte vue).
+static func blanc_os_du_decor(id: String, etat_decor := "") -> Dictionary:
 	var b := blanc_os()
 	var par_decor = b.get("decors", {})
 	if b.is_empty() or typeof(par_decor) != TYPE_DICTIONARY or typeof(par_decor.get(id)) != TYPE_DICTIONARY:
 		return b
 	var r := b.duplicate()
 	r.merge(par_decor[id], true)
+	var par_etat = r.get("etats", {})
+	r.erase("etats")
+	if typeof(par_etat) == TYPE_DICTIONARY and typeof(par_etat.get(etat_decor)) == TYPE_DICTIONARY:
+		r.merge(par_etat[etat_decor], true)
 	r["decor"] = id
 	return r
 
@@ -1872,6 +1979,9 @@ static func appliquer_blanc_os(m: ShaderMaterial, reglages := {}) -> void:
 	var seuil = b.get("seuil_blanc", [0.30, 0.65])
 	m.set_shader_parameter("blanc_seuil", Vector2(float(seuil[0]), float(seuil[1])))
 	m.set_shader_parameter("os_sat_max", float(b.get("sat_max", 1.0)))
+	m.set_shader_parameter("os_gain", float(b.get("gain", 1.0)))
+	var gs = b.get("sat_blanc", [0.10, 0.28])
+	m.set_shader_parameter("blanc_sat", Vector2(float(gs[0]), float(gs[1])))
 	var ex = b.get("exclure_px", [0, 0, 0, 0])
 	m.set_shader_parameter("os_exclure", Vector4(float(ex[0]), float(ex[1]), float(ex[2]), float(ex[3])))
 	m.set_shader_parameter("os_force", float(b.get("force", 1.0)))
@@ -1942,7 +2052,7 @@ static func materiau_os_sprite(nom: String) -> ShaderMaterial:
 ## centile « plafond_centile » de ce calque, liseré venant de la clé (position_px, couleur).
 ## Le résultat reste en méta « accord_os » pour les figurants posés ensuite (accorder_sprite).
 func _accorder_blanc_os(d: Dictionary) -> void:
-	var b := blanc_os_du_decor(id_decor)
+	var b := blanc_os_du_decor(id_decor, etat)
 	if b.is_empty():
 		return
 	var ref: Image = null
@@ -2001,6 +2111,18 @@ func _accorder_blanc_os(d: Dictionary) -> void:
 			spr.material.set_shader_parameter("source_px", acc.source_px)
 			if b.has("decor"):
 				appliquer_blanc_os(spr.material, b)
+
+
+## Blanc os réglé par état (bloc « etats » du décor dans data/blanc_os.json) : réappliqué aux
+## calques peints d'Astartes quand l'état change.
+func _blanc_os_de_l_etat() -> void:
+	var b := blanc_os_du_decor(id_decor, etat)
+	if not b.has("decor"):
+		return
+	for c in calques:
+		var spr := c.get_node_or_null("Image") as Sprite2D
+		if spr and spr.material is ShaderMaterial and spr.material.shader == _shader_foule:
+			appliquer_blanc_os(spr.material, b)
 
 
 static func _regler_accord(m: ShaderMaterial, acc: Dictionary, b: Dictionary) -> void:

@@ -142,6 +142,9 @@ uniform float cle_rim_px = 2.0;
 // Part du liseré ramenée à la teinte de cle_couleur à luminance égale (0 = addition pure : sur l'os
 // clair, l'ambre ajouté sortait presque blanc, DA 02/12 Dremm à l'aube).
 uniform float cle_rim_teinte = 0.0;
+// Valeur vue minimale d'un pixel pour porter le liseré : une pièce arrière sombre (bras dans
+// l'ombre) ne le prend plus, sinon il flotte hors du corps (DA 02/12, Dremm et Vaskar à l'aube).
+uniform float cle_rim_seuil = 0.0;
 const float TETE_RELEVE = 0.04;
 // Liseré de la clé, ajouté au fragment : la passe light() ne doit pas le rééclairer (pic doré).
 varying vec3 v_rim;
@@ -252,9 +255,10 @@ void fragment() {
 		COLOR.rgb += comp_canvas * TETE_RELEVE * piece_tete * smoothstep(-0.3, 0.3, cx) * step(0.001, cle_rim) * COLOR.a;
 		// Compensé du CanvasModulate comme l'ambiance (sinon le liseré disparaît dans le noir) ;
 		// valeur vue plafonnée à cle_pic au point le plus clair.
+		float l_base = dot(COLOR.rgb / comp_canvas, vec3(0.2126, 0.7152, 0.0722));
+		rim *= cle_rim_seuil > 0.0 ? smoothstep(cle_rim_seuil, cle_rim_seuil + 0.08, l_base) : 1.0;
 		vec3 ajout = cle_couleur * comp_canvas * rim * COLOR.a;
 		float l_vue = dot((COLOR.rgb + ajout) / comp_canvas, vec3(0.2126, 0.7152, 0.0722));
-		float l_base = dot(COLOR.rgb / comp_canvas, vec3(0.2126, 0.7152, 0.0722));
 		float marge = max(cle_pic - l_base, 0.0) / max(l_vue - l_base, 1e-4);
 		v_rim = ajout * min(marge, 1.0);
 		if (cle_rim_teinte > 0.0 && rim > 0.0) {
@@ -438,6 +442,7 @@ static func cle_figures(d: Decor25D) -> Dictionary:
 			"pic": float(f.get("pic", 0.30)),
 			"rim_px": float(f.get("rim_px", 2.0)),
 			"rim_teinte": float(f.get("rim_teinte", 0.0)),
+			"rim_seuil": float(f.get("rim_seuil", 0.0)),
 			# Accord de l'armure des Astartes (DA 01/12, Vaskar de dos) : part tirée vers « teinte »
 			# (os), à la valeur de chaque pixel × « valeur », et plafond de saturation.
 			"accord": float(f.get("accord", 0.0)),
@@ -526,6 +531,7 @@ func _preparer() -> void:
 		materiau.set_shader_parameter("cle_pic", _cle.pic)
 		materiau.set_shader_parameter("cle_rim_px", float(_cle.get("rim_px", 2.0)))
 		materiau.set_shader_parameter("cle_rim_teinte", float(_cle.get("rim_teinte", 0.0)))
+		materiau.set_shader_parameter("cle_rim_seuil", float(_cle.get("rim_seuil", 0.0)))
 		materiau.set_shader_parameter("cle_couleur", Vector3(cc.r, cc.g, cc.b))
 		_serrer_ombre_contact(float(_cle.ombre_contact))
 	if ombre_portee == null:

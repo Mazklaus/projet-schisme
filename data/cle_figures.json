@@ -1,5 +1,5 @@
 {
-  "_doc": "Lumière clé latérale des figures, par décor (lue par IntegrationFigure.cle_figures). La source est la « cle.position_px » du JSON du décor (synchronisé, non modifié ici). ombre : part retirée au côté opposé à la source ; rim : force du liseré côté source ; couleur : celle de la clé par défaut ; rim_px : décalage d'échantillon du liseré (2 par défaut) ; rim_teinte : part du liseré ramenée à la teinte de couleur à luminance égale (0 par défaut) ; pic : valeur vue maximale du liseré au point le plus clair (0,30 par défaut) ; ombre_contact : largeur de l'ombre de contact (1 = inchangée). accord / teinte / valeur / sat_max : accord de l'armure des Astartes vers un os (part, teinte visée, gain de valeur, plafond de saturation). plancher : valeur vue minimale de l'armure (pas de noirs francs). etats : réglages par état du décor ; source_px : source de la clé quand le décor n'a pas de cle.position_px.",
+  "_doc": "Lumière clé latérale des figures, par décor (lue par IntegrationFigure.cle_figures). La source est la « cle.position_px » du JSON du décor (synchronisé, non modifié ici). ombre : part retirée au côté opposé à la source ; rim : force du liseré côté source ; couleur : celle de la clé par défaut ; rim_px : décalage d'échantillon du liseré (2 par défaut) ; rim_seuil : valeur minimale d'un pixel pour porter le liseré (0 = partout) ; rim_teinte : part du liseré ramenée à la teinte de couleur à luminance égale (0 par défaut) ; pic : valeur vue maximale du liseré au point le plus clair (0,30 par défaut) ; ombre_contact : largeur de l'ombre de contact (1 = inchangée). accord / teinte / valeur / sat_max : accord de l'armure des Astartes vers un os (part, teinte visée, gain de valeur, plafond de saturation). plancher : valeur vue minimale de l'armure (pas de noirs francs). etats : réglages par état du décor ; source_px : source de la clé quand le décor n'a pas de cle.position_px.",
   "cthonia_tunnel": {
     "ombre": 0.35,
     "rim": 0.6,
@@ -33,7 +33,7 @@
     "plancher": 0.12,
     "rim": 0.9,
     "couleur": "#E8B07A",
-    "pic": 0.5,
+    "pic": 0.58,
     "etats": {
       "a_l_heure": {
         "source_px": [
@@ -51,7 +51,8 @@
       }
     },
     "rim_px": 4.0,
-    "note": "DA 02/12 (citadelle ctl_13b) : Dremm et Vaskar en os 35–42°, sat 0,16–0,24, p99 ≤ 0,675, pas de noirs francs (plancher), liseré chaud côté soleil (source = soleil peint de chaque état), rim_px 4 et pic 0,5 pour un liseré lisible ; rim_teinte 1 et couleur #E8B07A : liseré ambre à luminance égale (il sortait presque blanc sur l'os clair de Dremm).",
-    "rim_teinte": 1.0
+    "note": "DA 02/12 (citadelle ctl_13b) : Dremm et Vaskar en os 35–42°, sat 0,16–0,24, p99 ≤ 0,675, pas de noirs francs (plancher), liseré chaud côté soleil (source = soleil peint de chaque état), rim_px 4 et pic 0,58 pour un liseré lisible ; rim_teinte 1 et couleur #E8B07A : liseré ambre à luminance égale (il sortait presque blanc sur l'os clair de Dremm) ; rim_seuil 0,15 : le liseré reste sur l'os, plus sur les pièces arrière sombres (il flottait hors du corps, DA 02/12).",
+    "rim_teinte": 1.0,
+    "rim_seuil": 0.15
   }
 }

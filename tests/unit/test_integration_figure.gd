@@ -188,6 +188,7 @@ func test_cle_figures_par_etat_et_source_du_soleil() -> void:
 	d.etat = "en_retard"
 	var c2 := IntegrationFigure.cle_figures(d)
 	assert_ne(c2.position, p_heure, "chaque état a son soleil")
+	assert_gt(float(c2.rim_seuil), 0.0, "DA 02/12 : pas de liseré sur les pièces arrière sombres")
 	d.free()
 
 
