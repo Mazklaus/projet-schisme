@@ -1,0 +1,63 @@
+{
+ "_doc": "Zones du chapitre 4 de l'ép. 4 (Game Designer, 02/12, gd-points-par-decor.md). Positions provisoires sur le cadre 1920 (sol y 1000), à recaler par le Level Designer. Règle : l'obligatoire est au bout du chemin (à droite) et ce qu'il lance termine la zone.",
+ "attente": {
+  "_points": "Zone 4 : des remparts à la cellule ; la cellule (obligatoire) lance C4, qui finit le chapitre ; filet 120 s.",
+  "decor": "tizca_nuit",
+  "depart": [
+   200,
+   1000
+  ],
+  "limites": [
+   140,
+   940,
+   1640,
+   110
+  ],
+  "pois": {
+   "poi_rempart": [
+    300,
+    1000
+   ],
+   "poi_astropathe": [
+    560,
+    1000
+   ],
+   "poi_freres_nuit": [
+    820,
+    1000
+   ],
+   "poi_bibliotheque_nuit": [
+    1080,
+    1000
+   ],
+   "poi_bjarn_souvenir": [
+    1340,
+    1000
+   ],
+   "poi_cellule": [
+    1600,
+    1000
+   ]
+  },
+  "obligatoires": [
+   "poi_cellule"
+  ],
+  "conditions": {
+   "poi_bjarn_souvenir": "relation_bjarn >= 1"
+  },
+  "declencheurs": [
+   {
+    "apres": [
+     "poi_cellule"
+    ],
+    "max_s": 0.5,
+    "noeud": "FIN"
+   },
+   {
+    "apres": [],
+    "max_s": 120,
+    "noeud": "poi_cellule"
+   }
+  ]
+ }
+}

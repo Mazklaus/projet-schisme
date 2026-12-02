@@ -1,0 +1,106 @@
+{
+ "_doc": "Zones du chapitre 3 de l'ép. 4 (Game Designer, 02/12, gd-points-par-decor.md). Positions provisoires sur le cadre 1920 (sol y 1000), à recaler par le Level Designer. Règle : l'obligatoire est au bout du chemin (à droite) et ce qu'il lance termine la zone.",
+ "tizca": {
+  "_points": "Zone 3a : la plus belle ville du jeu, sept points ; le frère du décret (obligatoire, au pied des marches) lance le décret, la transe et la pyramide ; filet 180 s.",
+  "decor": "tizca_ville",
+  "depart": [
+   200,
+   1000
+  ],
+  "limites": [
+   140,
+   940,
+   1640,
+   110
+  ],
+  "pois": {
+   "poi_fontaine": [
+    300,
+    1000
+   ],
+   "poi_bibliotheque": [
+    517,
+    1000
+   ],
+   "poi_enfants": [
+    733,
+    1000
+   ],
+   "poi_adepte": [
+    950,
+    1000
+   ],
+   "poi_cristal": [
+    1167,
+    1000
+   ],
+   "poi_marche": [
+    1383,
+    1000
+   ],
+   "poi_decret_frere": [
+    1600,
+    1000
+   ]
+  },
+  "obligatoires": [
+   "poi_decret_frere"
+  ],
+  "declencheurs": [
+   {
+    "apres": [],
+    "max_s": 180,
+    "noeud": "poi_decret_frere"
+   }
+  ]
+ },
+ "pyramide": {
+  "_points": "Zone 3b : la main tendue (obligatoire) lance C3, qui finit le chapitre ; filet 120 s.",
+  "decor": "tizca_pyramide",
+  "depart": [
+   200,
+   1000
+  ],
+  "limites": [
+   140,
+   940,
+   1640,
+   110
+  ],
+  "pois": {
+   "poi_miroirs": [
+    300,
+    1000
+   ],
+   "poi_capitaines": [
+    733,
+    1000
+   ],
+   "poi_adeptes_cercle": [
+    1167,
+    1000
+   ],
+   "poi_main_tendue": [
+    1600,
+    1000
+   ]
+  },
+  "obligatoires": [
+   "poi_main_tendue"
+  ],
+  "declencheurs": [
+   {
+    "apres": [
+     "poi_main_tendue"
+    ],
+    "max_s": 0.5,
+    "noeud": "FIN"
+   },
+   {
+    "apres": [],
+    "max_s": 120,
+    "noeud": "poi_main_tendue"
+   }
+  ]
+ }
+}

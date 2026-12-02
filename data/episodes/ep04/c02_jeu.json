@@ -1,0 +1,147 @@
+{
+ "_doc": "Zones du chapitre 2 de l'ép. 4 (Game Designer, 02/12, gd-points-par-decor.md). Positions provisoires sur le cadre 1920 (sol y 1000), à recaler par le Level Designer. Règle : l'obligatoire est au bout du chemin (à droite) et ce qu'il lance termine la zone.",
+ "cites_usines": {
+  "_points": "Zone 2a : marche vers le flanc des World Eaters ; le bord droit (ou 180 s) lance C2. Pas d'obligatoire, pas de « tout vu » (§9.4).",
+  "decor": "auretia_cites_usines",
+  "depart": [
+   200,
+   1000
+  ],
+  "limites": [
+   140,
+   940,
+   1640,
+   110
+  ],
+  "pois": {
+   "poi_affiche": [
+    300,
+    1000
+   ],
+   "poi_tank": [
+    530,
+    1000
+   ],
+   "poi_kalthar": [
+    760,
+    1000
+   ],
+   "poi_corps": [
+    990,
+    1000
+   ],
+   "poi_tour_cuivre": [
+    1220,
+    1000
+   ],
+   "poi_angron": [
+    1450,
+    1000
+   ]
+  },
+  "conditions": {
+   "poi_kalthar": "vivant_ilse"
+  },
+  "declencheurs": [
+   {
+    "x": 1600,
+    "noeud": "world_eaters"
+   },
+   {
+    "apres": [],
+    "max_s": 180,
+    "noeud": "world_eaters"
+   }
+  ]
+ },
+ "quartiers_loge": {
+  "_points": "Zone 2b : la loge (petit choix « Quand ») et Krenn sont des points ; la porte du fond (obligatoire) lance Sefa ; filet 120 s.",
+  "decor": "vs_quartiers_27",
+  "depart": [
+   200,
+   1000
+  ],
+  "limites": [
+   140,
+   940,
+   1640,
+   110
+  ],
+  "pois": {
+   "poi_plans_stc": [
+    300,
+    1000
+   ],
+   "poi_frere_loge": [
+    625,
+    1000
+   ],
+   "poi_dremm_savoir": [
+    950,
+    1000
+   ],
+   "poi_krenn_bolter": [
+    1275,
+    1000
+   ],
+   "poi_porte_sefa": [
+    1600,
+    1000
+   ]
+  },
+  "obligatoires": [
+   "poi_porte_sefa"
+  ],
+  "conditions": {
+   "poi_dremm_savoir": "relation_dremm >= 1"
+  },
+  "declencheurs": [
+   {
+    "apres": [],
+    "max_s": 120,
+    "noeud": "poi_porte_sefa"
+   }
+  ]
+ },
+ "sefa": {
+  "_points": "Zone 2c : approche courte ; Sefa (obligatoire) lance le choix des plaques puis les neuf mois ; filet 60 s.",
+  "decor": "vs_quartiers_sefa",
+  "depart": [
+   200,
+   1000
+  ],
+  "limites": [
+   140,
+   940,
+   1640,
+   110
+  ],
+  "pois": {
+   "poi_cachette_vide": [
+    300,
+    1000
+   ],
+   "poi_recit": [
+    950,
+    1000
+   ],
+   "poi_sefa_plaques": [
+    1600,
+    1000
+   ]
+  },
+  "obligatoires": [
+   "poi_sefa_plaques"
+  ],
+  "conditions": {
+   "poi_recit": "choix_ep01_recit == 1"
+  },
+  "declencheurs": [
+   {
+    "apres": [],
+    "max_s": 60,
+    "noeud": "poi_sefa_plaques"
+   }
+  ]
+ }
+}

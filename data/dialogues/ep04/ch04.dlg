@@ -1,0 +1,138 @@
+// Épisode 4, chapitre 4 « La brèche » : répliques, v0.2 (Narrative Designer, 27/11, MAJ 02/12). POV : Akhenet Sor.
+// Structure : ep04-sequenciers.md v0.3. Clés : ep04-game-design.md v0.1.
+// Le seul éclat de l'épisode : la lumière change de couleur. Ni Warp, ni toile, ni voix, ni démon à l'écran.
+// Terra n'est pas montrée : une seule phrase de l'archive. Magnus ne parle pas.
+// MAJ 02/12 (pré-production v0.2) : @ambiance, @geste, « // MONTRER : », zone 4 du Game Designer.
+// « @lumiere couleur_fausse » (invalide : @lumiere demande un Light2D et une énergie) devient @effet lumiere_fausse
+// et un MONTRER pour le LD (Light2D teinté du plan pyramide_lumiere).
+
+// ================================================================ 0. Le sort (scène dirigée)
+=== sort
+@decor tizca_pyramide
+@ambiance e4_pyramide 2
+@plan pyramide_lumiere
+// MONTRER : la lumière monte dans la pyramide ; les miroirs la renvoient, de plus en plus haut ;
+// puis elle hésite, elle baisse : le sort va échouer.
+> Puis quelque chose répond.
+@effet lumiere_fausse
+// MONTRER : la lumière devient trop forte, d'une couleur qui n'a pas de nom (LD : Light2D teinté, énergie qui monte).
+-> sort_cercle [si choix_ep04_cercle == 1]
+// Défaut (garde ou refus) : il voit la lumière depuis dehors.
+@decor tizca_nuit
+@ambiance e4_tizca_nuit 1
+// MONTRER : dehors, au-dessus de la pyramide, la lumière n'a pas la bonne couleur.
+@geste akhenet tete_levee
+AKHENET: Ce n'est pas la sienne.
+-> silence
+
+=== sort_cercle
+@effet akhenet_yeux
+@plan serre:akhenet
+> Un instant, les yeux d'Akhenet ne sont plus les siens.
+AKHENET: Ce n'était pas lui. Ce qui a répondu, ce n'était pas lui.
+-> silence
+
+// ================================================================ 1. Le silence
+=== silence
+@decor tizca_pyramide
+@ambiance e4_pyramide_silence 1
+@plan magnus_loin
+// MONTRER : au centre, la silhouette rouge rouvre les yeux.
+> Elle ne dit rien. Personne n'ose parler à sa place.
+-> archive_breche
+
+// ================================================================ 2. L'archive
+=== archive_breche
+@decor archive
+@ambiance archive 1.5
+@plan archive_cristal
+@carton 7.5 Sous le Palais, quelque chose s'est brisé, cette nuit-là. Personne ne m'a jamais dit quoi.
+-> nouvelle
+
+// ================================================================ 3. La nouvelle (dialogue court, sous 1 min)
+=== nouvelle
+@decor tizca_ville
+@ambiance e4_tizca 2
+@titre 3 Des jours plus tard.
+FRÈRE THOUSAND SONS: L'Empereur n'a pas écouté. Il a renvoyé notre père.
+FRÈRE THOUSAND SONS: Le Roi Loup vient le chercher. Pour le ramener sur Terra.
+@geste akhenet tete_baissee
+AKHENET: Le ramener.
+FRÈRE THOUSAND SONS: Seulement le ramener.
+-> attente
+
+// ================================================================ 4. L'attente (zone 4 du Game Designer)
+=== attente
+@decor tizca_nuit
+@ambiance e4_tizca_nuit 2
+@jeu
+// MONTRER : Tizca, la nuit ; les pyramides brillent comme si de rien n'était ; des remparts jusqu'à sa cellule.
+-> FIN
+
+// Points de la zone 4. poi_cellule est obligatoire et lance C4 ; le chapitre finit après lui.
+=== poi_rempart
+> Le ciel. Aucun vaisseau encore. Tout le monde le regarde quand même.
+-> FIN
+
+=== poi_freres_nuit
+> Des frères empilent des caisses d'armes, sans qu'on le leur ait ordonné. Ils s'arrêtent quand Akhenet passe.
+FRÈRE THOUSAND SONS: Ce n'est rien. On range.
+-> FIN
+
+=== poi_bibliotheque_nuit
+> Les mêmes rayonnages qu'au soleil. Quelqu'un a mis des bougies. Personne ne lit.
+-> FIN
+
+// Reprise de relation_bjarn. Condition de zone : relation_bjarn >= 1 ; sinon pas de point.
+=== poi_bjarn_souvenir
+> Une rune de Fenris, gravée dans un os. Bjarn l'avait oubliée près du feu, à Nikaea.
+AKHENET: Je ne la lui ai jamais rendue.
+-> FIN
+
+// Facultatif (densité) : point sans clé.
+=== poi_astropathe
+> Le chœur des astropathes, muet. Une vieille femme tient encore la main tendue vers le ciel.
+ASTROPATHE: Rien ne passe. Ni vers Terra, ni depuis.
+-> FIN
+
+=== poi_cellule
+// MONTRER : sa cellule ; une table, une lampe, du papier.
+-> jugement
+
+=== jugement
+@geste akhenet assis
+AKHENET: Que faire, en attendant un loup ?
+* Préparer les défenses de Tizca -> attente_defenses
+* Écrire à Bjarn -> attente_lettre
+* Faire confiance à l'Empereur -> attente_confiance
+
+=== attente_defenses
+~ choix_ep04_attente = 1
+~ trait_akhenet_fraternite += 1
+~ trait_akhenet_doute += 0
+~ trait_akhenet_obeissance += 0
+AKHENET: On fait l'inventaire des armes. Toutes. Ce soir.
+FRÈRE THOUSAND SONS: Contre qui ? Ce sont des frères.
+AKHENET: Justement.
+-> FIN
+
+=== attente_lettre
+~ choix_ep04_attente = 2
+~ trait_akhenet_fraternite += 0
+~ trait_akhenet_doute += 1
+~ trait_akhenet_obeissance += 0
+@geste akhenet graver_assise
+> Il écrit, lentement, en gothique bas. Ce que son père a voulu faire. Pourquoi.
+AKHENET: « Si on doit se battre, je te le dis en face. Mais lis d'abord ceci. »
+> La lettre part avec un vaisseau marchand. Rien ne dit qu'elle arrivera.
+-> FIN
+
+=== attente_confiance
+~ choix_ep04_attente = 3
+~ trait_akhenet_fraternite += 0
+~ trait_akhenet_doute += 0
+~ trait_akhenet_obeissance += 1
+AKHENET: Il nous jugera. Il ne nous frappera pas.
+FRÈRE THOUSAND SONS: Tu le crois ?
+AKHENET: Il faut bien que quelqu'un le croie.
+-> FIN
