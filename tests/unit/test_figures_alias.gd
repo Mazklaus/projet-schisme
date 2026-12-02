@@ -63,7 +63,7 @@ func test_spec_figure_vue() -> void:
 
 func test_regard_gauche() -> void:
 	# Sans vue pied_gauche livrée : miroir du trois-quarts. Avec : la vue gauche, sans miroir.
-	# Dremm a sa vue pied_gauche depuis le 01/12 ; Krenn pas encore.
+	# Dremm a sa vue pied_gauche depuis le 01/12, Vaskar et Krenn depuis le 02/12 ; Ilse pas encore.
 	var s := CJ.spec_figure({"nom": "dremm", "regard": "gauche"})
 	assert_true(CJ.a_vue("dremm", "gauche"))
 	assert_false(s.miroir, "vue gauche livrée : jamais de miroir")
@@ -90,6 +90,21 @@ func test_vaskar_vue_gauche() -> void:
 	assert_eq(r.sens, -1.0)
 	var d := RigPersonnage.charger("res://assets/personnages/dremm/pied_gauche")
 	assert_eq(r.pieces.keys().size(), d.pieces.keys().size(), "même jeu de pièces que Dremm gauche")
+	for p in d.pieces:
+		assert_true(r.pieces.has(p), "pièce %s" % p)
+	r.free()
+	d.free()
+
+
+func test_krenn_vue_gauche() -> void:
+	# CA1 02/12 (validée DA) : Krenn a sa vue pied_gauche, même jeu de pièces que Dremm gauche.
+	assert_true(CJ.a_vue("krenn", "gauche"))
+	var r := RigPersonnage.charger("res://assets/personnages/krenn/pied_gauche")
+	assert_not_null(r)
+	if r == null:
+		return
+	assert_eq(r.sens, -1.0)
+	var d := RigPersonnage.charger("res://assets/personnages/dremm/pied_gauche")
 	for p in d.pieces:
 		assert_true(r.pieces.has(p), "pièce %s" % p)
 	r.free()
