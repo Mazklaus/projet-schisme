@@ -60,7 +60,7 @@
     {
       "fichier": "calques/33_feux.png",
       "ordre": 33,
-      "fusion": "additif",
+      "fusion": "normal",
       "emissif": true,
       "anim": "boucle de 8 images à 9 i/s (moteur : « boucle »)",
       "note": "braseros DERRIÈRE la barricade",
@@ -76,7 +76,8 @@
           "calques/33_feux_f07.png"
         ],
         "ips": 9
-      }
+      },
+      "note_fusion": "01/12 Lead (retour DA) : peint par TP3 pour un mélange alpha ; en additif (moteur depuis #214) les feux sortaient blancs et laiteux"
     },
     {
       "fichier": "calques/35_barricade.png",
@@ -116,7 +117,7 @@
     {
       "nom": "brasero_1",
       "type": "PointLight2D",
-      "couleur": "#E07A3A",
+      "couleur": "#E07A2E",
       "position_px": [
         882,
         615
@@ -124,13 +125,21 @@
       "energie": 1.4,
       "rayon_px": 900,
       "hauteur_normal_px": -200,
-      "scintillement": true,
-      "note": "derrière la barricade : contre-jour. Les normales doivent faire mordre la lumière sur les arêtes hautes, pas sur la face avant"
+      "scintillement": 0.15,
+      "note": "derrière la barricade : contre-jour. Les normales doivent faire mordre la lumière sur les arêtes hautes, pas sur la face avant",
+      "suit_boucle": "33_feux",
+      "derive_px": 3,
+      "ombres": [
+        "35_barricade"
+      ],
+      "note_lead": "01/12 Lead (DA, fini) : scintillement ±15 % calé sur les images de 33_feux, dérive 3 px, ombres portées par 35_barricade (occulteurs tirés de son alpha)",
+      "gain_porteurs": 1.8,
+      "hauteur_porteurs_px": 200.0
     },
     {
       "nom": "brasero_2",
       "type": "PointLight2D",
-      "couleur": "#E07A3A",
+      "couleur": "#E07A2E",
       "position_px": [
         1182,
         614
@@ -138,13 +147,21 @@
       "energie": 1.4,
       "rayon_px": 900,
       "hauteur_normal_px": -200,
-      "scintillement": true,
-      "note": "derrière la barricade : contre-jour. Les normales doivent faire mordre la lumière sur les arêtes hautes, pas sur la face avant"
+      "scintillement": 0.15,
+      "note": "derrière la barricade : contre-jour. Les normales doivent faire mordre la lumière sur les arêtes hautes, pas sur la face avant",
+      "suit_boucle": "33_feux",
+      "derive_px": 3,
+      "ombres": [
+        "35_barricade"
+      ],
+      "note_lead": "01/12 Lead (DA, fini) : scintillement ±15 % calé sur les images de 33_feux, dérive 3 px, ombres portées par 35_barricade (occulteurs tirés de son alpha)",
+      "gain_porteurs": 1.8,
+      "hauteur_porteurs_px": 200.0
     },
     {
       "nom": "brasero_3",
       "type": "PointLight2D",
-      "couleur": "#E07A3A",
+      "couleur": "#E07A2E",
       "position_px": [
         1376,
         614
@@ -152,8 +169,16 @@
       "energie": 1.4,
       "rayon_px": 900,
       "hauteur_normal_px": -200,
-      "scintillement": true,
-      "note": "derrière la barricade : contre-jour. Les normales doivent faire mordre la lumière sur les arêtes hautes, pas sur la face avant"
+      "scintillement": 0.15,
+      "note": "derrière la barricade : contre-jour. Les normales doivent faire mordre la lumière sur les arêtes hautes, pas sur la face avant",
+      "suit_boucle": "33_feux",
+      "derive_px": 3,
+      "ombres": [
+        "35_barricade"
+      ],
+      "note_lead": "01/12 Lead (DA, fini) : scintillement ±15 % calé sur les images de 33_feux, dérive 3 px, ombres portées par 35_barricade (occulteurs tirés de son alpha)",
+      "gain_porteurs": 1.8,
+      "hauteur_porteurs_px": 200.0
     },
     {
       "nom": "projecteur_stormbird",

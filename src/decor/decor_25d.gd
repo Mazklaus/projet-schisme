@@ -44,6 +44,11 @@ const MASQUE_HALO := 4
 ## haute (sans atténuation par les normales), ce qui les aplatissait en blanc (retour DA,
 ## barge). Une copie de chaque clé, basse, les éclaire seuls et garde leur modelé.
 const MASQUE_PERSONNAGES := 8
+## Feux à ombres portées (« ombres » sur une lumière de planche, orvane_barricade) : la lumière
+## ombrée n'éclaire que les calques qui reçoivent l'ombre (MASQUE_OMBRE_RECUE), et une copie sans
+## ombre éclaire les calques qui la portent (MASQUE_OMBRE_PORTEUR), sinon ils s'ombreraient eux-mêmes.
+const MASQUE_OMBRE_RECUE := 16
+const MASQUE_OMBRE_PORTEUR := 32
 ## Hauteur (px) et énergie relative de cette copie, calées sur apercu_40_pe / apercu_40_b27.
 const HAUTEUR_MODELE_PX := 120.0
 const ENERGIE_MODELE := 0.65
@@ -393,6 +398,11 @@ static func depuis_planche(g: Dictionary, dossier: String) -> Dictionary:
 			e.intensite = float(L.get("energie", 1.0))
 		if L.has("nom"):
 			e.nom = L.nom
+		for cle_l in ["suit_boucle", "derive_px", "ombres", "profil", "hauteur_px", "gain_porteurs", "hauteur_porteurs_px"]:
+			if L.has(cle_l):
+				e[cle_l] = L[cle_l]
+		if typeof(L.get("scintillement")) in [TYPE_FLOAT, TYPE_INT]:
+			e.scintillement = float(L.scintillement)
 		lum.append(e)
 	var etats: Dictionary = g.etats if typeof(g.get("etats")) == TYPE_DICTIONARY else {}
 	var ambiant := String(g.get("canvas_modulate", ""))
@@ -495,6 +505,10 @@ static func depuis_guide(g: Dictionary, dossier: String) -> Dictionary:
 				for cle_l in ["force", "durete"]:
 					if k.has(cle_l):
 						c[cle_l] = float(k[cle_l])
+			elif String(k.get("fusion", k.get("mode", ""))).contains("additif"):
+				# « fusion » (ou « mode ») : « additif » du format guide (feu, fenêtres, liserés, halos) : jusqu'ici ignoré,
+				# le calque sortait en mélange alpha.
+				c.melange = "addition"
 		else:
 			var ciel := f.get_file().begins_with("00_")
 			c.profondeur = 0.0 if ciel else 1.0
@@ -1131,6 +1145,13 @@ func _poser_lumieres(liste: Array) -> void:
 			l.set_meta("energie", l.energy)
 			l.set_meta("scintillement", sc)
 			l.set_meta("phase", randf() * TAU)
+		if L.has("suit_boucle"):
+			l.set_meta("suit_boucle", String(L.suit_boucle))
+		if float(L.get("derive_px", 0.0)) > 0.0:
+			l.set_meta("derive_px", float(L.derive_px))
+			l.set_meta("position_base", l.position)
+		if typeof(L.get("ombres")) == TYPE_ARRAY and not L.ombres.is_empty():
+			_ombrer_lumiere(l, L.ombres, float(L.get("gain_porteurs", 1.0)), float(L.get("hauteur_porteurs_px", l.height)))
 		# « calque » : la lumière suit la parallaxe du calque qui la peint (la lampe de bureau
 		# dans 45_lampe), sinon elle glisse hors de sa source dès que la caméra quitte le centre.
 		var parent: Node = self
@@ -1353,11 +1374,118 @@ func _process(_delta: float) -> void:
 			var sc: float = l.get_meta("scintillement")
 			var ph: float = l.get_meta("phase", 0.0)
 			var f := 1.0 + sc * (sin(t * 7.3 + l.position.x + ph) * 0.6 + sin(t * 13.1 + l.position.y + ph * 1.7) * 0.4)
+			if l.has_meta("suit_boucle"):
+				# Calé sur l'image courante de la boucle peinte (33_feux) : ±sc selon la masse de
+				# flamme autour de la lumière, plus un frémissement léger entre deux images.
+				f = 1.0 + sc * _force_boucle(l) + sc * 0.25 * sin(t * 11.0 + ph)
+			if l.has_meta("derive_px"):
+				var dv: float = l.get_meta("derive_px")
+				l.position = l.get_meta("position_base") + Vector2(sin(t * 2.3 + ph), sin(t * 3.1 + ph * 1.3)) * dv
 			l.energy = e * f
+			if l.has_meta("jumelle") and is_instance_valid(l.get_meta("jumelle")):
+				var j: PointLight2D = l.get_meta("jumelle")
+				j.energy = l.energy * float(j.get_meta("gain", 1.0))
+				j.position = l.position
 			if l.has_meta("halo") and is_instance_valid(l.get_meta("halo")):
 				var h: Sprite2D = l.get_meta("halo")
 				var b: Color = h.get_meta("modulate_base")
 				h.modulate = Color(b.r * f, b.g * f, b.b * f, 1.0)
+
+
+## Ombres portées d'un feu : occulteurs tirés de l'alpha des calques « ombres » (35_barricade),
+## posés dans leur Parallax2D. La lumière ombrée n'éclaire plus que les calques receveurs ; une
+## jumelle sans ombre éclaire les porteurs (leurs planches restent léchées par le feu).
+func _ombrer_lumiere(l: PointLight2D, porteurs: Array, gain := 1.0, hauteur := 40.0) -> void:
+	l.shadow_enabled = true
+	l.shadow_filter = Light2D.SHADOW_FILTER_PCF13
+	l.shadow_filter_smooth = 3.0
+	l.shadow_color = Color(0, 0, 0, 0.85)
+	l.shadow_item_cull_mask = MASQUE_OMBRE_PORTEUR
+	var j := l.duplicate() as PointLight2D
+	j.name = String(l.name) + "_porteurs"
+	j.shadow_enabled = false
+	for m in ["energie", "scintillement", "phase", "suit_boucle", "derive_px", "position_base"]:
+		if j.has_meta(m):
+			j.remove_meta(m)
+	j.range_item_cull_mask = MASQUE_OMBRE_PORTEUR
+	# Contre-jour : la jumelle, plus basse et dosée à part, lèche les arêtes hautes des planches.
+	j.height = hauteur
+	j.set_meta("gain", gain)
+	j.energy = l.energy * gain
+	l.range_item_cull_mask = MASQUE_OMBRE_RECUE
+	l.set_meta("jumelle", j)
+	add_child(j)
+	for c in calques:
+		var img := c.get_node_or_null("Image") as Sprite2D
+		if img == null or img.light_mask & MASQUE_LUMIERE == 0:
+			continue
+		var nom := String(c.name).trim_prefix("Calque_")
+		if nom in porteurs:
+			img.light_mask |= MASQUE_OMBRE_PORTEUR
+			if not c.has_meta("occulte"):
+				c.set_meta("occulte", true)
+				_poser_occulteurs(c, img)
+		else:
+			img.light_mask |= MASQUE_OMBRE_RECUE
+
+
+func _poser_occulteurs(couche: Node, img: Sprite2D) -> void:
+	var tex: Texture2D = img.texture.diffuse_texture if img.texture is CanvasTexture else img.texture
+	var image := tex.get_image()
+	if image.is_compressed():
+		image.decompress()
+	var bm := BitMap.new()
+	bm.create_from_image_alpha(image, 0.5)
+	for poly in bm.opaque_to_polygons(Rect2i(Vector2i.ZERO, bm.get_size()), 2.0):
+		if poly.size() < 3:
+			continue
+		var o := LightOccluder2D.new()
+		var oc := OccluderPolygon2D.new()
+		oc.polygon = poly
+		oc.cull_mode = OccluderPolygon2D.CULL_DISABLED
+		o.occluder = oc
+		o.occluder_light_mask = MASQUE_OMBRE_PORTEUR
+		o.position = img.position
+		couche.add_child(o)
+
+
+## Masse de flamme de l'image courante autour de la lumière, centrée sur 0 et bornée à ±1
+## (calculée une fois pour toutes les images de la boucle).
+var _forces_boucle := {}
+func _force_boucle(l: PointLight2D) -> float:
+	var couche := get_node_or_null(NodePath("Calque_" + String(l.get_meta("suit_boucle"))))
+	var img := couche.get_node_or_null("Image") as Sprite2D if couche else null
+	if img == null or not img.texture is CanvasTexture or not img.has_meta("images_boucle"):
+		return 0.0
+	if not _forces_boucle.has(l.name):
+		var centre: Vector2 = l.get_meta("position_base", l.position)
+		var masses := {}
+		var moy := 0.0
+		for t in img.get_meta("images_boucle"):
+			masses[t] = _masse_flamme(t, centre)
+			moy += masses[t]
+		moy /= maxf(masses.size(), 1)
+		var ecart := 0.0
+		for t in masses:
+			ecart = maxf(ecart, absf(masses[t] - moy))
+		for t in masses:
+			masses[t] = 0.0 if ecart <= 0.0 else (masses[t] - moy) / ecart
+		_forces_boucle[l.name] = masses
+	return float(_forces_boucle[l.name].get((img.texture as CanvasTexture).diffuse_texture, 0.0))
+
+
+static func _masse_flamme(tex: Texture2D, centre: Vector2) -> float:
+	var image := tex.get_image()
+	if image.is_compressed():
+		image.decompress()
+	var somme := 0.0
+	for y in range(int(centre.y) - 160, int(centre.y) + 20, 4):
+		for x in range(int(centre.x) - 70, int(centre.x) + 70, 4):
+			if x < 0 or y < 0 or x >= image.get_width() or y >= image.get_height():
+				continue
+			var c := image.get_pixel(x, y)
+			somme += c.a * c.get_luminance()
+	return somme
 
 
 func _creer_calque(dossier: String, k: Dictionary, index: int) -> Parallax2D:
@@ -1427,6 +1555,11 @@ func _creer_calque(dossier: String, k: Dictionary, index: int) -> Parallax2D:
 		var add := CanvasItemMaterial.new()
 		add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 		sprite.material = add
+	if k.get("hors_ambiance", false) and k.get("melange", "") == "addition":
+		# Additif émissif hors ambiance (46_feu_brasero de la loge) : sa compensation (×1/ambiant,
+		# ~×15 sous #121010) amplifierait aussi les halos Light2D et écrêterait la flamme en
+		# jaune-vert ; hors de toute lumière, le jeu rend les couleurs du fichier.
+		sprite.light_mask = 0
 	if typeof(k.get("boucle")) == TYPE_DICTIONARY:
 		_boucler(sprite, dossier, k.boucle, String(couche.name))
 	if k.has("teinte"):
@@ -1466,6 +1599,7 @@ func _boucler(sprite: Sprite2D, dossier: String, b: Dictionary, graine: String) 
 	if images.size() < 2 or not sprite.texture is CanvasTexture:
 		return
 	var tex := sprite.texture as CanvasTexture
+	sprite.set_meta("images_boucle", images)
 	var i := [absi(hash(graine)) % images.size()]
 	tex.diffuse_texture = images[i[0]]
 	var t := Timer.new()
