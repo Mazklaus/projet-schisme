@@ -202,6 +202,31 @@ python3 tools/son/encoder_ogg.py /tmp/wav_e2b assets/audio
 | `amb_e2_ateliers` | `amb_ateliers` | 7260 | ch. 6, les ateliers (`vs_ateliers`) | Compresseurs, pistolets à peinture lointains, outils sur la céramite, serfs qui s'appellent sans mots. 50 s |
 | `sfx_peinture_boucle` | `peinture_boucle` | 7270 | cabine de peinture visible | Boucle de 5 s : pistolet qui souffle, compresseur |
 
+### Épisode 4, Auretia, Tizca et les Loups (`tools/son/generer_episode04.py`, graines 7600 à 7799)
+
+Les 13 ambiances des `.dlg` du Narrative Designer (PR #273, §5 de `etude-heresie/episode-04/mise-en-scene/01-gestes-regards-coupes.md`). Aucun vent. Rien d'occulte : Tizca est une ville savante, la pyramide résonne comme du cristal. Aucune musique nouvelle.
+
+```
+python3 tools/son/generer_episode04.py /tmp/wav_e4
+python3 tools/son/encoder_ogg.py /tmp/wav_e4 assets/audio
+```
+
+| Fichier | Fonction | Graine | Utilisé par | Description |
+|---|---|---|---|---|
+| `amb_e4_salle_audience` | `amb_salle_audience` | 7600 | ch. 1, `vs_salle_audience` | Grande salle de pierre et de métal, murmures d'Astartes et d'officiers sans mots, céramite ; pas de cuivre. Le silence des portes fermées passe par la coupure dans le .dlg. 45 s |
+| `amb_e4_coursives_alarme` | `amb_coursives_alarme` | 7610 | ch. 1, `vs_coursives_service` | Alarme rouge en boucle (deux tons graves, une pulsation toutes les 1,6 s, pas de sirène aiguë), tirs loin dans les ponts, métal, pas qui courent. 40 s |
+| `amb_e4_cites_usines` | `amb_cites_usines` | 7620 | ch. 2, `auretia_cites_usines` | Machines qui tournent encore, presses lointaines, feux, tirs épars. 45 s |
+| `amb_e4_place` | `amb_place` | 7630 | ch. 2, `auretia_place` | Plus sec : tirs isolés un par un avec leur écho sur la pierre, gravats qui retombent, usines très loin. 40 s |
+| `amb_e4_salle_stc` | `amb_salle_stc` | 7640 | ch. 2, `auretia_salle_stc` | Salle propre et calme : servo-crânes qui passent, caisses qu'on traîne, un serf qui parle bas. 45 s |
+| `amb_e4_quartiers_sefa` | `amb_quartiers_sefa` | 7650 | ch. 2, `vs_quartiers_sefa` | Petite pièce : la lampe qui bourdonne à peine, le vaisseau au loin, un papier, un vêtement ; pas d'aération. 40 s |
+| `amb_e4_usines_eteintes` | `amb_usines_eteintes` | 7660 | ch. 2, `auretia_usines_eteintes` | Presque rien : métal qui refroidit (tics, tintements), une poutre qui travaille. 40 s |
+| `amb_e4_tizca` | `amb_tizca` | 7670 | ch. 3 et 4, `tizca_ville` | Une ville vivante : voix sur les places sans mots, fontaines, carillons de cristal de loin (gamme pentatonique, jamais une mélodie), oiseaux. 50 s |
+| `amb_e4_pyramide` | `amb_pyramide` | 7680 | ch. 3 et 4, `tizca_pyramide` | Résonance de cristal (partiels purs qui battent lentement) sur un bourdon grave ; un lieu de savoir, pas de rite. Boucle exacte de 40 s |
+| `amb_e4_pyramide_silence` | `amb_pyramide_silence` | 7680 | ch. 4, `tizca_pyramide` après le sort | La même résonance, éteinte : le bourdon à peine, le cristal assourdi. Boucle exacte de 40 s |
+| `amb_e4_tizca_nuit` | `amb_tizca_nuit` | 7690 | ch. 4, `tizca_nuit` | La ville qui se tait : fontaine au loin, rondes sur les remparts, rares voix, un carillon une fois. 45 s |
+| `amb_e4_salle_astropathique` | `amb_salle_astropathique` | 7700 | ch. 5, `vs_salle_astropathique` | Très calme ; derrière une porte épaisse, un chœur d'astropathes à peine audible, accords lents et étouffés. 45 s |
+| `amb_e4_loups` | `amb_loups` | 7710 | ch. 5, `loups_vaisseau` | Feux, voix rauques et rires sans mots, une pierre sur une lame, et une fois le skald qui chante (mélopée sans paroles) repris par la meute. 55 s |
+
 ### Cinématiques du ch. 4 de l'épisode 1 (`tools/son/generer_cines_ep01.py`, graines 9500 à 9594)
 
 Calés sur la feuille de temps du Level Designer (30/11). Chaque son est porté par l'élément de mise en scène qui le déclenche (clé « son »), sauf `amb_ep04_respiration` (`@ambiance` du nœud).
