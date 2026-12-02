@@ -380,6 +380,8 @@
    "calques/35_barricade.retouche.json": "d1af2037683206e12ea64687035bffba",
    "calques/35_barricade_normal.png": "10cecbe194ccb1ff6b07d73dc8fbda8f",
    "calques/35_barricade_ombre.png": "46230c6bd5307a2239c4e9d702882b3b",
+   "calques/36_taches.png": "37d5fa69d894fa07096c5686dd372bca",
+   "calques/36_taches.retouche.json": "2cb9521b15ddc1ac329270da6ca94afc",
    "calques/45_fenetres_allumees.png": "f0a47f340800d787595d6cce6cf65588",
    "calques/50_avant_plan.png": "90905a41f3f147bfc3330ad461944bd1",
    "calques/50_avant_plan.retouche.json": "97183c91829476c4ff3e0eb3aaa42693",
@@ -388,7 +390,7 @@
    "calques/90_particules.png": "93aefdb779fa436ae3f1bdc353692199",
    "calques/gabarit_34_civils.png": "8384a68024bf39ffc8560f03bfe264d9",
    "calques/gabarit_40_personnages.png": "47de686bc7b7741c2324d250880ecaa6",
-   "orvane_barricade.json": "f6b4ab1f5b8736022ce9dd7050befae7"
+   "orvane_barricade.json": "5b6558ed37eb8ae09effcfc9fabb0769"
   },
   "source": "episode-01/orvane_barricade"
  },
