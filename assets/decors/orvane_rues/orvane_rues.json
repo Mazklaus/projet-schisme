@@ -150,6 +150,29 @@
       "derriere_figures": true
     },
     {
+      "fichier": "calques/36_ligne_armee.png",
+      "ordre": 36,
+      "parallaxe": 1.0,
+      "normal": "calques/36_ligne_armee_normal.png",
+      "eclaire": true,
+      "etat": [
+        "aube_naissante",
+        "aube"
+      ],
+      "derriere_figures": true,
+      "methode_a": "TP4 : ligne de l'Armée derrière le muret (fiche LD 29), contre-jour d'aube ; variante nuit : 36_ligne_armee_nuit.png"
+    },
+    {
+      "fichier": "calques/36_ligne_armee_nuit.png",
+      "ordre": 36,
+      "parallaxe": 1.0,
+      "normal": "calques/36_ligne_armee_nuit_normal.png",
+      "eclaire": true,
+      "etat": "nuit",
+      "derriere_figures": true,
+      "methode_a": "TP4 : ligne de l'Armée, liseré chaud du brasero de la barricade"
+    },
+    {
       "fichier": "calques/37_brume.png",
       "ordre": 37,
       "fusion": "mélange (alpha)",

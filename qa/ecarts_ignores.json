@@ -1,0 +1,25 @@
+{
+ "_doc": "Faux positifs du relevé des écarts (tools/releve_ecarts.py), écartés par la DA : nœud + personnage ou groupe cité.",
+ "ep01": [
+  {
+   "noeud": "aube_plaque_offerte",
+   "cite": "vaskar",
+   "raison": "plaque gravée à son nom, pas sa présence (DA 02/12)"
+  },
+  {
+   "noeud": "mot_connu",
+   "cite": "l'Armée",
+   "raison": "le 4e de Kalthar est cité dans le mot d'Ilse (DA 02/12)"
+  },
+  {
+   "noeud": "message_ilse_vivante",
+   "cite": "l'Armée",
+   "raison": "le 4e de Kalthar est cité dans le mot d'Ilse (DA 02/12)"
+  },
+  {
+   "noeud": "poi_sefa",
+   "cite": "sefa",
+   "raison": "faux positif (DA 02/12)"
+  }
+ ]
+}
