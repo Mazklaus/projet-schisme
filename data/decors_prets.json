@@ -229,7 +229,25 @@
       "boucles": [
         "brasero_boucle"
       ],
-      "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus"
+      "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus",
+      "calques_par_fichier": {
+        "calques/35_barricade.png": {
+          "derriere_figures": true
+        },
+        "calques/35_barricade_nuit.png": {
+          "derriere_figures": true
+        },
+        "calques/37_brume.png": {
+          "derriere_figures": true
+        },
+        "calques/45_fenetres_allumees.png": {
+          "derriere_figures": true
+        },
+        "calques/46_feu.png": {
+          "derriere_figures": true
+        }
+      },
+      "_note_derriere_figures": "Lead 02/12, demande LD : barricade, brume, fenêtres et feu du fond derrière les rigs (la barricade de nuit se dessinait sur le torse de Vaskar) ; 50_avant_plan, 51_lisere et 90_particules restent devant (vrais avant-plans)."
     },
     "vs_grand_hangar": {
       "boucles": [
