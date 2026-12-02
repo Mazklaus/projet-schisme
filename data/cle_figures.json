@@ -74,19 +74,22 @@
   "ullanor_bivouac": {
     "accord": 0.85,
     "teinte": "#D2C0A4",
-    "valeur": 3.0,
+    "valeur": 1.8,
     "sat_max": 0.26,
     "plancher": 0.12,
-    "rim": 0.8,
+    "rim": 1.5,
     "couleur": "#E8A070",
     "rim_teinte": 1.0,
-    "rim_seuil": 0.15,
-    "rim_px": 3.0,
-    "pic": 0.5,
+    "rim_seuil": 0.0,
+    "rim_px": 2.5,
+    "pic": 0.55,
     "source_px": [
       3300,
       520
     ],
-    "note": "QA/DA 02/12 (scène 7, éboulement du bivouac) : Dremm et Vaskar sortaient vert-noir en contre-jour du crépuscule (v50 0,08-0,09, 25-30°). Accord os 0,85 vers #D2C0A4 à valeur ×3 (le contre-jour du ciel garde la figure sombre), sat_max 0,26, plancher 0,12 : 34°, sat 0,23, v50 0,17-0,19 (frère peint de 35_figurants : 0,20). Liseré #E8A070 côté soleil couchant (source_px 3300, 520 = lumière CleBivouac de la tranche : le décor n'a pas de cle.position_px)."
+    "note": "QA/DA 02/12 (scène 7, éboulement du bivouac) : Dremm et Vaskar sortaient vert-noir en contre-jour du crépuscule (v50 0,08-0,09, 25-30°). v2 (DA) : accord os 0,85 vers #D2C0A4 à valeur ×1,8 (×3 les rendait plats), sat_max 0,26, plancher 0,12 : 34°, sat 0,23, v50 0,15-0,16 (frère peint 0,20). Peau ×1,4 (visages plus sombres que l'armure). Liseré #E8A070 1,5, 2,5 px, interrompu, côté couchant (source_px 3300, 520 = lumière CleBivouac de la tranche : le décor n'a pas de cle.position_px). Ombre portée depuis cette source (portee 0,7, longueur ×2) vers l'avant-gauche, comme les caisses.",
+    "portee": 0.7,
+    "peau_valeur": 1.4,
+    "portee_longueur": 2.0
   }
 }
