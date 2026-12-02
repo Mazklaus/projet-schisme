@@ -181,23 +181,23 @@
     "sequence": [
       {
         "position": [
-          1320,
-          345
+          1378,
+          232
         ],
-        "zoom": 1.5,
+        "zoom": 2.0,
         "duree": 0
       },
       {
         "position": [
-          1330,
-          338
+          1390,
+          206
         ],
-        "zoom": 1.6,
+        "zoom": 2.4,
         "duree": 6,
         "courbe": "lineaire"
       }
     ],
-    "_note": "LD 02/12 (concordance n° 17) : vers le drapeau du calque 23 (x 1159 à 1291, y 291 à 353). Sans distance_reference_m, l'archive prend l'avant-plan (0,6 m) comme référence : le drapeau a une parallaxe de 0,12 et le centre du plan le déplace à peine. On zoome peu, centre en haut à droite : le drapeau finit vers (1320, 230) à l'écran."
+    "_note": "LD 02/12 (concordance n° 17) : vers le drapeau plié du calque 23. Avec distance_reference_m 3 (archive), le plan suit le drapeau : il finit centré vers (980, 495) à l'écran, au zoom 2,4."
   },
   "archive_liste": {
     "decor": "archive",
