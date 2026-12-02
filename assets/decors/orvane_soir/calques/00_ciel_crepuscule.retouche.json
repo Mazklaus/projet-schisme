@@ -1,9 +1,20 @@
 {
-  "calque": "00_ciel_crepuscule",
-  "methode": "main",
-  "auteur": "TP4",
-  "statut": "fini_sans_peindre_plan",
-  "date": "2026-11-30",
-  "outil": "/mnt/project-files/etude-heresie/chaine-images/retouche/ciel_soir.py",
-  "note": "ciel peint procédural sans diffusion (DA 30/11) : dégradé du ciel 2D, traînées douces aux bords effilochés, violet éteint, étoiles discrètes"
+ "calque": "00_ciel_crepuscule",
+ "methode": "A",
+ "sortie": "00_ciel_crepuscule.png",
+ "auteur": "TP4",
+ "date": "2026-12-02",
+ "force": 0.5,
+ "controle": 0.4,
+ "base_blender": "/mnt/project-files/etude-heresie/chaine-images/retouche/ciels_orvane/nuages.py (n3 : plafond de nuages 3D à 1 200 m, soleil bas par-dessous)",
+ "profondeur": "passe de profondeur du rendu Blender n3/prof.png",
+ "reglages": {
+  "graine": 8,
+  "largeur": 1024,
+  "invite": ", oil painting, dusk sky, purple and wine red, clouds lit from below by the last red light, darkening violet above, grimdark matte painting, painterly brushstrokes, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed"
+ },
+ "apres": "composer_ciel.py (nuages teintés par le ciel existant, effacés vers l'horizon), img2img, flou 1,2 px (blocs du décodeur) et grain fin",
+ "ancien": "avant_tp4_ciels_2026-12-02/",
+ "4k": "agrandissement Lanczos x2",
+ "statut": "à valider DA"
 }
