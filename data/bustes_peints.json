@@ -20,5 +20,25 @@
     "gauche",
     "droite"
   ],
+  "frere": [
+    "gauche",
+    "droite"
+  ],
+  "frere_3": [
+    "gauche",
+    "droite"
+  ],
+  "frere_4": [
+    "gauche",
+    "droite"
+  ],
+  "frere_loge": [
+    "gauche",
+    "droite"
+  ],
+  "sergent_ullanor": [
+    "gauche",
+    "droite"
+  ],
   "miroir_tolere": []
 }
