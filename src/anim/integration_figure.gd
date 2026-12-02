@@ -688,6 +688,8 @@ func actualiser() -> void:
 		var smax := sat_max_armure(_sombre * (1.0 - _dos))
 		if not _cle.is_empty():
 			smax = minf(smax, float(_cle.sat_max))
+		if not armure_os(rig):
+			smax = 1.0
 		materiau.set_shader_parameter("sat_max", smax)
 	# Les ombres en multiplication suivent la compensation du CanvasModulate (sinon rectangle noir).
 	var noyau := rig.get_node_or_null(^"OmbreNoyau") as CanvasItem
@@ -710,7 +712,9 @@ func actualiser() -> void:
 		var acc := ciel_cj * CJ_ACCORD * (1.0 - _soleil)
 		var tcj := CJ_TEINTE
 		var vcj := CJ_VALEUR
-		if not _cle.is_empty() and float(_cle.accord) > acc:
+		if not armure_os(rig):
+			acc = 0.0
+		elif not _cle.is_empty() and float(_cle.accord) > acc:
 			acc = float(_cle.accord)
 			var t: Color = _cle.teinte
 			tcj = Vector3(t.r, t.g, t.b)
@@ -719,6 +723,12 @@ func actualiser() -> void:
 		materiau.set_shader_parameter("cj_teinte", tcj)
 		materiau.set_shader_parameter("cj_valeur", vcj)
 		materiau.set_shader_parameter("cj_plancher", float(_cle.get("plancher", 0.0)) if acc == float(_cle.get("accord", -1.0)) else 0.0)
+
+
+## Armure os (Luna Wolves, défaut) : accord os et plafond de saturation. Une autre légion
+## (rig.json « armure_os »: false) garde sa couleur peinte.
+static func armure_os(r: Node) -> bool:
+	return bool(r.get_meta("armure_os", true))
 
 
 ## Échelle du rig (pièces peintes en px source) pour sa taille réelle à y. 0 sans caméra.

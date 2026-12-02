@@ -1,0 +1,356 @@
+{
+ "perso": "venn",
+ "type": "astartes",
+ "vue": "pied_gauche",
+ "planche": [
+  347,
+  497
+ ],
+ "pieds": [
+  164,
+  487
+ ],
+ "pieces": {
+  "arme_fourreau": {
+   "fichier": "arme_fourreau.png",
+   "pose": [
+    130,
+    243
+   ],
+   "pivot": [
+    28,
+    33
+   ],
+   "parent": "bassin"
+  },
+  "avant_bras_arriere": {
+   "fichier": "avant_bras_arriere.png",
+   "pose": [
+    102,
+    215
+   ],
+   "pivot": [
+    31,
+    3
+   ],
+   "parent": "bras_arriere"
+  },
+  "avant_bras_avant": {
+   "fichier": "avant_bras_avant.png",
+   "pose": [
+    246,
+    215
+   ],
+   "pivot": [
+    31,
+    3
+   ],
+   "parent": "bras_avant"
+  },
+  "bassin": {
+   "fichier": "bassin.png",
+   "pose": [
+    123,
+    236
+   ],
+   "pivot": [
+    79,
+    50
+   ],
+   "parent": null
+  },
+  "bras_arriere": {
+   "fichier": "bras_arriere.png",
+   "pose": [
+    104,
+    162
+   ],
+   "pivot": [
+    27,
+    11
+   ],
+   "parent": "torse"
+  },
+  "bras_avant": {
+   "fichier": "bras_avant.png",
+   "pose": [
+    247,
+    162
+   ],
+   "pivot": [
+    27,
+    11
+   ],
+   "parent": "torse"
+  },
+  "cuisse_arriere": {
+   "fichier": "cuisse_arriere.png",
+   "pose": [
+    106,
+    260
+   ],
+   "pivot": [
+    67,
+    26
+   ],
+   "parent": "bassin"
+  },
+  "cuisse_avant": {
+   "fichier": "cuisse_avant.png",
+   "pose": [
+    191,
+    260
+   ],
+   "pivot": [
+    41,
+    26
+   ],
+   "parent": "bassin"
+  },
+  "epauliere_arriere": {
+   "fichier": "epauliere_arriere.png",
+   "pose": [
+    66,
+    79
+   ],
+   "pivot": [
+    65,
+    90
+   ],
+   "parent": "bras_arriere"
+  },
+  "epauliere_avant": {
+   "fichier": "epauliere_avant.png",
+   "pose": [
+    216,
+    79
+   ],
+   "pivot": [
+    58,
+    90
+   ],
+   "parent": "bras_avant"
+  },
+  "main_arriere": {
+   "fichier": "main_arriere.png",
+   "pose": [
+    106,
+    264
+   ],
+   "pivot": [
+    25,
+    8
+   ],
+   "parent": "avant_bras_arriere"
+  },
+  "main_avant": {
+   "fichier": "main_avant.png",
+   "pose": [
+    247,
+    264
+   ],
+   "pivot": [
+    27,
+    8
+   ],
+   "parent": "avant_bras_avant"
+  },
+  "pied_arriere": {
+   "fichier": "pied_arriere.png",
+   "pose": [
+    101,
+    445
+   ],
+   "pivot": [
+    72,
+    9
+   ],
+   "parent": "jambe_arriere"
+  },
+  "pied_avant": {
+   "fichier": "pied_avant.png",
+   "pose": [
+    183,
+    445
+   ],
+   "pivot": [
+    49,
+    9
+   ],
+   "parent": "jambe_avant"
+  },
+  "tete": {
+   "fichier": "tete.png",
+   "pose": [
+    165,
+    4
+   ],
+   "pivot": [
+    39,
+    99
+   ],
+   "parent": "torse"
+  },
+  "tete_casque": {
+   "fichier": "tete_casque.png",
+   "pose": [
+    148,
+    21
+   ],
+   "pivot": [
+    56,
+    82
+   ],
+   "parent": "torse"
+  },
+  "jambe_arriere": {
+   "fichier": "jambe_arriere.png",
+   "pose": [
+    113,
+    314
+   ],
+   "pivot": [
+    60,
+    45
+   ],
+   "parent": "cuisse_arriere"
+  },
+  "jambe_avant": {
+   "fichier": "jambe_avant.png",
+   "pose": [
+    195,
+    314
+   ],
+   "pivot": [
+    37,
+    45
+   ],
+   "parent": "cuisse_avant"
+  },
+  "torse": {
+   "fichier": "torse.png",
+   "pose": [
+    112,
+    40
+   ],
+   "pivot": [
+    90,
+    217
+   ],
+   "parent": "bassin"
+  },
+  "bras_tendu": {
+   "fichier": "bras_tendu.png",
+   "pose": [
+    148,
+    153
+   ],
+   "pivot": [
+    126,
+    20
+   ],
+   "parent": "torse"
+  },
+  "bras_tendu_arriere": {
+   "fichier": "bras_tendu_arriere.png",
+   "pose": [
+    4,
+    153
+   ],
+   "pivot": [
+    127,
+    20
+   ],
+   "parent": "torse"
+  },
+  "tete_face": {
+   "fichier": "tete_face.png",
+   "pose": [
+    160,
+    4
+   ],
+   "pivot": [
+    44,
+    99
+   ],
+   "parent": "torse"
+  },
+  "bras_croises": {
+   "fichier": "bras_croises.png",
+   "pose": [
+    103,
+    150
+   ],
+   "pivot": [
+    30,
+    68
+   ],
+   "parent": "torse"
+  },
+  "yeux_fermes": {
+   "fichier": "yeux_fermes.png",
+   "pose": [
+    176,
+    47
+   ],
+   "pivot": [
+    33,
+    9
+   ],
+   "parent": "tete"
+  },
+  "yeux_fermes_face": {
+   "fichier": "yeux_fermes_face.png",
+   "pose": [
+    164,
+    47
+   ],
+   "pivot": [
+    27,
+    9
+   ],
+   "parent": "tete_face"
+  },
+  "main_avant_pointe": {
+   "fichier": "main_avant_pointe.png",
+   "pose": [
+    247,
+    264
+   ],
+   "pivot": [
+    27,
+    8
+   ],
+   "parent": "avant_bras_avant",
+   "provisoire": true
+  },
+  "main_avant_poing": {
+   "fichier": "main_avant_poing.png",
+   "pose": [
+    247,
+    264
+   ],
+   "pivot": [
+    27,
+    8
+   ],
+   "parent": "avant_bras_avant",
+   "provisoire": true
+  }
+ },
+ "_doc": "Généré par cA1/pied/decouper_pied.py (contrat v1). Coordonnées en px source (x2). Pièces marquées provisoire à remplacer.",
+ "ombre": {
+  "fichier": "ombre_contact.png",
+  "pose": [
+   50,
+   458
+  ]
+ },
+ "casque_porte": true,
+ "provisoire": {
+  "source": "krenn/pied_gauche",
+  "date": "2026-12-02",
+  "armure": "inchangée",
+  "_doc": "Rig provisoire (tools/sprites/rig_provisoire.py, commande GD 02/12) : casque porté, têtes nues vides. À remplacer par les pièces peintes de CA1 et TP2."
+ }
+}
