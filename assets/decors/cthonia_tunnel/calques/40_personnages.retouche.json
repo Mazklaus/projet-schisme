@@ -32,7 +32,7 @@
   "identite_force": 0.6,
   "graines": "41"
  },
- "statut": "fige",
+ "statut": "à valider DA (Dremm renforcé, contraste et contre-jour)",
  "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
  "installe": "episode-01/cthonia_tunnel/calques/40_personnages.png (+4k) après cA1/cthonia_tunnel/finition_lambeaux.py (bords déchirés, DA 27/11)",
  "retouches_locales": [
@@ -101,6 +101,8 @@
    "statut": "à valider DA",
    "note": "exception GD 01/12 (personnage nommé repeint) ; sauvegarde calques/avant_tp4_dremm_2026-12-01/",
    "reprises": "Reprises DA 01/12 soir : jambe arrière re-rendue (hanche_d=30, genou_d=95) et repeinte sous masque (force 0,6, graine 51) ; visage et mains repeints en aplats (peindre_peau.py : Kuwahara, micro-contraste 0,6, peau vers l'ocre C88A4E) ; poing fermé peint sur l'anse (poing_anse.py), fil de l'anse effacé dans le poing (45_lampe) ; alpha érodé de 3 px (frange) ; halo 46 réduit à 60 px sans brun"
-  }
+  },
+  "contre_jour_dremm.py (DA 02/12, capture ctl_27a) : contre-jour chaud de la lampe peint dans l'albédo de Dremm enfant (bord du crâne côté lampe, épaule, bord du manteau le long de l'écharpe), lavis sépia postérisé en 3 paliers, force 1,5 ; écharpe 42 inchangée ; 4k refaite à l'échelle 2 ; sauvegarde calques/avant_contre_jour_dremm_2026-12-02/",
+  "renforcer_dremm.py puis contre_jour_dremm.py force 2,5 (DA 02/12 soir, capture ctl_33b : Dremm délavé) : repris depuis calques/avant_contre_jour_dremm_2026-12-02/ ; contraste x1,35, modelé côté lampe d'après 40_personnages_normal en paliers (côté ombre x0,42, côté lampe x1,5, réchauffé), jambes assombries jusqu'à x0,72, liseré chaud plus large et plus clair (255,212,146) ; zone limitée à x < 1310, rien sur Vaskar ; écharpe 42 inchangée ; 4k refaite à l'échelle 2"
  ]
 }
