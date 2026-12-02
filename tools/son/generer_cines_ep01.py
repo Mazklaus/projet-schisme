@@ -260,7 +260,35 @@ def amb_respiration():
     return y[:L]
 
 
+def ciseau_boucle():
+    """Un frère grave des noms au maillet et au ciseau dans la pierre (ch. 5, orvane_soir, zone
+    graver) : un coup toutes les 1,2 s environ, irrégulier, le choc sec du maillet sur l'acier, la
+    pierre qui cède avec quelques éclats ; plus lourd que le poinçon d'Ilse, discret sous les
+    répliques. Boucle de 12 s, portée par les particules du ciseau (clé « son »)."""
+    r = nouveau_hasard(9598)
+    L = mk(12.0)
+    n = L + mk(2)
+    y = np.zeros(n)
+    tc = 0.15
+    while tc < 12.0:
+        kk = mk(0.4)
+        tt = np.arange(kk) / SR
+        force = r.uniform(0.7, 1.0)
+        maillet = np.sin(2 * np.pi * r.uniform(150, 190) * tt) * np.exp(-tt * 45) * 0.6     # le bois du maillet
+        acier = sum(a * np.sin(2 * np.pi * f * tt + r.uniform(0, 6)) * np.exp(-tt * d)
+                    for f, a, d in ((r.uniform(1900, 2300), 0.25, 60.0), (r.uniform(3300, 3900), 0.12, 90.0)))
+        pierre = filtre(bruit(r, kk), lo=500, hi=4500) * np.exp(-tt * 70) * 0.5
+        place(y, (maillet + acier + pierre) * force, tc)
+        for _ in range(int(r.integers(2, 6))):                                         # éclats qui tombent
+            k2 = mk(0.02)
+            place(y, filtre(bruit(r, k2), lo=2500, hi=7000) * np.hanning(k2) * r.uniform(0.05, 0.15), tc + r.uniform(0.05, 0.35))
+        tc += r.uniform(0.95, 1.45)
+    st = reverb_st(y, 1.2, 0.3, 9599, sombre=5000)
+    return boucler(st, L, 0.3)
+
+
 if __name__ == "__main__":
+    sauver("sfx_e1_ciseau_boucle", ciseau_boucle(), crete=0.5, finir=False)
     sauver("sfx_e1_stormbirds_approche", stormbirds_approche(), crete=0.7)
     sauver("sfx_e1_breche_souffle", breche_souffle(), crete=0.85)
     for i in range(3):

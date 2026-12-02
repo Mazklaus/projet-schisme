@@ -1279,6 +1279,7 @@ func _construire_ui() -> void:
 	# apparaître avant le premier @decor ou @plan du chapitre (QA : 2 s du Triomphe avant l'archive).
 	_voile_noir.modulate.a = 1.0
 	_ui.add_child(_voile_noir)
+	RigPersonnage.voile = _voile_noir
 	_invite = Label.new()
 	_invite.add_theme_font_size_override("font_size", 26)
 	_invite.add_theme_font_override("font", StyleSchisme.texte(500))
@@ -1752,7 +1753,7 @@ func monde_de(d: Node2D) -> Node2D:
 		m = Node2D.new()
 		m.name = "Monde"
 		m.y_sort_enabled = true
-		m.z_index = 10
+		m.z_index = Decor25D.Z_MONDE_FIGURES
 		d.add_child(m)
 	return m
 
@@ -2181,6 +2182,9 @@ func _suivre_aide_deplacement() -> void:
 func _finir() -> void:
 	if phase == "ecran_fin":
 		return
+	# Plus de marche ni de pas une fois le chapitre clos (QA 01/12, passage ch. 4 → ch. 5).
+	if joueur:
+		joueur.actif = false
 	var suivant := Jeu.clore_chapitre()
 	if not suivant.is_empty() and suivant.episode == Jeu.etat.episode:
 		Jeu.aller_au_chapitre(suivant.episode, suivant.chapitre)
