@@ -153,7 +153,7 @@
       "ambiance": false,
       "note_lumiere": "01/12 Lead : contre-jour du brasero peint par TP2 (face au feu p90 0,33-0,34, dos 0,15-0,17) ; hors Light2D et hors ambiance, le jeu rend les valeurs du fichier",
       "ombre": "calques/25_personnages_fond_ombre.png",
-      "teinte": "#FFDBAD"
+      "teinte": "#FFE3C2"
     },
     {
       "fichier": "calques/30_table.png",
@@ -174,7 +174,7 @@
       "lumiere": false,
       "ambiance": false,
       "note_lumiere": "01/12 Lead : contre-jour du brasero peint par TP2 (face au feu p90 0,33-0,34, dos 0,15-0,17) ; hors Light2D et hors ambiance, le jeu rend les valeurs du fichier",
-      "teinte": "#FFDBAD"
+      "teinte": "#FFE3C2"
     },
     {
       "fichier": "calques/45_bougies.png",
@@ -382,5 +382,5 @@
   ],
   "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus",
   "note_pret_jeu": "01/12 Lead : pret_jeu sur accord du GD (loge v3d #211/#214, pont v3c #204) ; fini à accorder après les captures DA",
-  "_note_teinte": "DA 02/12 (scène 23) : frères peints hors ambiance réchauffés vers la salle orange (mur sat. 0,72, teinte 25°) : modulate (1,0 ; 0,86 ; 0,68), cible sat. médiane ≈ 0,40, teinte 28-32°"
+  "_note_teinte": "DA 02/12 (scène 23) : frères peints hors ambiance réchauffés vers la salle orange (mur sat. 0,72, teinte 25°) : modulate #FFE3C2 (1,0 ; 0,89 ; 0,76), cible sat. médiane ≈ 0,45 (famille de Dremm), teinte 28-32°"
 }
