@@ -217,7 +217,17 @@
       "boucles": [
         "lumen_boucle"
       ],
-      "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus"
+      "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus",
+      "distance_reference_m": 3,
+      "calques_par_fichier": {
+        "calques/22_bolter.png": {
+          "distance_m": 5.0
+        },
+        "calques/23_drapeau.png": {
+          "distance_m": 5.0
+        }
+      },
+      "_note_reference": "Lead 02/12, demande LD/GD (concordance ép. 1) : étagères proches (3 m) à la profondeur 1, sinon la référence tombait sur l'avant-plan à 0,6 m et le fond restait quasi fixe (drapeau impossible à centrer). Bolter et drapeau posés sur le rayonnage du fond : 5,0 m comme 10_fond, pour ne plus glisser par rapport à lui."
     },
     "ullanor_nuit": {
       "boucles": [
