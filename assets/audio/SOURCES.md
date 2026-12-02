@@ -262,3 +262,4 @@ Les 12 ambiances `e3_*` posées par le Narrative Designer (§5 de `episode-03/mi
 | `mus_e3_legion_lente` | `mus_e3_legion_lente` | 7592 | les portes du temple | La Légion une seule fois, ralentie de moitié, un cor seul dont la dernière note s'affaisse. 20 s |
 | `mus_archive` | `mus_archive` | 7594 | les archives des chapitres | Le motif de l'archive à la harpe puis aux cordes, sur le ré grave. 16 s |
 | `mus_archive_coupe` | `mus_archive` (coupé) | 7594 | ch. 5, « Je n'ai rien gardé » | Le même, arrêté net avant la dernière note. 5,4 s |
+| `mus_e3_horus_coupe` | `mus_e3_horus_coupe` | 7596 | ch. 5, regard froid (`regard_froid`) | Les deux premières notes d'Horus au cor grave (ré, la), puis le vide : coupé net là où l'octave devait monter (décision GD 02/12). Salle courte, aucune réverbération qui traîne. 2,8 s |
