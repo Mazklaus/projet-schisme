@@ -299,6 +299,32 @@ static func chemin_json(id: String, dossier_decors := DOSSIER) -> String:
 	return dossier.path_join("decor.json")
 
 
+## Animations de calques gérées par le jeu (data/vie_calques.json), le JSON du décor étant
+## synchronisé depuis l'étude : {id_decor: {nom_de_calque: {"vie": {...}, "suivre_lumiere": true}}}.
+## « vie » est celle des calques vivants (souffle, drapeaux…) ; « suivre_lumiere » : le calque
+## (halo additif) suit le scintillement de la lumière la plus proche.
+const VIE_CALQUES := "res://data/vie_calques.json"
+
+
+static func appliquer_vie_calques(calques: Array, id: String) -> void:
+	if not FileAccess.file_exists(VIE_CALQUES):
+		return
+	var tout = JSON.parse_string(FileAccess.get_file_as_string(VIE_CALQUES))
+	var r = tout.get(id) if typeof(tout) == TYPE_DICTIONARY else null
+	if typeof(r) != TYPE_DICTIONARY:
+		return
+	for c in calques:
+		if typeof(c) != TYPE_DICTIONARY or not c.has("fichier"):
+			continue
+		var nom := String(c.fichier).get_file().get_basename()
+		var reglage = r.get(nom)
+		if typeof(reglage) != TYPE_DICTIONARY:
+			continue
+		for cle in ["vie", "suivre_lumiere"]:
+			if reglage.has(cle):
+				c[cle] = reglage[cle]
+
+
 ## Lit et valide le JSON d'un décor (l'un ou l'autre format), ramené au format moteur.
 ## Renvoie {"erreurs": [...]} si invalide.
 static func lire(id: String, dossier_decors := DOSSIER) -> Dictionary:
@@ -312,6 +338,7 @@ static func lire(id: String, dossier_decors := DOSSIER) -> Dictionary:
 		d = depuis_planche(d, chemin.get_base_dir())
 	if typeof(d) == TYPE_DICTIONARY and typeof(d.get("calques")) == TYPE_ARRAY:
 		d.calques = sans_gabarits(d.calques, id)
+		appliquer_vie_calques(d.calques, id)
 	var erreurs := valider(d)
 	if not erreurs.is_empty():
 		return {"erreurs": erreurs}
@@ -1372,6 +1399,9 @@ static func _tache(taille: int, coeur: float) -> GradientTexture2D:
 func _process(_delta: float) -> void:
 	# Scintillement des feux : bruit lent et propre à chaque lumière.
 	var t := Time.get_ticks_msec() / 1000.0
+	if not has_meta("calques_suivis_lies"):
+		set_meta("calques_suivis_lies", true)
+		_lier_calques_a_la_lumiere()
 	for l in lumieres():
 		if l is PointLight2D and l.has_meta("scintillement"):
 			var e: float = l.get_meta("energie")
@@ -1394,6 +1424,10 @@ func _process(_delta: float) -> void:
 				var h: Sprite2D = l.get_meta("halo")
 				var b: Color = h.get_meta("modulate_base")
 				h.modulate = Color(b.r * f, b.g * f, b.b * f, 1.0)
+			for img in l.get_meta("calques_suivis", []):
+				if is_instance_valid(img):
+					var bc: Color = img.get_meta("modulate_base")
+					img.modulate = Color(bc.r * f, bc.g * f, bc.b * f, bc.a)
 
 
 ## Ombres portées d'un feu : occulteurs tirés de l'alpha des calques « ombres » (35_barricade),
@@ -1572,6 +1606,8 @@ func _creer_calque(dossier: String, k: Dictionary, index: int) -> Parallax2D:
 		# ~×15 sous #121010) amplifierait aussi les halos Light2D et écrêterait la flamme en
 		# jaune-vert ; hors de toute lumière, le jeu rend les couleurs du fichier.
 		sprite.light_mask = 0
+	if bool(k.get("suivre_lumiere", false)):
+		sprite.set_meta("suivre_lumiere", true)
 	if typeof(k.get("boucle")) == TYPE_DICTIONARY:
 		_boucler(sprite, dossier, k.boucle, String(couche.name))
 	if k.has("teinte"):
@@ -2194,3 +2230,32 @@ static func couleur_guide(v) -> Color:
 		if pct:
 			c = c.lerp(Color(trouves[1].get_string()), float(pct.get_string(1)) / 100.0)
 	return c
+
+
+## Calques « suivre_lumiere » (data/vie_calques.json : 46_halo_lampe de cthonia) : rattachés à la
+## lumière scintillante la plus proche du centre de leurs pixels, ils en suivent l'intensité.
+func _lier_calques_a_la_lumiere() -> void:
+	var sources := lumieres().filter(func(l): return l is PointLight2D and l.has_meta("scintillement"))
+	if sources.is_empty():
+		return
+	for img in find_children("Image", "Sprite2D", true, false):
+		if not img.has_meta("suivre_lumiere"):
+			continue
+		var centre := (img as Sprite2D).global_position + Vector2(taille) / 2.0
+		var tex := (img as Sprite2D).texture
+		var diff: Texture2D = (tex as CanvasTexture).diffuse_texture if tex is CanvasTexture else tex
+		if diff:
+			var im := diff.get_image()
+			if im and im.is_compressed():
+				im.decompress()
+			if im:
+				var r := im.get_used_rect()
+				centre = (img as Sprite2D).global_position + Vector2(r.get_center()) * Vector2(taille) / Vector2(im.get_size())
+		var proche: Node2D = sources[0]
+		for l in sources:
+			if (l as Node2D).global_position.distance_to(centre) < proche.global_position.distance_to(centre):
+				proche = l
+		img.set_meta("modulate_base", img.modulate)
+		var liste: Array = proche.get_meta("calques_suivis", [])
+		liste.append(img)
+		proche.set_meta("calques_suivis", liste)

@@ -95,6 +95,13 @@ var _pieces_de_geste: Array = []
 var _pieces_cachees: Array = []
 ## Ombre de contact (Sprite2D « Ombre ») et CanvasModulate de la scène, à compenser.
 var ombre: Sprite2D
+## Poses peintes d'un bloc (rig.json « poses_image » : {geste: {fichier, sol_px, px_par_m,
+## fondu_s}}), Sefa à genoux : le geste ne plie pas le squelette, on passe du rig à l'image par un
+## fondu court (pas de mi-descente, DA 02/12), et le geste suivant (repos) fait le fondu inverse.
+const TAILLE_HUMAIN_M := 1.70
+var images_pose: Dictionary = {}
+var _pose_image := ""
+var _fondu_duree := 0.35
 var _ambiance: CanvasModulate
 var _hauteur := 0.0
 ## Marques héraldiques (rig.json « heraldique » : fichiers de calques) : jamais en miroir (règle GD
@@ -298,6 +305,27 @@ func construire(d: Dictionary, dossier: String) -> void:
 	for n in pieces:
 		if not n in sans_teinte:
 			pieces[n].self_modulate = teinte
+	var poses = d.get("poses_image", {})
+	if typeof(poses) == TYPE_DICTIONARY:
+		for g in poses:
+			var pd: Dictionary = poses[g]
+			var chemin := dossier.path_join(String(pd.fichier))
+			if not (ResourceLoader.exists(chemin) or FileAccess.file_exists(chemin)):
+				continue
+			var im := Sprite2D.new()
+			im.name = "Pose_" + String(g)
+			im.texture = _texture(chemin)
+			im.centered = false
+			# Échelle du rig (px de planche par mètre, la figure faisant TAILLE_HUMAIN_M) sur celle
+			# de l'image ; l'ancre au sol de l'image tombe aux pieds du rig.
+			var k := (_hauteur / float(pd.get("taille_m", TAILLE_HUMAIN_M))) / float(pd.get("px_par_m", 400.0))
+			var sol := _vec(pd.get("sol_px", [0, 0]))
+			im.scale = Vector2(k, k)
+			im.position = -sol * k
+			im.visible = false
+			im.set_meta("fondu_s", float(pd.get("fondu_s", 0.35)))
+			add_child(im)
+			images_pose[String(g)] = im
 	var calques: Dictionary = d.get("calques", {})
 	var heraldiques: Array = d.get("heraldique", [])
 	_heraldiques.clear()
@@ -400,6 +428,14 @@ func gestes_connus() -> Array:
 ## Lance un geste (nom de data/anim/gestes.json). « repos » relâche un geste tenu.
 ## Renvoie false si le geste est inconnu.
 func jouer_geste(nom: String) -> bool:
+	if images_pose.has(nom):
+		_vers_pose_image(nom)
+		evenement_anim.emit(StringName("geste_" + nom), perso)
+		var gi: Dictionary = _gestes.get("gestes", {}).get(nom, {})
+		_son_geste(nom, String(gi.get("son", "")))
+		return true
+	if not _pose_image.is_empty():
+		_vers_pose_image("")
 	var g: Dictionary = _gestes.get("gestes", {}).get(nom, {})
 	if g.is_empty():
 		push_warning("Rig %s : geste inconnu « %s »" % [perso, nom])
@@ -418,6 +454,43 @@ func jouer_geste(nom: String) -> bool:
 	evenement_anim.emit(StringName("geste_" + nom), perso)
 	_son_geste(nom, String(g.get("son", "")))
 	return true
+
+
+## Fondu du rig vers l'image de pose « nom » ("" : retour au rig), avancé dans avancer() (pas
+## fixe des captures compris). L'image n'est jamais retournée : sur un rig en miroir, elle
+## compense le signe de l'échelle.
+func _vers_pose_image(nom: String) -> void:
+	if nom == _pose_image:
+		return
+	var nouvelle: Sprite2D = images_pose.get(nom)
+	var ancienne: Sprite2D = images_pose.get(_pose_image)
+	_fondu_duree = float((nouvelle if nouvelle else ancienne).get_meta("fondu_s", 0.35))
+	_pose_image = nom
+	if nouvelle:
+		var sx := signf(scale.x if scale.x != 0.0 else 1.0)
+		nouvelle.scale.x = absf(nouvelle.scale.x) * sx
+		nouvelle.position.x = -absf(nouvelle.position.x) * sx
+		if not nouvelle.visible:
+			nouvelle.modulate.a = 0.0
+			nouvelle.visible = true
+
+
+func _avancer_fondu_pose(delta: float) -> void:
+	if images_pose.is_empty():
+		return
+	var pas := delta / maxf(_fondu_duree, 0.01)
+	var corps_cible := 0.0 if images_pose.has(_pose_image) else 1.0
+	for g in images_pose:
+		var im: Sprite2D = images_pose[g]
+		if not im.visible:
+			continue
+		im.modulate.a = move_toward(im.modulate.a, 1.0 if g == _pose_image else 0.0, pas)
+		if im.modulate.a <= 0.0 and g != _pose_image:
+			im.visible = false
+	for c in pieces.values():
+		c.modulate.a = move_toward(c.modulate.a, corps_cible, pas)
+	if ombre:
+		ombre.modulate.a = move_toward(ombre.modulate.a, corps_cible, pas)
 
 
 ## Pose une posture de fond (nom d'un geste, de préférence « tenir ») et la prend tout de suite.
@@ -495,6 +568,7 @@ func _process(delta: float) -> void:
 
 ## Avance l'animation de delta secondes (appelée chaque image, et par les tests).
 func avancer(delta: float) -> void:
+	_avancer_fondu_pose(delta)
 	_temps += delta
 	if not _heraldiques.is_empty():
 		actualiser_heraldique()

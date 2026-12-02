@@ -108,3 +108,24 @@ func test_main_epaule_vue_gauche_prend_le_bras_arriere() -> void:
 	assert_false(d.os_du_geste(g).has("bras_arriere"), "vue droite : geste habituel")
 	r.free()
 	d.free()
+
+
+func test_sefa_agenouiller_fondu_vers_l_image_peinte() -> void:
+	# DA 02/12 : pas de mi-descente, fondu court du rig debout vers l'image à genoux, et retour.
+	var r := RigPersonnage.charger("res://assets/personnages/sefa/pied")
+	assert_not_null(r)
+	add_child_autofree(r)
+	assert_true(r.images_pose.has("agenouiller"))
+	var im: Sprite2D = r.images_pose.agenouiller
+	assert_true(r.jouer_geste("agenouiller"))
+	r.avancer(1.0)
+	assert_almost_eq(im.modulate.a, 1.0, 0.01)
+	assert_almost_eq(r.pieces.torse.modulate.a, 0.0, 0.01)
+	assert_true(r.jouer_geste("repos"))
+	r.avancer(1.0)
+	assert_false(im.visible)
+	assert_almost_eq(r.pieces.torse.modulate.a, 1.0, 0.01)
+	# Sur un rig en miroir, l'image garde son sens peint.
+	r.scale.x = -1.0
+	r.jouer_geste("agenouiller")
+	assert_lt(im.scale.x, 0.0)
