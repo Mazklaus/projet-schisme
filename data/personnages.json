@@ -1,5 +1,5 @@
 {
-  "_doc": "Registre des personnages (systeme-de-choix.md §4). Clé = identifiant <perso> des drapeaux (vivant_<perso>, connait_<perso>_<fait>, relation_<perso>). statut : original ou canon ; le code refuse vivant_<perso> pour un personnage canon.",
+  "_doc": "Registre des personnages (systeme-de-choix.md §4). Clé = identifiant <perso> des drapeaux (vivant_<perso>, connait_<perso>_<fait>, relation_<perso>). statut : original ou canon ; le code refuse vivant_<perso> pour un personnage canon. Locuteurs des .dlg sans fiche propre : « locuteurs » (noms tels qu'écrits dans les .dlg et gros_plans.json) les rattache à une fiche ; « generique » : true pour un rôle tenu par un figurant de kit (pas de plan large propre, un seul buste partagé) ; « buste » : dossier assets/personnages/<buste>/ des bustes (défaut : la clé).",
   "personnages": {
     "vaskar": {
       "nom": "Vaskar Hol",
@@ -102,6 +102,32 @@
       "statut": "original",
       "affiliation": "Raven Guard",
       "premier_episode": "ep10"
+    },
+    "frere": {
+      "nom": "Frère Luna Wolf (générique)",
+      "statut": "original",
+      "affiliation": "Luna Wolves",
+      "premier_episode": "ep01",
+      "generique": true,
+      "buste": "frere",
+      "locuteurs": [
+        "FRÈRE",
+        "FRÈRE 1",
+        "FRÈRE 2",
+        "FRÈRE 3",
+        "FRÈRE 4",
+        "FRÈRE DE LA LOGE",
+        "FRÈRE DE LA DIXIÈME"
+      ]
+    },
+    "emissaire": {
+      "nom": "L'émissaire d'Orvane",
+      "statut": "original",
+      "affiliation": "Orvane (gouverneur)",
+      "premier_episode": "ep01",
+      "locuteurs": [
+        "ÉMISSAIRE"
+      ]
     }
   }
 }

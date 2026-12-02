@@ -1,0 +1,115 @@
+{
+ "_doc": "Lead 02/12, maquette jouable (programme du GD) : zones reprises de la composition du LD (episode-02/mise-en-scene/02-composition-decors.md) ; points sans position chez le LD placés par le Lead, à recaler au playtest.",
+ "ateliers": {
+  "decor": "vs_ateliers",
+  "depart": [
+   200,
+   960
+  ],
+  "limites": [
+   140,
+   860,
+   1300,
+   140
+  ],
+  "pois": {
+   "poi_cuves": [
+    450,
+    920
+   ],
+   "poi_dremm": [
+    580,
+    910
+   ],
+   "poi_serf_peintre": [
+    700,
+    900
+   ],
+   "poi_derniere_armure": [
+    900,
+    880
+   ],
+   "poi_sefa_ateliers": [
+    1000,
+    900
+   ],
+   "poi_frere_gantelet": [
+    1093,
+    880
+   ],
+   "ateliers_choix": [
+    1231,
+    880
+   ],
+   "poi_vox_ateliers": [
+    1300,
+    870
+   ]
+  },
+  "obligatoires": [
+   "ateliers_choix"
+  ],
+  "declencheurs": [
+   {
+    "apres": [],
+    "max_s": 240,
+    "noeud": "ateliers_choix"
+   }
+  ],
+  "props": {
+   "dremm": {
+    "nom": "dremm",
+    "position": [
+     580,
+     880
+    ]
+   }
+  }
+ },
+ "quartiers_nuit": {
+  "decor": "vs_quartiers_27_nuit",
+  "depart": [
+   1300,
+   760
+  ],
+  "limites": [
+   300,
+   700,
+   1100,
+   100
+  ],
+  "pois": {
+   "poi_trophees_nuit": [
+    380,
+    740
+   ],
+   "krenn_epauliere": [
+    640,
+    740
+   ],
+   "poi_plaque_plancher": [
+    819,
+    729
+   ]
+  },
+  "obligatoires": [
+   "krenn_epauliere"
+  ],
+  "declencheurs": [
+   {
+    "apres": [],
+    "max_s": 150,
+    "noeud": "krenn_epauliere"
+   }
+  ],
+  "props": {
+   "krenn": {
+    "nom": "krenn",
+    "position": [
+     622,
+     704
+    ]
+   }
+  }
+ }
+}

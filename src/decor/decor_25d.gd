@@ -352,6 +352,10 @@ static func lire(id: String, dossier_decors := DOSSIER) -> Dictionary:
 	if not FileAccess.file_exists(chemin):
 		return {"erreurs": ["introuvable : " + chemin]}
 	var d = JSON.parse_string(FileAccess.get_file_as_string(chemin))
+	if typeof(d) == TYPE_DICTIONARY:
+		d = calques_de_fiche(d)
+	if typeof(d) == TYPE_DICTIONARY and typeof(d.get("calques")) == TYPE_ARRAY:
+		d.calques = calques_en_texte(d.calques)
 	if typeof(d) == TYPE_DICTIONARY and d.has("cadre_px"):
 		d = depuis_guide(d, chemin.get_base_dir())
 	elif typeof(d) == TYPE_DICTIONARY and d.has("resolution") and d.has("calques"):
@@ -363,6 +367,89 @@ static func lire(id: String, dossier_decors := DOSSIER) -> Dictionary:
 	if not erreurs.is_empty():
 		return {"erreurs": erreurs}
 	return d
+
+
+## Fiches de CA2 de l'ép. 2 qui ne listent pas leurs calques à plat :
+## - « calques » par cadrage ({etat: [textes]}, vs_grand_hangar) : chaque calque ne vaut que
+##   dans son état ;
+## - « calques_reemployes » + « calques_ajoutes » (vs_quartiers_27_nuit, qui reprend les calques
+##   d'un décor de l'ép. 1 : « episode-01/<décor>/calques/<nom> ») ; « remplace X » écarte X.
+static func calques_de_fiche(d: Dictionary) -> Dictionary:
+	if typeof(d.get("calques")) == TYPE_DICTIONARY:
+		var liste := []
+		for etat in d.calques:
+			for k in d.calques[etat]:
+				if typeof(k) == TYPE_STRING:
+					liste.append("%s (état %s)" % [k, etat])
+		d.calques = liste
+	elif not d.has("calques") and typeof(d.get("calques_reemployes")) == TYPE_ARRAY:
+		var liste := []
+		var re := RegEx.create_from_string("^episode-[0-9]+/([A-Za-z0-9_]+)/calques/(.*)$")
+		var remplaces := []
+		for k in d.get("calques_ajoutes", []):
+			var m := RegEx.create_from_string("remplace ([A-Za-z0-9_]+)").search(String(k))
+			if m:
+				remplaces.append(m.get_string(1))
+		for k in d.calques_reemployes:
+			var m := re.search(String(k))
+			if m == null:
+				continue
+			var nom := m.get_string(2).get_slice(" ", 0)
+			if nom in remplaces:
+				continue
+			liste.append("../%s/calques/%s" % [m.get_string(1), m.get_string(2)])
+		for k in d.get("calques_ajoutes", []):
+			var t := String(k)
+			if t.contains("remplace "):
+				t = t.get_slice(" ", 0) + " (multiplication)"
+			liste.append(t)
+		d.calques = liste
+	return d
+
+
+## Fiches de CA2 de l'ép. 2 : calques écrits en texte (« 20_clairiere (+normal, +ombre) »,
+## « 47_eclair (additif) », « 35_fumees_alarme (état alarme) », « 31_lame_mate (unshaded) »).
+## Ramenés à {fichier, melange, etat, lumiere}, dans l'ordre de leur numéro (le numéro est la
+## profondeur de la composition) ; gabarits et repères « à ne pas rendre » écartés. Les
+## variantes _normal, _ombre et _prof sont reprises par le format guide si leurs fichiers existent.
+static func calques_en_texte(calques: Array) -> Array:
+	if not calques.any(func(k): return typeof(k) == TYPE_STRING):
+		return calques
+	var re := RegEx.create_from_string("^((?:\\.\\./[A-Za-z0-9_]+/calques/)?(?:[A-Za-z0-9_]+/)?[A-Za-z0-9_]+)")
+	var re_etat := RegEx.create_from_string("état ([a-z_]+)")
+	var sortie := []
+	for k in calques:
+		if typeof(k) != TYPE_STRING:
+			sortie.append(k)
+			continue
+		var texte := String(k)
+		var m := re.search(texte)
+		if m == null:
+			continue
+		var nom := m.get_string(1)
+		if nom.get_file().begins_with("gabarit_") or nom.begins_with("repere_") or texte.contains("ne pas rendre"):
+			continue
+		var c := {"fichier": ("%s.png" if nom.begins_with("../") else "calques/%s.png") % nom, "note": texte}
+		var options := texte.substr(m.get_end())
+		if options.contains("additif"):
+			c.melange = "addition"
+		if options.contains("multiplication"):
+			c.melange = "multiply"
+		if options.contains("unshaded"):
+			c.lumiere = false
+			c.hors_ambiance = true
+		var e := re_etat.search(options)
+		if e:
+			c.etat = e.get_string(1)
+		sortie.append(c)
+	var numero := func(k) -> int:
+		var f := String(k.get("fichier", "")).get_file() if typeof(k) == TYPE_DICTIONARY else ""
+		return int(f.get_slice("_", 0)) if f.get_slice("_", 0).is_valid_int() else 0
+	# Tri stable par numéro de calque.
+	var indices := range(sortie.size())
+	indices.sort_custom(func(a, b): return numero.call(sortie[a]) < numero.call(sortie[b]) \
+		or (numero.call(sortie[a]) == numero.call(sortie[b]) and a < b))
+	return indices.map(func(i): return sortie[i])
 
 
 ## Règle GD (30/11) : aucun gabarit_* dans une scène. Les silhouettes de mise en place de la DA

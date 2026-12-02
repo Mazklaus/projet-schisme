@@ -101,7 +101,8 @@ func plan_nomme() -> void:
 ## buste générique buste.png (peint pour la gauche). buste_<côté>.png sans expression est une
 ## entrée de travail de CA1 : jamais en jeu.
 static func chemin_buste(perso: String, cote_perso: String, expr := EXPRESSION_DEFAUT) -> String:
-	var dossier := DOSSIER_PERSOS.path_join(perso.to_lower())
+	# Un rôle générique (« FRÈRE 3 ») prend le buste de sa fiche (data/personnages.json).
+	var dossier := DOSSIER_PERSOS.path_join(Personnages.dossier_buste(perso))
 	for nom in ["buste_%s_A_%s.png" % [cote_perso, expr], "buste_%s_A_%s.png" % [cote_perso, EXPRESSION_DEFAUT],
 			"buste_%s_%s.png" % [cote_perso, expr], "buste_%s_%s.png" % [cote_perso, EXPRESSION_DEFAUT]]:
 		if ResourceLoader.exists(dossier.path_join(nom)):
@@ -111,7 +112,7 @@ static func chemin_buste(perso: String, cote_perso: String, expr := EXPRESSION_D
 
 ## Éclairage livré avec le buste (clé, contre, ambiance par fond de gros plan) : {} sans fichier.
 static func eclairage_buste(perso: String, cote_perso: String) -> Dictionary:
-	var chemin := DOSSIER_PERSOS.path_join(perso.to_lower()).path_join("buste_%s.eclairage.json" % cote_perso)
+	var chemin := DOSSIER_PERSOS.path_join(Personnages.dossier_buste(perso)).path_join("buste_%s.eclairage.json" % cote_perso)
 	if not FileAccess.file_exists(chemin):
 		return {}
 	var d = JSON.parse_string(FileAccess.get_file_as_string(chemin))

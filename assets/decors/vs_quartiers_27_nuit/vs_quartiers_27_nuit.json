@@ -1,0 +1,59 @@
+{
+  "plan": "vs_quartiers_27_nuit",
+  "episode": 2,
+  "chapitres": [
+    6
+  ],
+  "etats": [
+    "nuit"
+  ],
+  "alias_de": "vs_quartiers_27 (ép. 1) : mêmes calques, même caméra",
+  "calques_reemployes": [
+    "episode-01/vs_quartiers_27/calques/00_fond",
+    "episode-01/vs_quartiers_27/calques/10_voute (+normal)",
+    "episode-01/vs_quartiers_27/calques/20_nef (+normal)",
+    "episode-01/vs_quartiers_27/calques/30_mobilier (+normal)",
+    "episode-01/vs_quartiers_27/calques/50_avant_plan (+normal)",
+    "episode-01/vs_quartiers_27/calques/45_braises (à 15 %, brasero éteint)"
+  ],
+  "calques_ajoutes": [
+    "20_nef_ombre_nuit (remplace 20_nef_ombre : ombres de la lampe)",
+    "32_plaque (+normal) : plaque descellée, poi pour le choix « L'aider »",
+    "45_lampe (émissif)",
+    "gabarit_40_krenn (Krenn et l'épaulière blanche, CA1)"
+  ],
+  "description": "La nuit dans les quartiers de la 27e : le brasero est éteint, la veille froide tombe des fenêtres hautes et de l'ogive du fond ; une seule petite lampe sur le coffre au pied de la couchette de Krenn, qui est assis seul, l'épaulière encore blanche sur les genoux. À côté, une plaque du plancher descellée.",
+  "lumieres": {
+    "veille": {
+      "type": "CanvasModulate + PointLight2D large au fond",
+      "couleur": "#9FB4CC"
+    },
+    "lampe": {
+      "type": "PointLight2D courte, vacillement léger",
+      "couleur": "#FFB868",
+      "position_px": [
+        641,
+        675
+      ]
+    }
+  },
+  "poi": {
+    "plaque": [
+      819,
+      729
+    ],
+    "krenn": [
+      610,
+      642
+    ]
+  },
+  "valeurs_sous_1A1612_pct": {
+    "nuit": 32.2
+  },
+  "cadre_px": [
+    1920,
+    1080
+  ],
+  "generateur": "cA2/vs_quartiers_27_nuit_calques.py [--4k]",
+  "statut": "VALIDÉ DA, 4k produits"
+}

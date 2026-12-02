@@ -1,0 +1,121 @@
+{
+  "plan": "murder_epines",
+  "episode": 2,
+  "chapitres": [
+    3
+  ],
+  "etats": [
+    "orage",
+    "eclair",
+    "sanguinius"
+  ],
+  "jeu": "@jeu : le serf pris sous la carapace, les mégarachnides approchent",
+  "description": "Murder, la forêt d'épines : épines-tours de 40 à 60 m qui sortent du cadre, une clairière de boue et d'éclats de chitine, trois carapaces vides de 10 à 14 m (un Rhino fait 6,6 m : repère d'échelle fourni), une créature morte couchée sur le flanc (POI). Une épine noire au premier plan gauche. Le ciel brun-violet crépite.",
+  "camera": {
+    "hauteur_m": 1.8,
+    "focale_px": 900,
+    "horizon_px": 690
+  },
+  "echelle": {
+    "epines_m": "40 à 60",
+    "carapaces_m": "11 à 16 de long, 5,5 à 8,5 de haut (le frère au pied : 27 % de la hauteur)",
+    "creature_morte_m": 9,
+    "rhino_reference_m": "6,6 x 3 (repere_echelle_rhino.png, à ne pas rendre)",
+    "astartes_m": 2.45
+  },
+  "lumieres": {
+    "ambiance": {
+      "type": "CanvasModulate",
+      "par_etat": {
+        "orage": "#8A7480",
+        "eclair": "#A08CA0",
+        "sanguinius": "#B09C8C"
+      }
+    },
+    "eclair": {
+      "type": "DirectionalLight2D froide #E8D8FF, flash 0,1 s",
+      "etat": "eclair"
+    },
+    "sanguinius": {
+      "type": "PointLight2D allongée + calque 47_rayon",
+      "couleur": "#FFE0A0",
+      "etat": "sanguinius"
+    }
+  },
+  "recadrages": {
+    "sanguinius_ciel": {
+      "rect_px": [
+        560,
+        40,
+        600,
+        338
+      ],
+      "note": "gabarit_48_sanguinius_ciel"
+    },
+    "sanguinius_sol": {
+      "rect_px": [
+        760,
+        360,
+        760,
+        428
+      ],
+      "note": "gabarit_48_sanguinius_sol ; utiliser les calques 4k"
+    }
+  },
+  "poi": {
+    "creature_morte": [
+      560,
+      735
+    ],
+    "serf": [
+      1180,
+      720
+    ]
+  },
+  "etats_detail": {
+    "orage": {
+      "canvas_modulate": "#8A7480",
+      "lisere_51": "#E8D8FF",
+      "note": "le ciel crépite ; la clairière sous les épines-tours"
+    },
+    "eclair": {
+      "canvas_modulate": "#A08CA0",
+      "lisere_51": "#FFFFFF",
+      "note": "flash d'éclair froid 0,1 s, aléatoire toutes les 4 à 9 s pendant l'orage"
+    },
+    "sanguinius": {
+      "canvas_modulate": "#B09C8C",
+      "lisere_51": "#FFE0A0",
+      "note": "@plan sanguinius_ciel puis sanguinius_sol : un rayon chaud descend, tout ce qui était sombre l'est moins (modulate relevé)"
+    }
+  },
+  "valeurs_sous_1A1612_pct": {
+    "orage": 7.4,
+    "eclair": 7.0,
+    "sanguinius": 7.0
+  },
+  "calques": [
+    "00_ciel",
+    "10_foret_loin",
+    "20_clairiere (+normal, +ombre)",
+    "gabarit_34_serfs",
+    "30_epines (+normal)",
+    "gabarit_40_personnages",
+    "gabarit_48_sanguinius_ciel / _sol",
+    "47_eclair (additif)",
+    "47_rayon_sanguinius (additif)",
+    "50_avant_plan (+normal)",
+    "51_lisere (additif)",
+    "90_poussiere (additif)",
+    "repere_echelle_rhino (à ne pas rendre)"
+  ],
+  "cadre_px": [
+    1920,
+    1080
+  ],
+  "lieu": "Murder (un lieu, trois cadrages : murder_epines, murder_campagne, murder_ciel)",
+  "generateur": "cA2/murder_calques.py [--4k]",
+  "statut": "en revue DA",
+  "regle_xenos": "épines, carapaces et créatures INVENTÉES, aucune image en entrée ; aucun œil, aucun symbole",
+  "palette": "ciel #3A2632, orage #6A4A5A, épine #1E1614, chitine #4E3A2E, éclair #E8D8FF ; blanc LW et rouge BA en gabarits seulement"
+}

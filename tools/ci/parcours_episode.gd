@@ -108,6 +108,9 @@ func _process(delta: float) -> bool:
 		root.get_texture().get_image().save_png("%s/r%06.1f_%s.png" % [captures, _temps, etape.replace("/", "_").replace(":", "_")])
 	if scene.phase == "ecran_fin":
 		if scene.ecran_fin != null and scene.ecran_fin.modulate.a >= 1.0:
+			# L'image de la phase est prise sous le noir : on garde aussi l'écran de fin affiché.
+			if not captures.is_empty():
+				root.get_texture().get_image().save_png("%s/%03d_ecran_fin_affiche.png" % [captures, _etapes.size() + 1])
 			return _verifier(jeu, scene)
 		return false
 	scene.camera.passer()

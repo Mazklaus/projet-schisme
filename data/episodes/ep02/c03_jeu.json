@@ -1,0 +1,63 @@
+{
+ "_doc": "Lead 02/12, maquette jouable (programme du GD) : zones reprises de la composition du LD (episode-02/mise-en-scene/02-composition-decors.md) ; points sans position chez le LD placés par le Lead, à recaler au playtest.",
+ "descente": {
+  "decor": "murder_epines",
+  "depart": [
+   150,
+   760
+  ],
+  "limites": [
+   100,
+   700,
+   1500,
+   80
+  ],
+  "pois": {
+   "poi_carapace": [
+    560,
+    735
+   ],
+   "poi_blood_angel": [
+    700,
+    740
+   ],
+   "poi_epine": [
+    900,
+    730
+   ],
+   "poi_frere_blood_angels": [
+    1030,
+    740
+   ],
+   "auxiliaire_blesse": [
+    1180,
+    730
+   ],
+   "poi_nid": [
+    1350,
+    720
+   ],
+   "poi_vox_blood_angels": [
+    1500,
+    720
+   ]
+  },
+  "obligatoires": [
+   "auxiliaire_blesse"
+  ],
+  "declencheurs": [
+   {
+    "apres": [
+     "auxiliaire_blesse"
+    ],
+    "max_s": 20,
+    "noeud": "sanguinius"
+   },
+   {
+    "apres": [],
+    "max_s": 240,
+    "noeud": "sanguinius"
+   }
+  ]
+ }
+}

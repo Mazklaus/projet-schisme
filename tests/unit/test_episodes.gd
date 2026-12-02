@@ -47,3 +47,31 @@ func test_partie_enchaine_les_chapitres_et_sauve() -> void:
 	assert_true(Jeu.etat.episodes_termines.has("ep00_prologue"))
 	assert_true(Jeu.charger(0))
 	assert_eq(Jeu.etat.chapitre, "c02")
+
+
+func test_continuer_vers_l_episode_suivant_garde_les_choix() -> void:
+	# GD 02/12 : enchaînement ép. 1 → ép. 2 avec les choix de la partie (comme un import).
+	Sauvegarde.effacer(0)
+	assert_true(Catalogue.ordre.has("ep02"), "l'ép. 2 est au catalogue")
+	assert_eq(Catalogue.suivant("ep01", "c05"), {"episode": "ep02", "chapitre": "c01"})
+	Jeu.etat = Sauvegarde.etat_vierge()
+	Jeu.etat.episode = "ep01"
+	Jeu.etat.chapitre = "c05"
+	Jeu.etat.drapeaux = {"choix_ep01_orvane": 2, "vivant_ilse": true, "ep01_local_test": 1}
+	Jeu.continuer_episode("ep02")
+	assert_eq([Jeu.etat.episode, Jeu.etat.chapitre], ["ep02", "c01"])
+	assert_eq(Jeu.etat.drapeaux.choix_ep01_orvane, 2, "le choix de la partie l'emporte sur le défaut")
+	assert_true(Jeu.etat.drapeaux.vivant_ilse)
+	assert_eq(Jeu.etat.drapeaux.choix_ep01_nom, 3, "défaut de l'ép. 2 pour ce qui manque")
+	assert_false(Jeu.etat.drapeaux.has("ep01_local_test"), "clé locale de l'ép. 1 purgée")
+	assert_eq(Sauvegarde.lire(0).episode, "ep02", "sauvegardé au départ de l'ép. 2")
+	Sauvegarde.effacer(0)
+
+
+func test_episode_en_maquette_absent_d_une_release() -> void:
+	# GD 02/12 : une release de l'ép. 1 n'ouvre pas un ép. 2 en maquette.
+	var ep2 := Catalogue.episode("ep02")
+	assert_false(ep2.get("publiable", true), "ép. 2 en maquette")
+	assert_false(Catalogue.dans_ordre(ep2, false), "release : ni menu ni « Épisode suivant »")
+	assert_true(Catalogue.dans_ordre(ep2, true), "build de développement : jouable")
+	assert_true(Catalogue.dans_ordre(Catalogue.episode("ep01"), false), "sans clé : publiable")

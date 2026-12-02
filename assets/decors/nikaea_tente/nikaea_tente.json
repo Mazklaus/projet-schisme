@@ -1,0 +1,69 @@
+{
+  "plan": "nikaea_tente",
+  "episode": 2,
+  "chapitres": [
+    5
+  ],
+  "etats": [
+    "nuit"
+  ],
+  "version": 2,
+  "description": "La tente d'Akhenet, la nuit : un pavillon d'officier vu de l'intérieur, toile lourde en lés cousus, plis aux murs, pans du toit affaissés entre les perches ; mât central et faîtière. Lit de camp (cadre de bois, pieds en X, sangle, couverture rouge sombre pliée, traversin), coffre de bois ferré (cornières, moraillon) et casque posé dessus. Un trait de lune par la fente de la porte ; la petite lumière bleue de sa paume doit tout porter.",
+  "lumieres": {
+    "lune": {
+      "type": "PointLight2D faible à la fente",
+      "position_px": [
+        1074,
+        580
+      ],
+      "couleur": "#9FB4CC"
+    },
+    "paume": {
+      "type": "PointLight2D bleue, courte (portée la main du personnage)",
+      "position_px": [
+        824,
+        542
+      ],
+      "couleur": "#7FB8FF",
+      "note": "s'éteint (decret_obeir) ou passe sous la cape (decret_garder) : c'est le calque du personnage, pas un état du décor"
+    }
+  },
+  "valeurs_sous_1A1612_pct": {
+    "nuit": 30.7
+  },
+  "calques": [
+    "10_tente (+ombre, +normal, +prof)",
+    "45_lune (additif : fente et bande au sol)",
+    "gabarit_40_akhenet (CA1)",
+    "50_avant_plan (+ombre, +normal, +prof) : le pan d'entrée relevé, flou"
+  ],
+  "cadre_px": [
+    1920,
+    1080
+  ],
+  "camera": {
+    "position_m": [
+      0.5,
+      1.35,
+      0.0
+    ],
+    "lacet_deg": -8,
+    "tangage_deg": -6,
+    "focale_px": 820,
+    "centre_px": [
+      960,
+      540
+    ]
+  },
+  "generateur": "cA2/nikaea_calques.py [--4k]",
+  "statut": "VALIDÉ par le DA (v3, passe de valeurs), retouche TP2 installée, 1080 et 4k",
+  "ombrage": "chaque calque solide a son _ombre.png (multiply) et son _normal.png (OpenGL Y+)",
+  "retouche": {
+    "auteur": "TP2 v3 (27/11)",
+    "fiches": "chaine-images/retouche/nikaea_v3/*.retouche.json",
+    "protections": "tribune (baie, cadre), foyer, fente et trait de lune",
+    "bases": "calques/**/base_plate/ (1080 et 4k)",
+    "note": "ne pas relancer cA2/nikaea_calques.py (écraserait la retouche)"
+  },
+  "4k": "calques/4k/ (mêmes noms ; retouche agrandie sur l'alpha 4k)"
+}
