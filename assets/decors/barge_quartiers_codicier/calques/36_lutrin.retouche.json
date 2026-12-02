@@ -1,0 +1,24 @@
+{
+ "calque": "36_lutrin",
+ "methode": "A",
+ "sortie": "36_lutrin.png",
+ "auteur": "TP4",
+ "date": "2026-12-02",
+ "force": 0.55,
+ "controle": 0.6,
+ "base_blender": "/mnt/project-files/etude-heresie/chaine-images/retouche/lutrin_codicier/lutrin.py (dir -2.0 6.07 40 64)",
+ "profondeur": "rendu Blender (passe View Z, caméra du décor : œil 3,1 m, focale 900 px, point principal 1180,300)",
+ "reglages": {
+  "graine": 13,
+  "largeur": 768,
+  "masque": "silhouette dilatée de 6 px",
+  "invite": "massive gothic lectern of dark carved wood banded with black iron, solid tapered pedestal, open book with blank cream pages, warm raking lamplight"
+ },
+ "apres": [
+  "pages_blanches.py : pages lissées (l'img2img y avait tracé des lignes d'écriture)",
+  "calque_figurant.py flou 0,4 contraste 0,95",
+  "page réchauffée (lumière rasante de la droite), bois ×1,12, calé sur capture en jeu (le jeu rend ~0,62 du fichier)"
+ ],
+ "4k": "agrandissement Lanczos ×2 du calque 1080",
+ "statut": "à valider DA (capture en jeu poi_rayonnages)"
+}
