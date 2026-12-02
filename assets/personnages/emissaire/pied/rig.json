@@ -1,0 +1,273 @@
+{
+ "perso": "emissaire",
+ "type": "humain",
+ "vue": "pied_gauche",
+ "planche": [
+  129,
+  357
+ ],
+ "pieds": [
+  68,
+  348
+ ],
+ "pieces": {
+  "avant_bras_arriere": {
+   "fichier": "avant_bras_arriere.png",
+   "pose": [
+    4,
+    113
+   ],
+   "pivot": [
+    34,
+    14
+   ],
+   "parent": "bras_arriere"
+  },
+  "avant_bras_avant": {
+   "fichier": "avant_bras_avant.png",
+   "pose": [
+    79,
+    113
+   ],
+   "pivot": [
+    28,
+    14
+   ],
+   "parent": "bras_avant"
+  },
+  "bassin": {
+   "fichier": "bassin.png",
+   "pose": [
+    19,
+    136
+   ],
+   "pivot": [
+    52,
+    39
+   ],
+   "parent": null
+  },
+  "bras_arriere": {
+   "fichier": "bras_arriere.png",
+   "pose": [
+    28,
+    86
+   ],
+   "pivot": [
+    11,
+    -7
+   ],
+   "parent": "torse"
+  },
+  "bras_avant": {
+   "fichier": "bras_avant.png",
+   "pose": [
+    87,
+    86
+   ],
+   "pivot": [
+    17,
+    -7
+   ],
+   "parent": "torse"
+  },
+  "cuisse_arriere": {
+   "fichier": "cuisse_arriere.png",
+   "pose": [
+    38,
+    167
+   ],
+   "pivot": [
+    19,
+    14
+   ],
+   "parent": "bassin"
+  },
+  "cuisse_avant": {
+   "fichier": "cuisse_avant.png",
+   "pose": [
+    67,
+    167
+   ],
+   "pivot": [
+    19,
+    14
+   ],
+   "parent": "bassin"
+  },
+  "main_arriere": {
+   "fichier": "main_arriere.png",
+   "pose": [
+    4,
+    163
+   ],
+   "pivot": [
+    12,
+    10
+   ],
+   "parent": "avant_bras_arriere"
+  },
+  "main_avant": {
+   "fichier": "main_avant.png",
+   "pose": [
+    78,
+    163
+   ],
+   "pivot": [
+    20,
+    10
+   ],
+   "parent": "avant_bras_avant"
+  },
+  "pied_arriere": {
+   "fichier": "pied_arriere.png",
+   "pose": [
+    31,
+    323
+   ],
+   "pivot": [
+    26,
+    9
+   ],
+   "parent": "jambe_arriere"
+  },
+  "pied_avant": {
+   "fichier": "pied_avant.png",
+   "pose": [
+    60,
+    323
+   ],
+   "pivot": [
+    26,
+    9
+   ],
+   "parent": "jambe_avant"
+  },
+  "tete": {
+   "fichier": "tete.png",
+   "pose": [
+    35,
+    4
+   ],
+   "pivot": [
+    36,
+    61
+   ],
+   "parent": "torse"
+  },
+  "jambe_arriere": {
+   "fichier": "jambe_arriere.png",
+   "pose": [
+    40,
+    234
+   ],
+   "pivot": [
+    17,
+    20
+   ],
+   "parent": "cuisse_arriere"
+  },
+  "jambe_avant": {
+   "fichier": "jambe_avant.png",
+   "pose": [
+    69,
+    234
+   ],
+   "pivot": [
+    17,
+    20
+   ],
+   "parent": "cuisse_avant"
+  },
+  "torse": {
+   "fichier": "torse.png",
+   "pose": [
+    36,
+    50
+   ],
+   "pivot": [
+    35,
+    106
+   ],
+   "parent": "bassin"
+  },
+  "yeux_fermes": {
+   "fichier": "yeux_fermes.png",
+   "pose": [
+    73,
+    24
+   ],
+   "pivot": [
+    10,
+    12
+   ],
+   "parent": "tete"
+  },
+  "main_avant_pointe": {
+   "fichier": "main_avant_pointe.png",
+   "pose": [
+    78,
+    163
+   ],
+   "pivot": [
+    20,
+    10
+   ],
+   "parent": "avant_bras_avant",
+   "provisoire": true
+  },
+  "main_avant_poing": {
+   "fichier": "main_avant_poing.png",
+   "pose": [
+    78,
+    163
+   ],
+   "pivot": [
+    20,
+    10
+   ],
+   "parent": "avant_bras_avant",
+   "provisoire": true
+  },
+  "tete_face": {
+   "fichier": "tete_face.png",
+   "pose": [
+    35,
+    4
+   ],
+   "pivot": [
+    36,
+    61
+   ],
+   "parent": "torse"
+  },
+  "yeux_fermes_face": {
+   "fichier": "yeux_fermes.png",
+   "pose": [
+    72,
+    24
+   ],
+   "pivot": [
+    10,
+    12
+   ],
+   "parent": "tete_face"
+  }
+ },
+ "_doc": "Généré par cA1/pied/decouper_pied.py (contrat v1). Coordonnées en px source (x2). Pièces marquées provisoire à remplacer.",
+ "ombre": {
+  "fichier": "ombre_contact.png",
+  "pose": [
+   -14,
+   327
+  ]
+ },
+ "_doc_gestes": "CA1 22h : marche, parler, tete_baissee = rotations moteur (pivot tete à la base du cou). tete_face = regard tourné vers la gauche (même cadre que tete). Jamais de miroir (personnage nommé).",
+ "regard_tete_face": "g",
+ "_doc_installation": "Gameplay 01/12 : vue face de CA1 (pied_gauche, jamais de miroir) installée comme vue par défaut ; regard_tete_face = côté du regard de tete_face (fiche c04 : Vaskar et Dremm à sa gauche).",
+ "eclairage_peint": 0.3,
+ "profil": {
+  "marche": 0.4,
+  "pas_rad_s": 7.0
+ }
+}

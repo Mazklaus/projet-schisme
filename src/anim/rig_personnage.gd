@@ -217,6 +217,16 @@ static func appliquer_choix(d: Dictionary, choix: Dictionary) -> Dictionary:
 
 func construire(d: Dictionary, dossier: String) -> void:
 	perso = StringName(d.get("perso", ""))
+	# Côté vers lequel regarde tete_face (« g » / « d ») : figures { "regard": … } des fiches LD.
+	if d.has("regard_tete_face"):
+		set_meta("regard_tete_face", String(d.regard_tete_face))
+	# Lumière de la scène déjà peinte dans les pièces : IntegrationFigure ne fait pas l'accord de
+	# valeur au décor (valeur = part du gain des Light2D gardée, true = 0).
+	var ep = d.get("eclairage_peint", false)
+	if typeof(ep) == TYPE_BOOL and ep:
+		set_meta("eclairage_peint", 0.0)
+	elif typeof(ep) in [TYPE_FLOAT, TYPE_INT]:
+		set_meta("eclairage_peint", float(ep))
 	name = String(perso) if perso != &"" else "Rig"
 	type_rig = String(d.get("type", "humain"))
 	sens = -1.0 if String(d.get("vue", "")).ends_with("gauche") else 1.0
@@ -351,6 +361,10 @@ func construire(d: Dictionary, dossier: String) -> void:
 	_gestes = _lire_gestes()
 	profil = PROFIL_HUMAIN.duplicate()
 	profil.merge(_gestes.get("profils", {}).get(type_rig, {}), true)
+	# rig.json « profil » : réglages propres au personnage (robe longue de l'émissaire : pas courts,
+	# sinon les souliers sortent sur les côtés de la robe).
+	if typeof(d.get("profil")) == TYPE_DICTIONARY:
+		profil.merge(d.profil, true)
 	_entree = float(profil.entree_s)
 	_sortie = float(profil.sortie_s)
 	for g0 in _gestes.get("gestes", {}).values():
