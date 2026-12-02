@@ -19,8 +19,10 @@ extends SceneTree
 ##     suivantes soulèvent la poutre (le choix minuté qui suit est alors couvert comme les autres).
 ## Seconde partie (« inverse » : true) : la première passe soulève la poutre, et chaque choix prend
 ## l'option la moins prise de plus grand rang (la dernière d'abord) ; « choix » : {"<nœud>": rang}
-## impose l'option de la première passe à un nœud (ex. {"choix": 0} : sortir Ilse). Les drapeaux
-## de la première passe passent au chapitre suivant : la partie suit donc ces décisions.
+## impose l'option d'un nœud à toutes les passes (ex. {"choix": 0} : sortir Ilse), les autres choix
+## varient. Les drapeaux de la première passe passent au chapitre suivant : la partie suit donc ces
+## décisions. « relance » : true laisse le joueur inactif au début de chaque exploration qui a une
+## relance (réplique au vox après N s sans bouger), pour la capturer.
 
 ## Temps de lecture d'une réplique (s) : au moins LECTURE_MIN, au plus LECTURE_MAX.
 const LECTURE_MIN := 0.9
@@ -252,7 +254,7 @@ func _traiter(boite: Node) -> void:
 				pris.append(0)
 			var i := 0
 			var impose = _travail.get("choix", {}).get(String(lecteur.noeud))
-			if _passe == 0 and impose != null and int(impose) < options.size():
+			if impose != null and int(impose) < options.size():
 				i = int(impose)
 			elif bool(_travail.get("inverse", false)):
 				i = options.size() - 1
@@ -293,20 +295,27 @@ func _explorer(phase: String) -> void:
 			joueur.position.x = joueur.limites.end.x
 			await create_timer(1.0).timeout
 		return
+	if bool(_travail.get("relance", false)) and "relance_faite" in sc and not sc.get("relance_faite") \
+			and not Dictionary(sc.get("config")).get("relance", {}).is_empty():
+		sc.set("inactif", 1.0e6)
+		await create_timer(0.5).timeout
+		return
 	var pois: Dictionary = sc.get("pois")
 	var vus: Dictionary = sc.get("pois_vus")
 	for poi in pois:
 		if vus.has(poi) or not sc.poi_disponible(poi):
 			continue
+		await create_timer(0.4).timeout
+		if not is_instance_valid(sc) or String(sc.get("phase")) != "jeu" or sc.get("boite").visible:
+			return
+		# Déplacement et nœud dans la même image : un déclencheur de zone au pied du point
+		# (poi_rayonnages, sous codicier_pupitre) partait avant lui.
 		var l: Rect2 = joueur.limites
 		var p: Vector2 = pois[poi] + Vector2(-90.0, 0.0)
 		joueur.position = Vector2(clampf(p.x, l.position.x, l.end.x), clampf(p.y, l.position.y, l.end.y))
 		var cam = sc.get("camera")
 		if cam and cam.has_method("caler_sur_cible"):
 			cam.caler_sur_cible()
-		await create_timer(0.4).timeout
-		if not is_instance_valid(sc) or String(sc.get("phase")) != "jeu" or sc.get("boite").visible:
-			return
 		vus[poi] = true
 		joueur.set("actif", false)
 		sc.set("inactif", 0.0)
@@ -355,6 +364,57 @@ func _enregistrer(l: Dictionary) -> void:
 		decor = String(_scene.get("decor_courant"))
 	l.merge({"chapitre": _chapitre, "decor": decor, "plan": _plan, "image": image, "passe": _passe,
 		"ordre": _lignes.size()}, true)
+	l.merge(_dans_le_cadre(), true)
 	_lignes.append(l)
 	_nouvelles += 1
 	print("LIGNE %s %s %s" % [image, decor, l.noeud])
+
+
+## Ce que le cadre montre au même instant, pour le relevé des écarts probables (une narration qui
+## nomme quelqu'un que rien ne montre) : figures et rigs à l'écran (props de la scène, joueur),
+## gros plan affiché, personnages peints dans le décor (calque 40_personnages ou figurants).
+func _dans_le_cadre() -> Dictionary:
+	var r := {"figures": [], "gros_plan": false, "peints": false}
+	var sc := _scene
+	if not is_instance_valid(sc):
+		return r
+	var ecran := Rect2(Vector2(-60, -60), root.get_visible_rect().size + Vector2(120, 120))
+	var vus := {}
+	var cand: Array = []
+	var props = sc.get("props")
+	if typeof(props) == TYPE_DICTIONARY:
+		for k in props:
+			cand.append([String(k), props[k]])
+	var j = sc.get("joueur")
+	if j is Node2D:
+		var sp = j.get("sprite")
+		cand.append([String(sp.name) if sp is Node else "joueur", j])
+	for c in cand:
+		var f = c[1]
+		if not (f is CanvasItem) or not is_instance_valid(f) or not f.is_visible_in_tree():
+			continue
+		if f.modulate.a < 0.05 or f.self_modulate.a < 0.05:
+			continue
+		if not ecran.has_point((f as Node2D).get_global_transform_with_canvas().origin):
+			continue
+		var nom := String(f.get_meta("perso", c[0])).to_lower()
+		if not vus.has(nom):
+			vus[nom] = true
+			r.figures.append(nom)
+	var cb = sc.get("_couche_buste")
+	r.gros_plan = cb is CanvasLayer and is_instance_valid(cb) and cb.visible
+	var ds = sc.get("decors")
+	var d = ds.get(String(sc.get("decor_courant"))) if typeof(ds) == TYPE_DICTIONARY else null
+	if d is Node and is_instance_valid(d):
+		r.peints = _cj_peints(d)
+		for c in d.get_children():
+			var n := String(c.name).to_lower()
+			if c is CanvasItem and c.visible and ("figurant" in n or "personnage" in n) \
+					and not bool(c.get_meta("gabarit", false)):
+				r.peints = true
+	return r
+
+
+func _cj_peints(d: Node) -> bool:
+	var c := d.get_node_or_null(^"Calque_40_personnages")
+	return c != null and not bool(c.get_meta("gabarit", false))

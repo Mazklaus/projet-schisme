@@ -8,7 +8,7 @@ en planches par décor (QA et DA : une ligne qui décrit ce que l'image ne montr
 Seconde partie, ajoutée à la concordance existante (mêmes planches, même index) :
     python3 tools/concordance_episode.py ep01 --sortie … --partie B --inverse --choix choix=0
 --inverse : la QTE est réussie d'abord et chaque choix prend sa dernière option d'abord ; --choix <nœud>=<rang>
-impose une option à la première passe (ex. choix=0 : sortir Ilse à Ullanor). Les drapeaux suivent la partie,
+impose une option à toutes les passes (ex. choix=0 : sortir Ilse à Ullanor) ; --relance attend les relances au vox. Les drapeaux suivent la partie,
 d'où des branches que la première (état par défaut) n'atteint pas. Seules les lignes nouvelles sont ajoutées.
 
 Le banc tools/ci/concordance_episode.gd joue chaque chapitre avec le moteur du jeu (xvfb-run, opengl3) :
@@ -86,11 +86,11 @@ def trouver_godot(choix=None):
     sys.exit("Godot introuvable : --godot <binaire> ou variable GODOT")
 
 
-def jouer(racine, ep, chapitres, passes, godot, dossier_png, inverse=False, choix=None):
+def jouer(racine, ep, chapitres, passes, godot, dossier_png, inverse=False, choix=None, relance=False):
     travail = Path(dossier_png) / "travail.json"
     travail.write_text(json.dumps({"episode": ep, "sortie": str(Path(dossier_png).resolve()),
                                    "chapitres": chapitres, "passes": passes, "inverse": inverse,
-                                   "choix": choix or {}}), encoding="utf-8")
+                                   "choix": choix or {}, "relance": relance}), encoding="utf-8")
     journal("import du projet")
     for _ in range(2):  # deux passes : voir capturer_episode.rendre
         subprocess.run([godot, "--headless", "--path", str(racine), "--import"], check=False,
@@ -217,8 +217,9 @@ def main(argv=None):
     ap.add_argument("--passes", type=int, default=4, help="passes par chapitre au plus (branches des choix)")
     ap.add_argument("--partie", help="nom d'une partie ajoutée à la concordance existante (ex. B)")
     ap.add_argument("--inverse", action="store_true", help="QTE réussie et dernières options d'abord")
+    ap.add_argument("--relance", action="store_true", help="attendre la relance au vox de chaque exploration")
     ap.add_argument("--choix", action="append", default=[], metavar="NŒUD=RANG",
-                    help="option imposée à la première passe (répétable)")
+                    help="option imposée à toutes les passes (répétable)")
     a = ap.parse_args(argv)
     racine = Path(a.racine).resolve()
     sortie = Path(a.sortie or racine / "qa" / "concordance") / a.episode
@@ -229,10 +230,12 @@ def main(argv=None):
     partie = a.partie or "A"
     regles = ("QTE réussie d'abord, dernières options d'abord" if a.inverse
               else "état par défaut, QTE laissée au silence, premières options d'abord")
+    if a.relance:
+        regles += ", relances au vox attendues"
     if choix:
         regles += ", imposé : " + ", ".join(f"{k}={v}" for k, v in choix.items())
     with tempfile.TemporaryDirectory() as tmp:
-        d, erreurs = jouer(racine, a.episode, chapitres, a.passes, trouver_godot(a.godot), tmp, a.inverse, choix)
+        d, erreurs = jouer(racine, a.episode, chapitres, a.passes, trouver_godot(a.godot), tmp, a.inverse, choix, a.relance)
         sortie.parent.mkdir(parents=True, exist_ok=True)
         neuf = Path(tempfile.mkdtemp(prefix=f".{a.episode}_", dir=sortie.parent))
         (neuf / "images").mkdir()
@@ -274,7 +277,7 @@ def main(argv=None):
         d["lignes"], d["parties"] = lignes, parties
         fichiers = planches(racine, lignes, neuf / "images", neuf)
     noeuds = noeuds_dlg(racine, a.episode)
-    if chapitres:
+    if chapitres and not a.partie:
         noeuds = {c: n for c, n in noeuds.items() if c in chapitres}
     page(neuf, a.episode, sha, lignes, fichiers, noeuds, d.get("noeuds_vus", {}), erreurs, d.get("echecs", []),
          d.get("parties"))
