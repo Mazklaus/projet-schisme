@@ -219,11 +219,11 @@
    "fichier": "torse.png",
    "pose": [
     72,
-    58
+    42
    ],
    "pivot": [
     83,
-    201
+    217
    ],
    "parent": "bassin"
   },
@@ -274,5 +274,6 @@
    459
   ]
  },
- "_doc_dos": "Vue pied_dos (DA/LD 01/12 16h23) : Vaskar tête nue, de dos. tete = nuque, regard droit devant ; tete_face = tête tournée vers SA droite (regard: d, profil deviné). La tête est découpée sous le bord du dos (dessinée au-dessus du torse sans le couvrir). Pas de casque ni de gestes : repos (et poing). v2 (DA 17h18) : tassette arrière en 3 lames inégales posée sur bassin ET sur cuisse_avant (dessinée par-dessus) ; genoux en joint fin, tibia qui remonte ; réacteur avec pan coupé et marche d'angle. Genoux retouchés en 2D : bas de cuisse coupé sous un joint de 3 px, tibia prolongé vers le haut (sauvegardes ../_avant_genoux2d/). tete_face v2 (DA 19h25) : tête tournée d'environ 42° vers sa droite, peinte en 2D depuis tete.png (même cadre et pivot) : oreille droite entière, joue et mâchoire avec liseré froid, ni œil ni nez (outil /home/user/vd/tf/tete_tournee.py, ancienne pièce dans _v3/)."
+ "_doc_dos": "Vue pied_dos (DA/LD 01/12 16h23) : Vaskar tête nue, de dos. tete = nuque, regard droit devant ; tete_face = tête tournée vers SA droite (regard: d, profil deviné). La tête est découpée sous le bord du dos (dessinée au-dessus du torse sans le couvrir). Pas de casque ni de gestes : repos (et poing). v2 (DA 17h18) : tassette arrière en 3 lames inégales posée sur bassin ET sur cuisse_avant (dessinée par-dessus) ; genoux en joint fin, tibia qui remonte ; réacteur avec pan coupé et marche d'angle. Genoux retouchés en 2D : bas de cuisse coupé sous un joint de 3 px, tibia prolongé vers le haut (sauvegardes ../_avant_genoux2d/). tete_face v2 (DA 19h25) : tête tournée d'environ 42° vers sa droite, peinte en 2D depuis tete.png (même cadre et pivot) : oreille droite entière, joue et mâchoire avec liseré froid, ni œil ni nez (outil /home/user/vd/tf/tete_tournee.py, ancienne pièce dans _v3/).",
+ "_doc_dos_v3": "CA1 02/12 : dos v3 = v2 + passe de détail céramite (joints, salissure dans les creux et sous les rebords, éclats, rayures) + 2 cheminées et 2 tuyères au sac. Mêmes pièces ; torse.png +16 px en haut (pose y 42, pivot y 217)."
 }

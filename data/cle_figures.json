@@ -40,18 +40,20 @@
           1250,
           585
         ],
-        "teinte": "#D2CEA4"
+        "teinte": "#D2CEA4",
+        "valeur": 0.93
       },
       "en_retard": {
         "source_px": [
           1380,
           250
         ],
-        "teinte": "#D2CCB4"
+        "teinte": "#D2CCB4",
+        "valeur": 0.88
       }
     },
     "rim_px": 4.0,
-    "note": "DA 02/12 (citadelle ctl_13b) : Dremm et Vaskar en os 35–42°, sat 0,16–0,24, p99 ≤ 0,675, pas de noirs francs (plancher), liseré chaud côté soleil (source = soleil peint de chaque état), rim_px 4 et pic 0,58 pour un liseré lisible ; rim_teinte 1 et couleur #E8B07A : liseré ambre à luminance égale (il sortait presque blanc sur l'os clair de Dremm) ; rim_seuil 0,15 : le liseré reste sur l'os, plus sur les pièces arrière sombres (il flottait hors du corps, DA 02/12).",
+    "note": "DA 02/12 (citadelle ctl_13b) : Dremm et Vaskar en os 35–42°, sat 0,16–0,24, p99 ≤ 0,675, pas de noirs francs (plancher), liseré chaud côté soleil (source = soleil peint de chaque état), rim_px 4 et pic 0,58 pour un liseré lisible ; rim_teinte 1 et couleur #E8B07A : liseré ambre à luminance égale (il sortait presque blanc sur l'os clair de Dremm) ; rim_seuil 0,15 : le liseré reste sur l'os, plus sur les pièces arrière sombres (il flottait hors du corps, DA 02/12) ; valeur 0,93 / 0,88 par état pour le dos v3 de Vaskar, plus clair (p99 ≤ 0,63).",
     "rim_teinte": 1.0,
     "rim_seuil": 0.15
   },
