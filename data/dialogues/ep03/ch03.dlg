@@ -9,6 +9,7 @@
 === archive_ep03_ch3
 @decor archive
 @ambiance archive 1.5
+@musique archive 1
 @plan archive_bougie
 // MONTRER : une bougie éteinte, à demi fondue (plan archive_bougie).
 @carton 5.5 Elle a brûlé dans la loge, cette nuit-là. Jusqu'au bout.
@@ -210,6 +211,7 @@ KRENN: Quelqu'un doit rester où on peut encore voir.
 // MONTRER : deux capitaines arrivent en courant ; l'un frappe les portes du poing ; elles ne bougent pas.
 @plan mournival_loin
 // MONTRER : plus loin, deux autres capitaines leur tournent le dos et s'éloignent ; on n'entend rien de ce qu'ils se disent.
+@plan portes_loin
 -> premiere_nuit
 
 // ================================================================ 4. La première nuit (zone 3c)
