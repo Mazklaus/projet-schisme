@@ -31,9 +31,9 @@
     "valeur": 0.95,
     "sat_max": 0.22,
     "plancher": 0.12,
-    "rim": 0.5,
+    "rim": 0.9,
     "couleur": "#E8B070",
-    "pic": 0.62,
+    "pic": 0.5,
     "etats": {
       "a_l_heure": {
         "source_px": [
@@ -50,6 +50,7 @@
         "teinte": "#D2CCB4"
       }
     },
-    "note": "DA 02/12 (citadelle ctl_13b) : Dremm et Vaskar en os 35–42°, sat 0,16–0,24, p99 ≤ 0,675, pas de noirs francs (plancher), liseré chaud côté soleil (source = soleil peint de chaque état)."
+    "rim_px": 4.0,
+    "note": "DA 02/12 (citadelle ctl_13b) : Dremm et Vaskar en os 35–42°, sat 0,16–0,24, p99 ≤ 0,675, pas de noirs francs (plancher), liseré chaud côté soleil (source = soleil peint de chaque état), rim_px 4 et pic 0,5 pour un liseré lisible sans dépasser p99 0,61."
   }
 }

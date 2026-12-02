@@ -137,6 +137,8 @@ varying float monde_x;
 uniform float cle_ombre = 0.0;
 // Valeur vue maximale du liseré au point le plus clair (DA 01/12 : 0,30).
 uniform float cle_pic = 0.30;
+// Largeur du liseré en px de pièce (2 par défaut ; plus large pour une figure petite à l'écran).
+uniform float cle_rim_px = 2.0;
 const float TETE_RELEVE = 0.04;
 // Liseré de la clé, ajouté au fragment : la passe light() ne doit pas le rééclairer (pic doré).
 varying vec3 v_rim;
@@ -233,7 +235,7 @@ void fragment() {
 		// trop faibles et de signe variable pour ça (mesuré sur vaskar_enfant v4). DA 01/12 : 2 px
 		// au plus, interrompu, et un pic borné (pas de halo sur un coude).
 		vec2 pas = vec2(cle_cote * miroir_x * TEXTURE_PIXEL_SIZE.x, 0.0);
-		float vide = 1.0 - texture(TEXTURE, UV + pas * 2.0).a;
+		float vide = 1.0 - texture(TEXTURE, UV + pas * cle_rim_px).a;
 		float troncon = step(0.35, fract(sin(floor(UV.y / max(TEXTURE_PIXEL_SIZE.y, 1e-5) / 7.0) * 12.9898) * 43758.5453));
 		float cote_rim = max(smoothstep(0.15, 0.6, cx), piece_tete * smoothstep(-0.1, 0.15, cx));
 		float rim = cle_rim * cote_rim * vide * troncon;
@@ -411,6 +413,7 @@ static func cle_figures(d: Decor25D) -> Dictionary:
 			"couleur": Color(String(f.get("couleur", coul if typeof(coul) == TYPE_STRING else "#FFD08A"))),
 			"ombre_contact": float(f.get("ombre_contact", 1.0)),
 			"pic": float(f.get("pic", 0.30)),
+			"rim_px": float(f.get("rim_px", 2.0)),
 			# Accord de l'armure des Astartes (DA 01/12, Vaskar de dos) : part tirée vers « teinte »
 			# (os), à la valeur de chaque pixel × « valeur », et plafond de saturation.
 			"accord": float(f.get("accord", 0.0)),
@@ -491,6 +494,7 @@ func _preparer() -> void:
 		materiau.set_shader_parameter("cle_ombre", _cle.ombre)
 		materiau.set_shader_parameter("cle_rim", _cle.rim)
 		materiau.set_shader_parameter("cle_pic", _cle.pic)
+		materiau.set_shader_parameter("cle_rim_px", float(_cle.get("rim_px", 2.0)))
 		materiau.set_shader_parameter("cle_couleur", Vector3(cc.r, cc.g, cc.b))
 		_serrer_ombre_contact(float(_cle.ombre_contact))
 	if ombre_portee == null:
