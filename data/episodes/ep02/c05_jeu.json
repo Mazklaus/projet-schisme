@@ -1,0 +1,64 @@
+{
+ "_doc": "Lead 02/12, maquette jouable (programme du GD) : zones reprises de la composition du LD (episode-02/mise-en-scene/02-composition-decors.md) ; points sans position chez le LD placés par le Lead, à recaler au playtest.",
+ "arrivee_nikaea": {
+  "decor": "nikaea_exterieur",
+  "depart": [
+   200,
+   820
+  ],
+  "limites": [
+   140,
+   740,
+   1100,
+   120
+  ],
+  "pois": {
+   "poi_camp_loups": [
+    400,
+    800
+   ],
+   "poi_frere_librarius": [
+    500,
+    800
+   ],
+   "poi_legions": [
+    600,
+    800
+   ],
+   "poi_frere_prospero": [
+    700,
+    800
+   ],
+   "poi_bannieres": [
+    801,
+    780
+   ],
+   "poi_portes_dorees": [
+    1118,
+    760
+   ],
+   "poi_scribe": [
+    1170,
+    820
+   ]
+  },
+  "obligatoires": [
+   "poi_portes_dorees"
+  ],
+  "declencheurs": [
+   {
+    "apres": [
+     "poi_portes_dorees"
+    ],
+    "max_s": 1,
+    "noeud": "concile"
+   },
+   {
+    "apres": [],
+    "max_s": 240,
+    "noeud": "concile"
+   }
+  ],
+  "personnage": "akhenet"
+ }
+}

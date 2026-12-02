@@ -1,0 +1,76 @@
+{
+  "plan": "xenobia_coursive_nuit",
+  "episode": 2,
+  "chapitres": [
+    4
+  ],
+  "etats": [
+    "silhouette",
+    "vide"
+  ],
+  "description": "Xenobia, la coursive de service près de la Salle des Objets, la nuit : vue en biais, parois à panneaux en creux (deux registres par travée), cadres en ogive souple en relief tous les 2,5 m, voûte pleine, conduites, trois lampes froides qui sculptent chaque biseau ; la dernière éclaire une silhouette grise (gabarit), puis plus rien.",
+  "lumieres": {
+    "ambiance": {
+      "type": "CanvasModulate",
+      "couleur": "#A8B4B8 (sur des _ombre déjà sombres)"
+    },
+    "lampes": {
+      "type": "PointLight2D ×3",
+      "positions_px": [
+        [
+          1229,
+          245
+        ],
+        [
+          1304,
+          385
+        ],
+        [
+          1329,
+          430
+        ]
+      ],
+      "couleur": "#CFE6E8"
+    }
+  },
+  "etats_detail": {
+    "silhouette": {
+      "note": "la silhouette grise s'arrête sous la dernière lampe"
+    },
+    "vide": {
+      "note": "puis elle n'y est plus (coupe franche, aucun effet)"
+    }
+  },
+  "valeurs_sous_1A1612_pct": {
+    "silhouette": 30.1,
+    "vide": 30.3
+  },
+  "calques": [
+    "10_coursive (+ombre, +normal)",
+    "46_lampes (additif)",
+    "gabarit_40_silhouette_grise (état silhouette)",
+    "50_avant_plan (chambranle à droite, 8 %)",
+    "51_lisere (additif)"
+  ],
+  "cadre_px": [
+    1920,
+    1080
+  ],
+  "camera": {
+    "position_m": [
+      0.7,
+      1.6,
+      0.0
+    ],
+    "lacet_deg": -27,
+    "tangage_deg": 0,
+    "focale_px": 820,
+    "centre_px": [
+      960,
+      520
+    ]
+  },
+  "generateur": "cA2/ch4_calques.py [--4k]",
+  "statut": "VALIDÉ DA (v2), 4k produits",
+  "ombrage": "chaque calque solide a son _ombre.png (multiply, ombrage de facettes et ombres portées) et son _normal.png (normales réelles des facettes, OpenGL Y+)"
+}

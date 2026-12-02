@@ -1,0 +1,136 @@
+{
+  "plan": "vs_grand_hangar",
+  "episode": 2,
+  "chapitres": [
+    6
+  ],
+  "etats": [
+    "horus_legion",
+    "bannieres_oeil"
+  ],
+  "plans": {
+    "horus_legion": {
+      "camera": {
+        "position_m": [
+          -34.0,
+          32.0,
+          6.0
+        ],
+        "lacet_deg": 7,
+        "tangage_deg": -10,
+        "focale_px": 1350,
+        "centre_px": [
+          960,
+          430
+        ]
+      },
+      "calques": "calques/",
+      "apercu": "apercu_horus_legion.png",
+      "note": "depuis la galerie haute (la même que vs_galerie_haute)"
+    },
+    "bannieres_oeil": {
+      "camera": {
+        "position_m": [
+          17.0,
+          25.0,
+          109.5
+        ],
+        "lacet_deg": 70,
+        "tangage_deg": 3,
+        "focale_px": 480,
+        "centre_px": [
+          960,
+          560
+        ]
+      },
+      "calques": "calques/bannieres_oeil/",
+      "apercu": "apercu_bannieres_oeil.png",
+      "note": "caméra haute (25 m) face aux bannières du côté droit : la plus proche, immense, coupée par le cadre ; trois autres en diagonale ; projecteurs en faisceaux, voûte dans le noir"
+    }
+  },
+  "hangar_partage": {
+    "avec": "vs_galerie_haute (ép. 2 ch. 2)",
+    "dimensions_m": {
+      "x": [
+        -60.0,
+        60.0
+      ],
+      "z": [
+        0,
+        220.0
+      ],
+      "voute": 70.0
+    },
+    "bouche": "ouverte au fond (z 220), 88 x 52, champ de confinement"
+  },
+  "description": "Vengeful Spirit, le grand hangar : pont d'acier à lignes d'or, murs d'acier riveté à panneaux, voûte brisée à doubleaux d'or en relief tous les 20 m, faîtière, lumens suspendus, bouche ouverte sur l'espace derrière son champ bleu pâle. L'estrade de marbre devant la bouche. Toute la Légion rangée, en compagnies, armures encore blanches. Huit bannières pendent sous les doubleaux : roulées au plan horus_legion, déployées au plan bannieres_oeil.",
+  "regle_oeil": "L'Œil n'existe qu'au plan bannieres_oeil (ch06 l.33-34) : œil ouvert brodé d'or et de noir sur champ vert sombre, bordure d'or, queue d'aronde. Jamais lumineux, aucun autre symbole.",
+  "echelle": {
+    "banniere_m": "9 x 25 (queue d'aronde comprise)",
+    "astartes_m": 2.45,
+    "horus_m": 3.4,
+    "estrade_m": "24 x 16 x 4"
+  },
+  "lumieres": {
+    "bouche": {
+      "type": "PointLight2D large",
+      "couleur": "#BFD8F0"
+    },
+    "lumens": {
+      "type": "PointLight2D ×6",
+      "couleur": "#E8B060"
+    }
+  },
+  "poi": {
+    "horus_horus_legion": [
+      1031,
+      377
+    ]
+  },
+  "valeurs_sous_1A1612_pct": {
+    "horus_legion": 51.8,
+    "bannieres_oeil": 29.7
+  },
+  "calques": {
+    "horus_legion": [
+      "00_espace",
+      "10_hangar (+ombre, +normal ; bannières roulées)",
+      "gabarit_25_legion (foule, CA1)",
+      "gabarit_40_horus (silhouette sur la bouche)",
+      "gabarit_41_lisere_horus (additif)",
+      "30_galerie (+ombre, +normal)",
+      "46_lumens (additif)",
+      "50_avant_plan (pilier, 8 %)",
+      "51_lisere (additif)"
+    ],
+    "bannieres_oeil": [
+      "bannieres_oeil/00_espace",
+      "bannieres_oeil/10_hangar (+ombre, +normal)",
+      "bannieres_oeil/gabarit_25_legion",
+      "bannieres_oeil/35_bannieres (+ombre, +normal ; bannières déployées, l'Œil)",
+      "bannieres_oeil/46_lumens (additif)",
+      "bannieres_oeil/47_faisceaux (additif : projecteurs sur les bannières)"
+    ]
+  },
+  "cadre_px": [
+    1920,
+    1080
+  ],
+  "camera": {
+    "position_m": [
+      -34.0,
+      32.0,
+      6.0
+    ],
+    "lacet_deg": 7,
+    "tangage_deg": -10,
+    "focale_px": 1350,
+    "centre_px": [
+      960,
+      430
+    ]
+  },
+  "generateur": "cA2/ch4_calques.py [--4k]",
+  "statut": "VALIDÉ DA, 4k produits",
+  "ombrage": "chaque calque solide a son _ombre.png (multiply, ombrage de facettes et ombres portées) et son _normal.png (normales réelles des facettes, OpenGL Y+)"
+}

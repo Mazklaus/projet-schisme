@@ -1,0 +1,126 @@
+{
+  "plan": "nikaea_amphitheatre",
+  "episode": 2,
+  "chapitres": [
+    5
+  ],
+  "etats": [
+    "jour"
+  ],
+  "description": "Nikaea, l'amphithéâtre du Concile : une cavea de pierre claire creusée dans la montagne (24 gradins à l'échelle des Astartes, escaliers rayonnants, vomitoires), l'arène et son estrade au centre, le mur de scène à deux ordres de colonnes, la tribune haute sous un dais pourpre ; tout en haut, une lumière que personne ne regarde en face. Lumière zénithale.",
+  "cadrages": {
+    "nikaea_large": {
+      "calques": "calques/",
+      "apercu": "apercu_jour.png",
+      "camera": {
+        "position_m": [
+          15.0,
+          25.0,
+          -46.0
+        ],
+        "lacet_deg": -17,
+        "tangage_deg": -15,
+        "focale_px": 980,
+        "centre_px": [
+          960,
+          470
+        ]
+      },
+      "valeurs_sous_1A1612_pct": {
+        "jour": 0.2
+      },
+      "alias": [
+        "magnus_loin",
+        "primarques_loin"
+      ],
+      "note": "vue haute depuis les gradins (POV d'Akhenet) : magnus_loin et primarques_loin sont ce même cadrage (CA1 pose les personnages ; recadrage possible par la caméra)"
+    },
+    "nikaea_decret": {
+      "calques": "calques/nikaea_decret/",
+      "apercu": "nikaea_decret_apercu_jour.png",
+      "camera": {
+        "position_m": [
+          -10.0,
+          2.6,
+          -13.0
+        ],
+        "lacet_deg": 30,
+        "tangage_deg": 17,
+        "focale_px": 760,
+        "centre_px": [
+          960,
+          640
+        ]
+      },
+      "valeurs_sous_1A1612_pct": {
+        "jour": 0.2
+      },
+      "note": "contre-plongée depuis le bas des gradins : l'estrade où le vieil homme lit, la tribune et la lumière au-dessus"
+    }
+  },
+  "lumieres": {
+    "soleil": {
+      "type": "DirectionalLight2D",
+      "direction": [
+        0.12009010137672885,
+        -0.9607208110138308,
+        0.25018771120151845
+      ],
+      "couleur": "#FFF4DC"
+    },
+    "lumiere_haute": {
+      "type": "PointLight2D (énergie 2.2, portée 18 m, teinte la pierre autour) + émissifs 45_lumiere et 46_rais",
+      "position_px_large": [
+        1002,
+        207
+      ],
+      "position_px_decret": [
+        874,
+        309
+      ],
+      "couleur": "#FFE2A8",
+      "note": "la présence impériale en haut de la tribune : jamais de silhouette, seulement un rayonnement blanc-or qui déborde de la baie"
+    }
+  },
+  "calques": [
+    "00_ciel",
+    "10_amphi (+ombre, +normal, +prof) : cavea, couronne d'arcades, montagne à strates, mur de scène",
+    "45_lumiere (additif : rayonnement blanc-or de la tribune, halo)",
+    "46_rais (additif : rais dans la poussière, à faire respirer lentement)",
+    "gabarit_40_personnages (Malcador au centre, Magnus, primarques, foule)",
+    "50_avant_plan (+ombre, +normal, +prof)",
+    "51_lisere (additif)",
+    "60_brume (normal)",
+    "90_poussiere (additif, en suspension, plus dense dans les rais)"
+  ],
+  "version": 2,
+  "cadre_px": [
+    1920,
+    1080
+  ],
+  "camera": {
+    "position_m": [
+      15.0,
+      25.0,
+      -46.0
+    ],
+    "lacet_deg": -17,
+    "tangage_deg": -15,
+    "focale_px": 980,
+    "centre_px": [
+      960,
+      470
+    ]
+  },
+  "generateur": "cA2/nikaea_calques.py [--4k]",
+  "statut": "VALIDÉ par le DA (v3, passe de valeurs), retouche TP2 installée, 1080 et 4k",
+  "ombrage": "chaque calque solide a son _ombre.png (multiply) et son _normal.png (OpenGL Y+)",
+  "retouche": {
+    "auteur": "TP2 v3 (27/11)",
+    "fiches": "chaine-images/retouche/nikaea_v3/*.retouche.json",
+    "protections": "tribune (baie, cadre), foyer, fente et trait de lune",
+    "bases": "calques/**/base_plate/ (1080 et 4k)",
+    "note": "ne pas relancer cA2/nikaea_calques.py (écraserait la retouche)"
+  },
+  "4k": "calques/4k/ (mêmes noms ; retouche agrandie sur l'alpha 4k)"
+}

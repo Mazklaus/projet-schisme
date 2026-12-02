@@ -1,0 +1,95 @@
+{
+  "plan": "xenobia_sommet",
+  "episode": 2,
+  "chapitres": [
+    4
+  ],
+  "etats": [
+    "paix",
+    "alarme"
+  ],
+  "alias": {
+    "xenobia_sommet_alarme": "état alarme"
+  },
+  "jeu": "@jeu dans les deux états",
+  "description": "Xenobia Principis, le sommet : une dalle d'ivoire au bord du vide, fermée par une balustrade ; au-delà, la ville en contrebas, trois plans de flèches dans la brume jade. À droite, l'arcade d'ogives souples porte une couronne de feuillage au soleil d'où retombe un rideau de lianes fleuries. On est sous une pergola : poutres, feuillage vu par-dessous, glycines ; son ombre tachetée et celle de l'arcade tombent sur la dalle. Humains et kinebrachs côte à côte, sans armes.",
+  "echelle": {
+    "arcade_m": "piliers de 6, clé à 9,6, corniche à 12, pas de 6",
+    "pergola_m": "6,5 de haut",
+    "kinebrach_m": "3 à 3,2 (inventé, gabarit pour CA1)",
+    "humain_m": 1.8,
+    "astartes_m": 2.45
+  },
+  "regle_palette": "ivoire #E8E2D2 et jade #7FA79A, fleurs ivoire et lilas pâle ; aucun or ; en alarme, un seul rouge #E06050 sur les lampes",
+  "lumieres": {
+    "soleil": {
+      "type": "DirectionalLight2D",
+      "direction_m": [
+        -0.45,
+        -0.7,
+        0.55
+      ],
+      "note": "derrière la caméra, à droite ; déjà cuit dans les _ombre (ombres portées de la pergola et de l'arcade)"
+    },
+    "ambiance": {
+      "type": "CanvasModulate",
+      "par_etat": {
+        "paix": "#C4C8C0",
+        "alarme": "#868C90"
+      }
+    },
+    "lampes_arcade": {
+      "type": "PointLight2D ×6",
+      "couleur_paix": "#E8E2D2",
+      "couleur_alarme": "#E06050",
+      "alarme": "pulsation 1,2 Hz"
+    }
+  },
+  "etats_detail": {
+    "paix": {
+      "canvas_modulate": "#C4C8C0",
+      "note": "Xenobia Principis : jardins suspendus, humains et kinebrachs côte à côte, sans armes"
+    },
+    "alarme": {
+      "canvas_modulate": "#868C90",
+      "note": "@decor xenobia_sommet_alarme : même cadrage ; lampes de l'arcade en rouge pulsé 1,2 Hz, fumées en ville, lumière baissée"
+    }
+  },
+  "valeurs_sous_1A1612_pct": {
+    "paix": 11.7,
+    "alarme": 16.3
+  },
+  "calques": [
+    "00_ciel_cite",
+    "35_fumees_alarme (état alarme)",
+    "10_terrasse (+ombre avec ombres portées, +normal)",
+    "15_arcade (+ombre, +normal ; balustrade comprise)",
+    "20_jardins (+ombre, +normal)",
+    "gabarit_34_interex",
+    "gabarit_40_personnages",
+    "30_pergola (+ombre, +normal)",
+    "51_lisere (additif, teinté par état)",
+    "46_lampes (additif)"
+  ],
+  "cadre_px": [
+    1920,
+    1080
+  ],
+  "camera": {
+    "position_m": [
+      -6.0,
+      1.7,
+      0.0
+    ],
+    "lacet_deg": 14,
+    "tangage_deg": 4,
+    "focale_px": 860,
+    "centre_px": [
+      960,
+      600
+    ]
+  },
+  "generateur": "cA2/ch4_calques.py [--4k]",
+  "statut": "VALIDÉ DA (v2), 4k produits",
+  "ombrage": "chaque calque solide a son _ombre.png (multiply, ombrage de facettes et ombres portées) et son _normal.png (normales réelles des facettes, OpenGL Y+)"
+}

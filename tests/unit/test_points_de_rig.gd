@@ -123,3 +123,27 @@ func test_figure_en_trajet_entree_differee_et_boucle_sonore() -> void:
 	son.actif = actif_avant
 	Jeu.etat = sauve[0]
 	Catalogue.episodes = sauve[1]
+
+
+func test_chemin_avec_courbe_et_rotation() -> void:
+	# LD (ciné 1.5, la chute) : « rotation_deg » suit la durée et la courbe du chemin ; le centre
+	# de la figure reste sur le chemin.
+	assert_eq(ChapitreJouable.point_du_trajet([Vector2(0, 0), Vector2(0, 100), Vector2(100, 100)], 0.75), Vector2(50, 100))
+	var sauve: Array = [Jeu.etat.duplicate(true), Catalogue.episodes.duplicate(true)]
+	var ch := await _chapitre()
+	var d := ch.decor_par_id(ch.decor_courant)
+	var n := ch.poser_figures_de_plan([{"id": "chute_test", "perso": "empereur",
+		"chemin": [[790, 180], [800, 300], [830, 560]], "duree": 0.4, "courbe": "entree", "rotation_deg": 90}], d)
+	assert_eq(n, 1)
+	var f: Node2D = ch.props.chute_test
+	await wait_seconds(0.12)
+	var mi := f.rotation_degrees
+	assert_true(mi > 0.0 and mi < 45.0, "courbe « entree » : lente au début (%s°)" % mi)
+	await wait_seconds(0.5)
+	assert_almost_eq(f.rotation_degrees, 90.0, 0.01)
+	var centre := f.get_meta("pivot_rotation") as Vector2
+	var centre_ecran := f.position + (centre * f.scale).rotated(f.rotation)
+	var attendu := Vector2(830, 560) + centre * f.scale
+	assert_almost_eq(centre_ecran.distance_to(attendu), 0.0, 0.5, "le centre suit le chemin")
+	Jeu.etat = sauve[0]
+	Catalogue.episodes = sauve[1]
