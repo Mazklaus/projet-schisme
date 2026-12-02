@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dwpycboydepa3"
-path="res://.godot/imported/60_vaisseaux.png-b0f3ae5e016820ba940c16b9b524b937.ctex"
+uid="uid://bonaijjfwjy76"
+path="res://.godot/imported/60_vaisseaux_a_l_heure.png-8acf1dcf9ad95ae1cb7c117f38762ef9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/decors/orvane_aube/calques/60_vaisseaux.png"
-dest_files=["res://.godot/imported/60_vaisseaux.png-b0f3ae5e016820ba940c16b9b524b937.ctex"]
+source_file="res://assets/decors/orvane_aube/calques/60_vaisseaux_a_l_heure.png"
+dest_files=["res://.godot/imported/60_vaisseaux_a_l_heure.png-8acf1dcf9ad95ae1cb7c117f38762ef9.ctex"]
 
 [params]
 
