@@ -86,6 +86,16 @@
    "verification": "capture en jeu : plaques plus sombres que le sol, rien sous y 870",
    "reprise_2026-12-02": "LD/DA : une plaque déplacée juste sous la main gauche de Sefa (rig CA1, main au sol vers 1141, 852) ; aucune plaque peinte vers (1100, 835), où sa main droite en tient déjà une",
    "reprise_2026-12-02_v3": "LD/GD/DA 02/12 : Sefa avancée en (1112, 895) (PR #260) -> plaques descendues vers y 881 à 900, x 1062 à 1166 ; celle sous sa main gauche en (1141, 885) ; deux devant le pied de Vaskar (plus masquées par sa jambe) ; rien à hauteur de poitrine (plaque tenue = image du rig CA1) ; sous la boîte de dialogue pendant la ligne, voulu"
+  },
+  "correction_2026-12-02_sans_vaskar": {
+   "auteur": "TP4",
+   "date": "2026-12-02",
+   "demande": "LD/GD 02/12 (PR #263) : Vaskar passe en rig debout en (1050, 885)",
+   "operation": "Vaskar peint (Astartes du premier plan, pieds vers 1050, 890) retiré du calque 40 en 1080 et 4k (polygone + composante, depuis la version d'avant les plaques), plaques de Sefa repeintes à l'identique par plaques.py ; son ombre longue retirée de 40_personnages_ombre (1080 et 4k) sous le creux qui la sépare des ombres des civils et de l'Astartes du milieu",
+   "garde": "civils, trois autres Astartes, leurs ombres, plaques de Sefa",
+   "outil": "avant_tp4_sans_vaskar_2026-12-02/retirer_vaskar.py",
+   "sauvegarde": "avant_tp4_sans_vaskar_2026-12-02/ (calque, ombre, fiche, 4k)",
+   "verification": "capture en jeu chaine-images/retouche/figurants_ep01/pont_sans_vaskar_en_jeu.jpg"
   }
  },
  "post_traitement": "plastron du frère du milieu remis depuis la base (masque teinte jaune pâle, x 2240-2460, y 1180-1330 en 4k)",
