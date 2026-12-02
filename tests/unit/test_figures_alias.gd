@@ -123,3 +123,19 @@ func test_main_epaule_vue_gauche_prend_le_bras_arriere() -> void:
 	assert_false(d.os_du_geste(g).has("bras_arriere"), "vue droite : geste habituel")
 	r.free()
 	d.free()
+
+
+func test_emissaire_installe_sans_miroir_eclairage_peint() -> void:
+	# CA1 01/12 : vue face (pied_gauche) par défaut, vue de dos, éclairage nuit déjà peint.
+	var r := RigPersonnage.charger("res://assets/personnages/emissaire/pied")
+	assert_not_null(r)
+	assert_eq(r.sens, -1.0, "vue pied_gauche : l'avant est à gauche")
+	assert_eq(String(r.get_meta("regard_tete_face", "")), "g")
+	assert_true(r.has_meta("eclairage_peint"))
+	assert_lt(float(r.profil.marche), 1.0, "pas courts sous la robe")
+	assert_true(r.pieces.has("tete_face"))
+	r.free()
+	var dos := RigPersonnage.charger("res://assets/personnages/emissaire/pied_dos")
+	assert_not_null(dos)
+	dos.free()
+	assert_true(ChapitreJouable.a_vue("emissaire", "dos"))
