@@ -17,19 +17,19 @@
   "graver": {
     "decor": "orvane_soir",
     "depart": [
-      300,
-      930
+      1700,
+      990
     ],
     "limites": [
-      200,
-      860,
-      1560,
-      160
+      780,
+      920,
+      980,
+      100
     ],
     "pois": {
       "poi_mur": [
-        778,
-        900
+        945,
+        880
       ],
       "poi_ilse_grave": [
         1260,
@@ -66,7 +66,8 @@
         "max_s": 90,
         "noeud": "rumeur_nom"
       }
-    ]
+    ],
+    "_bande": "LD fiche 22 (01/12) : le graveur et les trois frères sont peints (40_personnages, TP4) et passent derrière le joueur, donc la bande reste devant eux (y 920-1020) ; elle commence à x 780 parce que le pied du mur coupe y 920 vers x 775 (l'ancienne bande et l'ancien départ étaient dans le mur). poi_mur lisible depuis la droite de Dremm."
   },
   "mises_en_scene": {
     "graver": {
@@ -75,12 +76,26 @@
           "id": "dremm",
           "perso": "dremm",
           "de": [
-            943,
+            960,
             856
           ],
-          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; place du gabarit retiré, la plus proche du mur : il passe le doigt dans un nom frais",
+          "_point": "LD fiche 22 (01/12) : reculé de 17 px pour laisser 20 px entre la tête et le maillet du graveur peint et l'épaulière de Dremm ; il passe le doigt dans un nom frais, groupe de droite des entailles (820-860 × 400-440)",
           "_hauteur_gabarit_px": 356,
           "regard": "gauche"
+        }
+      ],
+      "particules": [
+        {
+          "type": "poussiere",
+          "zone_px": [
+            612,
+            440,
+            50,
+            220
+          ],
+          "densite": 0.3,
+          "son": "e1_ciseau_boucle",
+          "_note": "poussière de pierre qui tombe du ciseau du graveur (fiche LD 22) ; la boucle e1_ciseau_boucle (SD, PR #241) porte le maillet du graveur"
         }
       ]
     },

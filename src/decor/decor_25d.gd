@@ -362,6 +362,10 @@ static func depuis_planche(g: Dictionary, dossier: String) -> Dictionary:
 			c.ombre = k.ombre
 		if String(k.get("fusion", "")).contains("additif"):
 			c.melange = "addition"
+		if k.get("derriere_figures", false):
+			c.derriere_figures = true
+		if typeof(k.get("fenetre")) == TYPE_STRING and ResourceLoader.exists(dossier.path_join(k.fenetre)):
+			c.fenetre = k.fenetre
 		for cle in ["etat", "intensite_par_etat", "couleur_intensite_par_etat", "modulate_par_etat", "boucle"]:
 			if k.has(cle):
 				c[cle] = k[cle]
@@ -1488,6 +1492,9 @@ static func _masse_flamme(tex: Texture2D, centre: Vector2) -> float:
 	return somme
 
 
+const Z_MONDE_FIGURES := 10
+
+
 func _creer_calque(dossier: String, k: Dictionary, index: int) -> Parallax2D:
 	# Une échelle nulle rend la transformée de Parallax2D non inversible : plancher minuscule.
 	var p := maxf(float(k.get("profondeur", 1.0)), 0.0001)
@@ -1502,6 +1509,11 @@ func _creer_calque(dossier: String, k: Dictionary, index: int) -> Parallax2D:
 	# c'est le « cadre de référence » de la chaîne d'images.
 	couche.scroll_offset = -(1.0 - p) * (taille / 2.0 - taille_ecran() / 2.0)
 	couche.z_index = index
+	# Le Monde des figures est à z 10 (chapitre_jouable.monde_de) : au-delà de 10 calques, les
+	# suivants passeraient devant les rigs. « derriere_figures » les garde derrière (toit du
+	# premier plan d'orvane_aube, sur lequel se tiennent Dremm et Vaskar, LD 01/12).
+	if k.get("derriere_figures", false):
+		couche.z_index = mini(index, Z_MONDE_FIGURES - 1)
 
 	var tex := CanvasTexture.new()
 	tex.diffuse_texture = load(dossier.path_join(k.fichier))
@@ -1580,8 +1592,36 @@ func _creer_calque(dossier: String, k: Dictionary, index: int) -> Parallax2D:
 		ombre.position = sprite.position
 		ombre.material = materiau_ombre()
 		couche.add_child(ombre)
+	if k.has("fenetre"):
+		_poser_fenetre(couche, sprite, dossier.path_join(k.fenetre))
 	add_child(couche)
 	return couche
+
+
+## Fenêtre de découpe fixe (étendards d'orvane_aube, CA2 01/12) : alpha = 1 - décor devant.
+## Le nœud « Image » devient la fenêtre (clip_children), l'image peinte son enfant « Drapeau » :
+## les états (modulate de « Image ») s'appliquent aux deux, les anims de la mise en scène ne
+## déplacent que le drapeau, qui passe derrière les créneaux quelle que soit sa hauteur.
+func _poser_fenetre(couche: Node, sprite: Sprite2D, chemin: String) -> void:
+	var f := Sprite2D.new()
+	# CanvasTexture comme les autres « Image » (budget, alignement : diffuse_texture).
+	var tex := CanvasTexture.new()
+	tex.diffuse_texture = load(chemin)
+	f.texture = tex
+	f.centered = false
+	f.position = sprite.position
+	f.scale = sprite.scale
+	f.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
+	f.light_mask = sprite.light_mask
+	var i := sprite.get_index()
+	couche.remove_child(sprite)
+	sprite.name = "Drapeau"
+	sprite.position = Vector2.ZERO
+	sprite.scale = Vector2.ONE
+	f.add_child(sprite)
+	f.name = "Image"
+	couche.add_child(f)
+	couche.move_child(f, i)
 
 
 ## Boucle d'images peintes (feux de la barricade : 33_feux + 33_feux_f01…f07) :
