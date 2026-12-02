@@ -138,6 +138,18 @@
       "distance_m": 5.6
     },
     {
+      "fichier": "calques/36_lutrin.png",
+      "normal": "calques/36_lutrin_normal.png",
+      "ombre": "calques/36_lutrin_ombre.png",
+      "auteur": "TP4 (méthode A, 02/12)",
+      "distance_m": 6.07,
+      "contenu": "lutrin massif de bois sombre cerclé de fer, fût plein évasé sans pied ni traverse, livre ouvert aux pages blanches éclairées en rasant par la lumen du pupitre (nœud poi_rayonnages, ch05) ; ombre portée au sol vers la gauche dans 36_lutrin_ombre",
+      "retouche": "calques/36_lutrin.retouche.json",
+      "lumiere": false,
+      "ambiance": false,
+      "note_lumiere": "lumière de la lumen peinte dans le fichier (page chaude, côté gauche dans l'ombre) ; hors Light2D et hors ambiance comme 40_personnages ; valeurs calées sur capture en jeu"
+    },
+    {
       "fichier": "calques/40_personnages.png",
       "auteur": "CA1 (rendu 5b) / TP2 (5b, 01/12)",
       "distance_m": 6.6,

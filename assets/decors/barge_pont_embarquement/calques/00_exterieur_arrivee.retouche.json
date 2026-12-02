@@ -1,7 +1,7 @@
 {
  "methode": "A",
  "auteur": "TP4",
- "date": "2026-12-02T10:30:00",
+ "date": "2026-12-02",
  "sortie": "00_exterieur_arrivee.png (4k/ : img2img agrandi x2, étoiles repeintes en 4k)",
  "force": 0.6,
  "profondeur": "prof.png de planete.py (sphère, blanc = proche), carte de profondeur du retoucheur en contrôle",
@@ -9,12 +9,13 @@
  "reglages": {
   "force": 0.6,
   "controle": 0.5,
-  "graine": 13,
-  "invite": "oil painting, arriving at the planet Orvane from space, a pale sun glare in the upper right corner, the planet curving in from the lower right with its night side and a thin blue atmosphere, grimdark science fiction matte painting, painterly brushstrokes, muted",
+  "graine": 8,
+  "invite": "leaving the desert world Ullanor ... arid rust and ochre plains, dust storms, no seas",
   "negatif": "text, letters, symbols, cross, starburst, lens flare, spikes, logo, spaceship, station, moon, rings"
  },
  "post": "etoiles.py : points ronds de 1 à 2 px, sans aigrettes ni croix, hors du disque et éteintes près du soleil",
  "outils": "avant_tp4_exterieurs_2026-12-02/outils/",
  "sauvegarde": "avant_tp4_exterieurs_2026-12-02/",
- "statut": "à valider DA"
+ "statut": "à valider DA",
+ "monde_2026-12-02": "Ullanor, monde aride : plaines rouille et ocre, tempêtes de poussière, sans mer (ch. 3 : la barge quitte Ullanor, avant Orvane) (note DA 02/12 : pas d'océans ni de côtes rappelant la Terre ; planete.py MONDE=, dégradé continu sans seuil)"
 }

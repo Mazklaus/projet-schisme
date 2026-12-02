@@ -1,0 +1,20 @@
+{
+ "calque": "00_ciel_nuit",
+ "methode": "A",
+ "sortie": "00_ciel_nuit.png",
+ "auteur": "TP4",
+ "date": "2026-12-02",
+ "force": 0.5,
+ "controle": 0.4,
+ "base_blender": "/mnt/project-files/etude-heresie/chaine-images/retouche/ciels_orvane/nuages.py (n7 : plafond de nuages 3D à 1 200 m, soleil bas par-dessous)",
+ "profondeur": "passe de profondeur du rendu Blender n7/prof.png",
+ "reglages": {
+  "graine": 8,
+  "largeur": 1024,
+  "invite": ", oil painting, night sky, faint dark grey clouds barely visible, deep navy, a few faint stars, grimdark matte painting, painterly brushstrokes, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed"
+ },
+ "apres": "composer_ciel.py (nuages teintés par le ciel existant, effacés vers l'horizon), img2img, flou 1,2 px (blocs du décodeur) et grain fin",
+ "ancien": "avant_tp4_ciels_2026-12-02/",
+ "4k": "agrandissement Lanczos x2",
+ "statut": "à valider DA"
+}
