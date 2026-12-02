@@ -116,6 +116,9 @@ uniform float vitesse = 1.0;
 uniform float os_force = 0.0;
 uniform vec4 os_teinte : source_color = vec4(0.902, 0.863, 0.769, 1.0);
 uniform float os_desat = 0.25;
+uniform vec2 blanc_seuil = vec2(0.30, 0.65);
+uniform vec4 os_exclure = vec4(0.0);
+uniform float os_sat_max = 1.0;
 uniform float crasse_px = 70.0;
 uniform float crasse_force = 0.55;
 uniform vec4 crasse : source_color = vec4(0.62, 0.56, 0.46, 1.0);
@@ -152,11 +155,18 @@ void fragment() {
 		float l = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
 		float mx = max(c.r, max(c.g, c.b));
 		float sat = (mx - min(c.r, min(c.g, c.b))) / max(mx, 0.001);
-		float blanc = smoothstep(0.30, 0.65, l) * (1.0 - smoothstep(0.10, 0.28, sat));
+		float blanc = smoothstep(blanc_seuil.x, blanc_seuil.y, l) * (1.0 - smoothstep(0.10, 0.28, sat));
+		vec2 px = UV * taille_px;
+		if (os_exclure.z > 0.0 && px.x >= os_exclure.x && px.x < os_exclure.x + os_exclure.z
+				&& px.y >= os_exclure.y && px.y < os_exclure.y + os_exclure.w) {
+			blanc = 0.0;
+		}
 		vec3 t = mix(c.rgb, vec3(l), os_desat) * os_teinte.rgb;
 		float sale = h > 0.0 ? (1.0 - smoothstep(0.0, crasse_px, h * taille_px.y)) * crasse_force : 0.0;
 		t = mix(t, t * crasse.rgb, sale);
 		t = mix(t, t * accord.rgb, accord_force);
+		{ float tm = max(t.r, max(t.g, t.b)); float ts = (tm - min(t.r, min(t.g, t.b))) / max(tm, 0.001);
+		  if (ts > os_sat_max) { t = mix(vec3(tm), t, os_sat_max / ts); } }
 		{ float lt = max(dot(t, vec3(0.2126, 0.7152, 0.0722)), 0.001); float g = plafond * 0.7; float lp = lt < g ? lt : g + (plafond - g) * (1.0 - exp(-(lt - g) / (plafond - g))); t *= lp / lt; }
 		c.rgb = mix(c.rgb, t, blanc * os_force);
 		if (lisere > 0.0 && c.a > 0.5) {
@@ -1821,10 +1831,32 @@ static func blanc_os() -> Dictionary:
 	return _blanc_os
 
 
-static func appliquer_blanc_os(m: ShaderMaterial) -> void:
+## Blanc os d'un décor : les réglages communs, recouverts par le bloc « decors » de
+## data/blanc_os.json pour ce décor (le JSON du décor est synchronisé, on n'y écrit pas).
+## « seuil_blanc » [bas, haut] : luminance du calque où l'armure commence et finit d'être
+## traitée (un calque peint sombre, éclairé ensuite par le décor, a ses blancs vers 0,3) ;
+## « exclure_px » [x, y, l, h] : zone du calque laissée telle quelle (civils peints au milieu) ;
+## « sat_max » : plafond de saturation de l'armure traitée (avant l'éclairage du décor).
+static func blanc_os_du_decor(id: String) -> Dictionary:
 	var b := blanc_os()
+	var par_decor = b.get("decors", {})
+	if b.is_empty() or typeof(par_decor) != TYPE_DICTIONARY or typeof(par_decor.get(id)) != TYPE_DICTIONARY:
+		return b
+	var r := b.duplicate()
+	r.merge(par_decor[id], true)
+	r["decor"] = id
+	return r
+
+
+static func appliquer_blanc_os(m: ShaderMaterial, reglages := {}) -> void:
+	var b: Dictionary = reglages if not reglages.is_empty() else blanc_os()
 	if b.is_empty():
 		return
+	var seuil = b.get("seuil_blanc", [0.30, 0.65])
+	m.set_shader_parameter("blanc_seuil", Vector2(float(seuil[0]), float(seuil[1])))
+	m.set_shader_parameter("os_sat_max", float(b.get("sat_max", 1.0)))
+	var ex = b.get("exclure_px", [0, 0, 0, 0])
+	m.set_shader_parameter("os_exclure", Vector4(float(ex[0]), float(ex[1]), float(ex[2]), float(ex[3])))
 	m.set_shader_parameter("os_force", float(b.get("force", 1.0)))
 	m.set_shader_parameter("os_teinte", Color(String(b.get("teinte", "#E6DCC4"))))
 	m.set_shader_parameter("os_desat", float(b.get("desaturation", 0.25)))
@@ -1893,7 +1925,7 @@ static func materiau_os_sprite(nom: String) -> ShaderMaterial:
 ## centile « plafond_centile » de ce calque, liseré venant de la clé (position_px, couleur).
 ## Le résultat reste en méta « accord_os » pour les figurants posés ensuite (accorder_sprite).
 func _accorder_blanc_os(d: Dictionary) -> void:
-	var b := blanc_os()
+	var b := blanc_os_du_decor(id_decor)
 	if b.is_empty():
 		return
 	var ref: Image = null
@@ -1950,6 +1982,8 @@ func _accorder_blanc_os(d: Dictionary) -> void:
 		if spr and spr.material is ShaderMaterial and spr.material.shader == _shader_foule:
 			_regler_accord(spr.material, acc, b)
 			spr.material.set_shader_parameter("source_px", acc.source_px)
+			if b.has("decor"):
+				appliquer_blanc_os(spr.material, b)
 
 
 static func _regler_accord(m: ShaderMaterial, acc: Dictionary, b: Dictionary) -> void:
