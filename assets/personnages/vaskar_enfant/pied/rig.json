@@ -271,5 +271,18 @@
    -60,
    753
   ]
+ },
+ "poses_image": {
+  "tendre_main": {
+   "fichier": "pose_tire.png",
+   "sol_px": [
+    254.7,
+    550.0
+   ],
+   "px_par_m": 400,
+   "fondu_s": 0.2,
+   "taille_m": 1.28,
+   "_doc": "CA1 02/12 : Vaskar enfant tiré par le poignet par Dremm (c01 cthonia_main), trois-quarts vers la gauche, bras tendu vers le haut, pas trébuchant, marque sombre à la tempe ; lavis sépia comme le rig v5. Jamais de miroir."
+  }
  }
 }
