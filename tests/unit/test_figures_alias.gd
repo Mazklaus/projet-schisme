@@ -6,7 +6,8 @@ const CJ := preload("res://src/core/chapitre_jouable.gd")
 
 func test_spec_figure_texte_et_objet() -> void:
 	assert_eq(CJ.spec_figure("krenn").nom, "krenn")
-	var s := CJ.spec_figure({"nom": "krenn", "geste": "assis_nettoyer", "miroir": true, "decalage": [4, -2], "echelle": 0.8})
+	# Frère générique (sans vue gauche peinte) : le miroir reste ; Krenn a sa vue gauche depuis le 02/12.
+	var s := CJ.spec_figure({"nom": "frere_1", "geste": "assis_nettoyer", "miroir": true, "decalage": [4, -2], "echelle": 0.8})
 	assert_eq(s.geste, "assis_nettoyer")
 	assert_true(s.miroir)
 	assert_eq(s.decalage, [4, -2])
