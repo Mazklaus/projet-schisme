@@ -134,6 +134,9 @@ uniform float plafond = 1.0;
 uniform vec2 source_px = vec2(0.0);
 uniform vec4 source_couleur : source_color = vec4(1.0);
 uniform float lisere = 0.0;
+// Liseré des calques peints : distance d'échantillon (px du calque) et tronçons.
+uniform float lisere_px = 3.0;
+uniform bool lisere_interrompu = false;
 varying vec4 modulation;
 void vertex() {
 	modulation = COLOR;
@@ -175,8 +178,10 @@ void fragment() {
 		c.rgb = mix(c.rgb, t, blanc * os_force);
 		if (lisere > 0.0 && c.a > 0.5) {
 			vec2 dir = normalize(source_px - UV * taille_px + vec2(0.001));
-			float voisin = texture(TEXTURE, uv + dir * 3.0 / taille_px).a;
-			c.rgb += source_couleur.rgb * lisere * (1.0 - voisin) * os_force;
+			float voisin = texture(TEXTURE, uv + dir * lisere_px / taille_px).a;
+			// Interrompu (règle salle sombre, DA 02/12) : tronçons de 7 px.
+			float troncon = lisere_interrompu ? step(0.35, fract(sin(floor(UV.y * taille_px.y / 7.0) * 12.9898) * 43758.5453)) : 1.0;
+			c.rgb += source_couleur.rgb * lisere * (1.0 - voisin) * os_force * troncon;
 		}
 	}
 	COLOR = vec4(mix(c.rgb, voile.rgb, force), c.a) * modulation;
@@ -2129,8 +2134,11 @@ static func _regler_accord(m: ShaderMaterial, acc: Dictionary, b: Dictionary) ->
 	m.set_shader_parameter("accord", acc.accord)
 	m.set_shader_parameter("accord_force", float(b.get("accord_force", 0.5)))
 	m.set_shader_parameter("plafond", float(acc.plafond) * float(b.get("plafond_marge", 1.0)))
-	m.set_shader_parameter("source_couleur", acc.get("source_couleur", Color.WHITE))
+	m.set_shader_parameter("source_couleur", Color(String(b.lisere_couleur)) if b.has("lisere_couleur") else acc.get("source_couleur", Color.WHITE))
 	m.set_shader_parameter("lisere", float(b.get("lisere", 0.25)) if acc.get("source_px", Vector2(-1, -1)).x >= 0.0 else 0.0)
+	if m.shader == _shader_foule:
+		m.set_shader_parameter("lisere_px", float(b.get("lisere_px", 3.0)))
+		m.set_shader_parameter("lisere_interrompu", bool(b.get("lisere_interrompu", false)))
 
 
 ## Figurant d'Astartes en sprite posé dans un décor : même accord, liseré vers la clé.

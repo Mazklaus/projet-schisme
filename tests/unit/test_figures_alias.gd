@@ -179,3 +179,19 @@ func test_sefa_agenouiller_fondu_vers_l_image_peinte() -> void:
 	r.scale.x = -1.0
 	r.jouer_geste("agenouiller")
 	assert_lt(im.scale.x, 0.0)
+
+
+func test_vaskar_accroupir_image_a_l_echelle_du_rig() -> void:
+	# GD 02/12 (pont, « Vaskar sort du rang et s'accroupit ») : image de CA1 x0,455 = pixels du rig.
+	var r := RigPersonnage.charger("res://assets/personnages/vaskar/pied")
+	assert_not_null(r)
+	add_child_autofree(r)
+	assert_true(r.images_pose.has("accroupir"))
+	var im: Sprite2D = r.images_pose.accroupir
+	assert_almost_eq(absf(im.scale.x), 0.455, 0.01)
+	var v := im.get_node_or_null("Visage") as Sprite2D
+	assert_not_null(v, "DA 02/12 : calque visage tiré du masque, hors accord os")
+	assert_true(v.has_meta("visage"))
+	assert_true(r.jouer_geste("accroupir"))
+	r.avancer(1.0)
+	assert_almost_eq(im.modulate.a, 1.0, 0.01)

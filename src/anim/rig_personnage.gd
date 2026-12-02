@@ -218,6 +218,7 @@ static func appliquer_choix(d: Dictionary, choix: Dictionary) -> Dictionary:
 func construire(d: Dictionary, dossier: String) -> void:
 	perso = StringName(d.get("perso", ""))
 	# Côté vers lequel regarde tete_face (« g » / « d ») : figures { "regard": … } des fiches LD.
+	set_meta("vue_rig", String(d.get("vue", "")))
 	if d.has("regard_tete_face"):
 		set_meta("regard_tete_face", String(d.regard_tete_face))
 	# Lumière de la scène déjà peinte dans les pièces : IntegrationFigure ne fait pas l'accord de
@@ -334,6 +335,9 @@ func construire(d: Dictionary, dossier: String) -> void:
 			im.position = -sol * k
 			im.visible = false
 			im.set_meta("fondu_s", float(pd.get("fondu_s", 0.35)))
+			var visage := _visage_de_pose(im.texture, dossier, pd)
+			if visage:
+				im.add_child(visage)
 			add_child(im)
 			images_pose[String(g)] = im
 	var calques: Dictionary = d.get("calques", {})
@@ -911,3 +915,42 @@ func _clignement(ferme: bool) -> void:
 ## Hauteur de la figure au repos (px source), pour l'échelle en jeu.
 func hauteur() -> float:
 	return _hauteur
+
+
+## « masque_visage » d'une image de pose (même cadre, blanc = visage) : calque du visage seul,
+## posé sur l'image, que l'intégration sort de l'accord os comme la pièce tête (DA 02/12, Vaskar
+## accroupi ; pas d'exclusion par teinte, qui prendrait les ors et le cuir).
+static func _visage_de_pose(tex: Texture2D, dossier: String, pd: Dictionary) -> Sprite2D:
+	if not pd.has("masque_visage") or tex == null:
+		return null
+	var chemin := dossier.path_join(String(pd.masque_visage))
+	if not (ResourceLoader.exists(chemin) or FileAccess.file_exists(chemin)):
+		return null
+	var img := tex.get_image()
+	var m := (_texture(chemin) as Texture2D).get_image()
+	if img == null or m == null:
+		return null
+	img = img.duplicate()
+	m = m.duplicate()
+	for im in [img, m]:
+		if im.is_compressed():
+			im.decompress()
+		im.clear_mipmaps()
+	img.convert(Image.FORMAT_RGBA8)
+	if m.get_size() != img.get_size():
+		m.resize(img.get_width(), img.get_height(), Image.INTERPOLATE_BILINEAR)
+	for y in img.get_height():
+		for x in img.get_width():
+			var c := img.get_pixel(x, y)
+			if c.a <= 0.0:
+				continue
+			var k := m.get_pixel(x, y)
+			c.a *= k.r * k.a
+			img.set_pixel(x, y, c)
+	img.generate_mipmaps()
+	var v := Sprite2D.new()
+	v.name = "Visage"
+	v.texture = ImageTexture.create_from_image(img)
+	v.centered = false
+	v.set_meta("visage", true)
+	return v
