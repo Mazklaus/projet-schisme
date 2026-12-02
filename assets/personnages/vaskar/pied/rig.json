@@ -377,5 +377,18 @@
     "couleur": "peinte (/mnt/project-files/etude-heresie/cA1/astartes_5b/vaskar_pied_5b_v1/peint)",
     "normales": "Blender (espace caméra, OpenGL Y+)",
     "graine_retouche": 13
+  },
+  "poses_image": {
+    "accroupir": {
+      "fichier": "pose_accroupi.png",
+      "sol_px": [
+        447.8,
+        823.7
+      ],
+      "px_par_m": 400,
+      "taille_m": 2.56,
+      "fondu_s": 0.35,
+      "_doc": "CA1 02/12 v2 (commande GD, pont d'embarquement, @geste accroupir) : genou droit au sol, buste penché, main droite vers les plaques ; une image, fondu depuis le rig debout, jamais de miroir. taille_m 2,56 = hauteur du rig (466 px) / (400 px/m x 0,455, echelle_vers_rig de CA1)."
+    }
   }
 }
