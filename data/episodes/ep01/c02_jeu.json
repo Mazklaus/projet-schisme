@@ -4,8 +4,8 @@
     "decor": "vs_quartiers_27",
     "pois": {
       "poi_trophees": [
-        380,
-        930
+        240,
+        940
       ],
       "poi_joueurs": [
         760,
@@ -16,14 +16,13 @@
         910
       ],
       "poi_krenn": [
-        1560,
-        940
+        1330,
+        950
       ]
     },
     "figurants": {
       "poi_joueurs": "frere_1",
-      "poi_rumeur": "frere_2",
-      "poi_krenn": "krenn"
+      "poi_rumeur": "frere_2"
     },
     "obligatoires": [
       "poi_krenn"
@@ -44,7 +43,19 @@
       880,
       1680,
       140
-    ]
+    ],
+    "props": {
+      "krenn": {
+        "nom": "krenn_assis",
+        "position": [
+          1540,
+          945
+        ],
+        "echelle": 1.8,
+        "_note": "LD 02/12 (demande DA) : Krenn assis au bolter v6 de CA1, au premier plan à droite, sur sa caisse devant le grand coffre ; il est tourné vers la gauche, d'où arrive Vaskar. Le point poi_krenn est à sa gauche."
+      }
+    },
+    "_note_points": "LD 02/12 : poi_trophees passe à (240, 940), à gauche du socle où les trophées sont peints (400 à 560, 600 à 710) ; Vaskar les regarde à droite. poi_krenn passe à (1330, 950), à gauche de Krenn assis."
   },
   "unification": {
     "decor": "terra_unification",
@@ -364,10 +375,10 @@
           "id": "vaskar",
           "perso": "vaskar",
           "de": [
-            600,
-            700
+            610,
+            755
           ],
-          "_point": "point de rig (GD 30/11) ; recalé par le LD le 30/11 après les quatre frères 5b au brasero : Vaskar et Dremm à gauche, face au brasero"
+          "_point": "LD 02/12 : à la profondeur de Dremm (760) ; à 700, la perspective le rendait de la taille des frères du brasero (« comme un enfant », DA)"
         },
         {
           "id": "dremm",
@@ -509,8 +520,8 @@
     "relisibles": true,
     "pois": {
       "poi_trophees": [
-        380,
-        930
+        240,
+        940
       ]
     },
     "declencheurs": [
@@ -523,7 +534,18 @@
         "max_s": 90,
         "noeud": "loge"
       }
-    ]
+    ],
+    "props": {
+      "krenn": {
+        "nom": "krenn_assis",
+        "position": [
+          1540,
+          945
+        ],
+        "echelle": 1.8,
+        "_note": "LD 02/12 : Krenn reste assis à sa place au retour libre (continuité avec la zone quartiers)."
+      }
+    }
   },
   "loge_entree": {
     "_note": "Marche dirigée (revue Game Designer validée GD, 30/11) ; LD 01/12 (base brasero, PR #180) : Vaskar paraît au seuil de la porte du fond (x 1420-1500, sol y 705) et fait deux pas vers la veillée, derrière les caisses de 30_table (leur dessus est sous ses pieds à l'écran). L'ancien départ (1800, 860) tombait dans la silhouette de 50_avant_plan et derrière les caisses.",

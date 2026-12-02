@@ -851,5 +851,28 @@
         "courbe": "douce"
       }
     ]
+  },
+  "trophees_plaque": {
+    "_note": "Ch. 2, poi_trophees (LD 02/12, demande DA) : les trophées du socle de gauche (crocs d'ork, lame xenos, bannière brûlée), Vaskar en amorce à gauche. Poussée lente. Sert aussi pour plaque_rangee.",
+    "decor": "vs_quartiers_27",
+    "sequence": [
+      {
+        "position": [
+          520,
+          650
+        ],
+        "zoom": 2.2,
+        "duree": 0
+      },
+      {
+        "position": [
+          500,
+          650
+        ],
+        "zoom": 2.4,
+        "duree": 5.0,
+        "courbe": "lineaire"
+      }
+    ]
   }
 }
