@@ -2461,7 +2461,8 @@ func _construire_ecran_fin(titre: String, rappel: String) -> Control:
 			b.custom_minimum_size = Vector2(290, 62)
 			StyleBoxCartouche.habiller(b)
 			var s: Dictionary = annonce.suivant
-			b.pressed.connect(func(): Jeu.aller_au_chapitre(s.episode, s.chapitre))
+			# Règle d'import (Lead, #281) : état par défaut de l'épisode, choix repris, sauvegarde.
+			b.pressed.connect(func(): Jeu.continuer_episode(s.episode))
 			boutons.add_child(b)
 	return centre
 
