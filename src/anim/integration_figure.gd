@@ -139,6 +139,9 @@ uniform float cle_ombre = 0.0;
 uniform float cle_pic = 0.30;
 // Largeur du liseré en px de pièce (2 par défaut ; plus large pour une figure petite à l'écran).
 uniform float cle_rim_px = 2.0;
+// Part du liseré ramenée à la teinte de cle_couleur à luminance égale (0 = addition pure : sur l'os
+// clair, l'ambre ajouté sortait presque blanc, DA 02/12 Dremm à l'aube).
+uniform float cle_rim_teinte = 0.0;
 const float TETE_RELEVE = 0.04;
 // Liseré de la clé, ajouté au fragment : la passe light() ne doit pas le rééclairer (pic doré).
 varying vec3 v_rim;
@@ -248,6 +251,13 @@ void fragment() {
 		float l_base = dot(COLOR.rgb / comp_canvas, vec3(0.2126, 0.7152, 0.0722));
 		float marge = max(cle_pic - l_base, 0.0) / max(l_vue - l_base, 1e-4);
 		v_rim = ajout * min(marge, 1.0);
+		if (cle_rim_teinte > 0.0 && rim > 0.0) {
+			vec3 res = COLOR.rgb + v_rim;
+			vec3 cc = cle_couleur * comp_canvas;
+			vec3 teinte = dot(res, vec3(0.2126, 0.7152, 0.0722)) * cc / max(dot(cc, vec3(0.2126, 0.7152, 0.0722)), 1e-4);
+			res = mix(res, teinte, cle_rim_teinte * clamp(rim / max(cle_rim, 1e-4), 0.0, 1.0));
+			v_rim = res - COLOR.rgb;
+		}
 		COLOR.rgb += v_rim;
 	}
 }
@@ -414,6 +424,7 @@ static func cle_figures(d: Decor25D) -> Dictionary:
 			"ombre_contact": float(f.get("ombre_contact", 1.0)),
 			"pic": float(f.get("pic", 0.30)),
 			"rim_px": float(f.get("rim_px", 2.0)),
+			"rim_teinte": float(f.get("rim_teinte", 0.0)),
 			# Accord de l'armure des Astartes (DA 01/12, Vaskar de dos) : part tirée vers « teinte »
 			# (os), à la valeur de chaque pixel × « valeur », et plafond de saturation.
 			"accord": float(f.get("accord", 0.0)),
@@ -495,6 +506,7 @@ func _preparer() -> void:
 		materiau.set_shader_parameter("cle_rim", _cle.rim)
 		materiau.set_shader_parameter("cle_pic", _cle.pic)
 		materiau.set_shader_parameter("cle_rim_px", float(_cle.get("rim_px", 2.0)))
+		materiau.set_shader_parameter("cle_rim_teinte", float(_cle.get("rim_teinte", 0.0)))
 		materiau.set_shader_parameter("cle_couleur", Vector3(cc.r, cc.g, cc.b))
 		_serrer_ombre_contact(float(_cle.ombre_contact))
 	if ombre_portee == null:
