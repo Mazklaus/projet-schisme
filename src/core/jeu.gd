@@ -46,6 +46,24 @@ func importer(emplacement: int, id_episode: String, id_chapitre := "") -> bool:
 	return true
 
 
+## Passe à l'épisode suivant en gardant les choix de la partie en cours (même règle que
+## l'import d'une sauvegarde : état par défaut de l'épisode, puis les drapeaux de la partie,
+## sans les clés locales des autres épisodes). La partie est sauvegardée au nouveau départ.
+func continuer_episode(id_episode: String) -> void:
+	var ep := Catalogue.episode(id_episode)
+	if ep.is_empty():
+		push_error("Épisode inconnu : " + id_episode)
+		return
+	var drapeaux := etat_defaut(id_episode)
+	var prefixe := id_episode.get_slice("_", 0) + "_"
+	for cle in etat.drapeaux:
+		if not RegEx.create_from_string("^ep[0-9]{2,3}_").search(cle) or cle.begins_with(prefixe):
+			drapeaux[cle] = etat.drapeaux[cle]
+	etat.drapeaux = drapeaux
+	aller_au_chapitre(id_episode, ep.chapitres[0].id)
+	sauver()
+
+
 ## Drapeaux de data/episodes/<id>/etat_defaut.json, ou de data/episodes/epNN/ (préfixe de
 ## l'id) tant que l'épisode n'a pas son dossier ; {} si absent.
 static func etat_defaut(id_episode: String) -> Dictionary:

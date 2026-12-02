@@ -1,0 +1,164 @@
+{
+ "_doc": "Lead 02/12, maquette jouable (programme du GD) : zones reprises de la composition du LD (episode-02/mise-en-scene/02-composition-decors.md) ; points sans position chez le LD placés par le Lead, à recaler au playtest.",
+ "fausse_terra": {
+  "decor": "vs_salle_briefing",
+  "depart": [
+   300,
+   960
+  ],
+  "limites": [
+   240,
+   900,
+   1300,
+   100
+  ],
+  "pois": {
+   "poi_oculus": [
+    600,
+    940
+   ],
+   "poi_krenn_briefing": [
+    450,
+    950
+   ],
+   "poi_frere_sejanus": [
+    1191,
+    900
+   ],
+   "poi_dremm_briefing": [
+    1400,
+    950
+   ]
+  },
+  "obligatoires": [
+   "poi_dremm_briefing"
+  ],
+  "declencheurs": [
+   {
+    "apres": [],
+    "max_s": 150,
+    "noeud": "poi_dremm_briefing"
+   }
+  ],
+  "props": {
+   "dremm": {
+    "nom": "dremm",
+    "position": [
+     815,
+     922
+    ]
+   }
+  },
+  "_points": "Playtest GD 02/12 : obligatoire replacé au bout du chemin (règle §2 des synthèses), sinon les points au-delà sont perdus quand il lance la suite."
+ },
+ "assaut_palais": {
+  "decor": "palais_6319",
+  "depart": [
+   200,
+   900
+  ],
+  "limites": [
+   140,
+   820,
+   1600,
+   120
+  ],
+  "pois": {
+   "poi_fresque": [
+    430,
+    900
+   ],
+   "poi_fontaine": [
+    760,
+    880
+   ],
+   "poi_bibliotheque": [
+    1000,
+    860
+   ],
+   "poi_frere_orvane": [
+    1150,
+    870
+   ],
+   "poi_vox_dixieme": [
+    1300,
+    840
+   ],
+   "poi_garde": [
+    1411,
+    860
+   ],
+   "garde_apparat": [
+    1560,
+    860
+   ]
+  },
+  "obligatoires": [
+   "poi_garde",
+   "garde_apparat"
+  ],
+  "declencheurs": [
+   {
+    "apres": [
+     "poi_garde",
+     "garde_apparat"
+    ],
+    "max_s": 2,
+    "noeud": "tour"
+   },
+   {
+    "apres": [],
+    "max_s": 300,
+    "noeud": "tour"
+   }
+  ],
+  "_note_garde": "petit choix du garde : point « garde_apparat » juste après le garde mort (Lead, à revoir au playtest)"
+ },
+ "soir_trone": {
+  "decor": "palais_salle_trone",
+  "depart": [
+   460,
+   960
+  ],
+  "limites": [
+   400,
+   880,
+   1440,
+   120
+  ],
+  "pois": {
+   "poi_trone": [
+    715,
+    900
+   ],
+   "poi_fenetre_ville": [
+    1250,
+    900
+   ],
+   "poi_couronne": [
+    1611,
+    962
+   ]
+  },
+  "obligatoires": [
+   "poi_couronne"
+  ],
+  "declencheurs": [
+   {
+    "apres": [],
+    "max_s": 150,
+    "noeud": "poi_couronne"
+   }
+  ],
+  "props": {
+   "dremm": {
+    "nom": "dremm",
+    "position": [
+     987,
+     801
+    ]
+   }
+  },
+  "_points": "Playtest GD 02/12 : obligatoire replacé au bout du chemin (règle §2 des synthèses), sinon les points au-delà sont perdus quand il lance la suite."
+ }
+}

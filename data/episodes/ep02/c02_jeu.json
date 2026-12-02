@@ -1,0 +1,162 @@
+{
+ "_doc": "Lead 02/12, maquette jouable (programme du GD) : zones reprises de la composition du LD (episode-02/mise-en-scene/02-composition-decors.md) ; points sans position chez le LD placés par le Lead, à recaler au playtest.",
+ "forteresse": {
+  "decor": "whisperheads",
+  "depart": [
+   250,
+   1030
+  ],
+  "limites": [
+   200,
+   600,
+   1400,
+   440
+  ],
+  "pois": {
+   "poi_fanal": [
+    520,
+    900
+   ],
+   "poi_auspex": [
+    700,
+    790
+   ],
+   "poi_cairn": [
+    900,
+    800
+   ],
+   "poi_frere_venn": [
+    800,
+    820
+   ],
+   "poi_brouillard": [
+    1100,
+    700
+   ],
+   "poi_venn": [
+    1440,
+    640
+   ]
+  },
+  "obligatoires": [
+   "poi_venn"
+  ],
+  "declencheurs": [
+   {
+    "apres": [],
+    "max_s": 240,
+    "noeud": "poi_venn"
+   }
+  ],
+  "props": {
+   "venn": {
+    "nom": "venn",
+    "position": [
+     1440,
+     612
+    ]
+   }
+  },
+  "_note_pente": "zone en pente à faire (Lead) : pour l'instant un rectangle"
+ },
+ "version_officielle": {
+  "decor": "vs_quartiers_27",
+  "depart": [
+   200,
+   960
+  ],
+  "limites": [
+   120,
+   880,
+   1680,
+   140
+  ],
+  "pois": {
+   "poi_trophees": [
+    380,
+    930
+   ],
+   "poi_krenn": [
+    1680,
+    940
+   ],
+   "poi_frere_rumeur": [
+    1100,
+    930
+   ],
+   "poi_couchette_venn": [
+    1500,
+    940
+   ]
+  },
+  "obligatoires": [
+   "poi_krenn"
+  ],
+  "declencheurs": [
+   {
+    "apres": [],
+    "max_s": 150,
+    "noeud": "poi_krenn"
+   }
+  ],
+  "conditions": {
+   "poi_couchette_venn": "choix_ep02_venn != 2"
+  },
+  "props": {
+   "krenn": {
+    "nom": "krenn",
+    "position": [
+     900,
+     900
+    ]
+   }
+  },
+  "_points": "Playtest GD 02/12 : obligatoire replacé au bout du chemin (règle §2 des synthèses), sinon les points au-delà sont perdus quand il lance la suite."
+ },
+ "sefa_voix": {
+  "decor": "vs_quartiers_sefa",
+  "depart": [
+   1250,
+   760
+  ],
+  "limites": [
+   700,
+   700,
+   600,
+   80
+  ],
+  "pois": {
+   "poi_sefa": [
+    821,
+    760
+   ],
+   "poi_plaques_sefa": [
+    950,
+    740
+   ],
+   "poi_hublot_sefa": [
+    1180,
+    720
+   ]
+  },
+  "obligatoires": [
+   "poi_sefa"
+  ],
+  "declencheurs": [
+   {
+    "apres": [],
+    "max_s": 120,
+    "noeud": "poi_sefa"
+   }
+  ],
+  "props": {
+   "sefa": {
+    "nom": "sefa",
+    "position": [
+     821,
+     743
+    ]
+   }
+  }
+ }
+}

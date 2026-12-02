@@ -1,0 +1,20 @@
+{
+ "methode": "A",
+ "auteur": "TP4",
+ "date": "2026-12-02T10:30:00",
+ "sortie": "00_exterieur_orbite.png (4k/ : img2img agrandi x2, étoiles repeintes en 4k)",
+ "force": 0.6,
+ "profondeur": "prof.png de planete.py (sphère, blanc = proche), carte de profondeur du retoucheur en contrôle",
+ "base_blender": "planete.py : sphère Orvane (albédo procédural océans gris-bleu / terres ocre / bandes de nuages), soleil az -60° él 25°, caméra ortho calée en pixels (centre 1866,1265, R 835 px) ; composer_ext.py : fond spatial, liseré d'atmosphère bleu",
+ "reglages": {
+  "force": 0.6,
+  "controle": 0.5,
+  "graine": 13,
+  "invite": "oil painting, the planet Orvane seen from high orbit, a vast curved limb with a thin glowing blue atmosphere, grey-blue oceans, dark ochre continents, pale streaks of cloud, deep black space, grimdark science fiction matte painting, painterly brushstrokes, muted",
+  "negatif": "text, letters, symbols, cross, starburst, lens flare, spikes, logo, spaceship, station, moon, rings"
+ },
+ "post": "etoiles.py : points ronds de 1 à 2 px, sans aigrettes ni croix, hors du disque",
+ "outils": "avant_tp4_exterieurs_2026-12-02/outils/",
+ "sauvegarde": "avant_tp4_exterieurs_2026-12-02/",
+ "statut": "à valider DA"
+}

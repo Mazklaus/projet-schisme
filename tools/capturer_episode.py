@@ -185,6 +185,10 @@ def inventaire(ep, racine=RACINE):
 
     gp = charger(racine / "data" / "episodes" / ep / "gros_plans.json") or {}
     persos = racine / "assets" / "personnages"
+    sys.path.insert(0, str(racine / "tools" / "ci"))
+    from verifier_episode import dossier_buste, index_locuteurs
+    reg = (charger(racine / "data" / "personnages.json") or {}).get("personnages", {})
+    locuteurs = index_locuteurs(reg)
     for s in gp.get("scenes", []) if isinstance(gp, dict) else []:
         fond = s.get("decor")
         if not fond:
@@ -195,9 +199,9 @@ def inventaire(ep, racine=RACINE):
             continue
         etats = [s["etat"]] if s.get("etat") else (etats or [""])
         for perso, cote in sorted(s.get("cotes", {}).items()):
-            dossier = persos / perso.lower()
+            dossier = persos / dossier_buste(reg, locuteurs, perso)
             if not (list(dossier.glob(f"buste_{cote}_*.png")) or (dossier / "buste.png").is_file()):
-                manques.append(f"gros plan {fond} : pas de buste {cote} pour {perso}")
+                manques.append(f"gros plan {fond} : pas de buste {cote} pour {perso} (assets/personnages/{dossier.name}/)")
                 continue
             for etat in etats:
                 scene = dict(s, etat=etat) if etat else dict(s)
@@ -254,12 +258,24 @@ def ecart(a, b):
     return sum(ImageStat.Stat(ImageChops.difference(a, b)).mean) / 3
 
 
-def build_precedente(dossier_captures, build):
-    autres = sorted(d.name for d in Path(dossier_captures).iterdir()
-                    if d.is_dir() and d.name != build and (d / "index.json").is_file()
-                    and (any(d.glob("*.jpg")) or any(d.glob("[!p]*.png")))) \
-        if Path(dossier_captures).is_dir() else []
-    return autres[-1] if autres else None
+BUILD = re.compile(r"^\d{8}-\d{4}_")
+
+
+def build_precedente(dossier_captures, build, episode=None):
+    """Build de référence : la plus récente build datée (AAAAMMJJ-HHMM_sha) du même épisode, avec des images.
+    Les dossiers d'essai versionnés (test_err2, civ_a…) ne servent jamais de référence : « test_* » se
+    classait après les dates et faussait toutes les planches avant/après."""
+    if not Path(dossier_captures).is_dir():
+        return None
+    autres = []
+    for d in Path(dossier_captures).iterdir():
+        if not (d.is_dir() and d.name != build and BUILD.match(d.name) and (d / "index.json").is_file()
+                and (any(d.glob("*.jpg")) or any(d.glob("[!p]*.png")))):
+            continue
+        if episode and (charger(d / "index.json") or {}).get("episode", episode) != episode:
+            continue
+        autres.append(d.name)
+    return max(autres) if autres else None
 
 
 def image_de(dossier, ident):
@@ -395,7 +411,7 @@ def main(argv=None):
     captures = racine / "qa" / "captures"
     dossier = captures / build
     dossier.mkdir(parents=True, exist_ok=True)
-    reference = a.reference or build_precedente(captures, build)
+    reference = a.reference or build_precedente(captures, build, a.episode)
     with tempfile.TemporaryDirectory() as tmp:
         echecs = rendre(travaux, tmp, trouver_godot(a.godot), racine)
         for t in travaux:

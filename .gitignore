@@ -6,3 +6,5 @@ __pycache__/
 # Builds de captures (tools/capturer_episode.py) : locales ; seules les captures gardées par la DA
 # (qa/captures/<id>.jpg, option --garder) sont versionnées.
 /qa/captures/*/
+# Concordances image-narration (tools/concordance_episode.py) : locales, publiées dans qa-suivi/concordance/
+/qa/concordance/

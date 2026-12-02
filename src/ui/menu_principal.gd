@@ -1,15 +1,25 @@
 extends Control
-## Menu titre (maquette UI v0.1, écran 7, validée par la DA le 27/11) : le Triomphe d'Ullanor
-## vivant en fond (calques figés de l'essai 18, sans Vaskar ni Dremm : retour DA), poussée lente
-## de la caméra, poussière qui dérive, voile sombre à gauche ; titre « SCHISME » et menu en
-## capitales romaines, focus au losange d'or. « Archives » ouvre les emplacements de sauvegarde.
+## Menu titre (maquette UI v0.1, écran 7, validée par la DA le 27/11) : Orvane à l'aube, image
+## peinte de l'ép. 1, en fond vivant (fumées, flotte qui dérive ; brief DA du 02/12 : sans rig,
+## sans porteur ni hololithe, toit vide gardé), poussée lente vers la citadelle, poussière qui
+## dérive, voile sombre à gauche ; titre « SCHISME » et menu en capitales romaines, focus au
+## losange d'or. « Archives » ouvre les emplacements de sauvegarde.
 
-const DECOR_FOND := "ullanor"
-## Calques retirés du fond (premiers plans encore en maquette, retour DA).
-const CALQUES_EXCLUS := ["vaskar", "dremm", "avant_plan"]
-## Poussée de la caméra : zoom 1,00 → 1,04 en 40 s, puis retour (aller-retour sans fin).
-const POUSSEE_ZOOM := 1.04
+const DECOR_FOND := "orvane_aube"
+const ETAT_FOND := "a_l_heure"
+## Calques retirés du fond (personnages et hololithe, brief DA du 02/12).
+const CALQUES_EXCLUS := ["vaskar", "dremm", "porteur", "hololithe", "avant_plan"]
+## Poussée de la caméra vers la citadelle : zoom 1,00 → 1,08 en 40 s, puis retour (aller-retour).
+const POUSSEE_ZOOM := 1.08
 const POUSSEE_S := 40.0
+## Point visé en fin de poussée, en pixels du décor (citadelle au tiers droit).
+const CIBLE_POUSSEE := Vector2(1060, 520)
+## Ton os/ambre du titre (brief DA : ombre douce, pas de contour dur).
+const TON_TITRE := Color("#E2C88E")
+## Le titre s'arrête avant le donjon de la citadelle (x ≈ 840 à zoom 1).
+const TAILLE_TITRE := 104
+## Couches de l'ombre diffuse du titre.
+const OMBRE_TITRE_PAS := 5
 
 ## Le raccourci de lancement ne sert qu'une fois : un retour au menu affiche le menu.
 static var _raccourci_utilise := false
@@ -95,9 +105,12 @@ func _construire_fond() -> void:
 	monde.name = "Fond"
 	add_child(monde)
 	decor = Decor25D.new()
-	decor.name = "Ullanor"
+	decor.name = "Fond"
 	decor.id_decor = DECOR_FOND
 	monde.add_child(decor)
+	if decor.etats.has(ETAT_FOND):
+		decor.appliquer_etat(ETAT_FOND)
+	_liberer_zone_titre()
 	for c in decor.calques:
 		var n := String(c.name).to_lower()
 		for x in CALQUES_EXCLUS:
@@ -109,10 +122,10 @@ func _construire_fond() -> void:
 	monde.add_child(camera)
 	camera.enabled = true
 	camera.make_current()
-	# Poussée lente vers le dais, un peu à droite du centre (le titre occupe la gauche).
+	# Poussée lente vers la citadelle, à droite du centre (le titre occupe la gauche).
 	var t := create_tween().set_loops()
 	t.tween_property(camera, "zoom", Vector2.ONE * POUSSEE_ZOOM, POUSSEE_S).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	t.parallel().tween_property(camera, "position", centre + Vector2(40, -6), POUSSEE_S).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	t.parallel().tween_property(camera, "position", _cible_poussee(centre), POUSSEE_S).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	t.tween_property(camera, "zoom", Vector2.ONE, POUSSEE_S).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	t.parallel().tween_property(camera, "position", centre, POUSSEE_S).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	var soleil := PostSoleil.new()
@@ -141,6 +154,32 @@ func _construire_fond() -> void:
 	p.color_ramp = rampe
 	p.z_index = 100
 	monde.add_child(p)
+
+
+## Zone du titre et du menu, en pixels du décor à zoom 1.
+const ZONE_TITRE := Rect2(120, 200, 800, 560)
+
+
+## Un transport qui s'arrête derrière le titre y resterait collé (DA 02/12) : au menu, ceux dont
+## le point d'arrêt ou de retour tombe dans la zone du titre traversent l'image sans s'arrêter.
+func _liberer_zone_titre() -> void:
+	for s in decor.find_children("Vaisseau_*", "Sprite2D", true, false):
+		var v: Dictionary = (s.get_meta("vol") as Dictionary).duplicate()
+		var t: Texture2D = (s.texture as CanvasTexture).diffuse_texture
+		var change := false
+		for cle in ["arret_x", "retour_x"]:
+			if v.get(cle) != null and ZONE_TITRE.intersects(Rect2(Vector2(float(v[cle]), float(v.coin_px[1])), t.get_size())):
+				v[cle] = null
+				change = true
+		if change:
+			s.set_meta("vol", v)
+
+
+## Centre de la caméra en fin de poussée : vers la citadelle, sans sortir du cadre du décor.
+func _cible_poussee(centre: Vector2) -> Vector2:
+	var demi := centre * (1.0 - 1.0 / POUSSEE_ZOOM)
+	var c := CIBLE_POUSSEE * decor.taille / Vector2(1920, 1080) if decor.taille != Vector2.ZERO else CIBLE_POUSSEE
+	return Vector2(clampf(c.x, centre.x - demi.x, centre.x + demi.x), clampf(c.y, centre.y - demi.y, centre.y + demi.y))
 
 
 func _construire_voiles() -> void:
@@ -172,13 +211,20 @@ func _construire_titre() -> void:
 	vb.name = "Titre"
 	vb.position = Vector2(150, 230)
 	vb.add_theme_constant_override("separation", 8)
-	var t := StyleSchisme.label("SCHISME", StyleSchisme.titre(700), 132, StyleSchisme.OR_CLAIR, 0.12)
-	# Gravure : lumière dessus, ombre portée profonde.
-	t.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.75))
-	t.add_theme_constant_override("shadow_offset_y", 6)
-	t.add_theme_constant_override("shadow_outline_size", 18)
-	t.add_theme_color_override("font_outline_color", Color("#3B2E14"))
-	t.add_theme_constant_override("outline_size", 2)
+	var t := StyleSchisme.label("SCHISME", StyleSchisme.titre(700), TAILLE_TITRE, TON_TITRE, 0.12)
+	# Ombre douce, sans contour dur (brief DA du 02/12).
+	# Ombre diffuse (DA 02/12) : décalage 2 px, flou ~14 px, noir à 50 % au plus. L'ombre d'un
+	# Label est un contour plein (relief dur) : on empile des contours de plus en plus larges et
+	# de plus en plus pâles derrière le titre, ce qui donne un dégradé doux.
+	for i in OMBRE_TITRE_PAS:
+		var o := StyleSchisme.label("SCHISME", StyleSchisme.titre(700), TAILLE_TITRE, Color(0, 0, 0, 0.0), 0.12)
+		o.add_theme_constant_override("outline_size", 4 + i * 6)
+		o.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.11))
+		o.set_anchors_preset(Control.PRESET_FULL_RECT)
+		o.position = Vector2(0, 2)
+		o.show_behind_parent = true
+		o.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		t.add_child(o)
 	vb.add_child(t)
 	var st := StyleSchisme.label("L'HÉRÉSIE D'HORUS", StyleSchisme.titre(500), 26, StyleSchisme.MARBRE, 0.52)
 	vb.add_child(st)

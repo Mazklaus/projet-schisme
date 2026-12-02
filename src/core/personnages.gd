@@ -39,3 +39,28 @@ static func borner(cle: String, valeur: Variant) -> Variant:
 	if cle.begins_with("trait_"):
 		return clampi(valeur, TRAIT_MIN, TRAIT_MAX)
 	return valeur
+
+
+static var _par_locuteur: Dictionary = {}
+
+
+## Fiche du registre d'un locuteur (« FRÈRE 3 », « Dremm », « dremm ») : par sa clé, sinon par
+## les « locuteurs » d'une fiche (rôles génériques : un frère de la 27e). "" si inconnu.
+static func cle_du_locuteur(locuteur: String) -> String:
+	var l := locuteur.strip_edges().to_lower()
+	if registre().has(l):
+		return l
+	if _par_locuteur.is_empty():
+		for cle in registre():
+			for nom in registre()[cle].get("locuteurs", []):
+				_par_locuteur[String(nom).strip_edges().to_lower()] = cle
+	return _par_locuteur.get(l, "")
+
+
+## Dossier des bustes d'un locuteur sous assets/personnages/ : « buste » de sa fiche, sa clé,
+## sinon son nom en minuscules (comme avant le registre).
+static func dossier_buste(locuteur: String) -> String:
+	var cle := cle_du_locuteur(locuteur)
+	if cle.is_empty():
+		return locuteur.to_lower()
+	return String(registre()[cle].get("buste", cle))

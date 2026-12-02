@@ -1,0 +1,61 @@
+{
+  "plan": "murder_campagne",
+  "episode": 2,
+  "chapitres": [
+    3
+  ],
+  "etats": [
+    "jour",
+    "soir"
+  ],
+  "description": "Murder, la campagne commune : une tranchée de boue en diagonale, caillebotis, sacs de terre, une carapace vide servant d'abri au-delà du parapet, des épines brisées à l'horizon. Vaskar et Casse côte à côte, Luna Wolves et Blood Angels mêlés.",
+  "camera": {
+    "hauteur_m": 1.2,
+    "focale_px": 900,
+    "horizon_px": 470,
+    "note": "dans la tranchée, œil bas"
+  },
+  "lumieres": {
+    "ambiance": {
+      "type": "CanvasModulate",
+      "par_etat": {
+        "jour": "#9A8C90",
+        "soir": "#76666E"
+      }
+    }
+  },
+  "etats_detail": {
+    "jour": {
+      "canvas_modulate": "#9A8C90",
+      "lisere_51": "#D8D0E0",
+      "note": "campagne commune, jour couvert ; le blanc et le rouge côte à côte dans la boue"
+    },
+    "soir": {
+      "canvas_modulate": "#76666E",
+      "lisere_51": "#E8B8A0",
+      "note": "fin du jour (mot de I.V. sur le casque) ; même cadrage"
+    }
+  },
+  "valeurs_sous_1A1612_pct": {
+    "jour": 26.6,
+    "soir": 54.7
+  },
+  "calques": [
+    "00_ciel",
+    "10_horizon",
+    "20_tranchee (+normal)",
+    "gabarit_40_personnages (Vaskar, Casse, frères BA et LW)",
+    "50_avant_plan (+normal)",
+    "51_lisere (additif)",
+    "90_pluie (additif)"
+  ],
+  "cadre_px": [
+    1920,
+    1080
+  ],
+  "lieu": "Murder (un lieu, trois cadrages : murder_epines, murder_campagne, murder_ciel)",
+  "generateur": "cA2/murder_calques.py [--4k]",
+  "statut": "en revue DA",
+  "regle_xenos": "épines, carapaces et créatures INVENTÉES, aucune image en entrée ; aucun œil, aucun symbole",
+  "palette": "ciel #3A2632, orage #6A4A5A, épine #1E1614, chitine #4E3A2E, éclair #E8D8FF ; blanc LW et rouge BA en gabarits seulement"
+}

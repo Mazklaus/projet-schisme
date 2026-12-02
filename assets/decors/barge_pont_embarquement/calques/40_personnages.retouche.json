@@ -234,5 +234,11 @@
   "outil": "chaine-images/retouche/figurants_ep01/outils/plis_civils.py (1080 échelle 1, 4k échelle 2)",
   "sauvegarde": "calques/avant_tp4_plis_2026-12-01/",
   "tete_civil_a": "DA 01/12 : calotte grise remplacée par cheveux courts sombres à mèches, oreille, nuque peau dans la pénombre, col arrondi qui se détache (tete_civil_a.py, peint en 4k x4, 1080 réduit)"
- }
+ },
+ "methode": "A",
+ "sortie": "40_personnages.png (+ 4k/, 40_personnages_ombre.png)",
+ "force": 0.65,
+ "profondeur": "passes Blender de profondeur des figures (kit Astartes 5b, figurant_A.py pour les civils)",
+ "base_blender": "cA1/barge_pont_embarquement/rendu_pe.py (kit Astartes + kit_civil) ; civils A et B en méthode A par TP4 (figurant_A.py) ; Astartes 5b de TP2",
+ "note_tp4_2026-12-02": "champs de tête ajoutés : la fiche n'avait que « passes », le tableau ne la comptait pas"
 }

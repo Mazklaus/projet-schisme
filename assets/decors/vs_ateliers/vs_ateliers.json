@@ -1,0 +1,59 @@
+{
+  "plan": "vs_ateliers",
+  "episode": 2,
+  "chapitres": [
+    6
+  ],
+  "etats": [
+    "repeinte"
+  ],
+  "jeu": "@jeu",
+  "zone_marche": "pont entre les deux rangées de râteliers et le long des cuves (x -6..12, z 2..50)",
+  "description": "Vengeful Spirit, les ateliers : nef d'acier riveté à panneaux, voûte brisée, doubleaux d'or terni, conduites de peinture. Deux rangées de râteliers d'armures en oblique : au loin déjà vert d'eau, puis à moitié, près de nous encore blanc d'os. Cabines de peinture éclairées à froid sur le mur droit, avec leur brume ; cuves, coulures au sol, lumens suspendus. Serfs au travail et frères qui attendent (gabarits).",
+  "transition": "mixte : l'Œil peint sur l'épaulière de Vaskar (l.69) est un accessoire personnage (CA1), pas un décor",
+  "lumieres": {
+    "lumens": {
+      "type": "PointLight2D ×14",
+      "couleur": "#E8B060"
+    },
+    "cabines": {
+      "type": "PointLight2D ×3 froides + émissif 46_cabines",
+      "couleur": "#A8CCD0"
+    },
+    "brume": "35_brume_peinture, additif, à animer lentement"
+  },
+  "valeurs_sous_1A1612_pct": {
+    "repeinte": 12.7
+  },
+  "calques": [
+    "10_atelier (+ombre, +normal)",
+    "20_rateliers (+ombre, +normal)",
+    "35_brume_peinture (additif)",
+    "46_lumens (additif)",
+    "46_cabines (additif)",
+    "gabarit_40_personnages",
+    "50_avant_plan (pilier, 8 %)",
+    "51_lisere (additif)"
+  ],
+  "cadre_px": [
+    1920,
+    1080
+  ],
+  "camera": {
+    "position_m": [
+      -4.5,
+      1.75,
+      0.0
+    ],
+    "lacet_deg": 27,
+    "tangage_deg": -5,
+    "focale_px": 880,
+    "centre_px": [
+      960,
+      540
+    ]
+  },
+  "generateur": "cA2/ch4_calques.py [--4k]",
+  "statut": "VALIDÉ DA, 4k produits",
+  "ombrage": "chaque calque solide a son _ombre.png (multiply, ombrage de facettes et ombres portées) et son _normal.png (normales réelles des facettes, OpenGL Y+)"
+}

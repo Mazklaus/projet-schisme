@@ -20,6 +20,35 @@ CALQUES_MAX = 16
 NOM = re.compile(r"^\d{2}_[a-z0-9_]+\.png$")
 
 
+def calques_normalises(g):
+    """Même lecture que Decor25D.calques_de_fiche / calques_en_texte (fiches de CA2 de l'ép. 2) :
+    calques en texte, par cadrage ({etat: [textes]}) ou en réemploi (calques_reemployes)."""
+    c = g.get("calques")
+    if isinstance(c, dict):
+        c = [k for liste in c.values() for k in liste]
+    elif c is None and isinstance(g.get("calques_reemployes"), list):
+        remplaces = {m.group(1) for k in g.get("calques_ajoutes", []) for m in [re.search(r"remplace ([A-Za-z0-9_]+)", str(k))] if m}
+        c = []
+        for k in g["calques_reemployes"]:
+            m = re.match(r"^episode-[0-9]+/([A-Za-z0-9_]+)/calques/(.*)$", str(k))
+            if m and m.group(2).split(" ")[0] not in remplaces:
+                c.append(f"../{m.group(1)}/calques/{m.group(2)}")
+        c += list(g.get("calques_ajoutes", []))
+    sortie = []
+    for k in c or []:
+        if isinstance(k, dict):
+            sortie.append(k)
+            continue
+        m = re.match(r"^((?:\.\./[A-Za-z0-9_]+/calques/)?(?:[A-Za-z0-9_]+/)?[A-Za-z0-9_]+)", str(k))
+        if not m:
+            continue
+        nom = m.group(1)
+        if os.path.basename(nom).startswith(("gabarit_", "repere_")) or "ne pas rendre" in str(k):
+            continue
+        sortie.append({"fichier": f"{nom}.png" if nom.startswith("../") else f"calques/{nom}.png"})
+    return sortie
+
+
 def verifier_guide(dossier, chemin, g):
     """<plan>.json du guide de style de la DA (§6) : fichiers, _normal et _ombre à la bonne taille."""
     erreurs = []
@@ -27,7 +56,7 @@ def verifier_guide(dossier, chemin, g):
     cadre = g.get("cadre_px", g.get("resolution"))
     if not (isinstance(cadre, list) and len(cadre) == 2):
         return ["cadre_px absent ou invalide"]
-    for k in g.get("calques") or []:
+    for k in calques_normalises(g):
         f = k.get("fichier", "")
         p = os.path.join(dossier, f)
         if os.path.basename(f).startswith("gabarit_"):
