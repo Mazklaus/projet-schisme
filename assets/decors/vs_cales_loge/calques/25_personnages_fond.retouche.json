@@ -9,5 +9,9 @@
  "sortie": "25_personnages_fond.png",
  "contenu": "A accoudé casqué (583,802), B au gobelet (777,744), C frère de la loge qui parle (1071,747, figure la plus claire), D qui écoute (2,35 ; 6,90). Dremm n'y est plus : rig debout en (1010, 708), décision GD 02/12 18h03",
  "ombre": "25_personnages_fond_ombre.png (sous 25_personnages_fond)",
- "p90_vise": "A 0,30, B 0,24, C 0,34, D 0,20"
+ "p90_vise": "A 0,30, B 0,24, C 0,34, D 0,20",
+ "profondeur": "chaine-images/retouche/figures_scene_5b/vs_cales_loge_veillee/_profondeur_cercle/A_accoude_casque_prof_x3.png",
+ "profondeur_detail": "passes _prof Cycles x3 recadrées, une par figure (cadre dans *_cadre.json) : chaine-images/retouche/figures_scene_5b/vs_cales_loge_veillee/_profondeur_cercle/A_accoude_casque_prof_x3.png, chaine-images/retouche/figures_scene_5b/vs_cales_loge_veillee/_profondeur_cercle/B_gobelet_tete_nue_prof_x3.png, chaine-images/retouche/figures_scene_5b/vs_cales_loge_veillee/_profondeur_cercle/C_loge_parle_prof_x3.png, chaine-images/retouche/figures_scene_5b/vs_cales_loge_veillee/_profondeur_cercle/D_ecoute_profil_prof_x3.png",
+ "base_blender": "chaine-images/retouche/figures_scene_5b/vs_cales_loge_veillee/_profondeur_cercle/A_accoude_casque_neutre_x3.png (rendu neutre peint ; lumière : *_feu_x3.png ; scène _outils_cercle/scene_loge.py vs_cales_loge_cercle)",
+ "base_blender_detail": "chaine-images/retouche/figures_scene_5b/vs_cales_loge_veillee/_profondeur_cercle/A_accoude_casque_neutre_x3.png + A_accoude_casque_feu_x3.png, chaine-images/retouche/figures_scene_5b/vs_cales_loge_veillee/_profondeur_cercle/B_gobelet_tete_nue_neutre_x3.png + B_gobelet_tete_nue_feu_x3.png, chaine-images/retouche/figures_scene_5b/vs_cales_loge_veillee/_profondeur_cercle/C_loge_parle_neutre_x3.png + C_loge_parle_feu_x3.png, chaine-images/retouche/figures_scene_5b/vs_cales_loge_veillee/_profondeur_cercle/D_ecoute_profil_neutre_x3.png + D_ecoute_profil_feu_x3.png"
 }

@@ -9,5 +9,9 @@
  "sortie": "40_personnages.png",
  "contenu": "E de dos tête nue, bord gauche (372,924), dos au feu",
  "ombre": "40_personnages_ombre.png (sous 40_personnages)",
- "p90_vise": "E 0,14"
+ "p90_vise": "E 0,14",
+ "profondeur": "chaine-images/retouche/figures_scene_5b/vs_cales_loge_veillee/_profondeur_cercle/E_dos_tete_nue_prof_x3.png",
+ "profondeur_detail": "passes _prof Cycles x3 recadrées, une par figure (cadre dans *_cadre.json) : chaine-images/retouche/figures_scene_5b/vs_cales_loge_veillee/_profondeur_cercle/E_dos_tete_nue_prof_x3.png",
+ "base_blender": "chaine-images/retouche/figures_scene_5b/vs_cales_loge_veillee/_profondeur_cercle/E_dos_tete_nue_neutre_x3.png (rendu neutre peint ; lumière : *_feu_x3.png ; scène _outils_cercle/scene_loge.py vs_cales_loge_cercle)",
+ "base_blender_detail": "chaine-images/retouche/figures_scene_5b/vs_cales_loge_veillee/_profondeur_cercle/E_dos_tete_nue_neutre_x3.png + E_dos_tete_nue_feu_x3.png"
 }
