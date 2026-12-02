@@ -12,7 +12,7 @@
  },
  "base_blender": "/mnt/project-files/etude-heresie/chaine-images/retouche/milicien_rues/mort.py (caméra du décor ; Soldate de soldat_A.py couchée face contre le pavé, tête (938, 872), pieds (993, 940))",
  "4k": "agrandissement Lanczos ×2 du calque 1080",
- "statut": "à valider DA (captures en jeu des quatre états, chaine-images/retouche/milicien_rues/milicien_4etats_zoom2.jpg)",
+ "statut": "à valider DA (drapeau terni, retour plan serré ctl_29b)",
  "calque": "36_milicien",
  "sortie": "36_milicien.png",
  "etat_rendu": "aube",
@@ -21,6 +21,7 @@
   "drapeau_bande.py : bande blanc cassé du drapeau d'Orvane repeinte (l'img2img l'efface)",
   "calque_figurant.py flou 0,5 contraste 0,95",
   "ombre_blender.py : ombre portée Blender",
-  "retouche_da.py (DA 02/12) : ombre de contact serrée 4 px sous le contour et côté rue, pourpre du drapeau -15 % de saturation"
+  "retouche_da.py (DA 02/12) : ombre de contact serrée 4 px sous le contour et côté rue, pourpre du drapeau -15 % de saturation",
+  "drapeau_terni.py (DA 02/12, plan serré) : modulate local du drapeau vers le pourpre terni (saturation 0,6, valeur 0,72, bande 0,6) ; 4k refaite à l'échelle 2"
  ]
 }
