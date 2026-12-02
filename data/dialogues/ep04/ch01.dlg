@@ -1,14 +1,18 @@
-// Épisode 4, chapitre 1 « La Technocratie » : répliques, v0.1 (Narrative Designer, 27/11).
-// Structure : ep04-sequenciers.md v0.1. Clés : ep04-game-design.md v0.1 (numéro = place, défaut en dernier).
+// Épisode 4, chapitre 1 « La Technocratie » : répliques, v0.2 (Narrative Designer, 27/11, MAJ 02/12).
+// Structure : ep04-sequenciers.md v0.3. Clés : ep04-game-design.md v0.1 (numéro = place, défaut en dernier).
 // Horus ne tue personne à l'écran : la mort du Fabricator Consul reste hors champ (canon : sur son ordre).
 // Loken : seulement une rumeur chez les Dixièmes. La garde de la Brotherhood est anonyme.
+// MAJ 02/12 (pré-production v0.2) : @ambiance après chaque @decor, @geste, narrations que la mise en scène montrera
+// passées en « // MONTRER : », zones du Game Designer (gd-points-par-decor.md : 1a, 1b, 1c), reprises des ép. 1 à 3.
+// Voir episode-04/mise-en-scene/01-gestes-regards-coupes.md. Ambiances e4_* : à créer par le Sound Designer.
 
 // ================================================================ 0. L'archive
 === archive_ep04_ch1
 ~ ep04_pente = 0
 @decor archive
+@ambiance archive 1.5
 @plan archive_engrenage
-> Un engrenage de cuivre, noirci, gros comme une paume.
+// MONTRER : un engrenage de cuivre, noirci, gros comme une paume (plan archive_engrenage).
 @carton 5.5 004.M31. Une guerre pour une arme que personne n'a vue.
 -> pente_report
 
@@ -24,24 +28,27 @@
 ~ ep04_pente += -1
 -> audience
 
-// ================================================================ 1. L'audience
+// ================================================================ 1. L'audience (scène dirigée)
 === audience
 @decor vs_salle_audience
+@ambiance e4_salle_audience 2
 @plan audience_loin
-> La délégation de la Technocratie auretienne. Des armures de cuivre, des visages fiers.
-> Au fond de la salle, très loin, le Maître de Guerre, sur son trône d'apparat.
+// MONTRER : la délégation de la Technocratie auretienne ; des armures de cuivre, des visages fiers (la Brotherhood).
+// MONTRER : au fond de la salle, très loin, le Maître de Guerre sur son trône d'apparat.
 -> audience_dedans [si choix_ep03_pente == 1]
 -> audience_porte [si choix_ep03_pente == 3]
 // Défaut (lisière) : Vaskar est dans la coursive, il voit la salle par la porte.
-> Vaskar est dans la coursive. Par la porte, il voit le Consul s'incliner.
+// MONTRER : Vaskar dans la coursive ; par la porte, le Consul qui s'incline (plan audience_porte).
 -> salle_videe
 
 === audience_dedans
-> La 27e forme la garde d'honneur. Vaskar est à vingt pas du trône.
+// MONTRER : la 27e forme la garde d'honneur ; Vaskar est à vingt pas du trône.
+@geste dremm tete_levee
 DREMM (assurance): Il nous a choisis, Hol. Après Davin, il nous a choisis.
 -> salle_videe
 
 === audience_porte
+@geste dremm tete_baissee
 DREMM: Il a demandé que tu restes à la porte.
 VASKAR: Pourquoi ?
 DREMM: Il ne l'a pas dit.
@@ -49,8 +56,8 @@ DREMM: Il ne l'a pas dit.
 
 // ================================================================ 2. La salle vidée
 === salle_videe
-> Les portes se ferment. Un temps.
-> Quand elles se rouvrent, la salle est vide. Le Consul n'en ressort pas.
+@plan portes_audience
+// MONTRER : les portes se ferment ; un temps ; elles se rouvrent sur une salle vide. Le Consul n'en ressort pas.
 * Regarder la porte qui se ferme -> videe_regarder
 * Ne rien demander -> videe_rien
 
@@ -59,17 +66,57 @@ DREMM: Il ne l'a pas dit.
 ~ trait_vaskar_obeissance += 0
 @plan serre:vaskar
 > Vaskar regarde la porte longtemps. Personne d'autre ne la regarde.
--> arme
+-> quartiers_audience
 
 === videe_rien
 ~ trait_vaskar_doute += 0
 ~ trait_vaskar_obeissance += 1
 > Vaskar regarde droit devant lui. C'est ce qu'on attend d'un garde.
+-> quartiers_audience
+
+// ================================================================ 3. Les quartiers, après l'audience (zone 1a du Game Designer)
+=== quartiers_audience
+@decor vs_quartiers_27
+@ambiance ep02_vengeful_spirit 2
+// MONTRER : de la porte jusqu'au râtelier ; Krenn au bout, Dremm assis avec sa plaque de données.
+@jeu
+-> FIN
+
+// Points de la zone 1a. poi_krenn_arme est obligatoire et lance l'arme, puis l'ordre.
+=== poi_cuivre
+> Sur une caisse, un éclat d'armure de cuivre, ramassé dans la salle d'audience. Quelqu'un l'a gardé.
+FRÈRE: Belle armure. Pour des traîtres.
+-> FIN
+
+// Reprise de relation_dremm. Défaut : il ne lève pas les yeux, rien de plus.
+=== poi_dremm_ordre
+@geste dremm assis
+> Dremm lit sa plaque de données. Il ne lève pas les yeux.
+-> dremm_ordre_proche [si relation_dremm >= 2]
+-> FIN
+
+=== dremm_ordre_proche
+DREMM: Toi, tu ne poses pas de questions. Bien.
+-> FIN
+
+// Reprise de choix_ep01_plaque (1). Condition de zone : choix_ep01_plaque == 1 ; sinon pas de point.
+=== poi_plaque_ilse
+> Sous le plastron, la plaque d'Ilse. Elle a vu Ullanor, Xenobia, Davin. Elle verra ça aussi.
+-> FIN
+
+// Facultatif (densité) : point sans clé.
+=== poi_trophees_auretia
+> Les trophées de la 27e. Une place vide, déjà, au bout de la rangée.
+FRÈRE: Pour l'arme. Quand on l'aura trouvée.
+-> FIN
+
+=== poi_krenn_arme
 -> arme
 
 === arme
-@decor vs_quartiers_27
+@geste dremm croiser_bras
 DREMM: Ils cachaient une arme. Il ne la laissera pas en de telles mains.
+@geste krenn parler
 KRENN: Quelqu'un l'a vue, cette arme ?
 * « Le Maître de Guerre ne ment pas. » -> arme_orgueil
 * « Toi aussi, tu doutes ? » -> arme_fraternite
@@ -98,9 +145,10 @@ KRENN: Moi, je pose des questions. C'est tout ce qui me reste.
 > Krenn attend une réponse. Il n'en vient pas.
 -> ordre
 
-// ================================================================ 3. L'ordre
+// ================================================================ 4. L'ordre
 === ordre
 DREMM (vox): La garde du Consul, à bord. Toute la garde. Ordre du Maître de Guerre.
+@geste vaskar degainer
 -> ordre_trone [si choix_ep02_trone == 2]
 -> coursives
 
@@ -108,23 +156,34 @@ DREMM (vox): La garde du Consul, à bord. Toute la garde. Ordre du Maître de Gu
 > Vaskar (pensée) : Il aime ça.
 -> coursives
 
-// ================================================================ 4. Les coursives
+// ================================================================ 5. Les coursives (zone 1b du Game Designer)
 === coursives
 @decor vs_coursives_service
+@ambiance e4_coursives_alarme 2
 @jeu
-> Les coursives de service, sous l'alarme rouge. La guerre dans sa propre maison.
+// MONTRER : les coursives de service, sous l'alarme rouge ; des gardes en cuivre se battent bien.
 FRÈRE (vox): Ils se battent bien. Pour des mortels, ils se battent bien.
--> coursives_venn [si choix_ep02_venn == 3]
 -> FIN
 
+// Points de la zone 1b. garde_reddition est obligatoire et lance C1.
+=== poi_alarme
+> La lumière rouge tourne. Des serfs couchés contre les cloisons, les mains sur la tête. Ils attendent que ça passe.
+-> FIN
+
+// Reprise de choix_ep02_venn (3) et vivant_venn. Condition de zone : vivant_venn == true and choix_ep02_venn == 3 ;
+// sinon pas de point. Le seul signe : les yeux.
 === coursives_venn
-// Seulement si Venn a été couvert aux Whisperheads. Le seul signe : les yeux.
-> Devant, Venn avance plus vite que tous les autres.
+// MONTRER : devant, Venn avance plus vite que tous les autres.
 @plan serre:venn
+@effet venn_yeux
 > Ses yeux ne clignent plus.
 -> FIN
 
-// Petit choix : le frère blessé (pendant le jeu).
+=== poi_cuivre_mort
+> Un garde de cuivre, tombé contre une écoutille, le casque ouvert. Il est jeune. Plus jeune que la guerre.
+-> FIN
+
+// Petit choix : le frère blessé (point sur le chemin).
 === frere_blesse
 > Un frère de l'escouade, à terre, l'armure percée au flanc. Il tend la main.
 * Le porter -> blesse_porter
@@ -133,6 +192,7 @@ FRÈRE (vox): Ils se battent bien. Pour des mortels, ils se battent bien.
 
 === blesse_porter
 ~ trait_vaskar_fraternite += 1
+@geste vaskar accroupi
 > Vaskar le hisse contre la paroi, à l'abri.
 FRÈRE: Des mortels. Par la Lune. Des mortels.
 -> FIN
@@ -142,11 +202,20 @@ FRÈRE: Des mortels. Par la Lune. Des mortels.
 > Vaskar passe. Derrière lui, un autre frère s'arrête.
 -> FIN
 
-// ================================================================ 5. La garde qui se rend : C1
+=== poi_ecoutille
+> Une écoutille de maintenance, entrouverte. Derrière, le noir, et des échelles qui descendent loin.
+-> FIN
+
+// Facultatif (densité) : point sans clé.
+=== poi_vox_coursives
+FRÈRE (vox): Pont six, dégagé. Ils n'ont pas reculé d'un pas. Pas un seul.
+-> FIN
+
+// ================================================================ 6. La garde qui se rend : C1
 === garde_reddition
-> Au bout de la coursive, un garde de la Brotherhood jette son arme. Il retire son casque.
-> Un homme jeune.
+// MONTRER : au bout de la coursive, un garde de la Brotherhood jette son arme et retire son casque ; un homme jeune.
 GARDE: Je n'ai rien fait. Aucun de nous n'a rien fait.
+@geste vaskar main_pommeau
 -> garde_ton_sec [si trait_vaskar_obeissance >= 3]
 -> garde_ton_bas [si trait_vaskar_compassion >= 3]
 VASKAR: À genoux.
@@ -175,7 +244,7 @@ VASKAR: À genoux. Doucement. Personne ne regarde.
 VASKAR: Debout. Tu viens avec moi. Le capitaine décidera.
 > Le garde se lève. Il ne croit pas encore qu'il est vivant.
 @carton 3 Dremm s'en souviendra.
--> rumeur
+-> quartiers_nuit
 
 === garde_fuite
 ~ choix_ep04_garde = 2
@@ -184,10 +253,11 @@ VASKAR: Debout. Tu viens avec moi. Le capitaine décidera.
 ~ trait_vaskar_doute += 1
 ~ trait_vaskar_obeissance += 0
 ~ ep04_pente += -1
+@geste vaskar montrer
 > Vaskar ouvre l'écoutille de maintenance. Il montre le noir, d'un signe de tête.
 VASKAR: Va. Et ne remonte jamais.
 @carton 3 Personne ne le saura.
--> rumeur
+-> quartiers_nuit
 
 === garde_executer
 ~ choix_ep04_garde = 3
@@ -197,27 +267,51 @@ VASKAR: Va. Et ne remonte jamais.
 ~ trait_vaskar_obeissance += 1
 ~ ep04_pente += 1
 > Un seul tir. Le casque roule jusqu'aux pieds de Vaskar.
+-> quartiers_nuit
+
+// ================================================================ 7. La rumeur chez les Dixièmes (zone 1c du Game Designer)
+=== quartiers_nuit
+@decor vs_quartiers_27_nuit
+@ambiance ep02_vengeful_spirit 2
+// MONTRER : plus tard, la nuit ; au fond, la porte des quartiers de la Dixième est ouverte.
+@jeu
+-> FIN
+
+// Points de la zone 1c. poi_dixiemes est obligatoire et lance la rumeur.
+=== poi_bolter_propre
+> Des bolters nettoyés, alignés, pièce par pièce. On ne nettoie pas comme ça après une victoire.
+-> FIN
+
+// Reprise de choix_ep03_veille (2). Condition de zone : choix_ep03_veille == 2 ; sinon pas de point.
+=== poi_veille_krenn
+@geste krenn assis
+> Krenn, assis face à la porte, le bolter sur les genoux. Comme devant le temple.
+KRENN: On en a pris l'habitude, de veiller.
+-> FIN
+
+=== poi_dixiemes
+// MONTRER : des frères de la Dixième parlent bas, près du sas.
 -> rumeur
 
-// ================================================================ 6. La rumeur
 === rumeur
-@decor vs_quartiers_27
-> Plus tard. Des frères de la Dixième parlent bas, près du sas.
 FRÈRE DE LA DIXIÈME: Notre capitaine dit qu'il n'y a jamais eu d'arme.
 FRÈRE DE LA DIXIÈME: Il le dit tout bas. Mais il le dit.
 -> rumeur_prisonnier [si choix_ep04_garde == 1]
 -> declaration
 
 === rumeur_prisonnier
+@geste dremm tete_baissee
+// MONTRER : Dremm ne regarde pas Vaskar en le disant.
 DREMM: Ton prisonnier. Ils l'ont exécuté quand même. Ordre du Maître de Guerre.
 @plan serre:vaskar
-> Dremm ne regarde pas Vaskar en le disant.
 -> declaration
 
-// ================================================================ 7. La déclaration de guerre
+// ================================================================ 8. La déclaration de guerre
 === declaration
-@decor vs_galerie
+@decor vs_galerie_flotte
+@ambiance ep02_vs_galerie 2
 @plan flotte_guerre
-> Une annonce sur tous les vox. La Technocratie a trahi. La flotte part.
+VOX DE BORD: La Technocratie auretienne a trahi l'Imperium. La flotte appareille.
+// MONTRER : la flotte qui part, par la baie de la galerie (état flotte_guerre de vs_galerie).
 > Plus personne ne parle de l'arme.
 -> FIN

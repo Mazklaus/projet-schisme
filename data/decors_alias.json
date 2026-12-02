@@ -56,5 +56,29 @@
   "davin_camp_nuit": {
     "decor": "davin_temple",
     "etat": "camp_leve"
+  },
+  "vs_salle_audience": {
+    "decor": "vs_salle_conseil",
+    "etat": "audience"
+  },
+  "vs_galerie_flotte": {
+    "decor": "vs_galerie",
+    "etat": "flotte_guerre"
+  },
+  "auretia_place": {
+    "decor": "auretia_cites_usines",
+    "etat": "place"
+  },
+  "auretia_usines_eteintes": {
+    "decor": "auretia_cites_usines",
+    "etat": "eteintes"
+  },
+  "tizca_nuit": {
+    "decor": "tizca_ville",
+    "etat": "nuit"
+  },
+  "vs_quartiers_27_nuit": {
+    "decor": "vs_quartiers_27",
+    "etat": "nuit"
   }
 }

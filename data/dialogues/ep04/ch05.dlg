@@ -1,25 +1,31 @@
-// Épisode 4, chapitre 5 « L'ordre » : répliques, v0.1 (Narrative Designer, 27/11). POV : Vaskar, puis Bjarn Hjalti.
-// Structure : ep04-sequenciers.md v0.1. Clés : ep04-game-design.md v0.1 (palier figé à la fin de l'ouverture).
+// Épisode 4, chapitre 5 « L'ordre » : répliques, v0.2 (Narrative Designer, 27/11, MAJ 02/12). POV : Vaskar, puis Bjarn Hjalti.
+// Structure : ep04-sequenciers.md v0.3. Clés : ep04-game-design.md v0.1 (palier figé à la fin de l'ouverture).
 // Arbitrage du GD : l'échange par la porte entrouverte reste ambigu. Une image hololithique instable,
 // une pelisse de loup, sans visage net. Rien ne dit qui l'envoie ni qui elle montre. On n'entend rien.
 // Russ : de loin, sans réplique inventée. L'ordre se lit sur un carton.
+// MAJ 02/12 (pré-production v0.2) : @ambiance, @geste, « // MONTRER : », zones 5a et 5b du Game Designer
+// (le vaisseau des Loups devient une zone ; la lettre devient un point, puis le sceau brisé dans l'ordre).
 
 // ================================================================ 0. L'archive
 === archive_ep04_ch5
 @decor archive
+@ambiance archive 1.5
 @plan archive_pelisse
-> Un fragment de pelisse grise, raide de sel.
+// MONTRER : un fragment de pelisse grise, raide de sel (plan archive_pelisse).
+@carton 5 Deux ordres, la même nuit. Je n'en ai jamais lu qu'un.
 -> garde_nuit
 
-// ================================================================ 1. La garde de nuit (Vaskar)
+// ================================================================ 1. La garde de nuit (zone 5a du Game Designer, Vaskar)
 === garde_nuit
 @decor vs_salle_astropathique
+@ambiance e4_salle_astropathique 2
 @jeu
-> Une coursive silencieuse, devant la salle astropathique privée du Maître de Guerre.
-> La porte n'est pas tout à fait fermée.
+// MONTRER : une coursive silencieuse, devant la salle astropathique privée du Maître de Guerre ;
+// au bout, la porte n'est pas tout à fait fermée.
 -> FIN
 
-// Petit choix : l'échange de garde.
+// Points de la zone 5a. poi_porte est obligatoire et lance la porte, le sourire, puis le palier.
+// Petit choix : l'échange de garde (point sur le chemin).
 === echange_garde
 FRÈRE: Hol. Tu prends mon tour ? J'ai une veille de loge, cette nuit.
 * Accepter -> echange_accepter
@@ -27,6 +33,7 @@ FRÈRE: Hol. Tu prends mon tour ? J'ai une veille de loge, cette nuit.
 
 === echange_accepter
 ~ trait_vaskar_fraternite += 1
+@geste vaskar hocher
 VASKAR: Va. Je reste.
 FRÈRE: Je te dois une nuit.
 -> FIN
@@ -37,23 +44,36 @@ VASKAR: J'ai déjà la mienne.
 > Le frère hausse les épaules et repart.
 -> FIN
 
+=== poi_sceau
+> Le sceau de la salle astropathique, neuf. Seuls les astropathes du Maître de Guerre y entrent, désormais.
+-> FIN
+
+// Facultatif (densité) : point sans clé.
+=== poi_astropathes_couloir
+> Deux astropathes passent, guidés par un serf. Ils ont la peau grise et les lèvres serrées.
+> L'un d'eux tourne la tête vers Vaskar, comme s'il le voyait.
+-> FIN
+
+=== poi_porte
+-> porte
+
 === porte
 @plan porte_entrouverte
-> Par l'entrebâillement, une lumière bleue. Le Maître de Guerre, debout, parle longtemps.
-> Devant lui, une image hololithique, instable. Une pelisse de loup. Pas de visage net.
-> On n'entend rien. L'image tremble, se reforme, tremble encore.
+// MONTRER : par l'entrebâillement, une lumière bleue ; le Maître de Guerre, debout, parle longtemps ;
+// devant lui, une image hololithique instable : une pelisse de loup, pas de visage net ; l'image tremble, se reforme.
+> On n'entend rien.
 -> sourire
 
 // ================================================================ 2. Le sourire
 === sourire
 @plan horus_sort
-> La lumière bleue s'éteint. La porte s'ouvre. Horus sort.
-> Il voit Vaskar.
+// MONTRER : la lumière bleue s'éteint ; la porte s'ouvre ; Horus sort. Il voit Vaskar.
 -> sourire_froid [si choix_ep03_regard == 2]
 > Il sourit, brièvement, et il passe.
 -> sourire_choix
 
 === sourire_froid
+// Reprise de choix_ep03_regard (2).
 > Il sourit. Le sourire dure une seconde de trop.
 -> sourire_choix
 
@@ -72,6 +92,7 @@ VASKAR: J'ai déjà la mienne.
 === sourire_saluer
 ~ trait_vaskar_orgueil += 0
 ~ trait_vaskar_obeissance += 1
+@geste vaskar saluer
 > Vaskar salue, le poing sur le cœur. Comme un soldat.
 -> pente_fige
 
@@ -94,24 +115,55 @@ VASKAR: J'ai déjà la mienne.
 ~ choix_ep04_pente = 2
 -> loups
 
-// ================================================================ 3. Le vaisseau des Loups (Bjarn)
+// ================================================================ 3. Le vaisseau des Loups (zone 5b du Game Designer, Bjarn)
 === loups
 @decor loups_vaisseau
+@ambiance e4_loups 2
 @titre 3 Ailleurs.
-> Du fer. Des pelisses. Des feux allumés à même le pont.
-> Bjarn Hjalti affûte sa hache. Il le fait toujours avant de ne pas savoir.
--> loups_nom [si relation_bjarn >= 1]
+@jeu
+// MONTRER : la salle de la meute ; du fer, des pelisses, des feux allumés à même le pont ; au fond, le rang.
+-> FIN
+
+// Points de la zone 5b. poi_rang_meute est obligatoire et lance l'ordre, C5, puis l'archive.
+// Reprise de relation_bjarn. Défaut : « le Thousand Son du feu ».
+=== poi_hache
+> Sa hache, sur la pierre à aiguiser. Il l'affûte toujours avant de ne pas savoir.
+-> hache_nom [si relation_bjarn >= 1]
 BJARN: Le Thousand Son du feu. Je ne sais même plus son nom.
--> ordre
+-> FIN
 
-=== loups_nom
+=== hache_nom
 BJARN: Akhenet Sor. Il m'a dit son nom au feu de Nikaea.
+-> FIN
+
+=== poi_feux
+> Des feux à même le pont, des pelisses, du fer. Pas un miroir. Pas un livre.
+-> FIN
+
+=== poi_skald
+> Un skald chante Nikaea, le jour où les sorciers ont été jugés. La meute reprend le refrain.
+> Bjarn ne chante pas.
+-> FIN
+
+// Reprise de choix_ep04_attente (2). Condition de zone : choix_ep04_attente == 2 ; sinon pas de point.
+=== poi_lettre
+> Dans sa pelisse, une lettre arrivée par un vaisseau marchand. En gothique bas. Encore scellée.
+-> FIN
+
+// Facultatif (densité) : point sans clé.
+=== poi_loup_jeune
+LOUP: On dit qu'ils lisent dans les têtes. Je vais penser à rien, alors.
+LOUP: Ça, tu sais faire.
+-> FIN
+
+=== poi_rang_meute
+// MONTRER : Bjarn prend sa place dans le rang, au fond de la salle.
 -> ordre
 
-// ================================================================ 4. L'ordre
+// ================================================================ 4. L'ordre (scène dirigée)
 === ordre
 @plan russ_loin
-> Au bout de la salle, une silhouette immense, en pelisse. La Légion se tait.
+// MONTRER : au bout de la salle, une silhouette immense, en pelisse ; la Légion se tait.
 > Il parle. De si loin, on n'entend que le silence qui suit.
 @carton 4 Prospero.
 LOUP: Ce n'est plus « ramenez-le ». C'est Prospero.
@@ -119,8 +171,8 @@ LOUP: Ce n'est plus « ramenez-le ». C'est Prospero.
 -> bjarn_choix
 
 === ordre_lettre
-> Dans la main de Bjarn, une lettre arrivée par un vaisseau marchand. En gothique bas.
-> « Si on doit se battre, je te le dis en face. Mais lis d'abord ceci. »
+// Reprise de choix_ep04_attente (2) : la lettre du point poi_lettre.
+> Bjarn brise le sceau. « Si on doit se battre, je te le dis en face. Mais lis d'abord ceci. »
 -> bjarn_choix
 
 // ================================================================ 5. Bjarn : C5
@@ -161,6 +213,7 @@ BJARN: L'ordre est l'ordre.
 // ================================================================ 6. L'archive : fin de l'épisode 4
 === archive_ep04_fin
 @decor archive
+@ambiance archive 1.5
 @plan archive_pelisse
 @carton 7.5 Les récits divergent sur celui qui a changé l'ordre. Je sais seulement qui l'a exécuté.
 @sauver_episode ep04

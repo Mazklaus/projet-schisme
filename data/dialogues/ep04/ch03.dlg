@@ -1,76 +1,127 @@
-// Épisode 4, chapitre 3 « Tizca » : répliques, v0.1 (Narrative Designer, 27/11). POV : Akhenet Sor.
-// Structure : ep04-sequenciers.md v0.1. Clés : ep04-game-design.md v0.1 (trait_akhenet_<nom>).
+// Épisode 4, chapitre 3 « Tizca » : répliques, v0.2 (Narrative Designer, 27/11, MAJ 02/12). POV : Akhenet Sor.
+// Structure : ep04-sequenciers.md v0.3. Clés : ep04-game-design.md v0.1 (trait_akhenet_<nom>).
 // Chapitre parallèle, daté de l'année seulement. Magnus : de loin, une silhouette rouge, sans réplique inventée.
 // Ahriman et les capitaines des Thousand Sons : en arrière-plan, jamais nommés.
+// MAJ 02/12 (pré-production v0.2) : @ambiance, @geste, « // MONTRER : », zones 3a et 3b du Game Designer,
+// menu de C3 unique (la réplique du serment passe avant, en saut conditionnel).
 
 // ================================================================ 0. L'archive
 === archive_ep04_ch3
 @decor archive
+@ambiance archive 1.5
 @plan archive_cristal
-> Un éclat de cristal, encore tiède sous la lampe.
+// MONTRER : un éclat de cristal, encore tiède sous la lampe (plan archive_cristal).
 @carton 3.5 004.M31. Ailleurs, encore.
 -> tizca
 
-// ================================================================ 1. Tizca
+// ================================================================ 1. Tizca (zone 3a du Game Designer)
 === tizca
 @decor tizca_ville
+@ambiance e4_tizca 2
 @jeu
-> Tizca. Des pyramides de cristal sous un soleil blanc. Des bibliothèques ouvertes sur la rue.
+// MONTRER : Tizca ; des pyramides de cristal sous un soleil blanc ; des bibliothèques ouvertes sur la rue.
 AKHENET: Je suis revenu de Nikaea. La ville, elle, n'en a jamais entendu parler.
 -> FIN
 
+// Points de la zone 3a. poi_decret_frere est obligatoire et lance le décret, la transe, puis la pyramide.
 === poi_bibliotheque
-> Une bibliothèque de cristal. Des enfants récitent les étoiles par cœur.
+> Une bibliothèque de cristal, ouverte sur la rue. Personne n'en garde la porte.
+AKHENET: Sur Terra, on enchaîne les livres. Ici, on les prête aux enfants.
+-> FIN
+
+=== poi_enfants
+> Des enfants récitent les noms des étoiles. Ils se trompent. Personne ne les corrige.
 AKHENET: Ils apprennent plus vite que nous. Ils n'ont pas encore peur.
 -> FIN
 
 === poi_adepte
+@geste akhenet tete_face
 > Un adepte, assis en tailleur, fait tourner une sphère de lumière au-dessus de ses mains.
 ADEPTE: Le décret parle des Librarius, frère. Pas de ce que nous sommes.
 -> FIN
+
+=== poi_cristal
+> Une colonne de cristal. Elle garde la chaleur du jour, longtemps après le soleil.
+> Prospero était un refuge pour ceux qu'on brûlait ailleurs. Bien avant la Légion.
+-> FIN
+
+=== poi_marche
+> Un marché d'instruments. Un astrolabe de cuivre pointe une étoile qu'aucune carte ne connaît.
+MARCHAND: Il a toujours pointé là. On ne sait pas ce qu'il attend.
+-> FIN
+
+// Facultatif (densité) : point sans clé.
+=== poi_fontaine
+> Une fontaine. L'eau monte un peu trop haut avant de retomber. Personne ne le remarque plus.
+-> FIN
+
+=== poi_decret_frere
+FRÈRE THOUSAND SONS: Tu as lu le décret de Nikaea, Akhenet ? Ici, personne ne l'a affiché.
+-> decret
 
 // ================================================================ 2. Le décret (variante)
 === decret
 -> decret_garde [si choix_ep02_decret == 2]
 // Défaut (1) : Akhenet ne touche plus à son don.
-> Akhenet regarde un frère faire danser une lumière bleue. Il se détourne.
+// MONTRER : le frère fait danser une lumière bleue ; Akhenet se détourne.
+@geste akhenet tete_baissee
 AKHENET: J'ai promis. Pour lui. Je tiendrai.
 -> transe
 
 === decret_garde
-> Seul, dans une galerie. Akhenet ouvre la main. La lumière bleue danse, puis il la cache.
+// MONTRER : Akhenet s'écarte, dans l'ombre d'une colonne ; il ouvre la main ; la lumière bleue danse, puis il la cache.
 AKHENET: Personne ne l'a interdit ici. Pas vraiment.
 -> transe
 
-// ================================================================ 3. La transe
+// ================================================================ 3. La transe (scène dirigée courte)
 === transe
 @plan magnus_marches
-> En haut des marches de la grande pyramide, une silhouette rouge, immense. Immobile.
+// MONTRER : en haut des marches de la grande pyramide, une silhouette rouge, immense, immobile (plan magnus_marches).
 > Leur père est sorti d'une longue transe. Il n'a encore parlé à personne.
 FRÈRE THOUSAND SONS: On dit qu'il a vu le Maître de Guerre. Qu'il l'a vu tomber.
 FRÈRE THOUSAND SONS: Et les astropathes ne passent plus. Une tempête, partout.
+@geste akhenet tete_levee
 AKHENET: Alors il ira lui-même. Il va toujours lui-même.
 -> pyramide
 
-// ================================================================ 4. La pyramide
+// ================================================================ 4. La pyramide (zone 3b du Game Designer)
 === pyramide
 @decor tizca_pyramide
+@ambiance e4_pyramide 2
 @jeu
-> Des miroirs à perte de vue. Les adeptes entrent un à un et prennent place.
-> Au centre, très loin, le rouge de leur père.
+// MONTRER : la galerie des miroirs ; au centre, très loin, le rouge de leur père.
 -> FIN
+
+// Points de la zone 3b. poi_main_tendue est obligatoire et lance C3 ; le chapitre finit après lui.
+=== poi_miroirs
+> Les miroirs ne renvoient pas tout à fait le même instant. Akhenet lève la main. Son reflet la lève un peu après.
+-> FIN
+
+=== poi_adeptes_cercle
+> Les adeptes prennent place, un par un, sans un mot. L'un d'eux tremble. Il ne s'en va pas.
+-> FIN
+
+// Facultatif (densité) : point sans clé.
+=== poi_capitaines
+// Les capitaines des Thousand Sons : en arrière-plan, jamais nommés.
+> Plus loin, des capitaines de la Légion, debout. Aucun ne parle. Ils savent ce que ça coûte.
+-> FIN
+
+=== poi_main_tendue
+// MONTRER : le cercle se forme ; un adepte tend la main vers Akhenet ; il reste une place.
+-> cercle
 
 // ================================================================ 5. Le cercle : C3
 === cercle
-> Le cercle se forme. Un adepte tend la main vers Akhenet. Il reste une place.
 ADEPTE: Il a besoin de nous tous. Il veut prévenir Terra.
 -> cercle_serment [si choix_ep02_decret == 1]
-* Rejoindre le cercle -> cercle_rejoindre
-* Monter la garde dehors -> cercle_garde
-* Refuser au nom du décret -> cercle_refuser
+-> cercle_choix
 
 === cercle_serment
 AKHENET: J'ai juré, à Nikaea. Devant les dix-huit.
+-> cercle_choix
+
+=== cercle_choix
 * Rejoindre le cercle -> cercle_rejoindre
 * Monter la garde dehors -> cercle_garde
 * Refuser au nom du décret -> cercle_refuser
