@@ -43,5 +43,7 @@
   "choix": "DA 30/11 02:45 (00_coque_v2)",
   "installe": "2026-11-30T02:47:28",
   "methode": "A (GD 29/11) : base 3D éclairée + img2img 0,7 / ControlNet 0,5 ; émissifs restitués ; détails recollés par ids",
-  "note_4k": "4k = agrandissement provisoire, à refaire au lot 4k de fin"
+  "note_4k": "4k = agrandissement provisoire, à refaire au lot 4k de fin",
+  "post_tp3_volant": "02/12 (DA) : volant à rayons de l'écoutille remplacé par un volant plein (anneau, une seule barre diagonale) ; travail/sefa_volant/volant.py",
+  "post_tp3_plafond": "02/12 (DA) : plafond refait sans poutres en X ni grille : poutres maîtresses en H parallèles (vers le mur du fond), tôles de longueurs inégales, deux gaines dont une coudée ; base plafond_blender.py (caméra CA1/CA2), img2img masquée 0,5 contrôle 0,65 graine 101 ; chaine-images/retouche/scene7_et_volant/"
 }
