@@ -3,24 +3,25 @@
   "cthonia": {
     "decor": "cthonia_tunnel",
     "depart": [
-      260,
-      930
+      440,
+      760
     ],
     "limites": [
-      160,
-      880,
-      1500,
-      120
+      380,
+      730,
+      820,
+      40
     ],
     "personnage": "vaskar_enfant",
-    "echelle": 0.1833,
+    "echelle": 0.75,
     "declencheurs": [
       {
         "x": 1180,
         "noeud": "cthonia_proche"
       }
     ],
-    "_echelle_note": "Lead 02/12 : rig vaskar_enfant v5 de CA1 agrandi x3, échelle divisée par 3 (0,55 → 0,1833)"
+    "_echelle_note": "Lead 02/12 : décor à caméra : « echelle » module la taille réelle en perspective (1,0 = 1,70 m), la résolution du rig n'y joue pas ; 0,75 comme les points de plan de Cthonia",
+    "_limites_note": "LD 02/12 : caméra à 0,45 m ; la bande de marche remonte de y 880-1000 à y 730-770 (enfant d'environ 540 px au lieu de 700 à 960 px, Lead) et s'arrête à x 1200, juste après le déclencheur de cthonia_proche, avant l'éboulis"
   },
   "ouverture": {
     "pois": {
@@ -225,7 +226,7 @@
           ],
           "duree": 3.0,
           "courbe": "lineaire",
-          "echelle": 0.25,
+          "echelle": 0.75,
           "_point": "LD 02/12 (concordance c01_009) : Vaskar enfant s'arrête à droite de Dremm enfant peint (40_personnages, x 1170 à 1310, pieds vers y 670) ; à (1300, 800) le rig le couvrait entièrement."
         },
         {
@@ -273,7 +274,7 @@
             1440,
             840
           ],
-          "echelle": 0.25,
+          "echelle": 0.75,
           "regard": "haut",
           "_point": "LD 02/12 (concordance c01_009) : Vaskar enfant s'arrête à droite de Dremm enfant peint (40_personnages, x 1170 à 1310, pieds vers y 670) ; à (1300, 800) le rig le couvrait entièrement."
         },
