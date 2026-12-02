@@ -76,6 +76,13 @@
     "teinte": "#E8B060",
     "valeur": 1.6,
     "sat_max": 0.55,
-    "note": "DA 02/12 (retour_krenn) : Dremm et Vaskar sortaient gris-bleu dans la salle chaude aux braseros ; accord os chaud 0,9 vers #E8B060 (37°) à valeur ×1,6, sat_max 0,55. Mesure torses : 37°, sat 0,27 → 0,57, valeur p50 0,22 → 0,36 (statues du décor : 37°, 0,64, 0,40)."
+    "note": "DA 02/12 (retour_krenn) : Dremm et Vaskar sortaient gris-bleu dans la salle chaude aux braseros ; accord os chaud 0,9 vers #E8B060 (37°) à valeur ×1,6, sat_max 0,55. Mesure torses : 37°, sat 0,27 → 0,57, valeur p50 0,22 → 0,36 (statues du décor : 37°, 0,64, 0,40). Liseré ambre côté brasero (clé du décor en 960, 671) : rim 0,9 #FFB060, 3 px, interrompu sous 0,1, liseré des normales à 30 %.",
+    "rim": 0.9,
+    "couleur": "#FFB060",
+    "rim_px": 3.0,
+    "rim_teinte": 1.0,
+    "rim_seuil": 0.1,
+    "pic": 0.4,
+    "lisere_lumiere": 0.3
   }
 }

@@ -107,3 +107,12 @@ func test_vaisseau_qui_derive_freine_avant_l_obstacle_et_rentre_par_la_gauche() 
 	assert_eq(Decor25D.position_vol(w, sortie + 3.0, Vector2(143, 43), 1920.0).x, 1920.0, "hors cadre pendant la pause")
 	assert_almost_eq(Decor25D.position_vol(w, sortie + 6.0, Vector2(143, 43), 1920.0).x, -143.0, 0.01, "rentre entièrement hors cadre à gauche")
 	assert_almost_eq(Decor25D.position_vol(w, 2000.0, Vector2(143, 43), 1920.0).x, 524.0, 0.5)
+
+
+func test_figurants_en_plus_du_decor() -> void:
+	# DA 02/12 : krenn_assis prend le blanc os du bloc vs_quartiers_27 (braseros), pas ailleurs.
+	var b := Decor25D.blanc_os_du_decor("vs_quartiers_27")
+	assert_true("krenn_assis" in b.get("figurants_en_plus", []))
+	assert_false("krenn_assis" in Decor25D.blanc_os_du_decor("barge_bivouac").get("figurants_en_plus", []))
+	assert_null(Decor25D.materiau_os_sprite("krenn_assis"), "hors liste commune : pas de matériau d'office")
+	assert_not_null(Decor25D.materiau_os_sprite("krenn_assis", true))

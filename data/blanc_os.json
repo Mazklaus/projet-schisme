@@ -1,5 +1,5 @@
 {
- "_doc": "Blanc os des Astartes en essai (décision GD 30/11, en attendant l'armure 5b de CA1) : les blancs peu saturés des figurines de kit sont multipliés vers l'ivoire chaud, légèrement désaturés, et salis vers les pieds. S'applique aux calques « personnages » (shader de foule), aux calques dont le nom contient un motif de « calques » (sans vie), et aux figurants en sprite listés. « actif »: false le coupe partout. Voir src/decor/decor_25d.gd (SHADER_FOULE, SHADER_OS_SPRITE). Accord à la scène (retour DA 30/11) : teinte moyenne du décor à « accord_force », luminance plafonnée au centile « plafond_centile » du calque peint principal, liseré « lisere » venant de la clé (cle.position_px, cle.couleur). Bloc « decors » : réglages propres à un décor (seuil_blanc, sat_blanc, teinte, desaturation, gain, accord_force, exclure_px, sat_max…, et « etats » : réglages par état du décor), par-dessus les communs.",
+ "_doc": "Blanc os des Astartes en essai (décision GD 30/11, en attendant l'armure 5b de CA1) : les blancs peu saturés des figurines de kit sont multipliés vers l'ivoire chaud, légèrement désaturés, et salis vers les pieds. S'applique aux calques « personnages » (shader de foule), aux calques dont le nom contient un motif de « calques » (sans vie), et aux figurants en sprite listés. « actif »: false le coupe partout. Voir src/decor/decor_25d.gd (SHADER_FOULE, SHADER_OS_SPRITE). Accord à la scène (retour DA 30/11) : teinte moyenne du décor à « accord_force », luminance plafonnée au centile « plafond_centile » du calque peint principal, liseré « lisere » venant de la clé (cle.position_px, cle.couleur). Bloc « decors » : réglages propres à un décor (seuil_blanc, sat_blanc, teinte, desaturation, gain, accord_force, exclure_px, sat_max…, et « etats » : réglages par état du décor), par-dessus les communs ; « figurants_en_plus » : sprites peints qui prennent le blanc os de ce bloc dans ce décor seulement).",
  "actif": true,
  "teinte": "#DCD5C6",
  "force": 1.0,
@@ -67,6 +67,18 @@
     }
    },
    "_note": "DA 02/12 : le frère porteur du vox (calque 52, frère générique 5b v2 de TP2, brut) passe en os comme Dremm et Vaskar. Teinte verdie et bleuie : le soleil d'aube (#E8B48A) la réchauffe ensuite ; vue 35–40°, sat p50 0,17–0,21, p99 ≤ 0,62."
+  },
+  "vs_quartiers_27": {
+   "figurants_en_plus": [
+    "krenn_assis"
+   ],
+   "teinte": "#EBA650",
+   "gain": 1.0,
+   "desaturation": 0.0,
+   "accord_force": 0.5,
+   "plafond_marge": 1.6,
+   "crasse_force": 0.3,
+   "_note": "DA 02/12 (retour_krenn) : Krenn assis (sprite v6) sortait gris-blanc dans la salle aux braseros. figurants_en_plus : le sprite prend le blanc os de ce bloc ici seulement (le bivouac garde le sien), texture prise une fois. Os chaud #EBA650, accord 0,5, crasse 0,3, plafond ×1,6. Les frères peints du calque 40 ne bougent pas (p50 0,27, sat 0,70)."
   }
  }
 }

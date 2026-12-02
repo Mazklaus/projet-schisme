@@ -2100,8 +2100,15 @@ uniform float plafond = 1.0;
 uniform vec2 source_dir = vec2(0.0);
 uniform vec4 source_couleur : source_color = vec4(1.0);
 uniform float lisere = 0.0;
+// Gain de l'os (clé « gain » du bloc du décor, figurants_en_plus) : compense la teinte et l'accord
+// multipliés, qui assombrissent un sprite déjà peint à sa valeur.
+uniform float os_gain = 1.0;
+// COLOR vaut déjà texture × modulate dans fragment() : le multiplier encore par la texture
+// (texture(TEXTURE) * COLOR) l'assombrit et la sature (texture au carré). Les figurants communs
+// gardent ce rendu validé ; « texture_simple » (figurants_en_plus) prend la texture une fois.
+uniform bool texture_simple = false;
 void fragment() {
-	vec4 c = texture(TEXTURE, UV);
+	vec4 c = texture_simple ? COLOR : texture(TEXTURE, UV);
 	float l = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
 	float mx = max(c.r, max(c.g, c.b));
 	float sat = (mx - min(c.r, min(c.g, c.b))) / max(mx, 0.001);
@@ -2109,21 +2116,22 @@ void fragment() {
 	vec3 t = mix(c.rgb, vec3(l), os_desat) * os_teinte.rgb;
 	t = mix(t, t * crasse.rgb, (1.0 - smoothstep(0.0, crasse_frac, 1.0 - UV.y)) * crasse_force);
 	t = mix(t, t * accord.rgb, accord_force);
+	t *= os_gain;
 	{ float lt = max(dot(t, vec3(0.2126, 0.7152, 0.0722)), 0.001); float g = plafond * 0.7; float lp = lt < g ? lt : g + (plafond - g) * (1.0 - exp(-(lt - g) / (plafond - g))); t *= lp / lt; }
 	c.rgb = mix(c.rgb, t, blanc * os_force);
 	if (lisere > 0.0 && c.a > 0.5 && length(source_dir) > 0.0) {
 		float voisin = texture(TEXTURE, UV + normalize(source_dir) * 3.0 * TEXTURE_PIXEL_SIZE).a;
 		c.rgb += source_couleur.rgb * lisere * (1.0 - voisin) * os_force;
 	}
-	COLOR = c * COLOR;
+	COLOR = texture_simple ? c : c * COLOR;
 }
 """
 static var _shader_os_sprite: Shader
 
 
-static func materiau_os_sprite(nom: String) -> ShaderMaterial:
+static func materiau_os_sprite(nom: String, force := false) -> ShaderMaterial:
 	var b := blanc_os()
-	if b.is_empty() or not nom in b.get("figurants", []):
+	if b.is_empty() or not (force or nom in b.get("figurants", [])):
 		return null
 	if _shader_os_sprite == null:
 		_shader_os_sprite = Shader.new()
@@ -2230,7 +2238,7 @@ static func _regler_accord(m: ShaderMaterial, acc: Dictionary, b: Dictionary) ->
 
 ## Figurant d'Astartes en sprite posé dans un décor : même accord, liseré vers la clé.
 static func accorder_sprite(s: Sprite2D) -> void:
-	if s == null or not (s.material is ShaderMaterial) or s.material.shader != _shader_os_sprite:
+	if s == null:
 		return
 	var n: Node = s.get_parent()
 	while n and not n is Decor25D:
@@ -2244,8 +2252,26 @@ static func accorder_sprite(s: Sprite2D) -> void:
 				break
 	if decor == null or not decor.has_meta("accord_os"):
 		return
+	# Sprite peint propre à un décor (« figurants_en_plus » de son bloc, ex. krenn_assis dans la
+	# salle aux braseros de vs_quartiers_27, DA 02/12) : il reçoit le blanc os ici, sans changer
+	# les autres décors où il est posé tel quel (bivouac).
+	# Il prend alors les réglages du bloc du décor (teinte, désaturation, accord), pas les communs.
+	var b := blanc_os()
+	var bd := blanc_os_du_decor(decor.id_decor, decor.etat)
+	if String(s.name) in bd.get("figurants_en_plus", []):
+		if s.material == null:
+			s.material = materiau_os_sprite(String(s.name), true)
+		b = bd
+		s.material.set_shader_parameter("os_teinte", Color(String(b.get("teinte", "#E6DCC4"))))
+		s.material.set_shader_parameter("os_desat", float(b.get("desaturation", 0.25)))
+		s.material.set_shader_parameter("os_gain", float(b.get("gain", 1.0)))
+		s.material.set_shader_parameter("os_force", float(b.get("force", 1.0)))
+		s.material.set_shader_parameter("texture_simple", true)
+		s.material.set_shader_parameter("crasse_force", float(b.get("crasse_force", 0.55)))
+	if not (s.material is ShaderMaterial) or s.material.shader != _shader_os_sprite:
+		return
 	var acc: Dictionary = decor.get_meta("accord_os")
-	_regler_accord(s.material, acc, blanc_os())
+	_regler_accord(s.material, acc, b)
 	if acc.source_px.x >= 0.0:
 		s.material.set_shader_parameter("source_dir", acc.source_px - s.global_position)
 
