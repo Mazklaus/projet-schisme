@@ -171,6 +171,8 @@ func _ready() -> void:
 
 func lancer(l: LecteurDialogue, noeud := "debut") -> void:
 	lecteur = l
+	# Un choix minuté interrompu (dialogue relancé) ne laisse pas sa mèche allumée.
+	_arreter_delai()
 	show()
 	lecteur.demarrer(noeud)
 	_suivant()
@@ -334,10 +336,11 @@ static func ligne_nue(e: Dictionary, dispo: String) -> bool:
 	return dispo == "discrete" or (e.personnage.is_empty() and e.humeur != "vox")
 
 
-## Nom du locuteur en tête d'une ligne nue : capitales Cinzel en or clair.
+## Nom du locuteur en tête d'une ligne nue : capitales Cinzel 26 px en or terni, interlettrage
+## +0,08 em, sans fond ni cadre (DA 02/12).
 static func nom_en_tete(e: Dictionary) -> String:
-	return "[font=%s][font_size=23][color=#%s]%s[/color][/font_size][/font]\u00A0\u00A0 " % [
-		StyleSchisme.POLICE_TITRE, StyleSchisme.OR_CLAIR.to_html(false), nom_affiche(e).to_upper()]
+	return "[font name=%s glyph_spacing=2][font_size=26][color=#%s]%s[/color][/font_size][/font]\u00A0\u00A0 " % [
+		StyleSchisme.POLICE_TITRE, StyleSchisme.OR_TERNI.to_html(false), nom_affiche(e).to_upper()]
 
 
 ## Pose la plaque (ou le mode nu), le voile et l'alignement selon la disposition et la ligne.
@@ -416,7 +419,8 @@ func _selection_initiale(event: InputEvent) -> void:
 ## Trait fin qui se consume sous les options du choix minuté, des deux bouts vers le centre,
 ## avec une braise à chaque extrémité qui s'avive à chaque battement.
 class TraitTemps extends Control:
-	const BRAISE := Color(1.0, 0.62, 0.25)
+	## Ambre, pas orange vif ; trait de 2 px et petites braises (DA 02/12).
+	const BRAISE := Color("#E0A64B")
 	const TRAIT := Color("#E6D3A4")
 	var reste := 1.0:
 		set(v):
@@ -440,10 +444,10 @@ class TraitTemps extends Control:
 		draw_line(Vector2(0, y), Vector2(size.x, y), Color(StyleSchisme.OR_TERNI, 0.3), 1.0)
 		if reste <= 0.0:
 			return
-		draw_line(a, b, Color(TRAIT, 0.85 + 0.15 * _pouls), 3.0 + 2.0 * _pouls)
+		draw_line(a, b, Color(TRAIT, 0.85 + 0.15 * _pouls), 2.0 + 1.0 * _pouls)
 		for p in [a, b]:
-			draw_circle(p, 9.0 + 6.0 * _pouls, Color(BRAISE, 0.25 + 0.25 * _pouls))
-			draw_circle(p, 4.0 + 2.0 * _pouls, BRAISE)
+			draw_circle(p, 6.0 + 3.0 * _pouls, Color(BRAISE, 0.2 + 0.2 * _pouls))
+			draw_circle(p, 2.8 + 1.2 * _pouls, BRAISE)
 
 
 func _choisir(index: int) -> void:
