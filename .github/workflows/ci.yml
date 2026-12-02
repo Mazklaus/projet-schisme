@@ -141,8 +141,9 @@ jobs:
             if grep -E "SCRIPT ERROR|^ERROR" episode.log; then exit 1; fi
           done
           # Épisode 1 en premier (sauvegarde à l'emplacement 0), puis épisode 2 repris de cette sauvegarde.
+          # Traits cumulés des deux épisodes, relations plafonnées à ±3 (Game Designer, 02/12).
           ~/godot/godot --headless -s res://tools/ci/parcours_episode.gd -- --episode=ep01 --politique=premier --vitesse=8 2>&1 | tee episode.log
-          ~/godot/godot --headless -s res://tools/ci/parcours_episode.gd -- --episode=ep02 --importer=0 --politique=premier --vitesse=8 --valeurs=choix_ep01_ullanor=1,choix_ep01_nom=1,vivant_ilse=true,connait_ilse_sauveur=true,connait_sefa_plaque=true,choix_ep02_trone=1,choix_ep02_decret=2,vivant_venn=true 2>&1 | tee episode.log
+          ~/godot/godot --headless -s res://tools/ci/parcours_episode.gd -- --episode=ep02 --importer=0 --politique=premier --vitesse=8 --valeurs=choix_ep01_ullanor=1,choix_ep01_nom=1,vivant_ilse=true,connait_ilse_sauveur=true,connait_sefa_plaque=true,choix_ep02_trone=1,choix_ep02_decret=2,vivant_venn=true,relation_dremm=0,relation_ilse=2,relation_sefa=3,relation_krenn=2,relation_venn=1,relation_casse=1,relation_bjarn=1,trait_vaskar_compassion=6,trait_vaskar_doute=3,trait_vaskar_fraternite=7,trait_vaskar_obeissance=2,trait_vaskar_orgueil=3,trait_akhenet_fraternite=1,trait_akhenet_orgueil=1,trait_akhenet_obeissance=0 2>&1 | tee episode.log
           if grep -E "SCRIPT ERROR|^ERROR" episode.log; then exit 1; fi
 
   export:
