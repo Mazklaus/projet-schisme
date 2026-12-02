@@ -56,6 +56,9 @@ var ecran_fin: Control
 var props := {}
 var _a_bouge := false
 var _zone_demandee := ""
+## Gestes visant une figure que la zone demandée par « @jeu » n'a pas encore posée (le joueur
+## de la zone, ses props) : joués une fois la zone en place.
+var _gestes_apres_jeu: Array = []
 var _declenches := {}
 ## Temps de jeu au moment où les points « apres » d'un déclencheur ont été vus.
 var _vus_depuis := {}
@@ -1563,6 +1566,11 @@ func jouer_geste(args: Array) -> void:
 	var f = props.get(qui)
 	if not is_instance_valid(f) and joueur and joueur.sprite and String(joueur.sprite.name) == qui:
 		f = joueur.sprite
+	if not is_instance_valid(f) and phase == "vers_jeu" and _sera_pose_par_zone(qui):
+		# « @jeu » puis « @geste <joueur de la zone> … » : la zone n'est posée qu'à la fin du
+		# dialogue ; le geste est joué à ce moment-là (sans attendre).
+		_gestes_apres_jeu.append([qui, args[1]])
+		return
 	if not is_instance_valid(f):
 		push_warning("@geste : « %s » n'est pas en scène, geste « %s » ignoré" % [qui, args[1]])
 		return
@@ -1574,6 +1582,18 @@ func jouer_geste(args: Array) -> void:
 		return
 	if args.size() > 2 and String(args[2]) == "attendre":
 		await get_tree().create_timer(rig.duree_visible(String(args[1]))).timeout
+
+
+## Vrai si la zone demandée par « @jeu » posera cette figure : son personnage joueur, ou un de
+## ses props (par clé ou par nom).
+func _sera_pose_par_zone(qui: String) -> bool:
+	var c := config_zone(_zone_demandee)
+	if String(c.get("personnage", "vaskar")).to_lower() == qui:
+		return true
+	for k in c.get("props", {}):
+		if String(k).to_lower() == qui or String(spec_figure(c.props[k]).nom).to_lower() == qui:
+			return true
+	return false
 
 
 ## @regard <perso> gauche|droite : tourne une figure en scène. Avec une vue pied_gauche livrée, le
@@ -2154,6 +2174,10 @@ func _commencer_jeu(nom: String) -> void:
 	inactif = 0.0
 	relance_faite = false
 	phase = "jeu"
+	var gestes := _gestes_apres_jeu
+	_gestes_apres_jeu = []
+	for g in gestes:
+		jouer_geste(g)
 	camera.cible = joueur
 	camera.suivi_zoom = 1.0
 	camera.caler_sur_cible()
