@@ -145,14 +145,23 @@
       ],
       "figures": [
         {
+          "id": "dremm",
+          "vers": [
+            1030,
+            860
+          ],
+          "duree": 0.1,
+          "_note": "LD 02/12 (DA) : Dremm recule d'un plan pour la scène (de (1060, 905))"
+        },
+        {
           "id": "vaskar",
           "perso": "vaskar",
           "de": [
-            1230,
-            850
+            1200,
+            830
           ],
           "regard": "d",
-          "_note": "LD 02/12 : le joueur, arrêté derrière Dremm (assis à (1060, 905)), est remplacé par Vaskar posé à côté de lui (un « vers » ne s'applique qu'aux figures de mise en scène) ; plastron dégagé au-dessus de la tête de Sefa"
+          "_note": "LD 02/12 : le joueur, arrêté derrière Dremm, est remplacé par Vaskar posé un plan plus loin (DA : Dremm et Vaskar trop grands, trop en avant, pieds sur la malle) ; plastron dégagé au-dessus de la tête de Sefa"
         },
         {
           "id": "sefa",
