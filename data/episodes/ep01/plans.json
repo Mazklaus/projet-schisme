@@ -181,22 +181,23 @@
     "sequence": [
       {
         "position": [
-          1250,
-          430
+          1320,
+          345
         ],
-        "zoom": 1.7,
+        "zoom": 1.5,
         "duree": 0
       },
       {
         "position": [
-          1150,
-          430
+          1330,
+          338
         ],
-        "zoom": 1.8,
+        "zoom": 1.6,
         "duree": 6,
         "courbe": "lineaire"
       }
-    ]
+    ],
+    "_note": "LD 02/12 (concordance n° 17) : vers le drapeau du calque 23 (x 1159 à 1291, y 291 à 353). Sans distance_reference_m, l'archive prend l'avant-plan (0,6 m) comme référence : le drapeau a une parallaxe de 0,12 et le centre du plan le déplace à peine. On zoome peu, centre en haut à droite : le drapeau finit vers (1320, 230) à l'écran."
   },
   "archive_liste": {
     "decor": "archive",
@@ -225,8 +226,8 @@
     "sequence": [
       {
         "position": [
-          948,
-          770
+          1040,
+          790
         ],
         "zoom": 1.9,
         "duree": 0
@@ -240,7 +241,8 @@
         "duree": 8,
         "courbe": "douce"
       }
-    ]
+    ],
+    "_note": "LD 02/12 (concordance n° 28) : le cadre de départ tient les deux plaques, celle d'Ilse (x 760 à 1135) et la plaque de données usée (x 1143 à 1320), puis le plan s'ouvre."
   },
   "dremm_sefa_loin": {
     "decor": "barge_quartiers_civils",
