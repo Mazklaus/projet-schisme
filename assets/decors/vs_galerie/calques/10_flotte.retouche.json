@@ -5,10 +5,11 @@
  "methode_detail": "chaque vaisseau recadré dans la base 4k et agrandi à 1024 px de large (_outils/decouper.py), img2img SDXL Lightning + ControlNet profondeur (passes4k/profondeur.png recadrée), lumière basse fréquence de la base (lumiere 16, couleur 0,7), graine 13 ; recollé dans la 4k par réduction Lanczos à l'alpha de la base (_outils/remonter.py) ; 1080 = 4k réduite par aire",
  "controle": 0.7,
  "graine": 13,
- "base_blender": "chaine-images/finition-ep01/vs_galerie/flotte_v2/brut4k/rendu_interieur.png (CA2 02/12)",
+ "base_blender": "chaine-images/finition-ep01/vs_galerie/flotte_v3/brut4k/rendu_interieur.png (amiral) + flotte_v2/brut4k (escorteurs)",
  "os": "croiseurs : valeur peinte, chroma de la base à 85 % (blanc os, pas de jaunissement), médiane ramenée à celle de la base",
  "or": "vaisseau d'or peint tel quel (plaques inégales, contreforts), or patiné",
  "tuyeres": "pixels ambre saturés de la base recollés à l'identique (R>150, R-B>90). PIÈGE : l'alpha de tout_proteger.png couvre 96 % des coques (RVB noir) : il n'a pas servi",
  "valide": "en attente CA2",
- "post_ca2": "états : 10_flotte (depart, en orbite, tuyères en braise) et 10_flotte_verriere (depart_verriere, tuyères à plein et traînées) par cA2/finition/flotte_galerie_finir.py"
+ "post_ca2": "états : 10_flotte (depart, en orbite, tuyères en braise) et 10_flotte_verriere (depart_verriere, tuyères à plein et traînées) par cA2/finition/flotte_galerie_finir.py",
+ "v3": "DA 02/12 16:30 (#305) : vaisseau amiral en OS comme les escorteurs (teinte 36-42°, sat p95 0,26), dorsal en une seule masse étagée sans flèche. Base cA2/finition/flotte_galerie_v2.py (dorsal=masse) -> flotte_v3/brut4k ; peinture TP2 de l amiral seul (méthode A 0,7, graine 21, négatif sans tiges ni panneaux rouges, flotte_v3/pour_tp2/n_3_out.png) ; recollé dans la flotte peinte v2 par cA2/finition/flotte_v3_recoller.py (borne os 35-42°, 0,28), puis flotte_galerie_finir.py. Escorteurs inchangés."
 }
