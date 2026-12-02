@@ -2365,8 +2365,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		return
 	for a in ["ui_up", "ui_down", "ui_left", "ui_right", "haut", "bas", "gauche", "droite"]:
 		if InputMap.has_action(a) and e.is_action_pressed(a):
-			var premier := ecran_fin.find_child("Épisode suivant", true, false) as Button
-			(premier if premier else ecran_fin.find_child("Rejouer", true, false) as Button).grab_focus()
+			(ecran_fin.find_child("Rejouer", true, false) as Button).grab_focus()
 			get_viewport().set_input_as_handled()
 			return
 
@@ -2429,14 +2428,9 @@ func _construire_ecran_fin(titre: String, rappel: String) -> Control:
 	boutons.alignment = BoxContainer.ALIGNMENT_CENTER
 	boutons.add_theme_constant_override("separation", 26)
 	vb.add_child(boutons)
-	var liste := [["Rejouer", func(): Jeu.nouvelle_partie(Jeu.etat.episode)],
+	for d in [["Rejouer", func(): Jeu.nouvelle_partie(Jeu.etat.episode)],
 			["Menu", func(): get_tree().change_scene_to_file(Jeu.MENU)],
-			["Quitter", func(): get_tree().quit()]]
-	# Épisode suivant au catalogue : on y passe avec les choix de celui-ci (import en mémoire).
-	var suite := Catalogue.suivant(Jeu.etat.episode, Jeu.etat.chapitre)
-	if not suite.is_empty() and suite.episode != Jeu.etat.episode:
-		liste.push_front(["Épisode suivant", func(): Jeu.continuer_episode(suite.episode)])
-	for d in liste:
+			["Quitter", func(): get_tree().quit()]]:
 		var b := Button.new()
 		b.name = d[0]
 		b.text = d[0]
