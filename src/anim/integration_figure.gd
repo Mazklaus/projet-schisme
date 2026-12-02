@@ -114,6 +114,7 @@ uniform float sat_max = 1.0;
 uniform float cj_accord = 0.0;
 uniform vec3 cj_teinte = vec3(0.90, 0.94, 1.0);
 uniform float cj_valeur = 1.0;
+uniform float cj_plancher = 0.0;
 const float SPEC_GARDE = 0.6;
 const float SPEC_GENOU = 0.16;
 // Blanc os des Astartes (data/blanc_os.json) : ivoire chaud un peu désaturé sur les blancs, et
@@ -213,7 +214,14 @@ void fragment() {
 		// Teinte visée après le CanvasModulate (sa couleur est compensée), valeur relevée (DA :
 		// dos p50 ≈ 0,10–0,12).
 		vec3 tc = cj_teinte * comp_canvas;
-		vec3 cible = l4 * cj_valeur * tc / dot(tc, vec3(0.2126, 0.7152, 0.0722));
+		// Plancher (DA 02/12, citadelle à l'aube : pas de noirs francs) : valeur vue minimale,
+		// approchée en douceur (les creux remontent, les clairs ne bougent pas).
+		float lv4 = l4 * cj_valeur;
+		float pl = cj_plancher * dot(comp_canvas, vec3(0.2126, 0.7152, 0.0722));
+		if (pl > 0.0) {
+			lv4 += pl * exp(-lv4 / pl);
+		}
+		vec3 cible = lv4 * tc / dot(tc, vec3(0.2126, 0.7152, 0.0722));
 		COLOR.rgb = mix(COLOR.rgb, cible, cj_accord * (1.0 - peau));
 	}
 	if (cle_ombre > 0.0 || cle_rim > 0.0) {
@@ -369,7 +377,7 @@ static func peut_porter_peau(type_rig: String, piece: String) -> bool:
 static func cle_figures(d: Decor25D) -> Dictionary:
 	if d == null:
 		return {}
-	if d.has_meta("cle_figures"):
+	if d.has_meta("cle_figures") and String(d.get_meta("cle_figures_etat", "")) == d.etat:
 		return d.get_meta("cle_figures")
 	var res := {}
 	var reglages = null
@@ -377,11 +385,21 @@ static func cle_figures(d: Decor25D) -> Dictionary:
 		reglages = JSON.parse_string(FileAccess.get_file_as_string(CLE_FIGURES))
 	var f = reglages.get(d.id_decor) if typeof(reglages) == TYPE_DICTIONARY else null
 	var chemin := Decor25D.chemin_json(d.id_decor)
+	# « etats » : réglages propres à un état du décor (orvane_aube : à l'heure / en retard), par-dessus
+	# les communs ; « source_px » : source de la clé quand le décor n'a pas de « cle.position_px »
+	# (soleil peint du ciel).
+	if typeof(f) == TYPE_DICTIONARY and typeof(f.get("etats")) == TYPE_DICTIONARY \
+			and typeof(f.etats.get(d.etat)) == TYPE_DICTIONARY:
+		f = f.duplicate()
+		f.merge(f.etats[d.etat], true)
 	if typeof(f) == TYPE_DICTIONARY:
 		var j = JSON.parse_string(FileAccess.get_file_as_string(chemin)) if FileAccess.file_exists(chemin) else null
 		var c = j.get("cle") if typeof(j) == TYPE_DICTIONARY else null
 		if typeof(c) != TYPE_DICTIONARY:
 			c = {}
+		if typeof(f.get("source_px")) == TYPE_ARRAY and typeof(c.get("position_px")) != TYPE_ARRAY:
+			c = c.duplicate()
+			c["position_px"] = f.source_px
 		var k := (d.taille.y / 1080.0) if d.taille.y > 0.0 else 1.0
 		var a_source := typeof(c.get("position_px")) == TYPE_ARRAY
 		var coul = c.get("couleur", "#FFD08A")
@@ -399,8 +417,10 @@ static func cle_figures(d: Decor25D) -> Dictionary:
 			"teinte": Color(String(f.get("teinte", "#DBCCAD"))),
 			"valeur": float(f.get("valeur", 1.0)),
 			"sat_max": float(f.get("sat_max", 1.0)),
+			"plancher": float(f.get("plancher", 0.0)),
 		}
 	d.set_meta("cle_figures", res)
+	d.set_meta("cle_figures_etat", d.etat)
 	return res
 
 
@@ -627,6 +647,7 @@ func actualiser() -> void:
 		materiau.set_shader_parameter("cj_accord", acc)
 		materiau.set_shader_parameter("cj_teinte", tcj)
 		materiau.set_shader_parameter("cj_valeur", vcj)
+		materiau.set_shader_parameter("cj_plancher", float(_cle.get("plancher", 0.0)) if acc == float(_cle.get("accord", -1.0)) else 0.0)
 
 
 ## Échelle du rig (pièces peintes en px source) pour sa taille réelle à y. 0 sans caméra.

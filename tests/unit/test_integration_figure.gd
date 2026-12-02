@@ -173,3 +173,19 @@ func test_cle_figures_accord_os_sans_source() -> void:
 	assert_gt(float(c.accord), 0.0)
 	assert_lte(float(c.sat_max), 0.28)
 	assert_eq(float(c.rim), 0.0, "sans source, pas de liseré")
+
+
+func test_cle_figures_par_etat_et_source_du_soleil() -> void:
+	# DA 02/12 : orvane_aube sans cle.position_px ; le soleil peint de chaque état sert de source.
+	var d := Decor25D.new()
+	d.id_decor = "orvane_aube"
+	d.etat = "a_l_heure"
+	var c := IntegrationFigure.cle_figures(d)
+	assert_gt(float(c.rim), 0.0)
+	assert_gt(float(c.plancher), 0.0)
+	assert_lte(float(c.sat_max), 0.24)
+	var p_heure: Vector2 = c.position
+	d.etat = "en_retard"
+	var c2 := IntegrationFigure.cle_figures(d)
+	assert_ne(c2.position, p_heure, "chaque état a son soleil")
+	d.free()
