@@ -12,7 +12,7 @@
  },
  "base_blender": "/mnt/project-files/etude-heresie/chaine-images/retouche/milicien_rues/mort.py (caméra du décor ; Soldate de soldat_A.py couchée face contre le pavé, tête (938, 872), pieds (993, 940))",
  "4k": "agrandissement Lanczos ×2 du calque 1080",
- "statut": "à valider DA (drapeau terni, retour plan serré ctl_29b)",
+ "statut": "validé DA 02/12 (drapeau terni, retour plan serré ctl_29b)",
  "calque": "36_milicien",
  "sortie": "36_milicien.png",
  "etat_rendu": "aube",
