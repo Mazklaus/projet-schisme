@@ -1,12 +1,13 @@
 extends SceneTree
 ## Captures du menu principal (brief DA du 02/12) : au début de la poussée (zoom 1) et au plus près
-## (zoom maximal), pour vérifier que rien de fin n'entre dans le titre ni le menu.
+## (zoom maximal), puis après 3 min de jeu, pour vérifier que rien n'entre dans le titre ni le menu.
 ##   xvfb-run godot --rendering-driver opengl3 -s res://tools/ci/capture_menu.gd -- <dossier>
 
 var _dossier := ""
 var _menu: Node
 var _image := 0
 var _phase := 0
+var _temps := 0.0
 
 
 func _initialize() -> void:
@@ -26,7 +27,8 @@ func _sauver(nom: String) -> void:
 	print("Capture : ", chemin, " (zoom %.3f)" % _menu.camera.zoom.x)
 
 
-func _process(_d: float) -> bool:
+func _process(d: float) -> bool:
+	_temps += d
 	if _menu == null or not _menu.is_node_ready():
 		return false
 	_image += 1
@@ -40,5 +42,18 @@ func _process(_d: float) -> bool:
 		_image = 0
 	elif _phase == 2 and _image >= 10:
 		_sauver("menu_zoom_max")
+		# Puis 3 min de jeu : les transports arrêtés ne doivent pas rester derrière le titre.
+		Engine.time_scale = 25.0
+		_phase = 3
+		_temps = 0.0
+	elif _phase == 3 and _temps >= 180.0:
+		Engine.time_scale = 1.0
+		_phase = 4
+		_image = 0
+	elif _phase == 4 and _image >= 10:
+		_sauver("menu_3min")
+		for v in _menu.decor.find_children("Vaisseau_*", "Sprite2D", true, false):
+			if v.is_visible_in_tree():
+				print("%s : x %.0f, arrêt %s, retour %s" % [v.name, v.position.x, v.get_meta("vol").get("arret_x"), v.get_meta("vol").get("retour_x")])
 		quit()
 	return false

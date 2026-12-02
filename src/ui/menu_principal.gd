@@ -110,6 +110,7 @@ func _construire_fond() -> void:
 	monde.add_child(decor)
 	if decor.etats.has(ETAT_FOND):
 		decor.appliquer_etat(ETAT_FOND)
+	_liberer_zone_titre()
 	for c in decor.calques:
 		var n := String(c.name).to_lower()
 		for x in CALQUES_EXCLUS:
@@ -153,6 +154,25 @@ func _construire_fond() -> void:
 	p.color_ramp = rampe
 	p.z_index = 100
 	monde.add_child(p)
+
+
+## Zone du titre et du menu, en pixels du décor à zoom 1.
+const ZONE_TITRE := Rect2(120, 200, 800, 560)
+
+
+## Un transport qui s'arrête derrière le titre y resterait collé (DA 02/12) : au menu, ceux dont
+## le point d'arrêt ou de retour tombe dans la zone du titre traversent l'image sans s'arrêter.
+func _liberer_zone_titre() -> void:
+	for s in decor.find_children("Vaisseau_*", "Sprite2D", true, false):
+		var v: Dictionary = (s.get_meta("vol") as Dictionary).duplicate()
+		var t: Texture2D = (s.texture as CanvasTexture).diffuse_texture
+		var change := false
+		for cle in ["arret_x", "retour_x"]:
+			if v.get(cle) != null and ZONE_TITRE.intersects(Rect2(Vector2(float(v[cle]), float(v.coin_px[1])), t.get_size())):
+				v[cle] = null
+				change = true
+		if change:
+			s.set_meta("vol", v)
 
 
 ## Centre de la caméra en fin de poussée : vers la citadelle, sans sortir du cadre du décor.
