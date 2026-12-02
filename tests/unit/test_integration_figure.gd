@@ -189,3 +189,13 @@ func test_cle_figures_par_etat_et_source_du_soleil() -> void:
 	var c2 := IntegrationFigure.cle_figures(d)
 	assert_ne(c2.position, p_heure, "chaque état a son soleil")
 	d.free()
+
+
+func test_visage_astartes_hors_accord_os() -> void:
+	# DA 02/12 (Dremm vue gauche) : le visage sortait gris sous l'accord os ; le casque reste accordé.
+	assert_true(IntegrationFigure.est_visage_astartes("astartes", "tete"))
+	assert_true(IntegrationFigure.est_visage_astartes("astartes", "tete_face"))
+	assert_true(IntegrationFigure.est_visage_astartes("astartes", "yeux_fermes_face"))
+	assert_false(IntegrationFigure.est_visage_astartes("astartes", "tete_casque"))
+	assert_false(IntegrationFigure.est_visage_astartes("astartes", "torse"))
+	assert_false(IntegrationFigure.est_visage_astartes("humain", "tete"))
