@@ -91,69 +91,6 @@
       "normal_avant_5b": "calques/avant_figures_5b_2026-11-30/40_personnages_normal.png"
     },
     {
-      "fichier": "calques/40_capitaines_ombre_defaut.png",
-      "auteur": "TP2 (capitaines v2b)",
-      "distance_m": 8.5,
-      "contenu": "ombre au sol des 4 capitaines, état defaut (noir + alpha, sous 40_capitaines_defaut)",
-      "etats": [
-        "pur"
-      ],
-      "retouche": null
-    },
-    {
-      "fichier": "calques/40_capitaines_defaut.png",
-      "auteur": "TP2 (capitaines v2b, validés DA 02/12 17h16)",
-      "distance_m": 8.5,
-      "contenu": "4 capitaines debout face à l'hololithe, regard levé (cap.0, 1, 3, 4 du LD)",
-      "etats": [
-        "pur"
-      ],
-      "retouche": "calques/40_capitaines_defaut.retouche.json",
-      "statut": "validé DA (v2b TP2)"
-    },
-    {
-      "fichier": "calques/40_capitaines_ombre_rire.png",
-      "auteur": "TP2 (capitaines v2b)",
-      "distance_m": 8.5,
-      "contenu": "ombre au sol des 4 capitaines, état rire (noir + alpha, sous 40_capitaines_rire)",
-      "etats": [
-        "rire"
-      ],
-      "retouche": null
-    },
-    {
-      "fichier": "calques/40_capitaines_rire.png",
-      "auteur": "TP2 (capitaines v2b, validés DA 02/12 17h16)",
-      "distance_m": 8.5,
-      "contenu": "rire franc, cap.1 et cap.3 tournés l'un vers l'autre",
-      "etats": [
-        "rire"
-      ],
-      "retouche": "calques/40_capitaines_rire.retouche.json",
-      "statut": "validé DA (v2b TP2)"
-    },
-    {
-      "fichier": "calques/40_capitaines_ombre_main.png",
-      "auteur": "TP2 (capitaines v2b)",
-      "distance_m": 8.5,
-      "contenu": "ombre au sol des 4 capitaines, état main (noir + alpha, sous 40_capitaines_main)",
-      "etats": [
-        "main"
-      ],
-      "retouche": null
-    },
-    {
-      "fichier": "calques/40_capitaines_main.png",
-      "auteur": "TP2 (capitaines v2b, validés DA 02/12 17h16)",
-      "distance_m": 8.5,
-      "contenu": "cap.0, 3, 4 en défaut ; cap.1 à droite de Dremm (pieds 990,780), corps sous Dremm",
-      "etats": [
-        "main"
-      ],
-      "retouche": "calques/40_capitaines_main.retouche.json",
-      "statut": "validé DA (v2b TP2)"
-    },
-    {
       "fichier": "calques/41_lisere_holo.png",
       "auteur": "CA1",
       "melange": "additif",
@@ -168,6 +105,81 @@
       "contenu": "figure de lumière en ADDITIF (v3, DA 30/11) : Horus, silhouette de Primarque (+30 %, épaulières massives, cape tombant d'une épaule), BRAS LE LONG DU CORPS, trois quarts, tête nue sans traits, aucun symbole ; lignes de balayage, deux glitchs, cône de projection. À animer : défilement des lignes, glitchs, respiration d'opacité.",
       "retouche": "calques/45_hololith.retouche.json",
       "derriere_figures": true
+    },
+    {
+      "fichier": "calques/40_capitaines_ombre_defaut.png",
+      "auteur": "TP2 (capitaines v2b)",
+      "distance_m": 8.5,
+      "contenu": "ombre au sol des 4 capitaines, état defaut (noir + alpha, sous 40_capitaines_defaut)",
+      "etats": [
+        "pur"
+      ],
+      "retouche": null,
+      "derriere_figures": true,
+      "note_ordre": "LD 02/12 (DA) : après 45_hololith pour que l'hologramme ne transparaisse pas à travers les capitaines (7 à 9 m, devant l'hololithe à 12 m) ; derriere_figures les garde sous les rigs (Dremm)"
+    },
+    {
+      "fichier": "calques/40_capitaines_defaut.png",
+      "auteur": "TP2 (capitaines v2b, validés DA 02/12 17h16)",
+      "distance_m": 8.5,
+      "contenu": "4 capitaines debout face à l'hololithe, regard levé (cap.0, 1, 3, 4 du LD)",
+      "etats": [
+        "pur"
+      ],
+      "retouche": "calques/40_capitaines_defaut.retouche.json",
+      "statut": "validé DA (v2b TP2)",
+      "derriere_figures": true,
+      "note_ordre": "LD 02/12 (DA) : après 45_hololith pour que l'hologramme ne transparaisse pas à travers les capitaines (7 à 9 m, devant l'hololithe à 12 m) ; derriere_figures les garde sous les rigs (Dremm)"
+    },
+    {
+      "fichier": "calques/40_capitaines_ombre_rire.png",
+      "auteur": "TP2 (capitaines v2b)",
+      "distance_m": 8.5,
+      "contenu": "ombre au sol des 4 capitaines, état rire (noir + alpha, sous 40_capitaines_rire)",
+      "etats": [
+        "rire"
+      ],
+      "retouche": null,
+      "derriere_figures": true,
+      "note_ordre": "LD 02/12 (DA) : après 45_hololith pour que l'hologramme ne transparaisse pas à travers les capitaines (7 à 9 m, devant l'hololithe à 12 m) ; derriere_figures les garde sous les rigs (Dremm)"
+    },
+    {
+      "fichier": "calques/40_capitaines_rire.png",
+      "auteur": "TP2 (capitaines v2b, validés DA 02/12 17h16)",
+      "distance_m": 8.5,
+      "contenu": "rire franc, cap.1 et cap.3 tournés l'un vers l'autre",
+      "etats": [
+        "rire"
+      ],
+      "retouche": "calques/40_capitaines_rire.retouche.json",
+      "statut": "validé DA (v2b TP2)",
+      "derriere_figures": true,
+      "note_ordre": "LD 02/12 (DA) : après 45_hololith pour que l'hologramme ne transparaisse pas à travers les capitaines (7 à 9 m, devant l'hololithe à 12 m) ; derriere_figures les garde sous les rigs (Dremm)"
+    },
+    {
+      "fichier": "calques/40_capitaines_ombre_main.png",
+      "auteur": "TP2 (capitaines v2b)",
+      "distance_m": 8.5,
+      "contenu": "ombre au sol des 4 capitaines, état main (noir + alpha, sous 40_capitaines_main)",
+      "etats": [
+        "main"
+      ],
+      "retouche": null,
+      "derriere_figures": true,
+      "note_ordre": "LD 02/12 (DA) : après 45_hololith pour que l'hologramme ne transparaisse pas à travers les capitaines (7 à 9 m, devant l'hololithe à 12 m) ; derriere_figures les garde sous les rigs (Dremm)"
+    },
+    {
+      "fichier": "calques/40_capitaines_main.png",
+      "auteur": "TP2 (capitaines v2b, validés DA 02/12 17h16)",
+      "distance_m": 8.5,
+      "contenu": "cap.0, 3, 4 en défaut ; cap.1 à droite de Dremm (pieds 990,780), corps sous Dremm",
+      "etats": [
+        "main"
+      ],
+      "retouche": "calques/40_capitaines_main.retouche.json",
+      "statut": "validé DA (v2b TP2)",
+      "derriere_figures": true,
+      "note_ordre": "LD 02/12 (DA) : après 45_hololith pour que l'hologramme ne transparaisse pas à travers les capitaines (7 à 9 m, devant l'hololithe à 12 m) ; derriere_figures les garde sous les rigs (Dremm)"
     },
     {
       "fichier": "calques/50_avant_plan.png",
