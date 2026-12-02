@@ -8,5 +8,6 @@
  "camera": "h 2,6, f 950, fuite (960, 520) : la caméra de barge_briefing",
  "etat": "main posée sur le dessus de l'épaulière droite de Dremm, vers (915,585), à 9,15 m (Dremm 9,22 m) ; au-dessus du rig de Dremm",
  "lumiere_conseillee": false,
- "valide": "DA 02/12 17h16 (v2b)"
+ "valide": "DA 02/12 17h16 (v2b)",
+ "profondeur": "chaine-images/retouche/figures_scene_5b/barge_briefing/capitaines/_profondeur/main_cap1_main_prof_x3.png"
 }

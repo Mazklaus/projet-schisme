@@ -15,5 +15,7 @@
  "etat": "cap0, cap3, cap4 en défaut ; cap1 (cap1_main) à droite de Dremm, pieds (990,780), main gauche sur l'épaulière droite de Dremm (52_main_epaule)",
  "ombre": "40_capitaines_ombre_main.png : ombre portée au sol, à poser sous 40",
  "lumiere_conseillee": false,
- "valide": "DA 02/12 17h16 (v2b)"
+ "valide": "DA 02/12 17h16 (v2b)",
+ "profondeur": "chaine-images/retouche/figures_scene_5b/barge_briefing/capitaines/_profondeur/defaut_cap0_prof_x3.png",
+ "profondeur_detail": "passes _prof (Cycles, x3 recadré, une par figure, cadre dans *_cadre.json) : chaine-images/retouche/figures_scene_5b/barge_briefing/capitaines/_profondeur/defaut_cap0_prof_x3.png, chaine-images/retouche/figures_scene_5b/barge_briefing/capitaines/_profondeur/defaut_cap3_prof_x3.png, chaine-images/retouche/figures_scene_5b/barge_briefing/capitaines/_profondeur/defaut_cap4_prof_x3.png, chaine-images/retouche/figures_scene_5b/barge_briefing/capitaines/_profondeur/main_cap1_main_prof_x3.png"
 }

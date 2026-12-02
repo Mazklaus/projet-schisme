@@ -15,5 +15,7 @@
  "etat": "rire franc : cap1 et cap3 tournés l'un vers l'autre, tête renversée ; cap0 et cap4 à demi tournés",
  "ombre": "40_capitaines_ombre_rire.png : ombre portée au sol, à poser sous 40",
  "lumiere_conseillee": false,
- "valide": "DA 02/12 17h16 (v2b)"
+ "valide": "DA 02/12 17h16 (v2b)",
+ "profondeur": "chaine-images/retouche/figures_scene_5b/barge_briefing/capitaines/_profondeur/rire_cap0_prof_x3.png",
+ "profondeur_detail": "passes _prof (Cycles, x3 recadré, une par figure, cadre dans *_cadre.json) : chaine-images/retouche/figures_scene_5b/barge_briefing/capitaines/_profondeur/rire_cap0_prof_x3.png, chaine-images/retouche/figures_scene_5b/barge_briefing/capitaines/_profondeur/rire_cap1_prof_x3.png, chaine-images/retouche/figures_scene_5b/barge_briefing/capitaines/_profondeur/rire_cap3_prof_x3.png, chaine-images/retouche/figures_scene_5b/barge_briefing/capitaines/_profondeur/rire_cap4_prof_x3.png"
 }

@@ -15,5 +15,7 @@
  "etat": "tous regardent l'hologramme (tête levée)",
  "ombre": "40_capitaines_ombre_defaut.png : ombre portée au sol, à poser sous 40",
  "lumiere_conseillee": false,
- "valide": "DA 02/12 17h16 (v2b)"
+ "valide": "DA 02/12 17h16 (v2b)",
+ "profondeur": "chaine-images/retouche/figures_scene_5b/barge_briefing/capitaines/_profondeur/defaut_cap0_prof_x3.png",
+ "profondeur_detail": "passes _prof (Cycles, x3 recadré, une par figure, cadre dans *_cadre.json) : chaine-images/retouche/figures_scene_5b/barge_briefing/capitaines/_profondeur/defaut_cap0_prof_x3.png, chaine-images/retouche/figures_scene_5b/barge_briefing/capitaines/_profondeur/defaut_cap1_prof_x3.png, chaine-images/retouche/figures_scene_5b/barge_briefing/capitaines/_profondeur/defaut_cap3_prof_x3.png, chaine-images/retouche/figures_scene_5b/barge_briefing/capitaines/_profondeur/defaut_cap4_prof_x3.png"
 }

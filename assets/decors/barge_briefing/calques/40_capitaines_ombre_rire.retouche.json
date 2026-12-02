@@ -1,0 +1,12 @@
+{
+ "methode": "A (ombre rendue, non retouchée)",
+ "force": 0,
+ "sortie": "40_capitaines_ombre_rire.png",
+ "methode_detail": "ombre portée au sol : attrape-ombre du rendu Cycles hololithe (scene_loge.py briefing_capitaines), hors corps, fondue à 150 px du bord du cadre x3, réduite en 1080 (ombres_bas.py) ; noir (8,12,16) + alpha 0,85 ; aucune img2img",
+ "force_detail": "0 : pas de retouche img2img",
+ "profondeur": "chaine-images/retouche/figures_scene_5b/barge_briefing/capitaines/_profondeur/rire_cap0_prof_x3.png",
+ "profondeur_detail": "chaine-images/retouche/figures_scene_5b/barge_briefing/capitaines/_profondeur/rire_cap0_prof_x3.png, chaine-images/retouche/figures_scene_5b/barge_briefing/capitaines/_profondeur/rire_cap1_prof_x3.png, chaine-images/retouche/figures_scene_5b/barge_briefing/capitaines/_profondeur/rire_cap3_prof_x3.png, chaine-images/retouche/figures_scene_5b/barge_briefing/capitaines/_profondeur/rire_cap4_prof_x3.png",
+ "base": "chaine-images/retouche/figures_scene_5b/barge_briefing/capitaines/_outils/scene_loge.py (rendu hololithe x3, passe eclaire alpha)",
+ "base_blender": "chaine-images/retouche/figures_scene_5b/barge_briefing/capitaines/_outils/scene_loge.py",
+ "valide": "DA 02/12 17h16 (v2b)"
+}
