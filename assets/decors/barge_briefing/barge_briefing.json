@@ -83,7 +83,7 @@
       "fichier": "calques/40_personnages.png",
       "auteur": "CA1 (rendus 2,45 m, caméra CA2) / TP2 (figures 5b)",
       "distance_m": 11.0,
-      "contenu": "cinq frères 5b assis : gradin haut face à la table (deux casqués, un tête nue), devant à droite de trois quarts dos sur tabourets (un tête nue, un casqué) ; ombres peintes, valeurs accordées au cyan de l'hololithe. Lumière peinte, sans normale.",
+      "contenu": "cinq frères 5b assis : gradin haut face à la table (deux casqués, un tête nue), devant à droite de trois quarts dos sur tabourets (un tête nue, un casqué) ; ombres peintes, valeurs accordées au cyan de l'hololithe. Lumière peinte, sans normale. ; 02/12 (TP2) : les deux frères assis devant à droite retirés (remplacés par les capitaines)",
       "note": "distance : 6 à 16 m (valeur représentative ci-dessus)",
       "ombre": "calques/40_personnages_ombre.png (multiply, noir + alpha, sous 40 ; ombres radiales de l'hololith pour TOUTES les figures, Vaskar compris)",
       "generateur": "cA1/barge_briefing/rendu_bb.py + post_bb.py (-- 1920|3840)",
@@ -91,18 +91,83 @@
       "normal_avant_5b": "calques/avant_figures_5b_2026-11-30/40_personnages_normal.png"
     },
     {
+      "fichier": "calques/40_capitaines_ombre_defaut.png",
+      "auteur": "TP2 (capitaines v2b)",
+      "distance_m": 8.5,
+      "contenu": "ombre au sol des 4 capitaines, état defaut (noir + alpha, sous 40_capitaines_defaut)",
+      "etats": [
+        "pur"
+      ],
+      "retouche": null
+    },
+    {
+      "fichier": "calques/40_capitaines_defaut.png",
+      "auteur": "TP2 (capitaines v2b, validés DA 02/12 17h16)",
+      "distance_m": 8.5,
+      "contenu": "4 capitaines debout face à l'hololithe, regard levé (cap.0, 1, 3, 4 du LD)",
+      "etats": [
+        "pur"
+      ],
+      "retouche": "calques/40_capitaines_defaut.retouche.json",
+      "statut": "validé DA (v2b TP2)"
+    },
+    {
+      "fichier": "calques/40_capitaines_ombre_rire.png",
+      "auteur": "TP2 (capitaines v2b)",
+      "distance_m": 8.5,
+      "contenu": "ombre au sol des 4 capitaines, état rire (noir + alpha, sous 40_capitaines_rire)",
+      "etats": [
+        "rire"
+      ],
+      "retouche": null
+    },
+    {
+      "fichier": "calques/40_capitaines_rire.png",
+      "auteur": "TP2 (capitaines v2b, validés DA 02/12 17h16)",
+      "distance_m": 8.5,
+      "contenu": "rire franc, cap.1 et cap.3 tournés l'un vers l'autre",
+      "etats": [
+        "rire"
+      ],
+      "retouche": "calques/40_capitaines_rire.retouche.json",
+      "statut": "validé DA (v2b TP2)"
+    },
+    {
+      "fichier": "calques/40_capitaines_ombre_main.png",
+      "auteur": "TP2 (capitaines v2b)",
+      "distance_m": 8.5,
+      "contenu": "ombre au sol des 4 capitaines, état main (noir + alpha, sous 40_capitaines_main)",
+      "etats": [
+        "main"
+      ],
+      "retouche": null
+    },
+    {
+      "fichier": "calques/40_capitaines_main.png",
+      "auteur": "TP2 (capitaines v2b, validés DA 02/12 17h16)",
+      "distance_m": 8.5,
+      "contenu": "cap.0, 3, 4 en défaut ; cap.1 à droite de Dremm (pieds 990,780), corps sous Dremm",
+      "etats": [
+        "main"
+      ],
+      "retouche": "calques/40_capitaines_main.retouche.json",
+      "statut": "validé DA (v2b TP2)"
+    },
+    {
       "fichier": "calques/41_lisere_holo.png",
       "auteur": "CA1",
       "melange": "additif",
       "contenu": "liseré bleu #9FD0E0 de l'hololith sur les arêtes des deux figures proches de dos (épaulières, sac, casque) ; leur albédo est assombri (silhouette)",
-      "note_lead": "30/11 : vidé, le liseré était peint sur les anciens officiers ; les figures 5b portent le leur"
+      "note_lead": "30/11 : vidé, le liseré était peint sur les anciens officiers ; les figures 5b portent le leur",
+      "derriere_figures": true
     },
     {
       "fichier": "calques/45_hololith.png",
       "auteur": "CA2",
       "distance_m": 12,
       "contenu": "figure de lumière en ADDITIF (v3, DA 30/11) : Horus, silhouette de Primarque (+30 %, épaulières massives, cape tombant d'une épaule), BRAS LE LONG DU CORPS, trois quarts, tête nue sans traits, aucun symbole ; lignes de balayage, deux glitchs, cône de projection. À animer : défilement des lignes, glitchs, respiration d'opacité.",
-      "retouche": "calques/45_hololith.retouche.json"
+      "retouche": "calques/45_hololith.retouche.json",
+      "derriere_figures": true
     },
     {
       "fichier": "calques/50_avant_plan.png",
@@ -110,13 +175,25 @@
       "auteur": "CA2 / TP2 (v3)",
       "distance_m": 3.4,
       "contenu": "console du premier plan découpée de la même retouche (alpha de la découpe éclairée CA2) : à poser devant les personnages qui passent derrière",
-      "retouche": "calques/50_avant_plan.retouche.json"
+      "retouche": "calques/50_avant_plan.retouche.json",
+      "derriere_figures": true
+    },
+    {
+      "fichier": "calques/52_main_epaule.png",
+      "auteur": "TP2 (capitaines v2b)",
+      "distance_m": 9.2,
+      "contenu": "bras gauche de cap.1, main posée sur le dessus de l'épaulière droite de Dremm (915,585) ; DEVANT les rigs",
+      "etats": [
+        "main"
+      ],
+      "retouche": "calques/52_main_epaule.retouche.json"
     },
     {
       "fichier": "calques/90_particules.png",
       "auteur": "CA2",
       "distance_m": 12,
-      "contenu": "poussière dans le faisceau ; à animer"
+      "contenu": "poussière dans le faisceau ; à animer",
+      "derriere_figures": true
     }
   ],
   "normales": "convention OpenGL (Y+), alpha = alpha du calque",
@@ -144,5 +221,16 @@
       "contenu": "liseré bleu #9FD0E0 de l'hololith sur les arêtes de Vaskar (de dos, albédo assombri en silhouette)",
       "retire": "30/11 Lead : Vaskar est un rig (point de la mise en scène briefing), l'ancienne figure peinte doublait (DA)"
     }
-  ]
+  ],
+  "etats": {
+    "pur": {
+      "canvas_modulate": "#D2DCE0"
+    },
+    "rire": {
+      "canvas_modulate": "#D2DCE0"
+    },
+    "main": {
+      "canvas_modulate": "#D2DCE0"
+    }
+  }
 }
