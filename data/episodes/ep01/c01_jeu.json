@@ -4,16 +4,16 @@
     "decor": "cthonia_tunnel",
     "depart": [
       440,
-      760
+      840
     ],
     "limites": [
       380,
-      730,
+      825,
       820,
-      40
+      30
     ],
     "personnage": "vaskar_enfant",
-    "echelle": 0.75,
+    "echelle": 0.34,
     "declencheurs": [
       {
         "x": 1180,
@@ -21,7 +21,7 @@
       }
     ],
     "_echelle_note": "Lead 02/12 : décor à caméra : « echelle » module la taille réelle en perspective (1,0 = 1,70 m), la résolution du rig n'y joue pas ; 0,75 comme les points de plan de Cthonia",
-    "_limites_note": "LD 02/12 : caméra à 0,45 m ; la bande de marche remonte de y 880-1000 à y 730-770 (enfant d'environ 540 px au lieu de 700 à 960 px, Lead) et s'arrête à x 1200, juste après le déclencheur de cthonia_proche, avant l'éboulis"
+    "_limites_note": "LD 02/12 (DA) : caméra à 0,45 m ; bande de marche sur le sol libre devant l'éboulis (y 825-855, et non sur sa face), arrêt à x 1200 avant l'éboulis ; échelle de zone 0,34 : l'enfant fait environ 350 px, un peu plus que Dremm peint (environ 260 px) qui est un peu plus loin"
   },
   "ouverture": {
     "pois": {
