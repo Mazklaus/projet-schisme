@@ -1,12 +1,17 @@
 {
-  "statut": "fini_sans_peindre_plan",
-  "sortie": "calques/10_fond.png",
-  "auteur": "TP3",
-  "date": "2026-11-30T01:03:36",
-  "methode": "A (GD 29/11), variante fond peint procédural : silhouettes et fumées peintes par script, sans img2img (DA 30/11, validé sur planche)",
-  "force": 0.0,
-  "profondeur": "sans objet (fond lointain plat, aucune passe ControlNet)",
-  "base_blender": "episode-01/orvane_bloc/calques/_maquette/10_fond.png (fond d'origine de CA2) + chaine-images/retouche/orvane_bloc/fond_ville/bloc_fond.py",
-  "choix": "DA 30/11 01:03 (planche_10_fond_v2_bords_casses.jpg)",
-  "note_4k": "4k = agrandissement du 1080"
+ "statut": "fini_sans_peindre_plan",
+ "sortie": "calques/10_fond.png",
+ "auteur": "TP3",
+ "date": "2026-11-30T01:03:36",
+ "methode": "A (GD 29/11), variante fond peint procédural : silhouettes et fumées peintes par script, sans img2img (DA 30/11, validé sur planche)",
+ "force": 0.0,
+ "profondeur": "sans objet (fond lointain plat, aucune passe ControlNet)",
+ "base_blender": "episode-01/orvane_bloc/calques/_maquette/10_fond.png (fond d'origine de CA2) + chaine-images/retouche/orvane_bloc/fond_ville/bloc_fond.py",
+ "choix": "DA 30/11 01:03 (planche_10_fond_v2_bords_casses.jpg)",
+ "note_4k": "4k = agrandissement du 1080",
+ "sans_fleche_2026-12-02": {
+  "auteur": "TP4",
+  "outil": "avant_tp4_fleche_2026-12-02/sans_fleche.py",
+  "note": "note DA 02/12 (règle pas de clocher ni de tour-aiguille) : flèche et pinacles du bord droit effacés (inpainting de la fumée), remplacés par un donjon trapu crénelé (1858-1886 x 759-790), deux fenêtres allumées ; 1080 et 4k ; v2 (DA) : donjon élargi et baissé (1850-1894 x 765-792), merlons inégaux (un manquant, un ébréché), valeur des toits voisins éclaircie par la brume vers le haut, bords adoucis"
+ }
 }

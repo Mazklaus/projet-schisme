@@ -82,3 +82,11 @@ func test_braises_muettes_si_le_decor_joue_deja_le_brasero() -> void:
 	assert_true(m.boucles_actives().has("fumee_boucle"), "les autres boucles restent")
 	m.couper()
 	son.actif = actif_avant
+
+
+func test_sources_visibles_de_l_episode_2() -> void:
+	# Méthode A (Sound Designer 02/12) : les sources visibles des décors de l'ép. 2 portent leur boucle.
+	var attendu := {"vs_grand_hangar": "champ_boucle", "vs_ateliers": "e2_peinture_boucle", "nikaea_feu": "brasero_boucle"}
+	for id in attendu:
+		assert_true(Array(Decor25D.boucles_sonores(Decor25D.lire(id))).has(attendu[id]), id)
+		assert_true(ResourceLoader.exists("res://assets/audio/sfx_%s.ogg" % attendu[id]), attendu[id])
