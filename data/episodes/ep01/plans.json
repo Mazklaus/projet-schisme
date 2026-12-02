@@ -858,22 +858,22 @@
     "sequence": [
       {
         "position": [
-          480,
-          650
+          420,
+          642
         ],
         "zoom": 2.2,
         "duree": 0
       },
       {
         "position": [
-          460,
-          645
+          400,
+          640
         ],
         "zoom": 2.4,
         "duree": 5.0,
         "courbe": "lineaire"
       }
     ],
-    "_note_ld": "LD 02/12 : recentré sur le trou de la plaque, entre la bannière brûlée (x 403 à 446) et le collier de crocs (x 472 à 520), au centre (460, 640) (disposition de TP4)."
+    "_note_ld": "LD 02/12 : centré vers (400, 640) (DA) : le socle et ses trophées sont le sujet, le joueur de dés de gauche n'entre qu'au bord droit du cadre. Le trou de la plaque est vers (460, 640)."
   }
 }
