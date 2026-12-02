@@ -286,12 +286,12 @@
   "montrer": {
    "fichier": "pose_debout_plaque.png",
    "sol_px": [
-    251.5,
-    750.0
+    250.3,
+    743.0
    ],
    "px_par_m": 400,
    "fondu_s": 0.35,
-   "_doc": "CA1 02/12 : Sefa debout, trois-quarts gauche, la plaque contre la poitrine, regard levé vers la gauche (c03 plaque_sefa_scene, face à Vaskar placé à sa gauche à l'écran). Jamais de miroir."
+   "_doc": "CA1 02/12 (v2 validée DA) : Sefa debout qui lit, trois-quarts gauche, la plaque tenue des deux mains à hauteur de lecture, tête penchée dessus (c03 plaque_sefa_scene, « Elle lit les noms un par un »). Jamais de miroir."
   }
  }
 }

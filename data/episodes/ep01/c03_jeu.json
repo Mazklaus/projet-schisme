@@ -167,17 +167,17 @@
           "id": "sefa",
           "perso": "sefa",
           "de": [
-            1340,
-            845
+            1290,
+            840
           ],
           "vers": [
-            1305,
+            1180,
             900
           ],
           "duree": 1.2,
           "geste": "marche",
-          "regard": "g",
-          "_note": "LD 02/12 (DA, CA1) : Sefa se lève de sa table et vient devant le rang, à DROITE de Vaskar à l'écran, plus près de la caméra ; à « @geste sefa montrer » elle passe à la pose debout peinte de CA1 (rig.json poses_image.montrer : trois-quarts gauche, plaque contre la poitrine, regard levé vers Vaskar) ; espace libre entre elle et le frère peint (43_figurant_frere)"
+          "regard": "d",
+          "_note": "LD 02/12 (DA, CA1) : Sefa se lève de sa table et vient DEVANT Vaskar, côté gauche, plus près de la caméra ; à « @geste sefa montrer » elle passe à la pose peinte de CA1 (rig.json poses_image.montrer : Sefa qui lit, trois-quarts, tête penchée sur la plaque) ; espace libre entre elle et le frère peint (43_figurant_frere)"
         }
       ],
       "masquer": [
