@@ -1,37 +1,6 @@
 {
-  "entree": "/home/user/essais/archive_obj/crop/23_drapeau_eclaire.png",
-  "sortie": "/home/user/essais/archive_obj/v2/23_drapeau_crop.png",
-  "date": "2026-11-30T19:42:36",
-  "modeles": [
-    "Lykon/dreamshaper-xl-lightning",
-    "diffusers/controlnet-depth-sdxl-1.0-small",
-    "madebyollin/sdxl-vae-fp16-fix"
-  ],
-  "invite": "folded accordion cloth banner, eight soft pleats, white stripe, charred burnt frayed corner, coarse wool weave, dust, oil painting, worn old object, dust, lit by a warm brass lumen lamp, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
-  "invite_negative": "text, letters, readable writing, numbers, glyphs, runes, aquila, eagle, skull, cross, candles, glowing, glow, neon, new light sources, people, faces, smooth, plastic, glossy, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
-  "reglages": {
-    "modele": "xl",
-    "preset": "oil painting, worn old object, dust, lit by a warm brass lumen lamp",
-    "invite": "folded accordion cloth banner, eight soft pleats, white stripe, charred burnt frayed corner, coarse wool weave, dust",
-    "force": 0.55,
-    "pas": 8,
-    "cfg": 2.0,
-    "controle": 0.6,
-    "largeur": 1024,
-    "profondeur": "/home/user/essais/archive_obj/crop/23_drapeau_profondeur.png",
-    "fond": "0A0805",
-    "marge": 0.08,
-    "alpha_nouveau": false,
-    "lumiere": 10.0,
-    "couleur": 0.7,
-    "composantes": false,
-    "masque": "",
-    "proteger": "/home/user/essais/archive_obj/crop/23_drapeau_proteger.png",
-    "negatif": "text, letters, readable writing, numbers, glyphs, runes, aquila, eagle, skull, cross, candles, glowing, glow, neon, new light sources, people, faces, smooth, plastic, glossy",
-    "identite": "",
-    "identite_force": 0.6,
-    "graines": "13"
-  },
-  "statut": "essai",
-  "note": "passer statut a 'fige' quand la DA a choisi et le GD valide"
+ "statut": "base CA2 v3, peinture méthode A en cours (TP2)",
+ "sortie": "23_drapeau.png",
+ "base_blender": "chaine-images/finition-ep01/archive/drapeau_v3/brut4k (cA2/finition/archive_objets.py, drapeau_plie ; assemblé par drapeau_v3_finir.py)",
+ "v3": "DA 02/12 17:58 (plan archive_drapeau, ch. 4 « Un drapeau, à moitié brûlé, plié avec soin. ») : pile pliée À PLAT, 7 épaisseurs à plis arrondis vues par la tranche, pourpre terni #5A1E3C, bande blanc cassé #D2C8B4 sur deux plis, moitié droite roussie puis charbonneuse et effrangée. Annule la retouche « cuir » de #338 (erreur : ces « livres rayés » étaient le drapeau). Posé sur la tablette de la travée 3 (bord avant y 349), dessous caché par la tablette en attrape-ombres."
 }
