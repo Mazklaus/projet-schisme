@@ -1,0 +1,67 @@
+{
+  "plan": "vs_cales_loge_porte",
+  "episode": 2,
+  "chapitres": [
+    4
+  ],
+  "etats": [
+    "porte",
+    "fermee"
+  ],
+  "lien": "même porte que vs_cales_loge (ép. 1), vue du couloir ; même pierre, même or terni des nervures",
+  "description": "Vengeful Spirit, cales basses : le couloir froid devant la porte de la loge, entrouverte. Murs en pierre appareillée (blocs à bossage léger, joints), voûte brisée en voussoirs, doubleaux d'or terni en relief tous les 2,5 m, tuyaux techniques. Chambranle en relief, vantail d'acier, fente de lumière de bougie et coin chaud au sol ; le frère en armure grise sort (gabarit ; écritures sur les plaques à peindre par CA1, illisibles), Vaskar de trois-quarts dos.",
+  "lumieres": {
+    "couloir": {
+      "type": "PointLight2D froides ×3 (déjà cuites dans 10_couloir_ombre)",
+      "couleur": "#9FB8C8"
+    },
+    "fente": {
+      "type": "PointLight2D + émissif 46",
+      "couleur": "#E89A50",
+      "note": "reprend la lumière de groupe de la loge"
+    }
+  },
+  "etats_detail": {
+    "porte": {
+      "canvas_modulate": "#B8C4CC",
+      "note": "le frère gris sort, la porte entrouverte jette un coin de lumière de bougie (#E89A50, celle de la loge) sur le sol froid"
+    },
+    "fermee": {
+      "canvas_modulate": "#B8C4CC",
+      "note": "porte refermée : seul le couloir froid"
+    }
+  },
+  "valeurs_sous_1A1612_pct": {
+    "porte": 22.6,
+    "fermee": 24.7
+  },
+  "calques": [
+    "10_couloir (+ombre, +normal)",
+    "46_fente (additif)",
+    "gabarit_40_personnages",
+    "gabarit_41_lisere_bougie (additif, état porte)",
+    "50_avant_plan (montant à gauche, 8 %)",
+    "51_lisere (additif, teinté par état)"
+  ],
+  "cadre_px": [
+    1920,
+    1080
+  ],
+  "camera": {
+    "position_m": [
+      1.6,
+      1.7,
+      0.0
+    ],
+    "lacet_deg": -32,
+    "tangage_deg": 1,
+    "focale_px": 900,
+    "centre_px": [
+      960,
+      540
+    ]
+  },
+  "generateur": "cA2/ch4_calques.py [--4k]",
+  "statut": "VALIDÉ DA (v2), 4k produits",
+  "ombrage": "chaque calque solide a son _ombre.png (multiply, ombrage de facettes et ombres portées) et son _normal.png (normales réelles des facettes, OpenGL Y+)"
+}

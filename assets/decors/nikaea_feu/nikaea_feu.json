@@ -1,0 +1,84 @@
+{
+  "plan": "nikaea_feu",
+  "episode": 2,
+  "chapitres": [
+    5
+  ],
+  "etats": [
+    "nuit"
+  ],
+  "version": 2,
+  "description": "Nikaea, la nuit : un feu au milieu des pavillons de Légion en toile lourde (faîtière sur trois mâts, toile affaissée entre les mâts, lambrequins à franges aux couleurs des Légions, haubans et piquets). Le feu pose du chaud sur les toiles proches ; les lointaines restent dans le bleu de la lune. Cercle de pierres, bûches ; de l'autre côté du feu, le billot où le Space Wolf est assis (gabarit). Avant-plan : l'angle d'un pavillon tout proche, pris par le feu.",
+  "lumieres": {
+    "feu": {
+      "type": "PointLight2D, vacillement fort",
+      "position_px": [
+        695,
+        710
+      ],
+      "couleur": "#FFA860",
+      "energie": 3.2,
+      "portee_m": 2.9,
+      "chute": "1/(1+(d/r)^2.6), aucune lumière sur les faces qui tournent le dos",
+      "note": "éclaire par pixel avec les _normal : chaud sur les toiles proches seulement"
+    },
+    "lune": {
+      "type": "DirectionalLight2D faible + CanvasModulate",
+      "direction": [
+        -0.45112923640537694,
+        -0.5513801778287941,
+        0.7017565899639197
+      ],
+      "couleur": "#9FB4CC",
+      "modulate": "#5E6A86"
+    }
+  },
+  "brume": {
+    "calque": "60_brume.png",
+    "couleur": "#1E2638",
+    "distance_m": 60
+  },
+  "valeurs_sous_1A1612_pct": {
+    "nuit": 23.6
+  },
+  "calques": [
+    "00_ciel (nuit, lune, étoiles, montagne)",
+    "10_camp (+ombre, +normal, +prof)",
+    "44_braises_sol (additif)",
+    "45_feu (additif)",
+    "90_braises (additif, à animer : montée lente)",
+    "gabarit_40_loup (CA1)",
+    "50_avant_plan (+ombre, +normal, +prof) : angle de pavillon flou, face dans l'ombre",
+    "51_lisere (additif : arête prise par le feu)",
+    "60_brume (normal)"
+  ],
+  "cadre_px": [
+    1920,
+    1080
+  ],
+  "camera": {
+    "position_m": [
+      0.3,
+      1.05,
+      0.0
+    ],
+    "lacet_deg": 6,
+    "tangage_deg": 1,
+    "focale_px": 860,
+    "centre_px": [
+      960,
+      560
+    ]
+  },
+  "generateur": "cA2/nikaea_calques.py [--4k]",
+  "statut": "VALIDÉ par le DA (v3, passe de valeurs), retouche TP2 installée, 1080 et 4k",
+  "ombrage": "chaque calque solide a son _ombre.png (multiply) et son _normal.png (OpenGL Y+)",
+  "retouche": {
+    "auteur": "TP2 v3 (27/11)",
+    "fiches": "chaine-images/retouche/nikaea_v3/*.retouche.json",
+    "protections": "tribune (baie, cadre), foyer, fente et trait de lune",
+    "bases": "calques/**/base_plate/ (1080 et 4k)",
+    "note": "ne pas relancer cA2/nikaea_calques.py (écraserait la retouche)"
+  },
+  "4k": "calques/4k/ (mêmes noms ; retouche agrandie sur l'alpha 4k)"
+}

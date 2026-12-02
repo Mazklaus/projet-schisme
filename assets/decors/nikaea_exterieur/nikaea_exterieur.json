@@ -1,0 +1,89 @@
+{
+  "plan": "nikaea_exterieur",
+  "episode": 2,
+  "chapitres": [
+    5
+  ],
+  "etats": [
+    "jour"
+  ],
+  "jeu": true,
+  "version": 2,
+  "description": "Nikaea, l'arrivée (@jeu) : une allée dallée qui s'incurve vers le grand portail taillé dans la falaise ; au sommet, la couronne d'arcades de l'amphithéâtre creusé dans la montagne. Falaise à strates, talus d'éboulis au pied, ombre portée de la falaise sur le bout de l'allée. Des bannières de toutes les Légions bordent l'allée (champs de couleur et partitions simples, aucun emblème) ; certaines se tournent le dos. Le scribe écrit au bord de l'allée. Soleil de début d'après-midi venu de la gauche, voile de brume sur la montagne.",
+  "lumieres": {
+    "soleil": {
+      "type": "DirectionalLight2D",
+      "direction": [
+        0.8349053306158384,
+        -0.5351957247537426,
+        -0.1284469739408982
+      ],
+      "couleur": "#FFF4DC"
+    },
+    "ambiance": {
+      "type": "CanvasModulate",
+      "couleur": "#FFF0DA"
+    }
+  },
+  "brume": {
+    "calque": "60_brume.png",
+    "couleur": "#D6C4A6",
+    "distance_m": 420,
+    "note": "voile de profondeur calculé depuis les _prof ; mélange normal au-dessus du décor, sous les personnages proches"
+  },
+  "poi": {
+    "bannieres": [
+      801,
+      603
+    ],
+    "scribe": [
+      1170,
+      740
+    ],
+    "portail": [
+      1118,
+      637
+    ]
+  },
+  "valeurs_sous_1A1612_pct": {
+    "jour": 13.5
+  },
+  "calques": [
+    "00_ciel (ciel et montagnes)",
+    "10_amphi (+ombre, +normal, +prof) : massif et falaise à strates, éboulis, portail, arcades",
+    "20_allee (+ombre, +normal, +prof) : allée, talus, bannières, pupitre",
+    "gabarit_40_personnages (scribe, frères)",
+    "50_avant_plan (+ombre, +normal, +prof) : rochers flous à contre-jour",
+    "51_lisere (additif : arête du rocher prise par le soleil)",
+    "60_brume (normal)"
+  ],
+  "cadre_px": [
+    1920,
+    1080
+  ],
+  "camera": {
+    "position_m": [
+      7.5,
+      1.7,
+      1.0
+    ],
+    "lacet_deg": -24,
+    "tangage_deg": 6,
+    "focale_px": 820,
+    "centre_px": [
+      960,
+      600
+    ]
+  },
+  "generateur": "cA2/nikaea_calques.py [--4k]",
+  "statut": "VALIDÉ par le DA (v3, passe de valeurs), retouche TP2 installée, 1080 et 4k",
+  "ombrage": "chaque calque solide a son _ombre.png (multiply) et son _normal.png (OpenGL Y+)",
+  "retouche": {
+    "auteur": "TP2 v3 (27/11)",
+    "fiches": "chaine-images/retouche/nikaea_v3/*.retouche.json",
+    "protections": "tribune (baie, cadre), foyer, fente et trait de lune",
+    "bases": "calques/**/base_plate/ (1080 et 4k)",
+    "note": "ne pas relancer cA2/nikaea_calques.py (écraserait la retouche)"
+  },
+  "4k": "calques/4k/ (mêmes noms ; retouche agrandie sur l'alpha 4k)"
+}

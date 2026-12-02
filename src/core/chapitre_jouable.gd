@@ -1112,6 +1112,14 @@ func _lancer_figure(f: Node2D, e: Dictionary, trajet: Array) -> void:
 	for i in range(1, trajet.size()):
 		longueur += (trajet[i] as Vector2).distance_to(trajet[i - 1])
 	var t := f.create_tween()
+	# « courbe » (mêmes noms que la caméra : lineaire, douce, entree, sortie) : sur tout le trajet.
+	# Sans clé : linéaire, comme avant.
+	var courbe := String(e.get("courbe", "lineaire"))
+	var courbe_globale: bool = CameraCine.COURBES.has(courbe) and courbe != "lineaire" and e.get("boucle") != true
+	# « rotation_deg » (LD, chute de la ciné 1.5) : la figure tourne d'autant sur la durée du
+	# chemin, avec la même courbe, autour de son centre.
+	if e.has("rotation_deg"):
+		_tourner_figure(f, float(e.rotation_deg), duree, courbe)
 	# « geste »: "marche" (LD) : le rig marche le long du trajet et s'arrête au bout.
 	var marche: bool = f is RigPersonnage and String(e.get("geste", "")) == "marche"
 	if marche:
@@ -1119,18 +1127,76 @@ func _lancer_figure(f: Node2D, e: Dictionary, trajet: Array) -> void:
 	if e.get("boucle") == true:
 		t.set_loops()
 		t.tween_callback(_placer_figure_de_plan.bind(f, trajet[0]))
-	for i in range(1, trajet.size()):
-		var seg := (trajet[i] as Vector2).distance_to(trajet[i - 1])
-		var d_seg := duree * (seg / longueur if longueur > 0.0 else 1.0 / (trajet.size() - 1))
-		t.tween_method(func(p: Vector2): _placer_figure_de_plan(f, p), trajet[i - 1], trajet[i], d_seg)
+	if courbe_globale:
+		var c: Array = CameraCine.COURBES[courbe]
+		t.set_trans(c[0]).set_ease(c[1])
+		t.tween_method(func(u: float): _placer_figure_de_plan(f, point_du_trajet(trajet, u)), 0.0, 1.0, duree)
+	else:
+		for i in range(1, trajet.size()):
+			var seg := (trajet[i] as Vector2).distance_to(trajet[i - 1])
+			var d_seg := duree * (seg / longueur if longueur > 0.0 else 1.0 / (trajet.size() - 1))
+			t.tween_method(func(p: Vector2): _placer_figure_de_plan(f, p), trajet[i - 1], trajet[i], d_seg)
 	if marche and e.get("boucle") != true:
 		t.tween_callback(func(): if is_instance_valid(f): (f as RigPersonnage).marche = 0.0)
+
+
+## Point à la fraction u (0 à 1) de la longueur d'une ligne brisée.
+static func point_du_trajet(trajet: Array, u: float) -> Vector2:
+	var longueur := 0.0
+	for i in range(1, trajet.size()):
+		longueur += (trajet[i] as Vector2).distance_to(trajet[i - 1])
+	var reste := clampf(u, 0.0, 1.0) * longueur
+	for i in range(1, trajet.size()):
+		var a: Vector2 = trajet[i - 1]
+		var b: Vector2 = trajet[i]
+		var seg := a.distance_to(b)
+		if reste <= seg and seg > 0.0:
+			return a.lerp(b, reste / seg)
+		reste -= seg
+	return trajet[trajet.size() - 1]
+
+
+## Rotation d'une figure en chemin autour de son centre visuel (le pivot des figures est aux
+## pieds : on décale la position pour que le centre reste sur le chemin).
+func _tourner_figure(f: Node2D, degres: float, duree: float, courbe: String) -> void:
+	var centre := centre_figure(f)
+	f.set_meta("pivot_rotation", centre)
+	var t := f.create_tween()
+	if CameraCine.COURBES.has(courbe) and courbe != "lineaire":
+		var c: Array = CameraCine.COURBES[courbe]
+		t.set_trans(c[0]).set_ease(c[1])
+	t.tween_method(func(a: float):
+		if is_instance_valid(f):
+			f.rotation_degrees = a
+			_placer_figure_de_plan(f, f.get_meta("chemin_pos", f.position)), 0.0, degres, duree)
+
+
+## Centre visuel d'une figure, relatif à son origine (pieds) et sans rotation : milieu du
+## rectangle de ses sprites visibles, sinon la moitié de sa hauteur.
+static func centre_figure(f: Node2D) -> Vector2:
+	var r := Rect2()
+	var vu := false
+	for s in f.find_children("*", "Sprite2D", true, false):
+		var sp := s as Sprite2D
+		if not sp.is_visible_in_tree() or sp.texture == null:
+			continue
+		var loc := f.get_global_transform().affine_inverse() * sp.get_global_transform() * sp.get_rect()
+		r = loc if not vu else r.merge(loc)
+		vu = true
+	if f is Sprite2D and (f as Sprite2D).texture:
+		var sr := (f as Sprite2D).get_rect()
+		r = sr if not vu else r.merge(sr)
+		vu = true
+	return r.get_center() if vu else Vector2.ZERO
 
 
 static func _placer_figure_de_plan(f: Node2D, p: Vector2) -> void:
 	if not is_instance_valid(f):
 		return
-	f.position = p
+	f.set_meta("chemin_pos", p)
+	# Figure tournée (« rotation_deg ») : son centre reste sur le point du chemin décalé du pivot.
+	var pivot: Vector2 = f.get_meta("pivot_rotation", Vector2.ZERO)
+	f.position = p + pivot * f.scale - (pivot * f.scale).rotated(f.rotation) if pivot != Vector2.ZERO else p
 	var integ := IntegrationFigure.de(f)
 	if integ:
 		integ.actualiser()

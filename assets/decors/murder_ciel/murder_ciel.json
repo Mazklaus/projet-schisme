@@ -1,0 +1,57 @@
+{
+  "plan": "murder_ciel",
+  "episode": 2,
+  "chapitres": [
+    3
+  ],
+  "etats": [
+    "arrivee",
+    "saluts"
+  ],
+  "recadrage": "@plan trois_vaisseaux = plan entier",
+  "description": "Murder, le ciel : contre-plongée ; les épines jaillissent des bords bas du cadre et convergent vers un point de fuite zénithal, deux épines géantes (base hors champ) encadrent les deux figures ; trois vaisseaux INCONNUS (Interex) aux lignes longues et effilées, voiles dorsales courbes, anneaux fins, rien de gothique ni de crénelé. Feux de salut en état saluts.",
+  "lumieres": {
+    "ambiance": {
+      "type": "CanvasModulate",
+      "par_etat": {
+        "arrivee": "#9A8C98",
+        "saluts": "#928494"
+      }
+    },
+    "feux_salut": {
+      "type": "émissifs additifs (46), 7 par vaisseau",
+      "couleur": "#D8F0E0",
+      "sequence": "allumage un par un, 0,6 s d'écart"
+    }
+  },
+  "etats_detail": {
+    "arrivee": {
+      "canvas_modulate": "#9A8C98",
+      "note": "trois vaisseaux inconnus ; leurs lignes ne ressemblent à rien"
+    },
+    "saluts": {
+      "canvas_modulate": "#928494",
+      "note": "feux de salut allumés un par un, lentement (0,6 s d'écart), poliment ; blancs-verts doux"
+    }
+  },
+  "valeurs_sous_1A1612_pct": {
+    "arrivee": 13.4,
+    "saluts": 16.1
+  },
+  "calques": [
+    "00_ciel",
+    "10_vaisseaux (+normal)",
+    "46_feux_salut (additif)",
+    "30_cimes",
+    "gabarit_40_personnages (deux casques levés)"
+  ],
+  "cadre_px": [
+    1920,
+    1080
+  ],
+  "lieu": "Murder (un lieu, trois cadrages : murder_epines, murder_campagne, murder_ciel)",
+  "generateur": "cA2/murder_calques.py [--4k]",
+  "statut": "en revue DA",
+  "regle_xenos": "épines, carapaces et créatures INVENTÉES, aucune image en entrée ; aucun œil, aucun symbole",
+  "palette": "ciel #3A2632, orage #6A4A5A, épine #1E1614, chitine #4E3A2E, éclair #E8D8FF ; blanc LW et rouge BA en gabarits seulement"
+}

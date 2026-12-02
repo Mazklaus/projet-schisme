@@ -15,6 +15,13 @@
     "barge_quartiers_codicier",
     "barge_quartiers_codicier_gros_plan",
     "cthonia_tunnel",
+    "murder_campagne",
+    "murder_ciel",
+    "murder_epines",
+    "nikaea_amphitheatre",
+    "nikaea_exterieur",
+    "nikaea_feu",
+    "nikaea_tente",
     "orvane_aube",
     "orvane_aube_gros_plan",
     "orvane_barricade",
@@ -27,6 +34,8 @@
     "orvane_rues_gros_plan",
     "orvane_soir",
     "orvane_soir_gros_plan",
+    "palais_6319",
+    "palais_salle_trone",
     "terra_unification",
     "ullanor_aube",
     "ullanor_eboulement",
@@ -39,8 +48,12 @@
     "vs_cales_loge_gros_plan",
     "vs_galerie",
     "vs_galerie_gros_plan",
+    "vs_galerie_haute",
     "vs_quartiers_27",
-    "vs_quartiers_27_gros_plan"
+    "vs_quartiers_27_gros_plan",
+    "vs_quartiers_sefa",
+    "vs_salle_briefing",
+    "whisperheads"
   ],
   "garder_json": [
     "ullanor_plaque"
@@ -218,5 +231,6 @@
       ],
       "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus"
     }
-  }
+  },
+  "_maquette_ep02": "02/12 Lead (programme du GD) : décors de l'ép. 2 importés en maquette pour rendre l'ép. 2 jouable. Être listé ici ne vaut aucun statut : hors pret_jeu et hors fini tant que la DA et le GD ne les ont pas validés en jeu."
 }

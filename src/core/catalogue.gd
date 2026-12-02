@@ -54,8 +54,16 @@ func recharger(dossier := DOSSIER_EPISODES) -> void:
 		episodes[ep.id] = ep
 		# Un épisode « cache » (démo technique) reste jouable par son id mais n'entre pas
 		# dans l'enchaînement ni dans le menu.
-		if not ep.get("cache", false):
+		# « publiable »: false (ép. en maquette, GD 02/12) : absent d'une release, présent en
+		# build de développement (éditeur, CI, builds de debug). Sans clé : publiable.
+		if dans_ordre(ep):
 			ordre.append(ep.id)
+
+
+## Un épisode entre-t-il dans l'enchaînement et le menu ? Pas s'il est « cache » ; pas en
+## release s'il n'est pas « publiable » (GD 02/12 : ép. en maquette).
+static func dans_ordre(ep: Dictionary, debug := OS.is_debug_build()) -> bool:
+	return not ep.get("cache", false) and (ep.get("publiable", true) or debug)
 
 
 ## Lit et valide un episode.json. Renvoie {} (avec un avertissement) s'il est invalide.

@@ -70,6 +70,15 @@ def calques_source(src: pathlib.Path) -> list:
         pass
     fiches = [f for motif in ("*.retouche.json", "*.peint.json") for f in sorted(c.glob(motif))
               if f.name.split(".")[0] in noms]
+    # décor à plusieurs cadrages (« plans » : {nom: {"calques": "calques/<sous-dossier>/"}}, vs_grand_hangar) :
+    # les calques 1080 de chaque sous-dossier déclaré, jamais les sauvegardes calques/avant_*.
+    try:
+        for p in (plan.get("plans") or {}).values():
+            sous = str(p.get("calques", "")) if isinstance(p, dict) else ""
+            if sous.startswith("calques/") and sous.strip("/") != "calques" and ".." not in sous:
+                pngs += [f for f in sorted((src / sous).glob("*.png")) if not f.name.startswith("gabarit_")]
+    except (NameError, AttributeError):
+        pass
     return pngs + fiches
 
 
@@ -94,7 +103,27 @@ def json_cible(src: pathlib.Path, ident: str, m: dict, extras: list) -> dict:
                 if alt.exists():
                     extras.append(alt)
             c["fichier"] = f"calques/{orig.name}"
+    # Règle GD (30/11) : aucun gabarit dans une scène. Les fiches de CA2 qui en listent encore
+    # (décors de l'ép. 2) les voient rangés dans « calques_retires » au passage dans le dépôt.
+    if isinstance(plan.get("calques"), list):
+        gabarits = [c for c in plan["calques"] if isinstance(c, dict)
+                    and pathlib.PurePosixPath(str(c.get("fichier", ""))).name.startswith("gabarit_")]
+        if gabarits:
+            plan["calques"] = [c for c in plan["calques"] if c not in gabarits]
+            retires = plan.get("calques_retires") if isinstance(plan.get("calques_retires"), list) else []
+            plan["calques_retires"] = retires + [dict(c, retrait="gabarit (règle GD 30/11), retiré à la synchro") for c in gabarits]
     return fusion(plan, m.get("surcharges", {}).get(ident, {}))
+
+
+def rel_calque(src: pathlib.Path, f: pathlib.Path) -> str:
+    """Chemin du calque dans le dépôt : calques/<nom>, ou calques/<sous-dossier>/<nom> d'un cadrage."""
+    try:
+        r = f.relative_to(src / "calques")
+        if len(r.parts) == 2:
+            return f"calques/{r.as_posix()}"
+    except ValueError:
+        pass
+    return f"calques/{f.name}"
 
 
 def est_fiche(f: pathlib.Path) -> bool:
@@ -111,10 +140,11 @@ def synchroniser(etude: pathlib.Path, ident: str, m: dict, verrou: dict, fiches_
     for f in calques_source(src) + extras:
         if fiches_seules and not est_fiche(f):
             continue
-        d = cible / "calques" / f.name
+        d = cible / rel_calque(src, f)
         if not d.exists() or md5(d) != md5(f):
+            d.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(f, d)
-            changes.append(f"calques/{f.name}")
+            changes.append(rel_calque(src, f))
     jc = cible / f"{ident}.json"
     if ident not in m.get("garder_json", []) and not fiches_seules:
         texte = json.dumps(plan, ensure_ascii=False, indent=2) + "\n"
@@ -134,11 +164,11 @@ def ecarts(etude: pathlib.Path, ident: str, m: dict) -> list:
     plan = json_cible(src, ident, m, extras)
     out = []
     for f in calques_source(src) + extras:
-        d = cible / "calques" / f.name
+        d = cible / rel_calque(src, f)
         if not d.exists():
-            out.append(f"manquant : calques/{f.name}")
+            out.append(f"manquant : {rel_calque(src, f)}")
         elif md5(d) != md5(f):
-            out.append(f"périmé : calques/{f.name}")
+            out.append(f"périmé : {rel_calque(src, f)}")
     jc = cible / f"{ident}.json"
     if ident not in m.get("garder_json", []) and (
             not jc.exists() or json.loads(jc.read_text(encoding="utf-8")) != plan):

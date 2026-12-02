@@ -1,0 +1,71 @@
+{
+  "plan": "xenobia_salle_objets",
+  "episode": 2,
+  "chapitres": [
+    4
+  ],
+  "etats": [
+    "exposition"
+  ],
+  "description": "Xenobia, la Salle des Objets. Point focal au tiers gauche, tout près : la vitrine de la lame, colonne de pierre sombre et cage de verre éclairée par un bandeau, isolée dans une zone noire ; dans la boîte doublée de velours, la lame MATE ne prend rien. Au-delà, les rangées de vitrines (socle, verre éclairé, objet sans nom, reflet dans le sol poli) à perte de vue sous une voûte pleine d'ogives souples, doubleaux en relief, murs à panneaux.",
+  "regle_lame": "31_lame_mate.png doit être rendu UNSHADED, noir, sans aucune Light2D ni reflet (light_mask exclu) ; c'est le seul objet que la lumière ne touche pas",
+  "lumieres": {
+    "ambiance": {
+      "type": "CanvasModulate",
+      "couleur": "#5A6468"
+    },
+    "vitrines": {
+      "type": "PointLight2D faibles, une par vitrine proche + émissif 46_vitrines (reflets compris)",
+      "couleur": "#CFE6E8"
+    },
+    "cage": {
+      "type": "PointLight2D courte + émissif 46_cage",
+      "couleur": "#CFE6E8",
+      "position_px": [
+        725,
+        564
+      ]
+    }
+  },
+  "poi": {
+    "lame": [
+      725,
+      607
+    ]
+  },
+  "valeurs_sous_1A1612_pct": {
+    "exposition": 36.5
+  },
+  "calques": [
+    "10_salle (+ombre, +normal)",
+    "20_vitrines (+ombre, +normal)",
+    "46_vitrines (additif, avec reflets)",
+    "gabarit_40_personnages (Vaskar à côté de la cage, un frère, un conservateur, un kinebrach)",
+    "30_boite (+ombre, +normal)",
+    "31_lame_mate (unshaded)",
+    "46_cage (additif)",
+    "50_avant_plan (pilier, 8 %)",
+    "51_lisere (additif)"
+  ],
+  "cadre_px": [
+    1920,
+    1080
+  ],
+  "camera": {
+    "position_m": [
+      -3.5,
+      1.75,
+      0.0
+    ],
+    "lacet_deg": 22,
+    "tangage_deg": -3,
+    "focale_px": 900,
+    "centre_px": [
+      960,
+      540
+    ]
+  },
+  "generateur": "cA2/ch4_calques.py [--4k]",
+  "statut": "VALIDÉ DA (v2), 4k produits",
+  "ombrage": "chaque calque solide a son _ombre.png (multiply, ombrage de facettes et ombres portées) et son _normal.png (normales réelles des facettes, OpenGL Y+)"
+}
