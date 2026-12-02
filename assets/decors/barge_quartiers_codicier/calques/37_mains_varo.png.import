@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dyik14hitpjlt"
-path="res://.godot/imported/25_personnages_fond_normal.png-5bedb1e27cb709a4fdf51412522a1442.ctex"
+uid="uid://f7f47lk5o1fl"
+path="res://.godot/imported/37_mains_varo.png-67a629bd4db2d0cfb984d34403485a63.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/decors/barge_quartiers_codicier/calques/25_personnages_fond_normal.png"
-dest_files=["res://.godot/imported/25_personnages_fond_normal.png-5bedb1e27cb709a4fdf51412522a1442.ctex"]
+source_file="res://assets/decors/barge_quartiers_codicier/calques/37_mains_varo.png"
+dest_files=["res://.godot/imported/37_mains_varo.png-67a629bd4db2d0cfb984d34403485a63.ctex"]
 
 [params]
 

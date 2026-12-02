@@ -45,5 +45,8 @@
  "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_quartiers_codicier/base3d/profondeur.png",
  "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_quartiers_codicier/base3d/rendu.png",
  "source": "découpe de 20_salle (même image retouchée et finie) avec l alpha de /mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_quartiers_codicier/base3d/decoupes/35_pupitre_eclaire.png",
- "alpha": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_quartiers_codicier/base3d/decoupes/35_pupitre_eclaire.png"
+ "alpha": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_quartiers_codicier/base3d/decoupes/35_pupitre_eclaire.png",
+ "apres": [
+  "TP4 02/12 (DA) : pages du livre ramenées à un crème (232, 212, 172) par pages_neutres.py (1er essai 225, 215, 195 jugé trop froid), modelé conservé (la page jaune virait au vert en jeu) ; 4k refait en Lanczos ×2 du 1080"
+ ]
 }
