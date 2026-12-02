@@ -78,5 +78,7 @@
     }
   ],
   "note_distances": "distances tirées de la médiane de profondeur_16 par calque (lue en dm) : à vérifier par le Lead",
-  "statut": "fini_sans_peindre_plan (TP3, 2026-12-01)"
+  "statut": "pret_jeu, fini_sans_peindre_plan (TP3, 2026-12-01) ; accord GD et autorisation de l'utilisateur 02/12",
+  "pret_jeu": true,
+  "pret_jeu_note": "02/12 Lead : pret_jeu sur accord du GD et autorisation nominative de l'utilisateur (02/12 01:48Z)"
 }

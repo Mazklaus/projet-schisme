@@ -151,6 +151,7 @@
     "apercu.png",
     "apercu_grille.png (contrôle de la grille)"
   ],
-  "statut": "essai v2 (corrections DA : galerie basse et brute, plein cadre, fond bouché)",
-  "pret_jeu": true
+  "statut": "fini (accord GD : validé DA en jeu, flash-back lavis sépia ; autorisation nominative de l'utilisateur 02/12)",
+  "pret_jeu": true,
+  "pret_jeu_note": "02/12 Lead : pret_jeu sur accord du GD et autorisation nominative de l'utilisateur (02/12 01:48Z)"
 }
