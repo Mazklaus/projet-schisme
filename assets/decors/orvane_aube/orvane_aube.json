@@ -181,13 +181,16 @@
             436,
             238
           ],
-          "vitesse_px_s": 7.0,
+          "vitesse_px_s": 4.0,
           "tangage_px": 2.0,
           "periode_s": 9.0,
           "phase": 0.0,
           "arret_x": 615,
           "retour_x": 615,
-          "_note": "relevé de 20 px pour garder 30 px au-dessus de la tour fine de gauche"
+          "_note": "relevé de 20 px (tour fine de gauche) ; DA 02/12 : approche lente, arrêt vers 60–70 s, puis tient sa position (recul de 0 à 20 px derrière l'arrêt, 30 px avant le donjon)",
+          "freinage_px": 150,
+          "tenue_px": 10,
+          "tenue_periode_s": 22
         },
         {
           "sprite": "calques/60_vaisseau_2_a_l_heure.png",
@@ -270,13 +273,16 @@
             436,
             238
           ],
-          "vitesse_px_s": 7.0,
+          "vitesse_px_s": 4.0,
           "tangage_px": 2.0,
           "periode_s": 9.0,
           "phase": 0.0,
           "arret_x": 615,
           "retour_x": 615,
-          "_note": "relevé de 20 px pour garder 30 px au-dessus de la tour fine de gauche"
+          "_note": "relevé de 20 px (tour fine de gauche) ; DA 02/12 : approche lente, arrêt vers 60–70 s, puis tient sa position (recul de 0 à 20 px derrière l'arrêt, 30 px avant le donjon)",
+          "freinage_px": 150,
+          "tenue_px": 10,
+          "tenue_periode_s": 22
         },
         {
           "sprite": "calques/60_vaisseau_2_en_retard.png",

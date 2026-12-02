@@ -1703,7 +1703,18 @@ static func position_vol(v: Dictionary, t: float, taille_sprite: Vector2, largeu
 	var w := taille_sprite.x
 	var x := x0
 	if v.get("arret_x") != null:
-		x = _approche(x0, float(v.arret_x), vit, t, float(v.get("freinage_px", 60.0)))
+		var fr := float(v.get("freinage_px", 60.0))
+		x = _approche(x0, float(v.arret_x), vit, t, fr)
+		if v.has("tenue_px"):
+			# Tient sa position face au vent (DA 02/12) : recul lent de 0 à 2 × tenue_px derrière
+			# l'arrêt, jamais devant, qui s'installe pendant le freinage.
+			var d := float(v.arret_x) - x0
+			var f := minf(fr, d)
+			var tl := t - (d - f) / vit
+			if tl > 0.0 and f > 0.0:
+				var montee := 1.0 - exp(-tl * vit / f)
+				var per_t := maxf(float(v.get("tenue_periode_s", 22.0)), 0.1)
+				x -= float(v.tenue_px) * (1.0 - cos(TAU * tl / per_t)) * montee
 	else:
 		var te := (largeur - x0) / vit
 		if t < te:
