@@ -26,7 +26,7 @@ from generer_ep01_ch3_5 import st_de
 from generer_episode02 import bolter, vox_canal
 from generer_episode02_ch3_6 import armures, boucle_feu, cordes, harpe
 from generer_musique_ep01 import jouer, _harpe, _cordes, _cor, pedale, D2, D3, G3
-from leitmotivs import LEGION, ARCHIVE
+from leitmotivs import LEGION, ARCHIVE, HORUS
 
 
 # ------------------------------------------------------------------------------- matériaux
@@ -488,6 +488,25 @@ def mus_archive(coupe=False):
     return st * np.clip((n - np.arange(n)) / mk(2.5), 0, 1)[:, None]
 
 
+def mus_e3_horus_coupe():
+    """Le regard froid (ch. 5) : les deux premières notes d'Horus au cor grave, ré puis la, puis le
+    vide. Le joueur reconnaît le motif et l'entend s'interrompre là où l'octave devait monter
+    (décision GD 02/12). Coupe sèche : une salle courte, tranchée avec la note. 2,4 s, une fois."""
+    r = nouveau_hasard(7596)
+    noire = 60 / 52
+    m = np.zeros(mk(6.0))
+    t0 = 0.15
+    lie = lambda r, f, dur, force: cuivre(r, f, dur + 0.4, force, attaque=min(0.4, dur * 0.3))
+    fin = jouer(m, r, HORUS[:2], D3, t0, noire, lie, force=0.55)                     # le la tient encore quand on coupe
+    place(m, cordes(r, D2, fin - t0 + 0.4, 0.14, attaque=0.4), t0)                    # un ré grave à peine, sous le cor
+    from generer_ullanor import reverb_st
+    st = reverb_st(m, 1.0, 0.18, 7597, sombre=4500)
+    k = mk(fin)                                                                         # là où l'octave devait arriver
+    st[max(0, k - mk(0.04)):k] *= np.linspace(1, 0, k - max(0, k - mk(0.04)))[:, None]
+    st[k:] = 0.0
+    return st[:k + mk(0.3)]
+
+
 if __name__ == "__main__":
     sauver("amb_e3_salle_conseil", amb_salle_conseil(), crete=0.6, rms_db=-29, finir=False)
     sauver("sfx_e3_salle_se_leve", sfx_salle_se_leve(), crete=0.7)
@@ -507,3 +526,4 @@ if __name__ == "__main__":
     sauver("mus_e3_legion_lente", mus_e3_legion_lente(), crete=0.6)
     sauver("mus_archive", mus_archive(), crete=0.55)
     sauver("mus_archive_coupe", mus_archive(coupe=True), crete=0.55)
+    sauver("mus_e3_horus_coupe", mus_e3_horus_coupe(), crete=0.55)

@@ -2,7 +2,7 @@ extends Node
 ## Son du jeu (autoload « Son ») : une ambiance, une musique et des bruitages, chacun sur son bus.
 ##
 ##   Son.ambiance("ullanor_vent", 2.0)   boucle d'ambiance, fondu enchaîné (assets/audio/amb_<nom>.ogg)
-##   Son.musique("ullanor_horus", 2.0)   boucle de musique, fondu enchaîné (assets/audio/mus_<nom>.ogg)
+##   Son.musique("ullanor_horus", 2.0)   musique en boucle, fondu enchaîné (mus_<nom>.ogg ; une fois : UNE_FOIS)
 ##   Son.bruitage("eboulement")          un coup (sfx_<nom>.ogg, ou une variante sfx_<nom>_NN.ogg au hasard)
 ##   Son.couper("musique", 0.5)          « ambiance » ou « musique » ; durée 0 : coupe net
 ##
@@ -15,6 +15,9 @@ const BUS := {"musique": &"Musique", "ambiance": &"Ambiance", "bruitage": &"Brui
 ## Volumes de départ des bus (dB), à régler au mixage.
 const VOLUMES := {&"Musique": -4.0, &"Ambiance": -2.0, &"Bruitages": 0.0}
 const SILENCE_DB := -60.0
+## Musiques jouées une seule fois (phrases qui se terminent ou s'interrompent) : toutes les autres
+## bouclent. À la fin, le canal se libère comme après Son.musique("stop").
+const UNE_FOIS := ["mus_archive", "mus_archive_coupe", "mus_e3_legion_lente", "mus_e3_horus_coupe"]
 
 ## Lecteur en cours par canal (« musique », « ambiance »), et nom du son qu'il joue.
 var _courant := {}
@@ -111,7 +114,7 @@ func existe(nom_fichier: String) -> bool:
 func _boucle(canal: String, fichier: String, fondu: float) -> void:
 	if _nom_courant.get(canal, "") == fichier:
 		return
-	var flux := _charger(fichier, true)
+	var flux := _charger(fichier, not UNE_FOIS.has(fichier))
 	var ancien: AudioStreamPlayer = _courant.get(canal)
 	_eteindre(ancien, fondu)
 	_courant.erase(canal)
@@ -128,6 +131,10 @@ func _boucle(canal: String, fichier: String, fondu: float) -> void:
 		create_tween().tween_property(p, "volume_db", 0.0, fondu).set_trans(Tween.TRANS_SINE)
 	_courant[canal] = p
 	_nom_courant[canal] = fichier
+	if UNE_FOIS.has(fichier):
+		p.finished.connect(func():
+			if _courant.get(canal) == p:
+				couper(canal, 0.0))
 
 
 func _eteindre(p: AudioStreamPlayer, fondu: float) -> void:
