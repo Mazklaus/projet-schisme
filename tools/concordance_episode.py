@@ -141,7 +141,7 @@ def planches(racine, lignes, dossier_images, sortie):
             for k, l in enumerate(lot):
                 x = MARGE + (k % COLONNES) * (w + MARGE)
                 y = titre_h + (k // COLONNES) * (h + LEGENDE_H + MARGE)
-                src = Path(dossier_images) / l["image"]
+                src = Path(dossier_images) / (Path(l["image"]).stem + ".jpg")  # images converties en JPEG
                 if src.is_file():
                     img.paste(Image.open(src).convert("RGB").resize(TUILE), (x, y))
                 ou, txt, narr = legende(l)
