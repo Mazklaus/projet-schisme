@@ -1,0 +1,24 @@
+{
+ "calque": "31_trophees",
+ "methode": "A",
+ "sortie": "31_trophees.png",
+ "auteur": "TP4",
+ "date": "2026-12-02",
+ "force": 0.45,
+ "controle": 0.6,
+ "base_blender": "/mnt/project-files/etude-heresie/chaine-images/retouche/figurants_q27/scripts/trophees.py (caméra du décor, face du socle à 12 m)",
+ "profondeur": "rendu Blender (passe View Z 11 à 12,2 m), ControlNet profondeur",
+ "reglages": {
+  "graine": 13,
+  "largeur": 768,
+  "fiche": "chaine-images/retouche/figurants_q27/trophees.retouche.json"
+ },
+ "contenu": "socle de la 2e statue de gauche : bannière brûlée (x 403-446), trou pour la plaque d'Ilse centré (460, 640), collier de crocs d'ork (x 472-520), lame xenos couchée sur la marche, étiquettes vierges",
+ "apres": [
+  "calque_figurant.py flou 0,4 contraste 0,95",
+  "ombre_blender.py : ombre portée Blender à 0,55 au lieu de l'ellipse de contact",
+  "trois étiquettes vierges repeintes à la main (4 × 4 px)"
+ ],
+ "4k": "agrandissement Lanczos ×2 du calque 1080",
+ "statut": "à valider DA (capture en jeu, zoom 2,4 sur (460, 645))"
+}
