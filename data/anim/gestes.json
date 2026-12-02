@@ -38,7 +38,8 @@
         "main_avant",
         "main_avant_pointe",
         "main_avant_poing",
-        "main_avant_pommeau"
+        "main_avant_pommeau",
+        "outil_main"
       ]
     },
     "croiser_bras": {
@@ -65,7 +66,8 @@
         "main_avant",
         "main_avant_pointe",
         "main_avant_poing",
-        "main_avant_pommeau"
+        "main_avant_pommeau",
+        "outil_main"
       ],
       "astartes": {
         "_doc": "Bloc bras_croises 5b (CA1/Tools 30/11) : les épaules 5b sont trop larges, le bloc porte aussi les bras rapprochés de 16 à 20 cm ; les deux bras sont cachés, les épaulières restent.",
@@ -78,7 +80,8 @@
           "main_avant",
           "main_avant_pointe",
           "main_avant_poing",
-          "main_avant_pommeau"
+          "main_avant_pommeau",
+          "outil_main"
         ]
       },
       "humain": {
@@ -206,7 +209,8 @@
         "main_avant",
         "main_avant_pointe",
         "main_avant_poing",
-        "main_avant_pommeau"
+        "main_avant_pommeau",
+        "outil_main"
       ]
     },
     "graver_assise": {
@@ -251,7 +255,8 @@
         "main_avant",
         "main_avant_pointe",
         "main_avant_poing",
-        "main_avant_pommeau"
+        "main_avant_pommeau",
+        "outil_main"
       ]
     },
     "accroupi": {
