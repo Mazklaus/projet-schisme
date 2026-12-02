@@ -429,7 +429,7 @@ static func calques_en_texte(calques: Array) -> Array:
 		var nom := m.get_string(1)
 		if nom.get_file().begins_with("gabarit_") or nom.begins_with("repere_") or texte.contains("ne pas rendre"):
 			continue
-		var c := {"fichier": ("%s.png" if nom.begins_with("../") else "calques/%s.png") % nom, "note": texte}
+		var c := {"fichier": ("%s.png" if nom.begins_with("../") or nom.begins_with("calques/") else "calques/%s.png") % nom, "note": texte}
 		var options := texte.substr(m.get_end())
 		if options.contains("additif"):
 			c.melange = "addition"

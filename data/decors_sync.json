@@ -910,18 +910,19 @@
  },
  "ullanor_plaque": {
   "fichiers": {
-   "calques/10_fond.png": "b94cf1208dc634e1f8c6e8cfcc85337c",
-   "calques/15_sol.png": "09725d731266225f7bfa26ca3c3cb035",
-   "calques/15_sol_normal.png": "fd965c3ce05a2421fbbf4ff2823d7f69",
+   "calques/10_fond.png": "0a91229f82d470b75067c0e68ba733f6",
+   "calques/15_sol.png": "59cbf0915388920c35cb6aeedccad286",
+   "calques/15_sol.retouche.json": "558b620e7850e68775deac98537efb63",
+   "calques/15_sol_normal.png": "24487192ca67e15eae2c36eb6306456a",
    "calques/20_armure.png": "34c1f434d0c51c90c3ee4b70eeb4705b",
    "calques/20_armure.retouche.json": "1abe38edc59f6dc3282c417ef430b45e",
    "calques/20_armure_normal.png": "7a12deb5b16904314c18271731041d27",
-   "calques/30_plaque.png": "df1e1b0cf4e3241ae0b160af6520f022",
+   "calques/30_plaque.png": "2afc0db76718dbe7e2baa64b091b9886",
    "calques/30_plaque.retouche.json": "f17f38835a75b85f8a73e1abbb010bfc",
    "calques/30_plaque_normal.png": "4edba75769e0bc8e608ae0383c33d0bb",
    "calques/45_eclat.png": "7a251a5662475c618239378e9923ab9b",
    "calques/90_particules.png": "8d43e4b2d8f96d999a632cfe6f904936",
-   "ullanor_plaque.json": "ce9c6cad16990c35aa5f842a95e6bfae"
+   "ullanor_plaque.json": "a7d68c36a4fdc9e1df3ed9ef451d0cac"
   },
   "source": "episode-01/ullanor_plaque"
  },

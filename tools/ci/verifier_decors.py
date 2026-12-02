@@ -45,7 +45,7 @@ def calques_normalises(g):
         nom = m.group(1)
         if os.path.basename(nom).startswith(("gabarit_", "repere_")) or "ne pas rendre" in str(k):
             continue
-        sortie.append({"fichier": f"{nom}.png" if nom.startswith("../") else f"calques/{nom}.png"})
+        sortie.append({"fichier": f"{nom}.png" if nom.startswith(("../", "calques/")) else f"calques/{nom}.png"})
     return sortie
 
 
