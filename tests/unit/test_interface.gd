@@ -47,3 +47,30 @@ func test_rappel_de_fin_par_cle_et_defaut() -> void:
 	var r := ChapitreJouable.rappel_depuis(c, {"a": 2.0})
 	assert_eq(r, "Deux" + NBSP + "?\nTrois.", "valeur flottante, défaut, clé sans valeur ignorée")
 	assert_eq(ChapitreJouable.rappel_depuis({}, {}), "")
+
+
+func test_narration_nue_et_dispositions() -> void:
+	var d := FormatDialogue.analyser("=== a\n> Le pont.\nDREMM: Le rang.\n* x -> b\n* y -> b\n=== b\nA: b")
+	var boite := BoiteDialogue.new()
+	add_child_autofree(boite)
+	boite.lancer(LecteurDialogue.new(d), "a")
+	assert_true(boite._nu, "narration sans plaque")
+	assert_true(boite._panneau.nue)
+	boite._texte.visible_ratio = 1.0
+	boite._suivant()
+	assert_false(boite._nu, "réplique sur la plaque")
+	assert_true(boite._cartouche.visible)
+	boite.disposition = "discrete"
+	boite.lancer(LecteurDialogue.new(d), "a")
+	boite._texte.visible_ratio = 1.0
+	boite._suivant()
+	assert_true(boite._nu, "ciné discrète : réplique nue")
+	assert_false(boite._cartouche.visible)
+	assert_string_contains(boite._texte.text, "DREMM")
+	boite._texte.visible_ratio = 1.0
+	boite._suivant()
+	assert_false(boite._nu, "le choix garde la plaque")
+	boite.disposition = "haut"
+	assert_eq(boite._panneau.anchor_top, 0.0, "plaque en haut")
+	boite.disposition = "nimporte"
+	assert_eq(boite.disposition, "bas")
