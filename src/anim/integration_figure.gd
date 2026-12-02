@@ -502,6 +502,12 @@ func _preparer() -> void:
 	for s_pose in rig.images_pose.values():
 		(s_pose as Sprite2D).material = materiau
 		(s_pose as Sprite2D).light_mask = Decor25D.MASQUE_LUMIERE | Decor25D.MASQUE_PERSONNAGES
+		# Calque « Visage » (masque_visage) : hors de l'accord os, comme la pièce tête.
+		for c in (s_pose as Sprite2D).get_children():
+			if c is Sprite2D:
+				(c as Sprite2D).use_parent_material = true
+				(c as Sprite2D).light_mask = (s_pose as Sprite2D).light_mask
+				(c as Sprite2D).set_instance_shader_parameter("piece_visage", 1.0 if c.has_meta("visage") else 0.0)
 	if rig.ombre == null:
 		var o := Sprite2D.new()
 		o.name = "Ombre"

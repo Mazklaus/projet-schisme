@@ -170,6 +170,9 @@ func test_vaskar_accroupir_image_a_l_echelle_du_rig() -> void:
 	assert_true(r.images_pose.has("accroupir"))
 	var im: Sprite2D = r.images_pose.accroupir
 	assert_almost_eq(absf(im.scale.x), 0.455, 0.01)
+	var v := im.get_node_or_null("Visage") as Sprite2D
+	assert_not_null(v, "DA 02/12 : calque visage tiré du masque, hors accord os")
+	assert_true(v.has_meta("visage"))
 	assert_true(r.jouer_geste("accroupir"))
 	r.avancer(1.0)
 	assert_almost_eq(im.modulate.a, 1.0, 0.01)
