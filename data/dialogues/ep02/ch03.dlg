@@ -18,10 +18,10 @@
 === descente
 @decor murder_epines
 @ambiance e2_murder_epines 2
-@jeu
 // MONTRER : des forêts d'épines hautes comme des tours ; le ciel crépite (état orage, éclairs).
 DREMM (vox): Les Blood Angels sont encerclés au nord. On descend les chercher.
 FRÈRE: Des Blood Angels qui ont besoin d'aide. J'aurai tout vu.
+@jeu
 -> FIN
 
 // Petit choix (Game Designer) : l'auxiliaire blessé, pendant le jeu.

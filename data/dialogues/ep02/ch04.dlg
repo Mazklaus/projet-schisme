@@ -20,10 +20,10 @@
 @decor xenobia_sommet
 @ambiance e2_xenobia_sommet 2
 @musique e2_interex 3
-@jeu
 > Xenobia Principis.
 // MONTRER : des jardins suspendus ; des humains et des êtres longs et fins, côte à côte, sans armes (état paix, gabarit_34_interex).
 DREMM (vox): Garde d'honneur. On ne touche à rien, on ne dit rien.
+@jeu
 -> FIN
 
 === poi_kinebrach

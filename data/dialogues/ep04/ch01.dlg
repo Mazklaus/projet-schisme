@@ -165,9 +165,9 @@ DREMM (vox): La garde du Consul, à bord. Toute la garde. Ordre du Maître de Gu
 === coursives
 @decor vs_coursives_service
 @ambiance e4_coursives_alarme 2
-@jeu
 // MONTRER : les coursives de service, sous l'alarme rouge ; des gardes en cuivre se battent bien.
 FRÈRE (vox): Ils se battent bien. Pour des mortels, ils se battent bien.
+@jeu
 -> FIN
 
 // Points de la zone 1b. garde_reddition est obligatoire et lance C1.

@@ -18,9 +18,9 @@
 === assaut_malades
 @decor davin_epave_exterieur
 @ambiance e3_epave_assaut 2
-@jeu
 DREMM (vox): Ils arrivent de partout. Tenez le périmètre !
 FRÈRE (vox): J'en ai abattu un trois fois. Il s'est relevé trois fois.
+@jeu
 -> FIN
 
 // Facultatif (densité) : points sans clé pendant l'assaut, zone à poser par le Game Designer.

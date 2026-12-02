@@ -87,9 +87,9 @@ DREMM: Ils ont tué l'un des nôtres pendant qu'il leur tendait la main.
 === assaut_palais
 @decor palais_6319
 @ambiance e2_cour_or_assaut 2
-@jeu
 // Séquence légère. La 10e monte au palais en arrière-plan (Loken non nommé à l'écran).
 DREMM (vox): La 27e tient le flanc ouest. La Dixième monte à la tour.
+@jeu
 -> FIN
 
 === poi_garde
