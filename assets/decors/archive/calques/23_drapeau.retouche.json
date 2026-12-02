@@ -1,6 +1,56 @@
 {
- "statut": "base CA2 v3, peinture méthode A en cours (TP2)",
+ "statut": "peint (TP2), en attente DA",
  "sortie": "23_drapeau.png",
  "base_blender": "chaine-images/finition-ep01/archive/drapeau_v3/brut4k (cA2/finition/archive_objets.py, drapeau_plie ; assemblé par drapeau_v3_finir.py)",
- "v3": "DA 02/12 17:58 (plan archive_drapeau, ch. 4 « Un drapeau, à moitié brûlé, plié avec soin. ») : pile pliée À PLAT, 7 épaisseurs à plis arrondis vues par la tranche, pourpre terni #5A1E3C, bande blanc cassé #D2C8B4 sur deux plis, moitié droite roussie puis charbonneuse et effrangée. Annule la retouche « cuir » de #338 (erreur : ces « livres rayés » étaient le drapeau). Posé sur la tablette de la travée 3 (bord avant y 349), dessous caché par la tablette en attrape-ombres."
+ "v3": "DA 02/12 17:58 (plan archive_drapeau, ch. 4 « Un drapeau, à moitié brûlé, plié avec soin. ») : pile pliée À PLAT, 7 épaisseurs à plis arrondis vues par la tranche, pourpre terni #5A1E3C, bande blanc cassé #D2C8B4 sur deux plis, moitié droite roussie puis charbonneuse et effrangée. Annule la retouche « cuir » de #338 (erreur : ces « livres rayés » étaient le drapeau). Posé sur la tablette de la travée 3 (bord avant y 349), dessous caché par la tablette en attrape-ombres.",
+ "methode": "A",
+ "force": 0.65,
+ "controle": 0.75,
+ "graine": 34,
+ "post_ca2": "peinture TP2 (recadrage 1024 px, graine 34) recollée dans la 4k à l alpha de la base v3, 1080 par réduction prémultipliée",
+ "fiche_tp2": {
+  "methode": "A",
+  "force": 0.65,
+  "sortie": "d_out.png",
+  "methode_detail": "img2img SDXL Lightning + ControlNet profondeur (retoucher.py), recette lancer_d.sh de CA2 (contrôle 0,75, lumière 16, couleur 0,7) ; graines 13, 21, 34 essayées, 34 retenue (pourpre et bande blanc cassé les plus nets, plis arrondis, moitié droite brûlée et effilochée)",
+  "graine": 34,
+  "largeur": 1024,
+  "tp2": {
+   "entree": "d_in.png",
+   "sortie": "d_out_g34.png",
+   "date": "2026-12-02T18:11:06",
+   "modeles": [
+    "Lykon/dreamshaper-xl-lightning",
+    "diffusers/controlnet-depth-sdxl-1.0-small",
+    "madebyollin/sdxl-vae-fp16-fix"
+   ],
+   "invite": ", a carefully folded old military banner lying flat on a dark archive shelf, stack of thick wool cloth layers seen on the folded edge, soft rounded folds, tarnished faded purple cloth with an off-white band, the right half burnt, charred and frayed with hanging threads, soot, dust, oil painting, painterly brushstrokes, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+   "invite_negative": "books, book spines, pages, binding, accordion, vertical pleats, text, letters, glyphs, numbers, cross, X, skull, eye, face, gold, glow, flame, fire, smooth, plastic, toy, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+   "reglages": {
+    "modele": "xl",
+    "preset": "a carefully folded old military banner lying flat on a dark archive shelf, stack of thick wool cloth layers seen on the folded edge, soft rounded folds, tarnished faded purple cloth with an off-white band, the right half burnt, charred and frayed with hanging threads, soot, dust, oil painting, painterly brushstrokes",
+    "invite": "",
+    "force": 0.65,
+    "pas": 8,
+    "cfg": 2.0,
+    "controle": 0.75,
+    "largeur": 1024,
+    "profondeur": "d_prof.png",
+    "fond": "3C322A",
+    "marge": 0.08,
+    "alpha_nouveau": false,
+    "lumiere": 16.0,
+    "couleur": 0.7,
+    "composantes": false,
+    "masque": "",
+    "proteger": "",
+    "negatif": "books, book spines, pages, binding, accordion, vertical pleats, text, letters, glyphs, numbers, cross, X, skull, eye, face, gold, glow, flame, fire, smooth, plastic, toy",
+    "identite": "",
+    "identite_force": 0.6,
+    "graines": "34"
+   },
+   "statut": "essai",
+   "note": "passer statut a 'fige' quand la DA a choisi et le GD valide"
+  }
+ }
 }
