@@ -168,10 +168,188 @@
       "parallaxe": 0.03
     },
     {
-      "fichier": "calques/60_vaisseaux.png",
+      "fichier": "calques/60_vaisseaux_a_l_heure.png",
       "derriere_figures": true,
       "ordre": 60,
-      "anim": "trois vaisseaux d'assaut en orbite lente autour de la citadelle (silhouettes originales, découpables en sprites)"
+      "anim": "dérive lente vers la droite (DA 02/12) : sprites de CA2, arrêt en freinant avant le mât, les tours fines et le soleil ; ceux qui sortent à droite rentrent par la gauche et s'arrêtent avant la citadelle",
+      "etat": "a_l_heure",
+      "note": "transports v2 de CA2 (02/12, validés DA sur planche) : liseré orienté vers le soleil de l'état",
+      "flotte": [
+        {
+          "sprite": "calques/60_vaisseau_1_a_l_heure.png",
+          "coin_px": [
+            436,
+            238
+          ],
+          "vitesse_px_s": 4.0,
+          "tangage_px": 2.0,
+          "periode_s": 9.0,
+          "phase": 0.0,
+          "arret_x": 615,
+          "retour_x": 615,
+          "_note": "relevé de 20 px (tour fine de gauche) ; DA 02/12 : approche lente, arrêt vers 60–70 s, puis tient sa position (recul de 0 à 20 px derrière l'arrêt, 30 px avant le donjon)",
+          "freinage_px": 150,
+          "tenue_px": 10,
+          "tenue_periode_s": 22
+        },
+        {
+          "sprite": "calques/60_vaisseau_2_a_l_heure.png",
+          "coin_px": [
+            1429,
+            329
+          ],
+          "vitesse_px_s": 3.5,
+          "tangage_px": 2.0,
+          "periode_s": 7.5,
+          "phase": 2.1,
+          "arret_x": null,
+          "retour_x": 524
+        },
+        {
+          "sprite": "calques/60_vaisseau_3_a_l_heure.png",
+          "coin_px": [
+            978,
+            150
+          ],
+          "vitesse_px_s": 3.0,
+          "tangage_px": 1.5,
+          "periode_s": 8.5,
+          "phase": 4.0,
+          "arret_x": null,
+          "retour_x": 690
+        },
+        {
+          "sprite": "calques/60_vaisseau_4_a_l_heure.png",
+          "coin_px": [
+            734,
+            142
+          ],
+          "vitesse_px_s": 1.5,
+          "tangage_px": 1.0,
+          "periode_s": 6.5,
+          "phase": 1.3,
+          "arret_x": 825,
+          "retour_x": 825
+        },
+        {
+          "sprite": "calques/60_vaisseau_5_a_l_heure.png",
+          "coin_px": [
+            1279,
+            112
+          ],
+          "vitesse_px_s": 1.2,
+          "tangage_px": 1.0,
+          "periode_s": 10.0,
+          "phase": 5.2,
+          "arret_x": null,
+          "retour_x": 834
+        },
+        {
+          "sprite": "calques/60_vaisseau_6_a_l_heure.png",
+          "coin_px": [
+            1683,
+            227
+          ],
+          "vitesse_px_s": 1.0,
+          "tangage_px": 1.0,
+          "periode_s": 7.0,
+          "phase": 3.3,
+          "arret_x": null,
+          "retour_x": 791
+        }
+      ]
+    },
+    {
+      "fichier": "calques/60_vaisseaux_en_retard.png",
+      "derriere_figures": true,
+      "ordre": 60,
+      "anim": "dérive lente vers la droite (DA 02/12) : sprites de CA2, arrêt en freinant avant le mât, les tours fines et le soleil ; ceux qui sortent à droite rentrent par la gauche et s'arrêtent avant la citadelle",
+      "etat": "en_retard",
+      "note": "transports v2 de CA2 (02/12, validés DA sur planche) : liseré orienté vers le soleil de l'état",
+      "flotte": [
+        {
+          "sprite": "calques/60_vaisseau_1_en_retard.png",
+          "coin_px": [
+            436,
+            238
+          ],
+          "vitesse_px_s": 4.0,
+          "tangage_px": 2.0,
+          "periode_s": 9.0,
+          "phase": 0.0,
+          "arret_x": 615,
+          "retour_x": 615,
+          "_note": "relevé de 20 px (tour fine de gauche) ; DA 02/12 : approche lente, arrêt vers 60–70 s, puis tient sa position (recul de 0 à 20 px derrière l'arrêt, 30 px avant le donjon)",
+          "freinage_px": 150,
+          "tenue_px": 10,
+          "tenue_periode_s": 22
+        },
+        {
+          "sprite": "calques/60_vaisseau_2_en_retard.png",
+          "coin_px": [
+            1429,
+            329
+          ],
+          "vitesse_px_s": 3.5,
+          "tangage_px": 2.0,
+          "periode_s": 7.5,
+          "phase": 2.1,
+          "arret_x": null,
+          "retour_x": 524
+        },
+        {
+          "sprite": "calques/60_vaisseau_3_en_retard.png",
+          "coin_px": [
+            978,
+            150
+          ],
+          "vitesse_px_s": 3.0,
+          "tangage_px": 1.5,
+          "periode_s": 8.5,
+          "phase": 4.0,
+          "arret_x": null,
+          "retour_x": 690
+        },
+        {
+          "sprite": "calques/60_vaisseau_4_en_retard.png",
+          "coin_px": [
+            734,
+            142
+          ],
+          "vitesse_px_s": 1.5,
+          "tangage_px": 1.0,
+          "periode_s": 6.5,
+          "phase": 1.3,
+          "arret_x": 825,
+          "retour_x": 825
+        },
+        {
+          "sprite": "calques/60_vaisseau_5_en_retard.png",
+          "coin_px": [
+            1279,
+            112
+          ],
+          "vitesse_px_s": 1.2,
+          "tangage_px": 1.0,
+          "periode_s": 10.0,
+          "phase": 5.2,
+          "arret_x": null,
+          "retour_x": 834
+        },
+        {
+          "sprite": "calques/60_vaisseau_6_en_retard.png",
+          "coin_px": [
+            1683,
+            227
+          ],
+          "vitesse_px_s": 1.0,
+          "tangage_px": 1.0,
+          "periode_s": 7.0,
+          "phase": 3.3,
+          "arret_x": null,
+          "retour_x": 791
+        }
+      ]
     },
     {
       "fichier": "calques/70_fumees_a_l_heure.png",
@@ -266,6 +444,10 @@
         "en_retard": 0.35
       },
       "retrait": "01/12 Lead : liseré de l'ancien toit, ne suit plus le bord de 50_toit méthode A (traits clairs visibles en jeu) ; à repeindre sur le nouveau bord si la DA le veut"
+    },
+    {
+      "fichier": "calques/60_vaisseaux.png",
+      "retrait": "02/12 Lead : remplacé par 60_vaisseaux_a_l_heure / _en_retard de CA2 (v2) ; sauvegarde : calques/avant_vaisseaux_0212/"
     }
   ]
 }

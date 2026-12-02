@@ -74,6 +74,16 @@ func test_blanc_os_par_decor_recouvre_les_reglages_communs() -> void:
 	assert_eq(float(commun.accord_force), float(Decor25D.blanc_os().accord_force))
 
 
+func test_blanc_os_par_etat_et_porteur_peint_d_orvane() -> void:
+	# DA 02/12 : le frère porteur du vox (calque 52) passe en os ; réglages par état du soleil.
+	assert_true(Decor25D.est_astartes_peint({"fichier": "calques/52_frere_porteur_vox.png"}))
+	var heure := Decor25D.blanc_os_du_decor("orvane_aube", "a_l_heure")
+	var retard := Decor25D.blanc_os_du_decor("orvane_aube", "en_retard")
+	assert_false(heure.has("etats"))
+	assert_ne(heure.teinte, retard.teinte, "chaque état a sa teinte")
+	assert_gt(float(heure.gain), 1.0)
+	assert_eq((heure.sat_blanc as Array).size(), 2)
+
 func test_vie_calques_du_jeu_appliquee() -> void:
 	# data/vie_calques.json (GD 01/12, cthonia) : le JSON du décor est synchronisé, la vie vient du jeu.
 	var calques := [{"fichier": "calques/40_personnages.png"}, {"fichier": "calques/46_halo_lampe.png"},
@@ -82,3 +92,18 @@ func test_vie_calques_du_jeu_appliquee() -> void:
 	assert_true(calques[0].has("vie"), "respiration de Dremm enfant")
 	assert_true(bool(calques[1].get("suivre_lumiere", false)), "halo qui suit la lampe")
 	assert_false(calques[2].has("vie"))
+
+
+func test_vaisseau_qui_derive_freine_avant_l_obstacle_et_rentre_par_la_gauche() -> void:
+	# Flotte d'orvane_aube (DA 02/12) : pas de saut, arrêt avant l'obstacle, sortie complète.
+	var v := {"coin_px": [436, 258], "vitesse_px_s": 7.0, "arret_x": 615, "tangage_px": 2.0, "periode_s": 9.0}
+	var a := Decor25D.position_vol(v, 10.0, Vector2(199, 60), 1920.0)
+	var b := Decor25D.position_vol(v, 10.1, Vector2(199, 60), 1920.0)
+	assert_almost_eq(b.x - a.x, 0.7, 0.05, "avance à vitesse constante")
+	assert_true(Decor25D.position_vol(v, 600.0, Vector2(199, 60), 1920.0).x <= 615.0, "ne dépasse jamais l'arrêt")
+	assert_almost_eq(Decor25D.position_vol(v, 600.0, Vector2(199, 60), 1920.0).x, 615.0, 0.5)
+	var w := {"coin_px": [1429, 329], "vitesse_px_s": 3.5, "retour_x": 524, "pause_s": 6.0}
+	var sortie := (1920.0 - 1429.0) / 3.5
+	assert_eq(Decor25D.position_vol(w, sortie + 3.0, Vector2(143, 43), 1920.0).x, 1920.0, "hors cadre pendant la pause")
+	assert_almost_eq(Decor25D.position_vol(w, sortie + 6.0, Vector2(143, 43), 1920.0).x, -143.0, 0.01, "rentre entièrement hors cadre à gauche")
+	assert_almost_eq(Decor25D.position_vol(w, 2000.0, Vector2(143, 43), 1920.0).x, 524.0, 0.5)
