@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bqwv3h5twwufo"
-path="res://.godot/imported/35_drapeau_gouverneur.png-7b8875462669657c40c158946144d864.ctex"
+uid="uid://kd58f70dkv3q"
+path="res://.godot/imported/46_feu_brasero_f03.png-063ce8de9678e8c252daa93c14ef6e06.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/decors/orvane_aube/calques/35_drapeau_gouverneur.png"
-dest_files=["res://.godot/imported/35_drapeau_gouverneur.png-7b8875462669657c40c158946144d864.ctex"]
+source_file="res://assets/decors/vs_cales_loge/calques/46_feu_brasero_f03.png"
+dest_files=["res://.godot/imported/46_feu_brasero_f03.png-063ce8de9678e8c252daa93c14ef6e06.ctex"]
 
 [params]
 

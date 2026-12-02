@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://nphbrrf0dct2"
-path="res://.godot/imported/36_etendard_croissant.png-835cefcec9957e1e68b9a70a33ba13a4.ctex"
+uid="uid://diwp3gcu03hvi"
+path="res://.godot/imported/50_avant_plan.png-f13ee22ef7846d4a591a652c81c9c8fe.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/decors/orvane_aube/calques/36_etendard_croissant.png"
-dest_files=["res://.godot/imported/36_etendard_croissant.png-835cefcec9957e1e68b9a70a33ba13a4.ctex"]
+source_file="res://assets/decors/ullanor_eboulement/calques/50_avant_plan.png"
+dest_files=["res://.godot/imported/50_avant_plan.png-f13ee22ef7846d4a591a652c81c9c8fe.ctex"]
 
 [params]
 

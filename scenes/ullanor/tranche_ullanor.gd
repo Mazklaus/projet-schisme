@@ -104,10 +104,8 @@ func _ready() -> void:
 
 func _construire_bivouac() -> void:
 	var monde := monde_de(bivouac)
-	_prop(monde, "totem", POI.poi_etendard + Vector2(0, -10))
-	_prop(monde, "rhino", Vector2(1740, 830))
-	_prop(monde, "frere_1", Vector2(1580, 850))
-	_prop(monde, "frere_2", Vector2(1660, 846)).flip_h = true
+	# Plus de totem (symbole lisible, DA), de rhino ni de frere_1/frere_2 : les frères sont peints
+	# par TP4 dans 35_figurants (LD, 01/12) ; poi_etendard garde son texte.
 	_prop(monde, "poste", POSTE + Vector2(-60, 0))
 	_prop(monde, "carcasse", POSTE + Vector2(90, 0))
 	# Ilse grave sa plaque, assise contre les débris (DA 01/12) : son rig en pied, posture
@@ -486,15 +484,92 @@ func _eboulement() -> void:
 	await get_tree().create_timer(4.0).timeout
 	props.poutre.visible = true
 	props.ilse_main.visible = true
+	# Insert de 6 s (LD, fiche 23) : coupe franche sur la main d'Ilse sous les gravats, vue
+	# d'Astartes à genoux (décor ullanor_eboulement) ; les vox tombent sur la main.
+	var insert := _ouvrir_insert_eboulement()
+	await get_tree().create_timer(0.5).timeout
 	jouer_vox("vox_eboulement")
-	await get_tree().create_timer(3.0).timeout
+	await get_tree().create_timer(2.5).timeout
 	jouer_vox("vox_rappel")
 	await get_tree().create_timer(3.0).timeout
+	if insert:
+		insert.queue_free()
 	# Après le plan de l'éboulement, la caméra revient doucement sur Vaskar.
 	camera.cible = joueur
 	joueur.actif = true
 	phase = "libre"
 	_grincement = Son.boucle_bruitage("poutre_grince")
+
+
+## Plan « eboulement_main » de plans.json joué dans une couche à part (layer 5, sous l'UI) :
+## décor fixe (parallaxe gelée), CanvasModulate propre, caméra simulée par la transformée
+## de la couche. Rend la couche, à libérer au retour au bivouac (coupe franche).
+func _ouvrir_insert_eboulement() -> CanvasLayer:
+	var plan: Dictionary = plans.get("eboulement_main", {}) if typeof(plans.get("eboulement_main")) == TYPE_DICTIONARY else {}
+	var id := String(plan.get("decor", "ullanor_eboulement"))
+	if not ResourceLoader.exists("res://assets/decors/%s/%s.json" % [id, id]):
+		return null
+	var couche := CanvasLayer.new()
+	couche.name = "InsertEboulement"
+	couche.layer = 5
+	add_child(couche)
+	var decor := Decor25D.new()
+	decor.id_decor = id
+	couche.add_child(decor)
+	if plan.has("etat"):
+		decor.appliquer_etat(String(plan.etat), 0.0)
+	for p in decor.find_children("*", "Parallax2D", true, false):
+		(p as Parallax2D).ignore_camera_scroll = true
+	var amb := CanvasModulate.new()
+	amb.color = decor.ambiant if decor.ambiant.a > 0.0 else Color.WHITE
+	couche.add_child(amb)
+	decor.appliquer_rebond(amb.color)
+	_poussiere_insert(couche)
+	var seq: Array = plan.get("sequence", [])
+	var t := create_tween()
+	var prec := {"position": [960, 540], "zoom": 1.0}
+	for etape in seq:
+		var d := float(etape.get("duree", 0.0))
+		var de := Vector2(prec.position[0], prec.position[1])
+		var vers := Vector2(etape.position[0], etape.position[1])
+		var z0 := float(prec.zoom)
+		var z1 := float(etape.get("zoom", 1.0))
+		if d <= 0.0:
+			_cadrer_insert(1.0, couche, vers, vers, z1, z1)
+		else:
+			var m := t.tween_method(_cadrer_insert.bind(couche, de, vers, z0, z1), 0.0, 1.0, d)
+			if String(etape.get("courbe", "")) == "douce":
+				m.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		prec = etape
+	return couche
+
+
+func _cadrer_insert(f: float, couche: CanvasLayer, de: Vector2, vers: Vector2, z0: float, z1: float) -> void:
+	var z := lerpf(z0, z1, f)
+	var centre := de.lerp(vers, f)
+	couche.scale = Vector2.ONE * z
+	couche.offset = Vector2(960, 540) - centre * z
+
+
+## Poussière qui retombe lentement dans le puits de soleil (fiche LD : zone [600, 420, 160, 280]).
+func _poussiere_insert(couche: CanvasLayer) -> void:
+	var p := CPUParticles2D.new()
+	p.position = Vector2(680, 420)
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	p.emission_rect_extents = Vector2(80, 20)
+	p.amount = 24
+	p.lifetime = 6.0
+	p.preprocess = 6.0
+	p.direction = Vector2.DOWN
+	p.spread = 15.0
+	p.initial_velocity_min = 18.0
+	p.initial_velocity_max = 40.0
+	p.gravity = Vector2(0, 4)
+	p.scale_amount_min = 1.5
+	p.scale_amount_max = 3.5
+	p.color = Color(1.0, 0.85, 0.6, 0.3)
+	p.light_mask = 0
+	couche.add_child(p)
 
 
 func _poussiere(pos: Vector2) -> void:
