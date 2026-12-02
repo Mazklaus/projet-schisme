@@ -358,17 +358,17 @@
     {
       "position": [
         770,
-        648
+        639
       ],
-      "zoom": 1.25,
+      "zoom": 1.16,
       "duree": 0
     },
     {
       "position": [
         780,
-        640
+        631
       ],
-      "zoom": 1.3,
+      "zoom": 1.2,
       "duree": 4,
       "courbe": "lineaire"
     }
