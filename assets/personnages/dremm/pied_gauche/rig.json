@@ -302,11 +302,11 @@
   "yeux_fermes": {
    "fichier": "yeux_fermes.png",
    "pose": [
-    169,
-    37
+    171,
+    41
    ],
    "pivot": [
-    22,
+    21,
     7
    ],
    "parent": "tete"
@@ -315,10 +315,10 @@
    "fichier": "yeux_fermes_face.png",
    "pose": [
     200,
-    34
+    38
    ],
    "pivot": [
-    17,
+    16,
     8
    ],
    "parent": "tete_face"

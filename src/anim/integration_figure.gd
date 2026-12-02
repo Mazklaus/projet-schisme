@@ -161,6 +161,10 @@ uniform float peau_force = 1.0;
 // plus saturé de la vue gauche de Dremm passait pour de la peau : ni plafond, ni accord, teinte
 // chaude du visage (DA 01/12, galerie de fin).
 instance uniform float peut_peau = 1.0;
+// Visage d'un Astartes (tete, tete_face, yeux_fermes*) : hors de l'accord os et du plafond de
+// saturation, sinon le visage sort gris (DA 02/12, Dremm vue gauche). Le casque reste accordé.
+instance uniform float piece_visage = 0.0;
+varying float v_visage;
 // Pièce de tête : le liseré de la clé prend tout son profil côté source (DA 01/12, Vaskar de dos :
 // la tête étroite tombait sous le seuil de position dans la figure).
 instance uniform float piece_tete = 0.0;
@@ -208,13 +212,15 @@ void fragment() {
 	float la = dot(a0, vec3(0.2126, 0.7152, 0.0722));
 	vec3 amb_peau = min(mix(vec3(la), a0, PEAU_ACCORD) * PEAU_VALEUR, vec3(1.0)) * comp_canvas;
 	COLOR.rgb *= mix(ambiance, amb_peau, peau * peau_force);
+	v_visage = piece_visage;
+	float hors_accord = max(peau, piece_visage);
 	if (sat_max < 1.0) {
 		vec3 c3 = COLOR.rgb;
 		float mx3 = max(c3.r, max(c3.g, c3.b));
 		float s3 = (mx3 - min(c3.r, min(c3.g, c3.b))) / max(mx3, 0.001);
 		if (s3 > sat_max) {
 			float l3 = dot(c3, vec3(0.2126, 0.7152, 0.0722));
-			COLOR.rgb = mix(c3, mix(vec3(l3), c3, sat_max / s3), 1.0 - peau);
+			COLOR.rgb = mix(c3, mix(vec3(l3), c3, sat_max / s3), 1.0 - hors_accord);
 		}
 	}
 	if (cj_accord > 0.0) {
@@ -230,7 +236,7 @@ void fragment() {
 			lv4 += pl * exp(-lv4 / pl);
 		}
 		vec3 cible = lv4 * tc / dot(tc, vec3(0.2126, 0.7152, 0.0722));
-		COLOR.rgb = mix(COLOR.rgb, cible, cj_accord * (1.0 - peau));
+		COLOR.rgb = mix(COLOR.rgb, cible, cj_accord * (1.0 - hors_accord));
 	}
 	if (cle_ombre > 0.0 || cle_rim > 0.0) {
 		// Position dans la largeur de la figure : -1 loin de la source, +1 côté source.
@@ -270,7 +276,7 @@ void light() {
 	// Contre-jour : l'albédo relu ici retrouvait l'ivoire chaud des pièces (COLOR / ambiance bleue),
 	// et la lampe de baie le dorait en brun kaki (DA 01/12, Dremm à la galerie de fin).
 	float la_cj = dot(albedo, vec3(0.2126, 0.7152, 0.0722));
-	albedo = mix(albedo, la_cj * cj_teinte / dot(cj_teinte, vec3(0.2126, 0.7152, 0.0722)), cj_accord);
+	albedo = mix(albedo, la_cj * cj_teinte / dot(cj_teinte, vec3(0.2126, 0.7152, 0.0722)), cj_accord * (1.0 - v_visage));
 	float ndl = max(dot(NORMAL, LIGHT_DIRECTION), 0.0);
 	vec2 n2 = NORMAL.xy;
 	float bord = pow(1.0 - clamp(NORMAL.z, 0.0, 1.0), durete);
@@ -381,6 +387,17 @@ static func camera_du_decor(d: Decor25D) -> Dictionary:
 
 ## Pièce dont la peau est traitée comme telle : toutes chez un humain (mains, visage), la tête
 ## seule chez un Astartes (gantelets, armure ivoire : jamais de la peau).
+## Pièce de visage d'un Astartes, hors de l'accord os (le casque, lui, est de l'armure).
+## De dos, « tete » est la nuque et les cheveux : accordée (sinon une bague de peau rose au cou,
+## DA 02/12 sur Vaskar dos v3) ; tete_face (tête tournée) reste un visage.
+static func est_visage_astartes(type_rig: String, piece: String, vue_rig := "") -> bool:
+	if type_rig != "astartes":
+		return false
+	if piece == "tete" and vue_rig.ends_with("dos"):
+		return false
+	return piece in ["tete", "tete_face"] or piece.begins_with("yeux")
+
+
 static func peut_porter_peau(type_rig: String, piece: String) -> bool:
 	if type_rig != "astartes":
 		return true
@@ -430,6 +447,8 @@ static func cle_figures(d: Decor25D) -> Dictionary:
 			"rim_px": float(f.get("rim_px", 2.0)),
 			"rim_teinte": float(f.get("rim_teinte", 0.0)),
 			"rim_seuil": float(f.get("rim_seuil", 0.0)),
+			# Part du liseré de lumière (normales, light()) gardée : 1 = inchangé.
+			"lisere_lumiere": float(f.get("lisere_lumiere", 1.0)),
 			# Accord de l'armure des Astartes (DA 01/12, Vaskar de dos) : part tirée vers « teinte »
 			# (os), à la valeur de chaque pixel × « valeur », et plafond de saturation.
 			"accord": float(f.get("accord", 0.0)),
@@ -474,14 +493,23 @@ func _preparer() -> void:
 		var pp := 1.0 if peut_porter_peau(rig.type_rig, String(n)) else 0.0
 		s.set_instance_shader_parameter("peut_peau", pp)
 		s.set_instance_shader_parameter("piece_tete", 1.0 if String(n).begins_with("tete") else 0.0)
+		var visage := 1.0 if est_visage_astartes(rig.type_rig, String(n), String(rig.get_meta("vue_rig", ""))) else 0.0
+		s.set_instance_shader_parameter("piece_visage", visage)
 		for c in s.get_children():
 			if c is Sprite2D:
 				(c as Sprite2D).use_parent_material = true
 				(c as Sprite2D).light_mask = s.light_mask
 				(c as Sprite2D).set_instance_shader_parameter("peut_peau", pp)
+				(c as Sprite2D).set_instance_shader_parameter("piece_visage", visage)
 	for s_pose in rig.images_pose.values():
 		(s_pose as Sprite2D).material = materiau
 		(s_pose as Sprite2D).light_mask = Decor25D.MASQUE_LUMIERE | Decor25D.MASQUE_PERSONNAGES
+		# Calque « Visage » (masque_visage) : hors de l'accord os, comme la pièce tête.
+		for c in (s_pose as Sprite2D).get_children():
+			if c is Sprite2D:
+				(c as Sprite2D).use_parent_material = true
+				(c as Sprite2D).light_mask = (s_pose as Sprite2D).light_mask
+				(c as Sprite2D).set_instance_shader_parameter("piece_visage", 1.0 if c.has_meta("visage") else 0.0)
 	if rig.ombre == null:
 		var o := Sprite2D.new()
 		o.name = "Ombre"
@@ -517,6 +545,9 @@ func _preparer() -> void:
 		materiau.set_shader_parameter("cle_rim_teinte", float(_cle.get("rim_teinte", 0.0)))
 		materiau.set_shader_parameter("cle_rim_seuil", float(_cle.get("rim_seuil", 0.0)))
 		materiau.set_shader_parameter("cle_couleur", Vector3(cc.r, cc.g, cc.b))
+		# Salle sombre (DA 02/12, pont) : le liseré des normales sortait blanc et en créneaux ; il
+		# cède la place au liseré de clé (2 px, interrompu, gris-bleu).
+		materiau.set_shader_parameter("lisere", LISERE_FORCE * float(_cle.get("lisere_lumiere", 1.0)))
 		_serrer_ombre_contact(float(_cle.ombre_contact))
 	if ombre_portee == null:
 		ombre_portee = Sprite2D.new()
