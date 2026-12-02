@@ -1,0 +1,98 @@
+{
+ "_doc": "Zones du chapitre 5 de l'ép. 4 (Game Designer, 02/12, gd-points-par-decor.md). Positions provisoires sur le cadre 1920 (sol y 1000), à recaler par le Level Designer. Règle : l'obligatoire est au bout du chemin (à droite) et ce qu'il lance termine la zone.",
+ "garde_nuit": {
+  "_points": "Zone 5a : l'échange de garde est un point ; la porte entrouverte (obligatoire) lance la porte, le sourire, le palier puis les Loups ; filet 90 s.",
+  "decor": "vs_salle_astropathique",
+  "depart": [
+   200,
+   1000
+  ],
+  "limites": [
+   140,
+   940,
+   1640,
+   110
+  ],
+  "pois": {
+   "poi_sceau": [
+    300,
+    1000
+   ],
+   "echange_garde": [
+    733,
+    1000
+   ],
+   "poi_astropathes_couloir": [
+    1167,
+    1000
+   ],
+   "poi_porte": [
+    1600,
+    1000
+   ]
+  },
+  "obligatoires": [
+   "poi_porte"
+  ],
+  "declencheurs": [
+   {
+    "apres": [],
+    "max_s": 90,
+    "noeud": "poi_porte"
+   }
+  ]
+ },
+ "loups": {
+  "_points": "Zone 5b (Bjarn) : la salle de la meute ; le rang (obligatoire, au fond) lance l'ordre et C5 ; filet 120 s.",
+  "decor": "loups_vaisseau",
+  "depart": [
+   200,
+   1000
+  ],
+  "limites": [
+   140,
+   940,
+   1640,
+   110
+  ],
+  "pois": {
+   "poi_feux": [
+    300,
+    1000
+   ],
+   "poi_skald": [
+    560,
+    1000
+   ],
+   "poi_loup_jeune": [
+    820,
+    1000
+   ],
+   "poi_lettre": [
+    1080,
+    1000
+   ],
+   "poi_hache": [
+    1340,
+    1000
+   ],
+   "poi_rang_meute": [
+    1600,
+    1000
+   ]
+  },
+  "obligatoires": [
+   "poi_rang_meute"
+  ],
+  "conditions": {
+   "poi_lettre": "choix_ep04_attente == 2"
+  },
+  "declencheurs": [
+   {
+    "apres": [],
+    "max_s": 120,
+    "noeud": "poi_rang_meute"
+   }
+  ]
+ }
+}
