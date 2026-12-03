@@ -158,9 +158,17 @@ func test_cle_figures_lue_du_decor() -> void:
 	assert_lt(float(c.ombre_contact), 1.0)
 	assert_gt((c.position as Vector2).x, 900.0, "lanterne à droite de Vaskar enfant")
 	var d2 := Decor25D.new()
-	d2.id_decor = "orvane_rues"
+	d2.id_decor = "decor_absent_du_fichier"
 	add_child_autofree(d2)
 	assert_true(IntegrationFigure.cle_figures(d2).is_empty(), "absent de data/cle_figures.json, rien ne change")
+
+
+func test_cle_reservee_a_une_figure() -> void:
+	# orvane_rues de nuit (DA 03/12) : liseré et valeur pour Ilse seule ; Vaskar ne change pas.
+	var cle := {"rim": 1.2, "seulement": ["ilse"]}
+	assert_eq(IntegrationFigure.cle_pour(cle, "ilse"), cle)
+	assert_true(IntegrationFigure.cle_pour(cle, "vaskar").is_empty())
+	assert_eq(IntegrationFigure.cle_pour({"rim": 1.0, "seulement": []}, "vaskar").get("rim"), 1.0, "sans liste : toutes")
 
 
 func test_cle_figures_accord_os_sans_source() -> void:
