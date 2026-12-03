@@ -453,11 +453,18 @@ def finition_decor(dossier, racine):
         # nouvelle mesure : retouche >= 0,65 et style vérifié sur la capture en jeu
         lisse = any(x in os.path.basename(f) for x in AUTO_LISSE)
         mesure_jeu = style.get(f) if style is not None else None
+        ok = retouche_suffisante(retouche, nom, os.path.isfile(base + ".peint.json"))
+        b = os.path.basename(f)
+        # fond ou effet sans fiche (ciel 00_, flou, brume, feux, ombre : mêmes exemptions que le fini) :
+        # rien à peindre, hors calcul ; un calque plein cadre pesait sinon plus que tout le décor
+        fond = (b.startswith("00_") or lisse or any(x in b for x in SANS_FICHE)
+                or b.endswith(("_feu.png", "_ombre.png")))
         if style is not None and mesure_jeu is None:
             pass                                                   # invisible ou dans le noir : hors calcul
+        elif fond and not ok:
+            pass
         else:
             r["surface_mesuree"] += surf
-            ok = retouche_suffisante(retouche, nom, os.path.isfile(base + ".peint.json"))
             if ok and mesure_jeu is not None and not lisse and mesure_jeu > SEUIL_STYLE:
                 ok = False
                 r["refuses"].append(f"{os.path.basename(f)[:-4]} (aplats {mesure_jeu:.0%} en jeu)")
