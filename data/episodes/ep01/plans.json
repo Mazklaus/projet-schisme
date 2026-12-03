@@ -6,7 +6,7 @@
       {
         "position": [
           910,
-          660
+          690
         ],
         "zoom": 2.3,
         "duree": 0
@@ -14,14 +14,14 @@
       {
         "position": [
           930,
-          658
+          688
         ],
         "zoom": 2.4,
         "duree": 6.0,
         "courbe": "lineaire"
       }
     ],
-    "_note": "LD 03/12 (concordance m1) : plan serré sur la main de l'Archiviste (doigts jusqu'à x 812, y 763 à 847 du calque) et la plaque d'Ilse (x 760 à 1135, y 752 à 942), au lieu de la table entière où la main restait au bord gauche, dans le noir. Position en repère de la référence (3 m) : la main et la plaque (1 à 1,1 m) ont une parallaxe d'environ 2,8, d'où un centre vers (910, 660) pour les avoir au milieu. Légère glissée vers la plaque."
+    "_note": "LD 03/12 (concordance m1) : plan serré sur la main de l'Archiviste (doigts jusqu'à x 812, y 763 à 847 du calque) et la plaque d'Ilse (x 760 à 1135, y 752 à 942), au lieu de la table entière où la main restait au bord gauche, dans le noir. Position en repère de la référence (3 m) : la main et la plaque (1 à 1,1 m) ont une parallaxe d'environ 2,8, d'où un centre vers (910, 660) pour les avoir au milieu. Légère glissée vers la plaque. DA 03/12 : remonté à y 690 pour que la table remplisse le bas du cadre pendant toute la course (on ne voyait plus le pied des étagères sous le bord de la table) ; main et plaque au tiers haut et au centre."
   },
   "archive_etagere": {
     "decor": "archive",
@@ -919,14 +919,14 @@
       },
       {
         "position": [
-          880,
-          750
+          900,
+          740
         ],
         "zoom": 2.5,
         "duree": 6,
         "courbe": "lineaire"
       }
     ],
-    "_note": "LD 03/12 (concordance n° 14, provisoire) : accroche_orvane, « au bord de la carte ». La table-carte de CA2 sur la table basse du premier plan (plateau x 660 à 1075, y 750 à 800, environ 7,5 m). À recaler quand le calque est en source. Demande à Narrative : @plan accroche_carte avant la réplique."
+    "_note": "LD 03/12 (concordance n° 14) : accroche_orvane, « au bord de la carte ». La table-carte de CA2 (42_carte, pupitre incliné sur la couchette, x 767 à 1035, y 688 à 787 à l'écran), centrée vers (900, 740), poussée lente. Narrative #346 pose le @plan."
   }
 }
