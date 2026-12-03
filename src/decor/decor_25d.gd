@@ -2043,6 +2043,28 @@ static func blanc_os() -> Dictionary:
 	return _blanc_os
 
 
+## Variante d'armure d'un épisode (data/vert_eau.json, GD 02/12 et 03/12 : vert d'eau à partir de
+## Davin, ép. 3). Interrupteur : « actif » vrai ET l'épisode dans « episodes » (absent : tous).
+## {} sinon : les rigs gardent le blanc os. « exceptions » {perso: {pièce: "blanc_os"}}.
+const VERT_EAU := "res://data/vert_eau.json"
+static var _vert_eau = null
+static func variante_armure(episode: String) -> Dictionary:
+	if _vert_eau == null:
+		var d = JSON.parse_string(FileAccess.get_file_as_string(VERT_EAU)) if FileAccess.file_exists(VERT_EAU) else null
+		_vert_eau = d if typeof(d) == TYPE_DICTIONARY else {}
+	return variante_pour(_vert_eau, episode)
+
+
+## Partie pure de variante_armure (tests) : la variante si elle vaut pour cet épisode, {} sinon.
+static func variante_pour(v: Dictionary, episode: String) -> Dictionary:
+	if v.is_empty() or not bool(v.get("actif", false)):
+		return {}
+	var eps = v.get("episodes")
+	if typeof(eps) == TYPE_ARRAY and not eps.is_empty() and not episode in eps:
+		return {}
+	return v
+
+
 ## Blanc os d'un décor : les réglages communs, recouverts par le bloc « decors » de
 ## data/blanc_os.json pour ce décor (le JSON du décor est synchronisé, on n'y écrit pas).
 ## « seuil_blanc » [bas, haut] : luminance du calque où l'armure commence et finit d'être
