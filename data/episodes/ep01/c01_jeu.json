@@ -552,6 +552,7 @@
     },
     "poi_ilse": {
       "plein_ecran": {
+        "sous_texte": true,
         "dossier": "res://assets/plans/plaque_ilse",
         "image": "10_insert_gravure.png",
         "couleur_entree": "#1A120C",
@@ -563,6 +564,7 @@
     },
     "ilse_ecarter": {
       "plein_ecran": {
+        "sous_texte": true,
         "dossier": "res://assets/plans/plaque_ilse",
         "image": "10_insert_gravure.png",
         "couleur_entree": "#1A120C",
@@ -575,6 +577,7 @@
     },
     "ilse_regard": {
       "plein_ecran": {
+        "sous_texte": true,
         "dossier": "res://assets/plans/plaque_ilse",
         "image": "10_insert_gravure.png",
         "couleur_entree": "#1A120C",
@@ -586,6 +589,7 @@
     },
     "aube_plaque_ramassee": {
       "plein_ecran": {
+        "sous_texte": true,
         "dossier": "res://assets/plans/plaque_ilse",
         "image": "20_insert_ramassee.png",
         "couleur_entree": "#2A1E18",

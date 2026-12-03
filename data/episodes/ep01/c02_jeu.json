@@ -581,6 +581,7 @@
         }
       ],
       "plein_ecran": {
+        "sous_texte": true,
         "dossier": "res://assets/plans/loge_serment",
         "image": "10_insert_gantelets.png",
         "couleur_entree": "#2A160A",
