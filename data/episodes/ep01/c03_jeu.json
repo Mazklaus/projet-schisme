@@ -68,6 +68,7 @@
             985,
             885
           ],
+          "posture": "assis_sol",
           "_point": "LD 02/12 (DA : Sefa encore entre les jambes de Vaskar) : Vaskar recule d'un pas dans le rang, de 1050 à 985, pour ouvrir l'espace devant le rang où Sefa se tient ; plus tôt : rig à la place du Vaskar peint retiré par TP4 (fiche LD 25 v3)"
         },
         {
@@ -109,11 +110,10 @@
           "id": "dremm",
           "perso": "dremm",
           "de": [
-            915,
-            840
+            1060,
+            905
           ],
-          "posture": "assis_sol",
-          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; assis par terre à gauche de la table de Sefa, à sa hauteur (dremm_sefa_loin) ; pose image assis_sol de CA1 (v3b, validée DA 03/12), jamais de miroir ; point du LD (915, 840) transmis par CA1 le 03/12 : à (1060, 905) la pose assise couvrait Sefa",
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; assis par terre à gauche de la table de Sefa, à sa hauteur (dremm_sefa_loin) ; geste assis à venir (sprite CA1)",
           "regard": "d"
         }
       ]
