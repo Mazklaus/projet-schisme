@@ -566,7 +566,7 @@
             716
           ],
           "vers": [
-            1130,
+            1190,
             718
           ],
           "duree": 1.6,
@@ -579,7 +579,17 @@
           "geste": "tendre_main",
           "_point": "LD 03/12 (n° 9) : Dremm, déjà en scène en (1010, 708), tend la main vers Vaskar ; les deux mains se rejoignent entre eux. Les mains des frères peints au centre restent à peindre (TP)"
         }
-      ]
+      ],
+      "plein_ecran": {
+        "dossier": "res://assets/plans/loge_serment",
+        "image": "10_insert_gantelets.png",
+        "couleur_entree": "#2A160A",
+        "debut_s": 1.8,
+        "entree_s": 0.4,
+        "tenue_s": 3.0,
+        "sortie_s": 0.6
+      },
+      "_note_insert": "LD 03/12 (DA, concordance n° 9) : insert serré de TP2 sur « Vaskar pose la main sur celles des autres » : quatre ou cinq gantelets empilés au-dessus du brasero, éclairés par en dessous, celui de Vaskar posé en dernier, en haut. Part à 1,8 s, une fois la marche de Vaskar finie dans le plan large ; ressort sur sa réplique. Tant que l'image n'est pas livrée, le moteur l'ignore (avertissement seul)."
     }
   },
   "depart": {
