@@ -158,7 +158,7 @@ func test_cle_figures_lue_du_decor() -> void:
 	assert_lt(float(c.ombre_contact), 1.0)
 	assert_gt((c.position as Vector2).x, 900.0, "lanterne à droite de Vaskar enfant")
 	var d2 := Decor25D.new()
-	d2.id_decor = "decor_absent_du_fichier"
+	d2.id_decor = "archive"
 	add_child_autofree(d2)
 	assert_true(IntegrationFigure.cle_figures(d2).is_empty(), "absent de data/cle_figures.json, rien ne change")
 
