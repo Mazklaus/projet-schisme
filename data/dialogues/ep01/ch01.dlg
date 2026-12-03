@@ -23,9 +23,9 @@
 @ambiance ep01_cthonia 1.5
 @titre 3 Cthonia. Bien avant.
 > Le noir. La poussière. Quelque part, une lampe.
-@jeu
 // L'enfant rampe vers la lampe. Au premier mouvement :
 DREMM (enfant): Hol ? Hol ! Réponds, rat de galerie.
+@jeu
 -> FIN
 
 === cthonia_proche

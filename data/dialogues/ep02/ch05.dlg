@@ -21,12 +21,12 @@
 @decor nikaea_exterieur
 @ambiance e2_nikaea_exterieur 2
 @titre 3 Nikaea.
-@jeu
 // MONTRER : un amphithéâtre de pierre claire, creusé dans une montagne ; des bannières de toutes les Légions le long de l'allée.
 @geste akhenet tete_levee
 AKHENET: Ils sont tous venus. Pour juger ce que nous sommes.
 FRÈRE THOUSAND SONS: Pour juger ce que nous savons, Akhenet. Ce n'est pas pareil.
 AKHENET: Pour eux, si.
+@jeu
 -> FIN
 
 === poi_bannieres
