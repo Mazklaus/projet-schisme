@@ -126,3 +126,9 @@ func test_lumiere_suit_la_parallaxe_de_son_calque() -> void:
 	assert_eq(dans_calque.size(), 1, "la lampe est posée dans le Parallax2D de son calque")
 	assert_eq((dans_calque[0] as PointLight2D).position, Vector2(10, 20), "en px du décor")
 	assert_eq(dec.lumieres().size(), 2, "lumieres() voit aussi celle du calque")
+
+
+func test_calque_en_texte_deja_prefixe_par_calques() -> void:
+	var c: Array = Decor25D.calques_en_texte(["calques/30_plaque.png (+normal, gravures cuites)", "10_fond"])
+	assert_eq(c[0].fichier, "calques/10_fond.png", "nom nu : préfixé par calques/")
+	assert_eq(c[1].fichier, "calques/30_plaque.png", "chemin déjà en calques/ : pas de double préfixe")

@@ -1,0 +1,13 @@
+{
+ "methode": "A",
+ "force": 0.68,
+ "sortie": "52_main_epaule.png",
+ "methode_detail": "bras gauche de cap1_main (coude -> main) détaché du calque 40 état main par le masque bras_d (main_calque.py) ; même chaîne que 40 ; v2 (DA 16h10) : cape à mi-cuisse, sacs dorsaux ramenés à 0,55 x la médiane des dos (masque sac), liseré cyan 2 px côté hololithe (épaulières, casque / crâne, bord de cape), fente en œil de l'épaulière de cap4 et tache ronde du dos de cap4 (rire) effacées en 2D (fix_taches.py) ; v2b (DA 17h10) : armure en os (teinte 38°, saturation 0,17, V p99 ≤ 0,55 hors liseré, mesure_armure.txt), marque de cap1 rire assombrie, marque de cap3 retirée (cible), liseré cyan plein sur 2 px (V 0,82)",
+ "force_detail": "corps 0,68, tête 0,74 (peindre_5b)",
+ "base_blender": "chaine-images/retouche/figures_scene_5b/barge_briefing/capitaines/_outils/scene_loge.py (scène briefing_capitaines)",
+ "camera": "h 2,6, f 950, fuite (960, 520) : la caméra de barge_briefing",
+ "etat": "main posée sur le dessus de l'épaulière droite de Dremm, vers (915,585), à 9,15 m (Dremm 9,22 m) ; au-dessus du rig de Dremm",
+ "lumiere_conseillee": false,
+ "valide": "DA 02/12 17h16 (v2b)",
+ "profondeur": "chaine-images/retouche/figures_scene_5b/barge_briefing/capitaines/_profondeur/main_cap1_main_prof_x3.png"
+}

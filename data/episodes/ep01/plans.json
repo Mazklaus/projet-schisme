@@ -181,22 +181,23 @@
     "sequence": [
       {
         "position": [
-          1250,
-          430
+          1378,
+          232
         ],
-        "zoom": 1.7,
+        "zoom": 2.0,
         "duree": 0
       },
       {
         "position": [
-          1150,
-          430
+          1390,
+          206
         ],
-        "zoom": 1.8,
+        "zoom": 2.4,
         "duree": 6,
         "courbe": "lineaire"
       }
-    ]
+    ],
+    "_note": "LD 02/12 (concordance n° 17) : vers le drapeau plié du calque 23. Avec distance_reference_m 3 (archive), le plan suit le drapeau : il finit centré vers (980, 495) à l'écran, au zoom 2,4."
   },
   "archive_liste": {
     "decor": "archive",
@@ -225,8 +226,8 @@
     "sequence": [
       {
         "position": [
-          948,
-          770
+          1040,
+          790
         ],
         "zoom": 1.9,
         "duree": 0
@@ -240,7 +241,8 @@
         "duree": 8,
         "courbe": "douce"
       }
-    ]
+    ],
+    "_note": "LD 02/12 (concordance n° 28) : le cadre de départ tient les deux plaques, celle d'Ilse (x 760 à 1135) et la plaque de données usée (x 1143 à 1320), puis le plan s'ouvre."
   },
   "dremm_sefa_loin": {
     "decor": "barge_quartiers_civils",
@@ -851,5 +853,29 @@
         "courbe": "douce"
       }
     ]
+  },
+  "trophees_plaque": {
+    "_note": "Ch. 2, poi_trophees (LD 02/12, demande DA) : les trophées du socle de gauche (crocs d'ork, lame xenos, bannière brûlée), Vaskar en amorce à gauche. Poussée lente. Sert aussi pour plaque_rangee.",
+    "decor": "vs_quartiers_27",
+    "sequence": [
+      {
+        "position": [
+          420,
+          642
+        ],
+        "zoom": 2.2,
+        "duree": 0
+      },
+      {
+        "position": [
+          400,
+          640
+        ],
+        "zoom": 2.4,
+        "duree": 5.0,
+        "courbe": "lineaire"
+      }
+    ],
+    "_note_ld": "LD 02/12 : centré vers (400, 640) (DA) : le socle et ses trophées sont le sujet, le joueur de dés de gauche n'entre qu'au bord droit du cadre. Le trou de la plaque est vers (460, 640)."
   }
 }

@@ -1,0 +1,16 @@
+{
+  "calque": "35_plaque_ilse.png",
+  "auteur": "TP4 (méthode A, repeinte sur la place et l'échelle du calque de CA1)",
+  "date": "2026-12-03",
+  "commande": "DA 03/12 : plaque en boîte 3D à arêtes vives, grain bruité, flottante, coins sombres carrés",
+  "methode": "relief et couleur peints en espace texture (chanfrein arrondi, six lignes de traits rayés illisibles, médaillon en cuvette lisse sans signe, rivets, peinture olive écaillée irrégulière), lumière de la lampe peinte (haut droite), lissage bilatéral et préservant les bords (aucun grain), projetée sur la face mesurée du calque de CA1 ; tranche avant de 9 px (4k) au lieu de ~23 ; masque anticrénelé ; ombre de contact douce vers la gauche et occlusion serrée dans l'alpha ; normales tirées du même relief",
+  "script": "etude-heresie/chaine-images/retouche/archive_plaque/plaque_archive.py",
+  "original": "etude-heresie/chaine-images/retouche/archive_plaque/original_ca1/",
+  "versions": {
+    "1080": "calques/35_plaque_ilse.png",
+    "4k": "calques/4k/35_plaque_ilse.png"
+  },
+  "captures": "plan archive_table début et fin, recadrage LD de la PR #348 (build plq_v4)",
+  "statut": "validé DA 03/12 (valeur −10 %, demi-cran vers l'ambre)",
+  "ajustement_da": "03/12 : valeur -10 % et un demi-cran vers l'ambre de la lampe (AMBRE dans le script)"
+}

@@ -1,0 +1,52 @@
+{
+  "entree": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/ullanor_plaque/matiere_0312/4k/15_sol.png",
+  "sortie": "calques/15_sol.png",
+  "date": "2026-12-03",
+  "modeles": [
+    "Lykon/dreamshaper-xl-lightning",
+    "diffusers/controlnet-depth-sdxl-1.0-small",
+    "madebyollin/sdxl-vae-fp16-fix"
+  ],
+  "invite": ", dusty ochre desert ground at dawn seen at ground level, wind-rippled dust, clods and dust patches, scattered pebbles and small shards of scrap metal, boot prints, long low raking sunlight from the left, long shadows, hazy, painterly, grimdark oil painting, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+  "invite_negative": "text, letters, inscription, glyphs, symbols, runes, cross, skull, eagle, people, faces, plants, grass, water, snow, modern, cartoon, smooth, flat, candles, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+  "reglages": {
+    "modele": "xl",
+    "preset": "dusty ochre desert ground at dawn seen at ground level, wind-rippled dust, clods and dust patches, scattered pebbles and small shards of scrap metal, boot prints, long low raking sunlight from the left, long shadows, hazy, painterly, grimdark oil painting",
+    "invite": "",
+    "force": 0.66,
+    "pas": 8,
+    "cfg": 2.0,
+    "controle": 0.5,
+    "largeur": 1536,
+    "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/ullanor_plaque/base3d/sol_z.png",
+    "fond": "3C322A",
+    "marge": 0.08,
+    "alpha_nouveau": false,
+    "lumiere": 10.0,
+    "couleur": 0.8,
+    "composantes": false,
+    "masque": "",
+    "proteger": "",
+    "origine": "",
+    "negatif": "text, letters, inscription, glyphs, symbols, runes, cross, skull, eagle, people, faces, plants, grass, water, snow, modern, cartoon, smooth, flat, candles",
+    "identite": "",
+    "identite_force": 0.6,
+    "graines": "61"
+  },
+  "statut": "essai",
+  "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
+  "methode": "A",
+  "force": 0.66,
+  "controle": 0.5,
+  "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/ullanor_plaque/base3d/sol_z.png (mm 16 bits -> log, blanc = proche)",
+  "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/ullanor_plaque/matiere_0312/4k/15_sol.png (CA2, base matiere_0312 sur sol_lit de base3d)",
+  "graine": 61,
+  "auteur": "TP3",
+  "en_jeu": {
+    "avant": 0.953,
+    "apres": 0.827,
+    "seuil": 0.86,
+    "capture": "ullanor_plaque.png, build local pl_tp3 (03/12)"
+  },
+  "post": "1080 = réduction Lanczos prémultipliée du 4k"
+}

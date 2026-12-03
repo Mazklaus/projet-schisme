@@ -49,5 +49,11 @@
   "script": "etalon_pont3.py"
  },
  "correction_2026-12-01_v3b_tp2": "TP2 01/12 (DA 15h58) : traverse horizontale de la baie retirée (y 546-604, alpha et normale) : montants verticaux et arcs seuls ; emblème de la caisse du haut remplacé par une plaque de serrure rectangulaire. Source : chaine-images/retouche/barge_pont_embarquement/v3b_0112/. Avant : calques/avant_pont_v3b_0112/.",
- "correction_2026-12-01_v3c_tp2": "TP2 01/12 (DA 16h02) : caisses du bas à droite sans sautoir en X : une diagonale par face avant, face latérale de la caisse du haut en lattes verticales. Source : chaine-images/retouche/barge_pont_embarquement/v3c_0112/. Avant v3b : v3b_0112/ (TP2)."
+ "correction_2026-12-01_v3c_tp2": "TP2 01/12 (DA 16h02) : caisses du bas à droite sans sautoir en X : une diagonale par face avant, face latérale de la caisse du haut en lattes verticales. Source : chaine-images/retouche/barge_pont_embarquement/v3c_0112/. Avant v3b : v3b_0112/ (TP2).",
+ "vitre_2026-12-02": {
+  "auteur": "TP4",
+  "outil": "avant_tp4_mondes_vitre_2026-12-02/vitre.py",
+  "note": "note DA 02/12 : panneaux de verre (partiels et peints opaques clairs) à opacité 0,6 soit ~40 % de transmission, teinte froide sombre gardant la crasse peinte, reflet froid léger en diagonale (opacité 0,7 au plus fort) ; montants inchangés"
+ },
+ "post_tp3_relief": "03/12 (GD, seuil 0,86 en jeu) : matière moyenne lisible en jeu, relief_jeu.py k 2.2 grain 0.06, zone zone_pont.png, 1080 et 4k (--ech 2) ; sauvegarde avant_relief_2026-12-03/ ; chaine-images/retouche/plats_0312/"
 }

@@ -45,5 +45,8 @@
  "profondeur": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_quartiers_codicier/base3d/profondeur.png",
  "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_quartiers_codicier/base3d/rendu.png",
  "source": "découpe de 20_salle (même image retouchée et finie) avec l alpha de /mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_quartiers_codicier/base3d/decoupes/35_pupitre_eclaire.png",
- "alpha": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_quartiers_codicier/base3d/decoupes/35_pupitre_eclaire.png"
+ "alpha": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/barge_quartiers_codicier/base3d/decoupes/35_pupitre_eclaire.png",
+ "apres": [
+  "TP4 02/12 (Lead, DA) : pages du livre repeintes pour la lumière du jeu (gain ~1,8 / 1,56 / 1,18) : SOURCE page gauche (134, 136, 140), page droite (136, 127, 130), modelé lissé (pages_neutres.py) ; en jeu médianes (242, 201, 161) et (228, 206, 158), cible DA (235, 215, 170) ; 4k Lanczos ×2"
+ ]
 }

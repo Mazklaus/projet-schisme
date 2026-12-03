@@ -1,0 +1,11 @@
+{
+ "methode": "kit 5b v4c (Astartes générique, tête nue rasée, cie_1, graine 13) + peindre_5b (force corps 0,68, tête 0,74 avec TETE_COUPE=1) + finitions série v3b (or lissé, valeurs os, nettoyage des signes, bavures d'or effacées)",
+ "force": 0.68,
+ "profondeur": "/home/user/essais/bustes_gen/frere_3/buste_d_prof.png (TP2, rendu Blender)",
+ "base_blender": "chaine-images/retouche/figures/bustes_generiques_ep01/_outils/vues_buste_gen.py (copie TP2 de cA1/gros_plans/bustes_5b_v8/vues_buste_5b.py, plastron v8)",
+ "camera": "150 mm, 600 px/m, ±20° (buste_g = gauche, buste_d = droite), comme les bustes CA1",
+ "casque": "aucun (tête nue)",
+ "cote": "droite, peint (pas de miroir)",
+ "valide": "DA 02/12 10h40 (tête nue), passe de détail demandée par la DA sans nouvelle revue",
+ "detail": "detail.py (DA 02/12 10h40) : salissure AO #8C8270, joints sur les cassures, éclats épars ; médiane ≈0,44, p99 ≤ 0,64"
+}

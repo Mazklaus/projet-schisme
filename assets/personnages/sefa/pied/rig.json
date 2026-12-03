@@ -282,6 +282,16 @@
    "px_par_m": 400,
    "fondu_s": 0.35,
    "_doc": "CA1 02/12 (validé DA) : Sefa à genoux trois-quarts gauche, une image, ombre de contact comprise ; fondu court depuis le rig debout, jamais de miroir."
+  },
+  "montrer": {
+   "fichier": "pose_debout_plaque.png",
+   "sol_px": [
+    250.3,
+    743.0
+   ],
+   "px_par_m": 400,
+   "fondu_s": 0.35,
+   "_doc": "CA1 02/12 (v2 validée DA) : Sefa debout qui lit, trois-quarts gauche, la plaque tenue des deux mains à hauteur de lecture, tête penchée dessus (c03 plaque_sefa_scene, « Elle lit les noms un par un »). Jamais de miroir."
   }
  }
 }

@@ -38,5 +38,8 @@
   "peindre_plan": "réglage par défaut (pas le 30_ : son fondu au-dessus de y 720 lissait la plaine en aplat)",
   "choix": "DA 27/11 20:30 (30_champ_g64)",
   "installe": "2026-11-27T20:32:48",
-  "note_4k": "4k = agrandissement provisoire du 1080 peint, à refaire au lot 4k de fin"
+  "note_4k": "4k = agrandissement provisoire du 1080 peint, à refaire au lot 4k de fin",
+  "post_tp3_blinde": "02/12 (DA/GD) : l'ancien char (silhouette de char réel) effacé et remplacé par un blindé archaïque en caisson riveté, toit crénelé, sans tourelle ni canon : base_char.py puis img2img masquée 0,76 graine 68, lavis postérisé léger ; chaine-images/retouche/terra_armee/",
+  "post_tp3_barbeles": "02/12 (DA) : barbelés et piquets retirés (masque_fils.png, img2img masquée 0,75 graine 77)",
+  "post_tp3_blinde_v5": "02/12 (DA/GD) : v5 : transport impérial ancien (DA) : coque haute et carrée, chenilles hautes en losange bas, plaques rivetées, rebord crénelé, sans tourelle ni canon : base_char.py (v3) puis img2img masquée 0,66 contrôle 0,55 graine 83, lavis postérisé léger ; chaine-images/retouche/terra_armee/"
 }

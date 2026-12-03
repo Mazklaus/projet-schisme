@@ -40,16 +40,18 @@
   "calques": [
     {
       "fichier": "calques/10_fond.png",
-      "auteur": "CA1",
-      "distance_m": 6,
-      "contenu": "mur du fond, rayonnages (plaques, rouleaux), plafond bas fissuré ; presque tout dans le noir"
+      "auteur": "CA2 (Blender, cA2/finition/archive_rayonnages.py) + TP2 (méthode A)",
+      "distance_m": 5.0,
+      "contenu": "mur du fond, plafond bas, grand rayonnage : dos de livres inégaux, livres penchés, piles couchées, rouleaux, boîtes ; places libres du bolter (y 465) et du drapeau (y 350)",
+      "normal": "calques/10_fond_normal.png",
+      "fiche": "calques/10_fond.retouche.json"
     },
     {
       "fichier": "calques/22_bolter.png",
       "normal": "calques/22_bolter_normal.png",
       "auteur": "CA2 (Blender) + TP2 (retouche)",
-      "distance_m": 5.1,
-      "contenu": "A3 : bolter ancien, gris, couché de profil sur le rayonnage du fond (y 465), canon pris par la lampe",
+      "distance_m": 5.0,
+      "contenu": "A3 : bolter ancien, gris, couché de profil sur le rayonnage du fond (y 465), canon pris par la lampe ; 02/12 : décalé de +130 px (ne croise plus le pied de la lampe) et posé sur la nouvelle tablette (+14 px)",
       "fiche": "calques/22_bolter.retouche.json",
       "etats_ca2": [
         "archive_ch2_fin",
@@ -70,7 +72,7 @@
       "fichier": "calques/23_drapeau.png",
       "normal": "calques/23_drapeau_normal.png",
       "auteur": "CA2 (Blender) + TP2 (retouche)",
-      "distance_m": 5.1,
+      "distance_m": 5.0,
       "contenu": "A6 : drapeau d'Orvane plié en accordéon (8 plis, pourpre, bande blanche), coin haut droit brûlé, rayonnage y 360",
       "fiche": "calques/23_drapeau.retouche.json",
       "etats_ca2": [
@@ -88,9 +90,10 @@
     {
       "fichier": "calques/20_etageres.png",
       "normal": "calques/20_etageres_normal.png",
-      "auteur": "CA1",
+      "auteur": "CA2 (Blender, cA2/finition/archive_rayonnages.py) + TP2 (méthode A)",
       "distance_m": 3,
-      "contenu": "étagères proches à gauche et à droite : vox abîmés, rouleaux couchés, plaques debout"
+      "contenu": "deux bibliothèques à 3 m, à gauche et à droite : dos de livres, rouleaux, boîtes",
+      "fiche": "calques/20_etageres.retouche.json"
     },
     {
       "fichier": "calques/30_table.png",
@@ -103,9 +106,10 @@
     {
       "fichier": "calques/35_plaque_ilse.png",
       "normal": "calques/35_plaque_ilse_normal.png",
-      "auteur": "CA1",
+      "auteur": "CA1, repeinte par TP4 (méthode A, 03/12)",
       "distance_m": 1.1,
-      "contenu": "la plaque de blindage gravée d'Ilse : impact, rivets, restes de peinture olive ; six lignes de noms en signes rayés, ILLISIBLES. Calque à part : la main la pose (ch. 1, scène 0). Variante vivant_ilse (ligne de plus) à faire au besoin."
+      "contenu": "la plaque de blindage gravée d'Ilse : laiton usé aux bords adoucis, tranche fine, médaillon en cuvette, rivets, restes de peinture olive écaillés ; six lignes de noms en signes rayés, ILLISIBLES ; ombre de contact douce vers la gauche dans l'alpha. Calque à part : la main la pose (ch. 1, scène 0). Variante vivant_ilse (ligne de plus) à faire au besoin.",
+      "fiche": "calques/35_plaque_ilse.retouche.json"
     },
     {
       "fichier": "calques/36_plaque_donnees_vierge.png",
@@ -215,5 +219,7 @@
   "boucles": [
     "lumen_boucle"
   ],
-  "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus"
+  "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus",
+  "distance_reference_m": 3,
+  "_note_reference": "Lead 02/12, demande LD/GD (concordance ép. 1) : étagères proches (3 m) à la profondeur 1, sinon la référence tombait sur l'avant-plan à 0,6 m et le fond restait quasi fixe (drapeau impossible à centrer). Bolter et drapeau posés sur le rayonnage du fond : 5,0 m comme 10_fond, pour ne plus glisser par rapport à lui."
 }

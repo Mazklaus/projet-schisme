@@ -96,9 +96,21 @@
       "fichier": "calques/10_flotte.png",
       "auteur": "CA2",
       "distance_m": 50000,
-      "contenu": "A9 (DA 30/11) : le VAISSEAU D'OR (or patiné, éperon, contreforts, tours de pont étagées) part vers la DROITE, seul ; la flotte blanche des Luna Wolves (sept croiseurs ivoire, liseré d'or) part vers la GAUCHE. Parallaxe quasi nulle",
+      "contenu": "A9 v2 (DA 02/12) : le VAISSEAU D'OR (or patiné, plaques de blindage inégales, quatre contreforts inégaux, tours de pont étagées) part vers la DROITE, seul ; la flotte blanche (sept croiseurs couleur OS des Luna Wolves, sans or, petites tuyères ambre) part vers la GAUCHE. État depart : la flotte tient encore l'orbite (tuyères en braise)",
       "retouche": "calques/10_flotte.retouche.json",
-      "base_blender": "cA2/finition/vaisseau_or.py galerie"
+      "base_blender": "cA2/finition/flotte_galerie_v2.py galerie",
+      "etat_verriere": {
+        "fichier": "calques/10_flotte_verriere.png",
+        "noeud": "depart_verriere",
+        "contenu": "« La flotte blanche s'arrache à Ullanor. » : même flotte, tuyères à plein, traînées ambre derrière chaque coque (à gauche pour le vaisseau d'or, à droite pour la flotte blanche)"
+      }
+    },
+    {
+      "fichier": "calques/10_flotte_verriere.png",
+      "auteur": "CA2",
+      "distance_m": 50000,
+      "contenu": "« La flotte blanche s'arrache à Ullanor. » : même flotte, tuyères à plein, traînées ambre derrière chaque coque (à gauche pour le vaisseau d'or, à droite pour la flotte blanche)",
+      "note_lead": "Lead 02/12 : variante « arrachement » du décor (pas « verriere », qui rendrait 20_verriere propre à cet état), posée par la mise en scène du nœud depart_verriere (c02_jeu.json) ; 10_flotte reste dans l'état « orbite »"
     },
     {
       "fichier": "calques/20_verriere.png",
@@ -178,6 +190,11 @@
     }
   },
   "methode": "A",
+  "variantes": {
+    "orbite": "10_flotte (la flotte tient l'orbite, tuyères en braise)",
+    "arrachement": "10_flotte_verriere (« La flotte blanche s'arrache à Ullanor. »)"
+  },
+  "etat_initial": "orbite",
   "camera": {
     "hauteur_m": 3.65,
     "point_de_fuite_px": [

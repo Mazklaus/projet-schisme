@@ -29,5 +29,6 @@
   "fichiers": {
     "1080": "15_flottes.png",
     "4k": "4k/15_flottes.png"
-  }
+  },
+  "post_tp3_vaisseau": "02/12 (DA) : grand vaisseau doré, nervures en peigne cassées en plaques inégales (plaques.py) puis img2img 0,58 graine 64, dents du bas lissées ; chaine-images/retouche/ullanor_flottes/"
 }

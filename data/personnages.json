@@ -114,11 +114,44 @@
         "FRÈRE",
         "FRÈRE 1",
         "FRÈRE 2",
-        "FRÈRE 3",
-        "FRÈRE 4",
-        "FRÈRE DE LA LOGE",
         "FRÈRE DE LA DIXIÈME"
       ]
+    },
+    "frere_3": {
+      "nom": "Frère Luna Wolf, tête nue (générique)",
+      "statut": "original",
+      "affiliation": "Luna Wolves",
+      "premier_episode": "ep01",
+      "generique": true,
+      "buste": "frere_3",
+      "locuteurs": [
+        "FRÈRE 3"
+      ],
+      "note": "vs_quartiers_27, cie_1 (bustes TP2 02/12)"
+    },
+    "frere_4": {
+      "nom": "Frère Luna Wolf casqué, 1re compagnie (générique)",
+      "statut": "original",
+      "affiliation": "Luna Wolves",
+      "premier_episode": "ep01",
+      "generique": true,
+      "buste": "frere_4",
+      "locuteurs": [
+        "FRÈRE 4"
+      ],
+      "note": "vs_quartiers_27, casque Mk II v3b, cie_1 (bustes TP2 02/12)"
+    },
+    "frere_loge": {
+      "nom": "Frère de la Loge (générique)",
+      "statut": "original",
+      "affiliation": "Luna Wolves",
+      "premier_episode": "ep01",
+      "generique": true,
+      "buste": "frere_loge",
+      "locuteurs": [
+        "FRÈRE DE LA LOGE"
+      ],
+      "note": "vs_cales_loge, cie_1 (bustes TP2 02/12)"
     },
     "emissaire": {
       "nom": "L'émissaire d'Orvane",

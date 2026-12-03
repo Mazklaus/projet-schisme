@@ -72,7 +72,7 @@
         990
       ],
       "assaut_ilse": [
-        950,
+        1160,
         990
       ],
       "poi_milicien": [
@@ -80,11 +80,9 @@
         1000
       ]
     },
-    "figurants": {
-      "assaut_ilse": "ilse"
-    },
     "conditions": {
-      "assaut_ilse": "vivant_ilse"
+      "assaut_ilse": "vivant_ilse",
+      "ilse": "vivant_ilse"
     },
     "declencheurs": [
       {
@@ -105,7 +103,16 @@
       "abri_charrette": [
         1120,
         1000
-      ]
+      ],
+      "ilse": {
+        "nom": "ilse",
+        "position": [
+          728,
+          836
+        ],
+        "_point": "LD 02/12 : Ilse accroupie au bout de la ligne de l'Armée, devant le muret de TP4 (fiche 29-orvane-rues-muret.md) ; @geste accroupi puis tete_levee dans assaut_ilse_scene ; Gameplay 03/12 (DA, CA1) : pose image v2, pieds (728, 836) au bout du muret, échelle 1,2 pour ~175 px comme ses voisins accroupis ; liseré et valeur par cle_figures orvane_rues (nuit, seulement ilse).",
+        "echelle": 1.2
+      }
     },
     "abris": {
       "abri_sacs": {
@@ -211,6 +218,20 @@
             880
           ],
           "regard": "haut"
+        }
+      ],
+      "calques": [
+        {
+          "calque": "Calque_45_hololith",
+          "anim": "disparaitre",
+          "duree": 0.0,
+          "_note": "GD 02/12 (retour DA) : l'hololithe est éteint pendant l'entrée jouable ; il s'allume au nœud du briefing"
+        },
+        {
+          "calque": "Calque_41_lisere_holo",
+          "anim": "disparaitre",
+          "duree": 0.0,
+          "_note": "GD 02/12 (retour DA) : l'hololithe est éteint pendant l'entrée jouable ; il s'allume au nœud du briefing"
         }
       ]
     },
@@ -375,6 +396,18 @@
         }
       ],
       "calques": [
+        {
+          "calque": "Calque_45_hololith",
+          "anim": "apparaitre",
+          "duree": 0.6,
+          "son": "hololithe_allume",
+          "_note": "GD 02/12 : l'hololithe s'allume au nœud de sa narration, avec son son"
+        },
+        {
+          "calque": "Calque_41_lisere_holo",
+          "anim": "apparaitre",
+          "duree": 0.6
+        },
         {
           "calque": "Calque_45_hololith",
           "anim": "hololithe",

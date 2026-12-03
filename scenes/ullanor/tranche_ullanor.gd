@@ -133,6 +133,11 @@ func _attacher_figurants_cine() -> void:
 	horus.position = Vector2(928, 362)
 	horus.scale = Vector2(1, 0.55)
 	fond.add_child(horus)
+	# DA 03/12 : à cette distance, les deux silhouettes provisoires ne se lisent que comme un
+	# bâtonnet blanc et un point jaune au-dessus de la flèche (plans 1a et 1e). Transparentes :
+	# les @echelle et @fondu du script restent sans effet visible.
+	for s in [empereur, horus]:
+		s.modulate.a = 0.0
 	var voie := ullanor.get_node("Calque_30_voie")
 	# IlsePlaque : même hauteur à l'écran que l'ancienne image (70 px × 0,45) avec la v2 de CA1 (340 px).
 	for d in [["PoutreSeule", "poutre", 0.12], ["Civiere", "civiere", 0.3], ["IlsePlaque", "ilse_plaque", 0.093]]:
@@ -584,9 +589,15 @@ func _poussiere(pos: Vector2) -> void:
 	p.initial_velocity_min = 60.0
 	p.initial_velocity_max = 220.0
 	p.gravity = Vector2(0, 30)
-	p.scale_amount_min = 8.0
-	p.scale_amount_max = 22.0
-	p.color = Color(0.6, 0.5, 0.4, 0.55)
+	# Bouffées douces (texture ronde floue) au lieu de carrés pleins : plus de pavés blancs pixelisés (DA 02/12).
+	p.texture = load("res://assets/tranche_ullanor/props/poussiere.png")
+	p.scale_amount_min = 0.35
+	p.scale_amount_max = 0.9
+	p.color = Color(0.6, 0.5, 0.4, 0.45)
+	var fondu := Gradient.new()
+	fondu.set_color(0, Color(1, 1, 1, 1))
+	fondu.set_color(1, Color(1, 1, 1, 0))
+	p.color_ramp = fondu
 	p.z_index = 50
 	bivouac.get_node("Monde").add_child(p)
 	p.emitting = true

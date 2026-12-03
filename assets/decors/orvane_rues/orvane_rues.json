@@ -136,7 +136,8 @@
         "aube",
         "matin"
       ],
-      "methode_a": "TP4 (méthode A) ; variante nuit : 35_barricade_nuit.png"
+      "methode_a": "TP4 (méthode A) ; variante nuit : 35_barricade_nuit.png",
+      "derriere_figures": true
     },
     {
       "fichier": "calques/35_barricade_nuit.png",
@@ -145,7 +146,67 @@
       "normal": "calques/35_barricade_normal.png",
       "eclaire": true,
       "etat": "nuit",
-      "methode_a": "TP4 : brasero, flaque sur les pavés et ciel froid peints"
+      "methode_a": "TP4 : brasero, flaque sur les pavés et ciel froid peints",
+      "derriere_figures": true
+    },
+    {
+      "fichier": "calques/36_ligne_armee.png",
+      "ordre": 36,
+      "parallaxe": 1.0,
+      "normal": "calques/36_ligne_armee_normal.png",
+      "eclaire": true,
+      "etat": [
+        "aube_naissante",
+        "aube"
+      ],
+      "derriere_figures": true,
+      "methode_a": "TP4 : ligne de l'Armée derrière le muret (fiche LD 29), contre-jour d'aube ; variante nuit : 36_ligne_armee_nuit.png"
+    },
+    {
+      "fichier": "calques/36_ligne_armee_nuit.png",
+      "ordre": 36,
+      "parallaxe": 1.0,
+      "normal": "calques/36_ligne_armee_nuit_normal.png",
+      "eclaire": true,
+      "etat": "nuit",
+      "derriere_figures": true,
+      "methode_a": "TP4 : ligne de l'Armée, liseré chaud du brasero de la barricade"
+    },
+    {
+      "fichier": "calques/36_milicien.png",
+      "normal": "calques/36_milicien_normal.png",
+      "etat": [
+        "aube_naissante",
+        "aube"
+      ],
+      "ordre": 36,
+      "parallaxe": 1.0,
+      "eclaire": true,
+      "derriere_figures": true,
+      "distance_m": 7.0,
+      "methode_a": "TP4 : milicien mort face contre le pavé au pied du mur de droite (concordance c04 poi_milicien, place LD 02/12 : tête (938, 872), pieds (993, 940)), drapeau d'Orvane plié sous le bras, casque renversé à côté"
+    },
+    {
+      "fichier": "calques/36_milicien_nuit.png",
+      "normal": "calques/36_milicien_nuit_normal.png",
+      "etat": "nuit",
+      "ordre": 36,
+      "parallaxe": 1.0,
+      "eclaire": true,
+      "derriere_figures": true,
+      "distance_m": 7.0,
+      "methode_a": "TP4 : milicien mort, variante nuit (braises du brasero)"
+    },
+    {
+      "fichier": "calques/36_milicien_drap.png",
+      "normal": "calques/36_milicien_drap_normal.png",
+      "etat": "matin",
+      "ordre": 36,
+      "parallaxe": 1.0,
+      "eclaire": true,
+      "derriere_figures": true,
+      "distance_m": 7.0,
+      "methode_a": "TP4 : le milicien sous un drap au même endroit (retombée, ligne 21 « des corps sous des draps », LD 02/12)"
     },
     {
       "fichier": "calques/37_brume.png",
@@ -157,7 +218,8 @@
         "aube": 0.9,
         "matin": 0.6
       },
-      "note": "nappe et voile de fond de rue, masqués par la profondeur (façades proches nettes) ; sous les personnages"
+      "note": "nappe et voile de fond de rue, masqués par la profondeur (façades proches nettes) ; sous les personnages",
+      "derriere_figures": true
     },
     {
       "fichier": "calques/45_fenetres_allumees.png",
@@ -169,7 +231,8 @@
         "aube_naissante": 0.6,
         "aube": 0.1,
         "matin": 0.0
-      }
+      },
+      "derriere_figures": true
     },
     {
       "fichier": "calques/46_feu.png",
@@ -196,7 +259,8 @@
         "aube": 0.25,
         "matin": 0.12
       },
-      "auteur": "TP4 (boucle peinte, braises et étincelles)"
+      "auteur": "TP4 (boucle peinte, braises et étincelles)",
+      "derriere_figures": true
     },
     {
       "fichier": "calques/50_avant_plan.png",
@@ -391,5 +455,6 @@
   "boucles": [
     "brasero_boucle"
   ],
-  "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus"
+  "_note_boucles": "Sound Designer 30/11, méthode A : la source visible du décor porte son son (une boucle par nom) ; l'ambiance ne la mixe plus",
+  "_note_derriere_figures": "Lead 02/12, demande LD : barricade, brume, fenêtres et feu du fond derrière les rigs (la barricade de nuit se dessinait sur le torse de Vaskar) ; 50_avant_plan, 51_lisere et 90_particules restent devant (vrais avant-plans)."
 }
