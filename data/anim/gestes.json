@@ -550,6 +550,14 @@
         "torse": -3,
         "tete": 14
       }
+    },
+    "assis_sol": {
+      "_doc": "Posture : assis par terre (Dremm, c03 quartiers_civils, dremm_sefa). Sans pose image livrée, le rig garde la posture « assis » (bassin descendu) ; avec la pose image du même nom (CA1 03/12), c'est elle qui s'affiche.",
+      "duree": 1.4,
+      "son": "fin",
+      "tenir": true,
+      "bassin_y": 70,
+      "os": {"cuisse_avant": -88, "jambe_avant": 88, "pied_avant": 0, "cuisse_arriere": -84, "jambe_arriere": 84, "pied_arriere": 0, "torse": -4, "tete": 3}
     }
   },
   "profils": {

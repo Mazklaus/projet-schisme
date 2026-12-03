@@ -112,6 +112,7 @@
             1060,
             905
           ],
+          "posture": "assis_sol",
           "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; assis par terre à gauche de la table de Sefa, à sa hauteur (dremm_sefa_loin) ; geste assis à venir (sprite CA1)",
           "regard": "d"
         }
