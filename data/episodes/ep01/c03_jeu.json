@@ -54,7 +54,9 @@
         "41_figurant_peintre",
         "frere_1",
         "joueur",
-        "dremm"
+        "dremm",
+        "sefa",
+        "vaskar"
       ]
     },
     "embarquement": {
@@ -131,6 +133,78 @@
     },
     "plaques_rang": {
       "boite": "haut"
+    },
+    "plaque_sefa_scene": {
+      "_note": "LD 02/12 (concordance c_c03_196) : « Sefa s'arrête devant Vaskar ». Sefa peinte à sa table (40b_sefa_table, TP4) s'efface, le rig de Sefa se lève et vient devant Vaskar ; @geste sefa montrer la retrouve par son id. Pose debout de CA1 à brancher à sa livraison.",
+      "calques": [
+        {
+          "calque": "Calque_40b_sefa_table",
+          "anim": "disparaitre",
+          "duree": 0.4
+        }
+      ],
+      "figures": [
+        {
+          "id": "dremm",
+          "vers": [
+            1030,
+            860
+          ],
+          "duree": 0.1,
+          "_note": "LD 02/12 (DA) : Dremm recule d'un plan pour la scène (de (1060, 905))"
+        },
+        {
+          "id": "vaskar",
+          "perso": "vaskar",
+          "de": [
+            1200,
+            830
+          ],
+          "regard": "d",
+          "_note": "LD 02/12 : le joueur, arrêté derrière Dremm, est remplacé par Vaskar posé un plan plus loin (DA : Dremm et Vaskar trop grands, trop en avant, pieds sur la malle) ; plastron dégagé au-dessus de la tête de Sefa"
+        },
+        {
+          "id": "sefa",
+          "perso": "sefa",
+          "de": [
+            1290,
+            840
+          ],
+          "vers": [
+            1180,
+            900
+          ],
+          "duree": 1.2,
+          "geste": "marche",
+          "regard": "d",
+          "_note": "LD 02/12 (DA, CA1) : Sefa se lève de sa table et vient DEVANT Vaskar, côté gauche, plus près de la caméra ; à « @geste sefa montrer » elle passe à la pose peinte de CA1 (rig.json poses_image.montrer : Sefa qui lit, trois-quarts, tête penchée sur la plaque) ; espace libre entre elle et le frère peint (43_figurant_frere)"
+        }
+      ],
+      "masquer": [
+        "joueur"
+      ]
+    },
+    "plaque_montrer": {
+      "calques": [
+        {
+          "calque": "Calque_40b_sefa_table",
+          "anim": "apparaitre",
+          "duree": 0.0,
+          "apres_ligne": 3,
+          "_note": "LD 02/12 : Sefa peinte revient à sa table pendant le gros plan de Vaskar (dernière réplique), avant sefa_seule ; pas au début de sefa_seule, où le changement d'état du décor (1,5 s) garderait l'alpha à 0"
+        }
+      ]
+    },
+    "plaque_refuser": {
+      "calques": [
+        {
+          "calque": "Calque_40b_sefa_table",
+          "anim": "apparaitre",
+          "duree": 0.0,
+          "apres_ligne": 1,
+          "_note": "LD 02/12 : Sefa peinte revient à sa table pendant le gros plan de Vaskar (dernière réplique), avant sefa_seule ; pas au début de sefa_seule, où le changement d'état du décor (1,5 s) garderait l'alpha à 0"
+        }
+      ]
     }
   },
   "accroche": {
