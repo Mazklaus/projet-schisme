@@ -389,6 +389,13 @@ static func camera_du_decor(d: Decor25D) -> Dictionary:
 				# quand elle regarde vers le haut (tangage positif).
 				var h := 540.0 + float(c.focale_px_1080p) * tan(deg_to_rad(float(c.tangage_deg)))
 				cam = {"hauteur_m": float(c.hauteur_m), "horizon": h * k}
+			elif typeof(c.get("position_m")) == TYPE_ARRAY and c.has("focale_px"):
+				# Caméra de la scène 3D (ép. 2 : vs_ateliers, nikaea_*, xenobia_*…) : hauteur = y de
+				# la position (sol à 0), horizon à f·tan(tangage) du centre optique. Sans ce cas, ces
+				# décors n'avaient pas de perspective et les rigs y sortaient 2,4 fois trop petits.
+				var cy := float(c.centre_px[1]) if typeof(c.get("centre_px")) == TYPE_ARRAY else 540.0
+				var h2 := cy + float(c.focale_px) * tan(deg_to_rad(float(c.get("tangage_deg", 0.0))))
+				cam = {"hauteur_m": float(c.position_m[1]), "horizon": h2 * k}
 		elif typeof(j) == TYPE_DICTIONARY and typeof(j.get("horizon_y")) in [TYPE_FLOAT, TYPE_INT]:
 			# Décor sans bloc « camera » (ullanor_aube, ullanor_nuit : horizon_y seul) : caméra à
 			# hauteur d'homme, faute de mieux, pour que les figures suivent la perspective.
@@ -992,8 +999,10 @@ static func carte_ambiance(d: Decor25D) -> Image:
 	var ciel_img := Image.create(CARTE.x, CARTE.y, false, Image.FORMAT_RGBA8)
 	ciel_img.fill(Color(0, 0, 0, 1))
 	var t := d.taille if d.taille.x > 0.0 else Vector2(1920, 1080)
+	# Décor au format texte (ép. 2, Decor25D « calques_texte ») : carte vide, figures neutres.
+	var en_texte := bool(d.get_meta("calques_texte", false))
 	for c in d.calques:
-		if not c.visible:
+		if not c.visible or en_texte:
 			continue
 		var nom := String(c.name).to_lower()
 		if nom.contains("avant_plan") or nom.contains("particule") or nom.contains("brume") \

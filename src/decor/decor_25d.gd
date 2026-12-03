@@ -354,10 +354,14 @@ static func lire(id: String, dossier_decors := DOSSIER) -> Dictionary:
 	var d = JSON.parse_string(FileAccess.get_file_as_string(chemin))
 	if typeof(d) == TYPE_DICTIONARY:
 		d = calques_de_fiche(d)
+	var en_texte := false
 	if typeof(d) == TYPE_DICTIONARY and typeof(d.get("calques")) == TYPE_ARRAY:
+		en_texte = d.calques.any(func(k): return typeof(k) == TYPE_STRING)
 		d.calques = calques_en_texte(d.calques)
 	if typeof(d) == TYPE_DICTIONARY and d.has("cadre_px"):
 		d = depuis_guide(d, chemin.get_base_dir())
+	if en_texte and typeof(d) == TYPE_DICTIONARY:
+		d["calques_texte"] = true
 	elif typeof(d) == TYPE_DICTIONARY and d.has("resolution") and d.has("calques"):
 		d = depuis_planche(d, chemin.get_base_dir())
 	if typeof(d) == TYPE_DICTIONARY and typeof(d.get("calques")) == TYPE_ARRAY:
@@ -988,6 +992,10 @@ func construire() -> void:
 		push_error("Décor « %s » : %s" % [id_decor, ", ".join(d.erreurs)])
 		return
 	taille = Vector2(d.taille[0], d.taille[1])
+	# Décor de l'ép. 2 au format texte (maquette de CA2) : ses calques ne servent ni à la carte
+	# d'ambiance des figures ni à l'accord os, comme avant le correctif du mélange (DA 03/12 :
+	# sinon Dremm et Vaskar sortent lavande, hors de l'« os et lune »).
+	set_meta("calques_texte", bool(d.get("calques_texte", false)))
 	var dossier := dossier_decors.path_join(id_decor)
 	for i in d.calques.size():
 		var k: Dictionary = d.calques[i]
@@ -2213,7 +2221,8 @@ func _accorder_blanc_os(d: Dictionary) -> void:
 	var couverture := -1.0
 	for i in mini(calques.size(), d.calques.size()):
 		var k: Dictionary = d.calques[i]
-		if est_foule(k) or est_astartes_peint(k) or k.get("melange", "") != "" or k.has("etat"):
+		if est_foule(k) or est_astartes_peint(k) or k.get("melange", "") != "" or k.has("etat") \
+				or d.get("calques_texte", false):
 			continue
 		var spr := calques[i].get_node_or_null("Image") as Sprite2D
 		if spr == null or spr.texture == null:
