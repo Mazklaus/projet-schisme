@@ -558,8 +558,8 @@
       "tenir": true,
       "main": "poing",
       "montre": ["pinceau"],
-      "os": {"bras_avant": -40, "avant_bras_avant": -70, "main_avant": 15, "torse": -4, "tete": 8},
-      "oscillation": {"avant_bras_avant": [1.1, 5.0], "main_avant": [1.6, 9.0]}
+      "os": {"bras_avant": -48, "avant_bras_avant": -38, "main_avant": 8, "torse": -7, "tete": 6},
+      "oscillation": {"avant_bras_avant": [1.1, 4.0], "main_avant": [1.6, 7.0]}
     }
   },
   "profils": {

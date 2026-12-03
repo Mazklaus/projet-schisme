@@ -113,5 +113,17 @@
    }
   },
   "_points": "Playtest GD 02/12 : obligatoire replacé au bout du chemin (règle §2 des synthèses), sinon les points au-delà sont perdus quand il lance la suite."
+ },
+ "mises_en_scene": {
+  "ateliers_frere": {
+   "figures": [
+    {
+     "id": "vaskar",
+     "geste": "peindre",
+     "face": "gauche",
+     "_point": "Gameplay 03/12 : « Vaskar prend le pinceau » (pinceau A11 de TP2, validé DA) ; tourné vers le frère à l'écharpe peint en (1231, 880). Le geste est tenu jusqu'au changement de zone (quartiers_nuit)."
+    }
+   ]
+  }
  }
 }
