@@ -56,7 +56,7 @@ def maj_clone(clone):
         # qa/captures est versionné (captures gardées par la DA) : on retire nos liens vers les builds
         # publiées et les fichiers non suivis qui bloqueraient le checkout (.import régénérés par Godot)
         relier_builds(clone, None)
-        git(clone, "clean", "-q", "-f", "--", "qa/captures", "tests", "assets")
+        git(clone, "clean", "-q", "-f", "--", "qa/captures", "tests", "assets", "tools", "*.uid")
         git(clone, "checkout", "-q", "-B", "main", "origin/main")
         git(clone, "reset", "-q", "--hard", "origin/main")
     return git(clone, "rev-parse", "HEAD")

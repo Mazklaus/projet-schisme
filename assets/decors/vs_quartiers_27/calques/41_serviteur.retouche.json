@@ -6,17 +6,20 @@
  "date": "2026-12-02",
  "force": 0.6,
  "controle": 0.5,
- "base_blender": "/mnt/project-files/etude-heresie/chaine-images/retouche/figurants_q27/scripts/../../figurants (figurant_A technaugure, rot -112), posé par poser.py",
+ "base_blender": "figurant_A.py technaugure 55, manteau #3A3430, pose bras tendu vers la droite (FIG_POSE dans serv2/lot), posé par poser_serv2.py : pieds (895, 990), 392 px, 3/4 vers Vaskar",
  "reglages": {
   "graine": 13,
-  "fiche": "S_g13.retouche.json"
+  "passe2": "s_peint.png -> img2img force 0.35 controle 0.4 masque objets"
  },
  "apres": [
-  "plaque de blindage olive et mot plié repeints à la main",
-  "calque_figurant.py"
+  "plaque et mot repeints à la main puis intégrés à 0,35",
+  "mot plié agrandi (26 x 16 px vers (975-1004, 760-780)), contour adouci",
+  "alpha : mot ajouté, semelle-socle du rendu retirée",
+  "calque_figurant.py 0.6 0.9",
+  "liseré des pieds assombri (26, 20, 14)"
  ],
  "contenu": "serviteur encapuchonné, plaque de blindage et mot plié (message_ilse_vivante)",
  "profondeur": "rendu Blender (passe View Z 7 à 9 m) recollé par poser.py, ControlNet profondeur",
  "4k": "agrandissement Lanczos ×2 du calque 1080",
- "statut": "à valider DA (captures en jeu)"
+ "statut": "à valider DA (capture en jeu tp4_q27v)"
 }

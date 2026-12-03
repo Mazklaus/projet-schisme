@@ -15,7 +15,8 @@
   "finir_R3.py : lentilles des casques en vert-gris mat (40,42,34), disque d'épaulière effacé (pas de signe lisible)",
   "calque_figurant.py flou 0,6 contraste 0,9",
   "bord_R.py : liseré clair retiré partout sauf 2 px côté brasero (gauche)",
-  "armurerie : ceinturons décalés (frère de gauche penché genoux fléchis, frère de droite accroupi, frère de dos en retrait à y 808)"
+  "armurerie : ceinturons décalés (frère de gauche penché genoux fléchis, frère de droite accroupi, frère de dos en retrait à y 808)",
+  "TP4 02/12 (DA) : botte2.py, botte avant du frère de gauche modelée par la _normal (dessus et arêtes côté feu chauds, dessous sombre), elle se lisait en aplat"
  ],
  "contenu": "joueurs de dés autour d'une caisse de munitions (gauche) et trois frères à l'armurerie (droite)",
  "profondeur": "rendu Blender (passe View Z 7 à 9 m) recollé par poser.py, ControlNet profondeur",

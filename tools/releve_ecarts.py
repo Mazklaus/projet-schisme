@@ -10,6 +10,9 @@ Lit <dossier>/lignes.json (écrit par tools/concordance_episode.py, champs « fi
 « peints » relevés par le banc à l'instant de chaque ligne). Écrit <dossier>/ecarts.md et les planches
 <dossier>/ecarts_NN.jpg (mêmes tuiles que les planches par décor, absents en tête de légende).
 
+Faux positifs écartés par la DA : qa/ecarts_ignores.json, {"<ep>": [{"noeud", "cite", "raison"}]} ; ils
+sortent de la liste et passent dans une section à part (ils ne reviennent pas à chaque relevé).
+
 Aussi : les répliques dont le locuteur n'est ni à l'écran ni en gros plan (hors vox), en seconde liste.
 """
 import argparse
@@ -86,12 +89,19 @@ def releve(dossier, racine):
     if lignes and "figures" not in lignes[0]:
         sys.exit("lignes.json sans « figures » : rejouer la concordance avec le banc à jour")
     noms = noms_du_registre(racine)
-    narr, hors = [], []
+    f = Path(racine) / "qa" / "ecarts_ignores.json"
+    ign = json.loads(f.read_text(encoding="utf-8")).get(d.get("episode", ""), []) if f.is_file() else []
+    ignores = {(i["noeud"], i["cite"]): i.get("raison", "") for i in ign}
+    narr, hors, ecartes = [], [], []
     for l in lignes:
         if l.get("type") != "replique" or (l.get("decor") or "") in DECORS_SANS_FIGURE:
             continue
         if not l.get("personnage"):
             a = ecarts_de(l, noms)
+            vus = [x for x in a if (l["noeud"], x) in ignores]
+            if vus:
+                ecartes.append((l, vus, "; ".join(ignores[(l["noeud"], x)] for x in vus)))
+            a = [x for x in a if x not in vus]
             if a:
                 narr.append((l, a))
         elif l.get("humeur") != "vox" and not l.get("gros_plan"):
@@ -99,10 +109,10 @@ def releve(dossier, racine):
             figures = [sans_accents(f) for f in l.get("figures", [])]
             if not re.match(r"vox|voix", qui) and not present((qui,), figures):
                 hors.append(l)
-    return d, narr, hors
+    return d, narr, hors, ecartes
 
 
-def ecrire(dossier, racine, d, narr, hors):
+def ecrire(dossier, racine, d, narr, hors, ecartes=()):
     dossier = Path(dossier)
     for f in dossier.glob("ecarts_*.jpg"):
         f.unlink()
@@ -126,14 +136,21 @@ def ecrire(dossier, racine, d, narr, hors):
         L.append(f"| images/{Path(l['image']).stem}.jpg | {l.get('decor') or ''} | {ou} | {', '.join(a)} | "
                  f"{', '.join(l.get('figures', [])) or '(personne)'} | {'oui' if l.get('peints') else 'non'} | "
                  + l["texte"].replace("|", "/") + " |")
+    if ecartes:
+        L += ["", "## Faux positifs écartés par la DA (qa/ecarts_ignores.json)", "",
+              "| Image | Chapitre › nœud | Cité | Raison | Narration |", "|---|---|---|---|---|"]
+        for l, a, raison in ecartes:
+            L.append(f"| images/{Path(l['image']).stem}.jpg | {l['chapitre']} › {l['noeud']} | {', '.join(a)} | "
+                     f"{raison} | " + l["texte"].replace("|", "/") + " |")
     L += ["", "## Répliques dont le locuteur n'est pas à l'écran", "",
           "Ni figure dans le cadre ni gros plan, hors vox : souvent un hors-champ voulu, parfois une figure "
-          "manquante.", "", "| Image | Décor | Chapitre › nœud | Locuteur | Dans le cadre | Réplique |",
-          "|---|---|---|---|---|---|"]
+          "manquante (ou peinte dans le décor : colonne « Décor peint »).", "",
+          "| Image | Décor | Chapitre › nœud | Locuteur | Dans le cadre | Décor peint | Réplique |",
+          "|---|---|---|---|---|---|---|"]
     for l in hors:
         L.append(f"| images/{Path(l['image']).stem}.jpg | {l.get('decor') or ''} | {l['chapitre']} › {l['noeud']} | "
                  f"{l['personnage']} | {', '.join(l.get('figures', [])) or '(personne)'} | "
-                 + l["texte"].replace("|", "/") + " |")
+                 f"{'oui' if l.get('peints') else 'non'} | " + l["texte"].replace("|", "/") + " |")
     (dossier / "ecarts.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     return fichiers
 
@@ -143,9 +160,10 @@ def main(argv=None):
     ap.add_argument("dossier", help="dossier d'une concordance (contient lignes.json et images/)")
     ap.add_argument("--racine", default=str(ICI.parent))
     a = ap.parse_args(argv)
-    d, narr, hors = releve(a.dossier, a.racine)
-    fichiers = ecrire(a.dossier, a.racine, d, narr, hors)
-    print(f"[ecarts] {len(narr)} narrations à vérifier, {len(hors)} locuteurs hors cadre, "
+    d, narr, hors, ecartes = releve(a.dossier, a.racine)
+    fichiers = ecrire(a.dossier, a.racine, d, narr, hors, ecartes)
+    print(f"[ecarts] {len(narr)} narrations à vérifier ({len(ecartes)} faux positifs écartés), "
+          f"{len(hors)} locuteurs hors cadre, "
           f"{len(fichiers)} planche(s) → {Path(a.dossier) / 'ecarts.md'}")
 
 

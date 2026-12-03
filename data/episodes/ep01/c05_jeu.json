@@ -32,23 +32,17 @@
         880
       ],
       "poi_ilse_grave": [
-        1260,
-        910
+        800,
+        965
       ],
       "poi_sefa_note": [
-        1560,
-        930
+        1180,
+        935
       ]
     },
-    "figurants": {
-      "poi_ilse_grave": "ilse",
-      "poi_sefa_note": {
-        "nom": "sefa",
-        "posture": "livre_sous_bras"
-      }
-    },
     "conditions": {
-      "poi_ilse_grave": "vivant_ilse"
+      "poi_ilse_grave": "vivant_ilse",
+      "ilse": "vivant_ilse"
     },
     "obligatoires": [
       "poi_mur"
@@ -67,7 +61,27 @@
         "noeud": "rumeur_nom"
       }
     ],
-    "_bande": "LD fiche 22 (01/12) : le graveur et les trois frères sont peints (40_personnages, TP4) et passent derrière le joueur, donc la bande reste devant eux (y 920-1020) ; elle commence à x 780 parce que le pied du mur coupe y 920 vers x 775 (l'ancienne bande et l'ancien départ étaient dans le mur). poi_mur lisible depuis la droite de Dremm."
+    "_bande": "LD fiche 22 (01/12) : le graveur et les trois frères sont peints (40_personnages, TP4) et passent derrière le joueur, donc la bande reste devant eux (y 920-1020) ; elle commence à x 780 parce que le pied du mur coupe y 920 vers x 775 (l'ancienne bande et l'ancien départ étaient dans le mur). poi_mur lisible depuis la droite de Dremm.",
+    "props": {
+      "ilse": {
+        "nom": "ilse",
+        "position": [
+          530,
+          950
+        ],
+        "posture": "graver_assise",
+        "_point": "LD 02/12 (concordance n° 26) : Ilse assise contre le pied du mur, à gauche du graveur peint (Dremm occupe la place près du brasero), posture graver_assise. Les « figurants » n'étaient pas posés : le décor a un 40_personnages peint."
+      },
+      "sefa": {
+        "nom": "sefa",
+        "position": [
+          880,
+          875
+        ],
+        "posture": "livre_sous_bras",
+        "_point": "LD 02/12 (concordance n° 27) : Sefa au mur, sous les noms gravés, qu'elle recopie."
+      }
+    }
   },
   "mises_en_scene": {
     "graver": {
