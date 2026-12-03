@@ -124,6 +124,10 @@ uniform float os_force = 0.0;
 // en métal saturé (DA 30/11, barge_quartiers_27) ; les Astartes la plafonnent.
 uniform float lampe_chroma = 1.0;
 uniform vec4 os_teinte : source_color = vec4(0.863, 0.835, 0.776, 1.0);
+// Variante d'armure (vert d'eau, ép. 3) : une pièce en exception (épaulière de Krenn) garde le
+// blanc os, os_teinte_garde.
+uniform vec4 os_teinte_garde : source_color = vec4(0.847, 0.804, 0.706, 1.0);
+instance uniform float garde_os = 0.0;
 uniform float os_desat = 0.35;
 uniform vec4 crasse : source_color = vec4(0.549, 0.510, 0.439, 1.0);
 uniform float crasse_frac = 0.22;
@@ -198,7 +202,7 @@ void fragment() {
 		float mx = max(c.r, max(c.g, c.b));
 		float sat = (mx - min(c.r, min(c.g, c.b))) / max(mx, 0.001);
 		float blanc = smoothstep(0.30, 0.65, l) * (1.0 - smoothstep(0.10, 0.28, sat));
-		vec3 t = mix(c, vec3(l), os_desat) * os_teinte.rgb;
+		vec3 t = mix(c, vec3(l), os_desat) * mix(os_teinte.rgb, os_teinte_garde.rgb, garde_os);
 		float haut = clamp((pieds_y - monde_y) / max(hauteur, 1.0), 0.0, 1.0);
 		t = mix(t, t * crasse.rgb, (1.0 - smoothstep(0.0, crasse_frac, haut)) * crasse_force);
 		COLOR.rgb = mix(c, t, blanc * os_force);
@@ -485,17 +489,26 @@ func _preparer() -> void:
 	materiau.set_shader_parameter("durete", LISERE_DURETE)
 	var os_luma := 1.0
 	var b := Decor25D.blanc_os()
+	# Variante d'armure de l'épisode (vert d'eau) : remplace teinte, désaturation et crasse du
+	# blanc os ; coupée (data/vert_eau.json « actif » faux), rien ne change.
+	var variante := {} if rig.type_rig != "astartes" else Decor25D.variante_armure(String(Jeu.etat.episode))
 	if rig.type_rig == "astartes" and not b.is_empty():
 		var t := OS_TEINTE_RIG
-		materiau.set_shader_parameter("os_force", float(b.get("force", 1.0)))
+		var r := b
+		if not variante.is_empty():
+			t = Color(String(variante.get("teinte", OS_TEINTE_RIG.to_html(false))))
+			r = variante
+		materiau.set_shader_parameter("os_force", float(r.get("force", 1.0)))
 		materiau.set_shader_parameter("peau_sat_min", 0.24)
 		materiau.set_shader_parameter("lampe_chroma", LAMPE_CHROMA_ASTARTES)
 		materiau.set_shader_parameter("os_teinte", t)
-		materiau.set_shader_parameter("os_desat", float(b.get("desaturation", 0.35)))
-		materiau.set_shader_parameter("crasse", Color(String(b.get("crasse", "#8C8270"))))
-		materiau.set_shader_parameter("crasse_frac", float(b.get("crasse_frac", 0.22)))
-		materiau.set_shader_parameter("crasse_force", float(b.get("crasse_force", 0.45)))
+		materiau.set_shader_parameter("os_teinte_garde", OS_TEINTE_RIG)
+		materiau.set_shader_parameter("os_desat", float(r.get("desaturation", 0.35)))
+		materiau.set_shader_parameter("crasse", Color(String(r.get("crasse", "#8C8270"))))
+		materiau.set_shader_parameter("crasse_frac", float(r.get("crasse_frac", 0.22)))
+		materiau.set_shader_parameter("crasse_force", float(r.get("crasse_force", 0.45)))
 		os_luma = t.get_luminance()
+	var gardees := pieces_blanc_os(variante, String(rig.perso))
 	_albedo = albedo_moyen(rig) * os_luma
 	for n in rig.pieces:
 		var s: Sprite2D = rig.pieces[n]
@@ -506,12 +519,14 @@ func _preparer() -> void:
 		s.set_instance_shader_parameter("piece_tete", 1.0 if String(n).begins_with("tete") else 0.0)
 		var visage := 1.0 if est_visage_astartes(rig.type_rig, String(n), String(rig.get_meta("vue_rig", ""))) else 0.0
 		s.set_instance_shader_parameter("piece_visage", visage)
+		s.set_instance_shader_parameter("garde_os", 1.0 if String(n) in gardees else 0.0)
 		for c in s.get_children():
 			if c is Sprite2D:
 				(c as Sprite2D).use_parent_material = true
 				(c as Sprite2D).light_mask = s.light_mask
 				(c as Sprite2D).set_instance_shader_parameter("peut_peau", pp)
 				(c as Sprite2D).set_instance_shader_parameter("piece_visage", visage)
+				(c as Sprite2D).set_instance_shader_parameter("garde_os", 1.0 if String(n) in gardees else 0.0)
 	for s_pose in rig.images_pose.values():
 		(s_pose as Sprite2D).material = materiau
 		(s_pose as Sprite2D).light_mask = Decor25D.MASQUE_LUMIERE | Decor25D.MASQUE_PERSONNAGES
@@ -812,6 +827,19 @@ func ambiance_locale(p: Vector2) -> Color:
 	_froid = froid_de(tn, chaleur) if rig.type_rig == "astartes" else 0.0
 	var teinte := teinte_accordee(tn, rig.type_rig == "astartes", chaleur, _sombre * (1.0 - _dos))
 	return Color(teinte.x * force, teinte.y * force, teinte.z * force)
+
+
+## Pièces d'un rig qui gardent le blanc os sous une variante d'armure (« exceptions » :
+## {"krenn": {"epauliere_avant": "blanc_os"}}).
+static func pieces_blanc_os(variante: Dictionary, perso: String) -> Array:
+	var ex = variante.get("exceptions", {})
+	if typeof(ex) != TYPE_DICTIONARY or typeof(ex.get(perso)) != TYPE_DICTIONARY:
+		return []
+	var r: Array = []
+	for k in ex[perso]:
+		if String(ex[perso][k]) == "blanc_os":
+			r.append(String(k))
+	return r
 
 
 ## Teinte du décor appliquée à la figure. Astartes (retour DA 30/11) : l'ivoire « os et lune » ne
