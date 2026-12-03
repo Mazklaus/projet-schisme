@@ -143,10 +143,12 @@
     "rim_seuil": 0.15,
     "pic": 0.42,
     "accord": 0.8,
-    "teinte": "#D6D0C4",
-    "valeur": 2.4,
+    "teinte": "#D7CFC3",
+    "valeur": 3.4,
     "sat_max": 0.2,
-    "plancher": 0.25,
-    "note": "LD 03/12 (DA, galerie du serment) : rigs en contre-jour devant la baie. Liseré froid fin de la planète (clé du décor en 900, 630) sur les épaulières et les crânes ; accord os légèrement froid. Pas d'ombre latérale (la source est derrière eux). Au banc, valeur et plancher ne changent plus rien au-delà de 2,4 / 0,25 : débouchage à reprendre côté moteur (Gameplay)."
+    "plancher": 0.3,
+    "prime": true,
+    "lisere_lumiere": 0.4,
+    "note": "LD 03/12 (DA, galerie du serment) : rigs en contre-jour devant la baie. Liseré froid fin de la planète (clé du décor en 900, 630) sur les épaulières et les crânes ; pas d'ombre latérale (la source est derrière eux). Débouchage mesuré par Gameplay (#356, clé « prime » : la clé du décor fixe l'accord, sinon l'accord du ciel l'emportait) : au plan galerie_serment, os p50 0,33, p99 0,64, 40°, sat 0,075."
   }
 }
