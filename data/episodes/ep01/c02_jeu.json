@@ -403,11 +403,10 @@
           "id": "dremm",
           "perso": "dremm",
           "de": [
-            1180,
-            690
+            1010,
+            708
           ],
-          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; Dremm debout, gobelet levé, côté lointain de la table ; LD 30/11 : Dremm reste peint, assis à la table, jusqu'à la pose assise du rig ; déjà peint dans le décor : le rig ne le double pas tant que la figure peinte est là",
-          "peint": "25_personnages_fond"
+          "_point": "LD 02/12 (GD 18h03, DA, fiche 30-loge-cercle) : Dremm n'est plus peint dans 25_personnages_fond ; rig debout entre le feu et C (frère de la loge), hors de l'axe du brasero, la flamme ne passe plus devant lui ; il touche l'épaule de C"
         },
         {
           "id": "vaskar",
