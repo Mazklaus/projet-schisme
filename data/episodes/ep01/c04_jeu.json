@@ -107,10 +107,10 @@
       "ilse": {
         "nom": "ilse",
         "position": [
-          730,
-          845
+          728,
+          836
         ],
-        "_point": "LD 02/12 : Ilse accroupie au bout de la ligne de l'Armée, devant le muret de TP4 (fiche 29-orvane-rues-muret.md) ; @geste accroupi puis tete_levee dans assaut_ilse_scene"
+        "_point": "LD 03/12 (DA, essai CA1) : Ilse DANS la ligne de l'Armée, au bout du muret de sacs, pieds au niveau de ceux des soldats de TP4 (y 836), environ 175 px accroupie ; plus devant eux à découvert. @geste accroupi puis tete_levee dans assaut_ilse_scene"
       }
     },
     "abris": {
