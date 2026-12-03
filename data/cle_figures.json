@@ -143,12 +143,12 @@
     "rim_seuil": 0.15,
     "pic": 0.42,
     "accord": 0.8,
-    "teinte": "#D7CFC3",
-    "valeur": 6.5,
+    "teinte": "#DACBB6",
+    "valeur": 5.6,
     "sat_max": 0.2,
-    "plancher": 0,
+    "plancher": 0.1,
     "prime": true,
     "lisere_lumiere": 0.4,
-    "note": "LD 03/12 (DA, galerie du serment) : rigs en contre-jour devant la baie. Liseré froid fin de la planète (clé du décor en 900, 630) sur les épaulières et les crânes ; pas d'ombre latérale (la source est derrière eux). Débouchage repris par Gameplay après refus DA du débouchage plat (plancher 0, valeur 6,5) : p50 0,28, p90 0,51, modelé gardé. Variante plus contrastée possible : « gamma » 1,1 et valeur 6,8 (clé de #356)."
+    "note": "LD 03/12 (DA, galerie du serment) : rigs en contre-jour devant la baie. Liseré froid fin de la planète (clé du décor en 900, 630) sur les épaulières et les crânes ; pas d'ombre latérale (la source est derrière eux). Débouchage v3 de Gameplay après retour DA (gamma 1, plus sombre, os plus chaud) : valeur 5,6, plancher 0,1, teinte #DACBB6."
   }
 }
