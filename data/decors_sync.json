@@ -992,11 +992,14 @@
    "calques/20_rateliers_normal.png": "ff1bf8d334da4a1a8844bd5bdf13d0f5",
    "calques/20_rateliers_ombre.png": "e3accf9471fac0b8b7a1d88154e1f309",
    "calques/35_brume_peinture.png": "f3b636b470fe8b1260390eedd688fc36",
+   "calques/40_frere_echarpe.png": "45c7c2658c96cc12d8636a93f03cc57f",
+   "calques/40_frere_echarpe.retouche.json": "6bbcc149a98ed7494d2aecefb95d08bc",
+   "calques/40_frere_echarpe_ombre.png": "22b6ae3c7c8ba937008cf584afac8d1c",
    "calques/46_cabines.png": "d4d9a77d2e458052efc0c44a5f230997",
    "calques/46_lumens.png": "8def0c1ec990a29674f86fd70289b6df",
    "calques/50_avant_plan.png": "cf023b11c2a7fe1fe1c294bff76a72ab",
    "calques/51_lisere.png": "2e0d57c3f69bedf280d11880fab62b41",
-   "vs_ateliers.json": "8dadef17c0d9867527b7d07fba5d0aee"
+   "vs_ateliers.json": "570920ae0c72e99474825d4b6e0707a6"
   },
   "source": "episode-02/vs_ateliers"
  },
