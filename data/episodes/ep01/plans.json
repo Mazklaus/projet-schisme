@@ -583,21 +583,22 @@
       {
         "position": [
           1020,
-          820
+          750
         ],
-        "zoom": 2.2,
+        "zoom": 1.6,
         "duree": 0
       },
       {
         "position": [
           1020,
-          860
+          762
         ],
-        "zoom": 2.4,
+        "zoom": 1.75,
         "duree": 3,
         "courbe": "lineaire"
       }
-    ]
+    ],
+    "_note": "LD 03/12 (DA) : à 2,4 le décor se défaisait (arête du calque de tranchée, bande plate du champ, figure coupée à gauche). Zoom 1,6 → 1,75, cadre descendu vers (1020, 762) : bas du cadre à y 1071 ; Krenn (pieds vers 975) doit être DANS la tranchée, son dos sous la crête (y 830), avec la boue au-dessus jusqu'à l'horizon peint."
   },
   "unif_depart": {
     "decor": "terra_unification",
