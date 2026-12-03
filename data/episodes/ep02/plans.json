@@ -176,10 +176,10 @@
       {
         "position": [
           800,
-          350
+          320
         ],
-        "zoom": 1.6,
-        "duree": 6.0,
+        "zoom": 1.35,
+        "duree": 3.5,
         "courbe": "douce"
       }
     ]
@@ -190,18 +190,18 @@
     "sequence": [
       {
         "position": [
-          772,
-          200
+          383,
+          -404
         ],
-        "zoom": 3.0,
+        "zoom": 2.2,
         "duree": 0
       },
       {
         "position": [
-          772,
-          200
+          383,
+          -404
         ],
-        "zoom": 3.2,
+        "zoom": 2.35,
         "duree": 5.0,
         "courbe": "lineaire"
       }
