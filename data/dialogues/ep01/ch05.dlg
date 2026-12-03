@@ -137,10 +137,12 @@ DREMM: 63-19. Je n'ai jamais vu un nom aussi laid pour un monde.
 VASKAR: Ils l'appelleront autrement, après.
 DREMM: Tout s'appelle autrement, après.
 DREMM: Tu te perds encore dans les tunnels, Hol ?
+@plan serre:vaskar
 VASKAR: Pas ce soir.
 -> archive_fin
 
 === galerie_fin_haute
+@plan galerie_serment
 // Le serment repris : le thème des Luna Wolves, une dernière fois dans l'épisode.
 @musique ep01_luna_wolves 3
 DREMM: Tu te souviens du serment ? Aucun de nous ne restera seul.

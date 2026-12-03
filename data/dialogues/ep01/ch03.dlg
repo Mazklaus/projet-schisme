@@ -227,6 +227,7 @@ SEFA: Un jour, peut-être.
 === accroche_orvane
 @decor barge_quartiers_27
 @ambiance ep03_barge 2
+@plan accroche_carte
 > Briefing général. Un monde humain, au bord de la carte, a dit non.
 @jeu accroche
 -> FIN
