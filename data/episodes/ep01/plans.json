@@ -928,5 +928,28 @@
       }
     ],
     "_note": "LD 03/12 (concordance n° 14) : accroche_orvane, « au bord de la carte ». La table-carte de CA2 (42_carte, pupitre incliné sur la couchette, x 767 à 1035, y 688 à 787 à l'écran), centrée vers (900, 740), poussée lente. Narrative #346 pose le @plan."
+  },
+  "galerie_serment": {
+    "decor": "barge_galerie",
+    "sequence": [
+      {
+        "position": [
+          998,
+          752
+        ],
+        "zoom": 4.0,
+        "duree": 0
+      },
+      {
+        "position": [
+          998,
+          748
+        ],
+        "zoom": 4.15,
+        "duree": 10,
+        "courbe": "lineaire"
+      }
+    ],
+    "_note": "LD 03/12 (DA) : plan à deux du serment, cadré à mi-cuisse. Rigs de Vaskar (930, 925) et Dremm (1066, 915), environ 280 px de haut dans le décor, têtes vers y 645 : à zoom 4, la tête jusqu'à mi-cuisse fait environ 70 % du cadre. La courbe de la planète passe derrière eux. galerie_etoiles reste le plan d'installation (ligne 63-19). Demande à Narrative : @plan galerie_serment en tête de galerie_fin_haute."
   }
 }
