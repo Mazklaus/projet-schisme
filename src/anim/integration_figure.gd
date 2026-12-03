@@ -491,7 +491,7 @@ func _preparer() -> void:
 	var b := Decor25D.blanc_os()
 	# Variante d'armure de l'épisode (vert d'eau) : remplace teinte, désaturation et crasse du
 	# blanc os ; coupée (data/vert_eau.json « actif » faux), rien ne change.
-	var variante := {} if rig.type_rig != "astartes" else Decor25D.variante_armure(String(Jeu.etat.episode))
+	var variante := {} if rig.type_rig != "astartes" else Decor25D.variante_armure(episode_courant())
 	if rig.type_rig == "astartes" and not b.is_empty():
 		var t := OS_TEINTE_RIG
 		var r := b
@@ -827,6 +827,18 @@ func ambiance_locale(p: Vector2) -> Color:
 	_froid = froid_de(tn, chaleur) if rig.type_rig == "astartes" else 0.0
 	var teinte := teinte_accordee(tn, rig.type_rig == "astartes", chaleur, _sombre * (1.0 - _dos))
 	return Color(teinte.x * force, teinte.y * force, teinte.z * force)
+
+
+## Épisode en cours, sans nommer l'autoload Jeu : les outils lancés en script (capture_rig,
+## concordance, capturer_episode : -s) compilent ce fichier sans autoloads, et « Jeu » y est
+## un identifiant inconnu qui fait échouer toute la chaîne.
+static func episode_courant() -> String:
+	var ml := Engine.get_main_loop()
+	var jeu: Node = (ml as SceneTree).root.get_node_or_null(^"Jeu") if ml is SceneTree else null
+	if jeu == null:
+		return ""
+	var etat = jeu.get("etat")
+	return String(etat.episode) if etat != null else ""
 
 
 ## Pièces d'un rig qui gardent le blanc os sous une variante d'armure (« exceptions » :
