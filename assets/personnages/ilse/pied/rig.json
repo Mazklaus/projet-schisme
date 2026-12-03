@@ -289,5 +289,27 @@
    "provisoire": true
   }
  },
- "_doc": "Généré par cA1/pied/decouper_pied.py (contrat v1). Coordonnées en px source (x2). Pièces marquées provisoire à remplacer."
+ "_doc": "Généré par cA1/pied/decouper_pied.py (contrat v1). Coordonnées en px source (x2). Pièces marquées provisoire à remplacer.",
+ "poses_image": {
+  "accroupi": {
+   "fichier": "pose_accroupi.png",
+   "sol_px": [
+    204.5,
+    496.0
+   ],
+   "px_par_m": 400,
+   "fondu_s": 0.35,
+   "_doc": "CA1 03/12 : Ilse accroupie derrière le muret (c04 assaut_ilse_scene), trois-quarts droite comme le rig, fusil tenu à deux mains canon levé, poinçon au ceinturon (flanc droit), tête baissée. Ombre de contact dans l'image. Jamais de miroir."
+  },
+  "tete_levee": {
+   "fichier": "pose_tete_levee.png",
+   "sol_px": [
+    204.5,
+    496.0
+   ],
+   "px_par_m": 400,
+   "fondu_s": 0.35,
+   "_doc": "CA1 03/12 : même pose et même cadre que accroupi, tête levée vers les géants (« Une soldate lève la tête. Un poinçon à la ceinture. ») : fondu image -> image."
+  }
+ }
 }
