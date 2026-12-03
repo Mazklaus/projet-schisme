@@ -205,13 +205,19 @@
    ]
   },
   "tour": {
-   "_note": "LD 03/12, ciné 1.5 « la tour et la chute » (fiche 03). Coordonnées dans le plan de référence (palais à 57 m) : un point T du calque de la tour (175 m, parallaxe 0,326) se reporte par P = T + (c − (960, 540)) × 0,674, c étant le centre de la caméra du plan où la figure se voit : tour_loin finit en (800, 320), horus_loin est en (383, −404). Maquette faux_empereur (LD) en attendant A1 de CA2. Le .dlg passe à horus_loin vers 7,5 s (tour_loin 3,5 s + @attendre 4) : la chute tient entre 3,6 et 7,6 s.",
+   "_note": "LD 03/12, ciné 1.5 « la tour et la chute » (fiche 03). Coordonnées dans le plan de référence (palais à 57 m) : un point T du calque de la tour (175 m, parallaxe 0,326) se reporte par P = T + (c − (960, 540)) × 0,674, c étant le centre de la caméra du plan où la figure se voit : tour_loin finit en (800, 320), horus_loin est en (383, −404). Maquette faux_empereur (LD) en attendant A1 de CA2. Le .dlg passe à horus_loin vers 9 s (tour_loin 3,5 s + @attendre 5,5, demande GD) : la chute tient entre 3,6 et 7,6 s, la fumée se lit avant la coupe.",
    "etat_decor": [
     {
      "etat": "eclair",
-     "duree_s": 0.2,
+     "duree_s": 0.08,
      "debut_s": 2.5,
      "son": "e2_tir_unique"
+    },
+    {
+     "etat": "assaut",
+     "duree_s": 0.35,
+     "debut_s": 2.62,
+     "_note": "DA 03/12 : flash bref (2-3 images) puis retour rapide, le ciel ne reste pas blanc"
     }
    ],
    "eclairs": [
@@ -221,9 +227,9 @@
       22
      ],
      "couleur": "#FFFFFF",
-     "energie": 0.9,
+     "energie": 0.5,
      "depuis": 1.0,
-     "duree": 0.4,
+     "duree": 0.15,
      "debut_s": 2.5
     }
    ],
