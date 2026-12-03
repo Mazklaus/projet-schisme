@@ -1,0 +1,22 @@
+{
+ "methode": "A (rendu Blender éclairé par état, sans diffusion)",
+ "force": 0,
+ "force_detail": "0 : aucune passe img2img, le calque est le rendu Blender de CA2 réduit en 1080",
+ "controle": null,
+ "controle_detail": "sans objet (pas de ControlNet : aucune diffusion)",
+ "invite": null,
+ "invite_negative": null,
+ "graine": null,
+ "graine_detail": "sans objet pour la diffusion ; le tissu est modélisé par orvane_aube_blender.py --etendard (graines internes du script : drapeau_gouverneur 7, etendard_croissant 36)",
+ "sortie": "calques/35_drapeau_gouverneur_en_retard.png",
+ "entree": "chaine-images/finition-ep01/orvane_aube/etendard_4k/sans_reserve/35_drapeau_gouverneur_eclaire_en_retard.png",
+ "livraison": "chaine-images/finition-ep01/orvane_aube/etendard_4k/livraison_lead/calques/35_drapeau_gouverneur_en_retard.png (identique au pixel près au calque du dépôt, vérifié par TP3 le 03/12)",
+ "profondeur": "chaine-images/finition-ep01/orvane_aube/etendard_4k/sans_reserve/35_drapeau_gouverneur_z.exr",
+ "normales": "chaine-images/finition-ep01/orvane_aube/etendard_4k/sans_reserve/35_drapeau_gouverneur_n.exr",
+ "base_blender": "cA2/finition/orvane_aube_blender.py --etendard (collections 34_mat_drisse, 35_drapeau_gouverneur, 36_etendard_croissant)",
+ "contenu": "drapeau du gouverneur, tissu lourd pourpre à bande blanche, sans symbole",
+ "etat": "en_retard",
+ "auteur": "CA2 (rendu) ; fiche reconstituée par TP3 le 03/12 depuis le commit 7ba45c44 et les fichiers de CA2",
+ "valide": "DA 01/12 (étendards par état)",
+ "commit": "7ba45c44"
+}
