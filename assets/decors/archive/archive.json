@@ -106,9 +106,10 @@
     {
       "fichier": "calques/35_plaque_ilse.png",
       "normal": "calques/35_plaque_ilse_normal.png",
-      "auteur": "CA1",
+      "auteur": "CA1, repeinte par TP4 (méthode A, 03/12)",
       "distance_m": 1.1,
-      "contenu": "la plaque de blindage gravée d'Ilse : impact, rivets, restes de peinture olive ; six lignes de noms en signes rayés, ILLISIBLES. Calque à part : la main la pose (ch. 1, scène 0). Variante vivant_ilse (ligne de plus) à faire au besoin."
+      "contenu": "la plaque de blindage gravée d'Ilse : laiton usé aux bords adoucis, tranche fine, médaillon en cuvette, rivets, restes de peinture olive écaillés ; six lignes de noms en signes rayés, ILLISIBLES ; ombre de contact douce vers la gauche dans l'alpha. Calque à part : la main la pose (ch. 1, scène 0). Variante vivant_ilse (ligne de plus) à faire au besoin.",
+      "fiche": "calques/35_plaque_ilse.retouche.json"
     },
     {
       "fichier": "calques/36_plaque_donnees_vierge.png",
