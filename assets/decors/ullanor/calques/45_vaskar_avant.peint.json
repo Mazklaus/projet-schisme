@@ -1,6 +1,8 @@
 {
- "outil": "peindre_plan.py",
+ "outil": "lw/peindre_5b.py (kit 5b v4c, graine 13, FORCE_CORPS 0,58) + _controle/v4/post.py (contre-jour)",
  "sortie": "45_vaskar_avant.png",
- "date": "2026-11-18T00:00:00",
- "note": "marqueur posé après coup par le Tools Programmer (27/11) : calque issu de la passe peindre_plan de la tranche, avant que l'outil écrive ce fichier"
+ "date": "2026-12-03T10:00:00",
+ "auteur": "TP2",
+ "source": "chaine-images/retouche/figures_scene_5b/ullanor/ (LISEZMOI, section v4)",
+ "note": "v4 03/12 : figures refaites en kit 5b v4c sur commande DA après le refus du fini par le GD (blocs gris de l'ancien kit) ; même place, même échelle, pivots inchangés à 1 px près"
 }
