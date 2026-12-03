@@ -526,6 +526,21 @@
         }
       ]
     },
+    "aube_plaque_lointaine": {
+      "figures": [
+        {
+          "id": "ilse",
+          "perso": "ilse",
+          "de": [
+            545,
+            812
+          ],
+          "posture": "graver_assise_sans_mur",
+          "regard": "d",
+          "_point": "LD 03/12 (chantier 28) : sur la bande de terre entre la dernière rangée de la foule (y 790) et le cordon de crânes du bord gauche de la voie, tournée vers la voie et le poteau cassé (690, 780) ; plan lointain (tiers gauche, tiers bas). Trop grande : remonter vers (585, 790) plutôt que réduire l'échelle."
+        }
+      ]
+    },
     "nuit": {
       "figures": [
         {
