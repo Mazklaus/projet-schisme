@@ -549,6 +549,51 @@
           "regard": "d"
         }
       ]
+    },
+    "poi_ilse": {
+      "plein_ecran": {
+        "dossier": "res://assets/plans/plaque_ilse",
+        "image": "10_insert_gravure.png",
+        "couleur_entree": "#1A120C",
+        "entree_s": 0.4,
+        "tenue_s": 3.2,
+        "sortie_s": 0.6
+      },
+      "_note": "LD 03/12 (concordance n° 2) : insert plein cadre de TP4, les mains d'Ilse qui gravent la plaque au poinçon, sur la première réplique. Tant que l'image n'est pas livrée, le moteur l'ignore (avertissement seul)."
+    },
+    "ilse_ecarter": {
+      "plein_ecran": {
+        "dossier": "res://assets/plans/plaque_ilse",
+        "image": "10_insert_gravure.png",
+        "couleur_entree": "#1A120C",
+        "entree_s": 0.4,
+        "tenue_s": 2.6,
+        "sortie_s": 0.6,
+        "apres_ligne": 3
+      },
+      "_note": "LD 03/12 (n° 3) : même insert sur « Elle continue à graver. »"
+    },
+    "ilse_regard": {
+      "plein_ecran": {
+        "dossier": "res://assets/plans/plaque_ilse",
+        "image": "10_insert_gravure.png",
+        "couleur_entree": "#1A120C",
+        "entree_s": 0.4,
+        "tenue_s": 2.6,
+        "sortie_s": 0.6
+      },
+      "_note": "LD 03/12 (n° 3) : même insert sur « Il la regarde graver un nom de plus. »"
+    },
+    "aube_plaque_ramassee": {
+      "plein_ecran": {
+        "dossier": "res://assets/plans/plaque_ilse",
+        "image": "20_insert_ramassee.png",
+        "couleur_entree": "#2A1E18",
+        "entree_s": 0.4,
+        "tenue_s": 3.0,
+        "sortie_s": 0.6
+      },
+      "_note": "LD 03/12 (concordance n° 5) : la poutre n'est pas dans ullanor_aube et une main au loin ne se lirait pas : insert plein cadre de TP4 (une main ramasse la plaque dans les gravats, sous la poutre, à l'aube) sur la réplique « Au loin, sous la poutre… »."
     }
   },
   "nuit": {

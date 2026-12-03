@@ -160,22 +160,23 @@
     "sequence": [
       {
         "position": [
-          948,
-          820
+          956,
+          640
         ],
         "zoom": 2.4,
         "duree": 0
       },
       {
         "position": [
-          948,
-          815
+          956,
+          638
         ],
         "zoom": 2.6,
         "duree": 6,
         "courbe": "lineaire"
       }
-    ]
+    ],
+    "_note_reference": "LD 03/12 : position recalculée pour la référence à 3 m (Lead 02/12) : la table, la main et les plaques (1 à 1,1 m) ont une parallaxe d'environ 2,8 ; avec les anciennes positions la caméra filait sous la table."
   },
   "archive_drapeau": {
     "decor": "archive",
@@ -205,30 +206,31 @@
     "sequence": [
       {
         "position": [
-          948,
-          800
+          956,
+          633
         ],
         "zoom": 2.0,
         "duree": 0
       },
       {
         "position": [
-          948,
-          790
+          956,
+          629
         ],
         "zoom": 2.2,
         "duree": 6,
         "courbe": "lineaire"
       }
-    ]
+    ],
+    "_note_reference": "LD 03/12 : position recalculée pour la référence à 3 m (Lead 02/12) : la table, la main et les plaques (1 à 1,1 m) ont une parallaxe d'environ 2,8 ; avec les anciennes positions la caméra filait sous la table."
   },
   "archive_table_fin": {
     "decor": "archive",
     "sequence": [
       {
         "position": [
-          1040,
-          790
+          989,
+          629
         ],
         "zoom": 1.9,
         "duree": 0
@@ -243,7 +245,8 @@
         "courbe": "douce"
       }
     ],
-    "_note": "LD 02/12 (concordance n° 28) : le cadre de départ tient les deux plaques, celle d'Ilse (x 760 à 1135) et la plaque de données usée (x 1143 à 1320), puis le plan s'ouvre."
+    "_note": "LD 02/12 (concordance n° 28) : le cadre de départ tient les deux plaques, celle d'Ilse (x 760 à 1135) et la plaque de données usée (x 1143 à 1320), puis le plan s'ouvre.",
+    "_note_reference": "LD 03/12 : position recalculée pour la référence à 3 m (Lead 02/12) : la table, la main et les plaques (1 à 1,1 m) ont une parallaxe d'environ 2,8 ; avec les anciennes positions la caméra filait sous la table."
   },
   "dremm_sefa_loin": {
     "decor": "barge_quartiers_civils",
@@ -815,22 +818,23 @@
     "sequence": [
       {
         "position": [
-          1040,
-          780
+          989,
+          626
         ],
         "zoom": 1.9,
         "duree": 0
       },
       {
         "position": [
-          1070,
-          790
+          999,
+          629
         ],
         "zoom": 2.3,
         "duree": 10.0,
         "courbe": "lineaire"
       }
-    ]
+    ],
+    "_note_reference": "LD 03/12 : position recalculée pour la référence à 3 m (Lead 02/12) : la table, la main et les plaques (1 à 1,1 m) ont une parallaxe d'environ 2,8 ; avec les anciennes positions la caméra filait sous la table."
   },
   "orvane_fumees": {
     "_note": "Ch. 4, respiration après l'assaut (lot C, demandée par le GD) : 8 à 10 s muettes, la ville au matin, des fumées qui montent des toits, du son seul. Long panoramique lent des toits vers la citadelle (LD).",
