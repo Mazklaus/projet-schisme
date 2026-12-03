@@ -5,22 +5,23 @@
     "sequence": [
       {
         "position": [
-          948,
-          780
+          910,
+          690
         ],
-        "zoom": 1.8,
+        "zoom": 2.3,
         "duree": 0
       },
       {
         "position": [
-          948,
-          770
+          930,
+          688
         ],
-        "zoom": 1.9,
+        "zoom": 2.4,
         "duree": 6.0,
         "courbe": "lineaire"
       }
-    ]
+    ],
+    "_note": "LD 03/12 (concordance m1) : plan serré sur la main de l'Archiviste (doigts jusqu'à x 812, y 763 à 847 du calque) et la plaque d'Ilse (x 760 à 1135, y 752 à 942), au lieu de la table entière où la main restait au bord gauche, dans le noir. Position en repère de la référence (3 m) : la main et la plaque (1 à 1,1 m) ont une parallaxe d'environ 2,8, d'où un centre vers (910, 660) pour les avoir au milieu. Légère glissée vers la plaque. DA 03/12 : remonté à y 690 pour que la table remplisse le bas du cadre pendant toute la course (on ne voyait plus le pied des étagères sous le bord de la table) ; main et plaque au tiers haut et au centre."
   },
   "archive_etagere": {
     "decor": "archive",
@@ -159,22 +160,23 @@
     "sequence": [
       {
         "position": [
-          948,
-          820
+          956,
+          640
         ],
         "zoom": 2.4,
         "duree": 0
       },
       {
         "position": [
-          948,
-          815
+          956,
+          638
         ],
         "zoom": 2.6,
         "duree": 6,
         "courbe": "lineaire"
       }
-    ]
+    ],
+    "_note_reference": "LD 03/12 : position recalculée pour la référence à 3 m (Lead 02/12) : la table, la main et les plaques (1 à 1,1 m) ont une parallaxe d'environ 2,8 ; avec les anciennes positions la caméra filait sous la table."
   },
   "archive_drapeau": {
     "decor": "archive",
@@ -204,30 +206,31 @@
     "sequence": [
       {
         "position": [
-          948,
-          800
+          956,
+          633
         ],
         "zoom": 2.0,
         "duree": 0
       },
       {
         "position": [
-          948,
-          790
+          956,
+          629
         ],
         "zoom": 2.2,
         "duree": 6,
         "courbe": "lineaire"
       }
-    ]
+    ],
+    "_note_reference": "LD 03/12 : position recalculée pour la référence à 3 m (Lead 02/12) : la table, la main et les plaques (1 à 1,1 m) ont une parallaxe d'environ 2,8 ; avec les anciennes positions la caméra filait sous la table."
   },
   "archive_table_fin": {
     "decor": "archive",
     "sequence": [
       {
         "position": [
-          1040,
-          790
+          989,
+          629
         ],
         "zoom": 1.9,
         "duree": 0
@@ -242,7 +245,8 @@
         "courbe": "douce"
       }
     ],
-    "_note": "LD 02/12 (concordance n° 28) : le cadre de départ tient les deux plaques, celle d'Ilse (x 760 à 1135) et la plaque de données usée (x 1143 à 1320), puis le plan s'ouvre."
+    "_note": "LD 02/12 (concordance n° 28) : le cadre de départ tient les deux plaques, celle d'Ilse (x 760 à 1135) et la plaque de données usée (x 1143 à 1320), puis le plan s'ouvre.",
+    "_note_reference": "LD 03/12 : position recalculée pour la référence à 3 m (Lead 02/12) : la table, la main et les plaques (1 à 1,1 m) ont une parallaxe d'environ 2,8 ; avec les anciennes positions la caméra filait sous la table."
   },
   "dremm_sefa_loin": {
     "decor": "barge_quartiers_civils",
@@ -380,18 +384,18 @@
     "sequence": [
       {
         "position": [
-          960,
-          540
+          1000,
+          690
         ],
-        "zoom": 1.0,
+        "zoom": 1.8,
         "duree": 0
       },
       {
         "position": [
-          960,
-          500
+          1000,
+          680
         ],
-        "zoom": 1.1,
+        "zoom": 1.9,
         "duree": 8,
         "courbe": "lineaire"
       }
@@ -579,21 +583,22 @@
       {
         "position": [
           1020,
-          820
+          745
         ],
-        "zoom": 2.2,
+        "zoom": 1.7,
         "duree": 0
       },
       {
         "position": [
           1020,
-          860
+          762
         ],
-        "zoom": 2.4,
+        "zoom": 1.75,
         "duree": 3,
         "courbe": "lineaire"
       }
-    ]
+    ],
+    "_note": "LD 03/12 (DA) : à 2,4 le décor se défaisait (arête du calque de tranchée, bande plate du champ, figure coupée à gauche). Zoom 1,7 → 1,75, cadre descendu (1020, 745 → 762) : bas du cadre à y 1063-1071 (à 1,6 le bord inférieur du décor montrait 12 px clairs, Gameplay) ; Krenn (pieds vers 975) doit être DANS la tranchée, son dos sous la crête (y 830), avec la boue au-dessus jusqu'à l'horizon peint."
   },
   "unif_depart": {
     "decor": "terra_unification",
@@ -814,22 +819,23 @@
     "sequence": [
       {
         "position": [
-          1040,
-          780
+          989,
+          626
         ],
         "zoom": 1.9,
         "duree": 0
       },
       {
         "position": [
-          1070,
-          790
+          999,
+          629
         ],
         "zoom": 2.3,
         "duree": 10.0,
         "courbe": "lineaire"
       }
-    ]
+    ],
+    "_note_reference": "LD 03/12 : position recalculée pour la référence à 3 m (Lead 02/12) : la table, la main et les plaques (1 à 1,1 m) ont une parallaxe d'environ 2,8 ; avec les anciennes positions la caméra filait sous la table."
   },
   "orvane_fumees": {
     "_note": "Ch. 4, respiration après l'assaut (lot C, demandée par le GD) : 8 à 10 s muettes, la ville au matin, des fumées qui montent des toits, du son seul. Long panoramique lent des toits vers la citadelle (LD).",
@@ -877,5 +883,74 @@
       }
     ],
     "_note_ld": "LD 02/12 : centré vers (400, 640) (DA) : le socle et ses trophées sont le sujet, le joueur de dés de gauche n'entre qu'au bord droit du cadre. Le trou de la plaque est vers (460, 640)."
+  },
+  "plaque_ligne": {
+    "decor": "ullanor_plaque",
+    "sequence": [
+      {
+        "position": [
+          960,
+          620
+        ],
+        "zoom": 1.5,
+        "duree": 0
+      },
+      {
+        "position": [
+          960,
+          690
+        ],
+        "zoom": 2.2,
+        "duree": 6,
+        "courbe": "douce"
+      }
+    ],
+    "_note": "LD 03/12 (concordance m3) : aube_plaque_offerte, « Tout en bas, une ligne nouvelle » et « VASKAR HOL — vivant ». Poussée lente de la plaque entière (x 750 à 1195, y 475 à 760) vers la ligne du bas (y 700 environ). La plaque (1,6 m) est la référence du décor : la position est celle du calque. Demande à Narrative : @plan plaque_gros avant « Contre son armure », @plan plaque_ligne avant « Tout en bas »."
+  },
+  "accroche_carte": {
+    "decor": "barge_quartiers_27",
+    "sequence": [
+      {
+        "position": [
+          900,
+          740
+        ],
+        "zoom": 2.2,
+        "duree": 0
+      },
+      {
+        "position": [
+          900,
+          740
+        ],
+        "zoom": 2.5,
+        "duree": 6,
+        "courbe": "lineaire"
+      }
+    ],
+    "_note": "LD 03/12 (concordance n° 14) : accroche_orvane, « au bord de la carte ». La table-carte de CA2 (42_carte, pupitre incliné sur la couchette, x 767 à 1035, y 688 à 787 à l'écran), centrée vers (900, 740), poussée lente. Narrative #346 pose le @plan."
+  },
+  "galerie_serment": {
+    "decor": "barge_galerie",
+    "sequence": [
+      {
+        "position": [
+          998,
+          772
+        ],
+        "zoom": 3.3,
+        "duree": 0
+      },
+      {
+        "position": [
+          998,
+          766
+        ],
+        "zoom": 3.45,
+        "duree": 10,
+        "courbe": "lineaire"
+      }
+    ],
+    "_note": "LD 03/12 (DA) : plan à deux du serment. Rigs de Vaskar (930, 925) et Dremm (1066, 915), environ 280 px de haut dans le décor : à zoom 3,3 à 3,45, ils prennent l'essentiel de la hauteur, les visages se lisent, la courbe de la planète passe derrière eux. Au zoom 4, la définition des rigs ne tenait plus (arêtes en marches). galerie_etoiles reste le plan d'installation (63-19). Narrative #346 pose le @plan en tête de galerie_fin_haute."
   }
 }
