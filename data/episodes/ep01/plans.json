@@ -381,18 +381,18 @@
     "sequence": [
       {
         "position": [
-          960,
-          540
+          1000,
+          690
         ],
-        "zoom": 1.0,
+        "zoom": 1.8,
         "duree": 0
       },
       {
         "position": [
-          960,
-          500
+          1000,
+          680
         ],
-        "zoom": 1.1,
+        "zoom": 1.9,
         "duree": 8,
         "courbe": "lineaire"
       }
@@ -878,5 +878,51 @@
       }
     ],
     "_note_ld": "LD 02/12 : centré vers (400, 640) (DA) : le socle et ses trophées sont le sujet, le joueur de dés de gauche n'entre qu'au bord droit du cadre. Le trou de la plaque est vers (460, 640)."
+  },
+  "plaque_ligne": {
+    "decor": "ullanor_plaque",
+    "sequence": [
+      {
+        "position": [
+          960,
+          620
+        ],
+        "zoom": 1.5,
+        "duree": 0
+      },
+      {
+        "position": [
+          960,
+          690
+        ],
+        "zoom": 2.2,
+        "duree": 6,
+        "courbe": "douce"
+      }
+    ],
+    "_note": "LD 03/12 (concordance m3) : aube_plaque_offerte, « Tout en bas, une ligne nouvelle » et « VASKAR HOL — vivant ». Poussée lente de la plaque entière (x 750 à 1195, y 475 à 760) vers la ligne du bas (y 700 environ). La plaque (1,6 m) est la référence du décor : la position est celle du calque. Demande à Narrative : @plan plaque_gros avant « Contre son armure », @plan plaque_ligne avant « Tout en bas »."
+  },
+  "accroche_carte": {
+    "decor": "barge_quartiers_27",
+    "sequence": [
+      {
+        "position": [
+          900,
+          740
+        ],
+        "zoom": 2.2,
+        "duree": 0
+      },
+      {
+        "position": [
+          880,
+          750
+        ],
+        "zoom": 2.5,
+        "duree": 6,
+        "courbe": "lineaire"
+      }
+    ],
+    "_note": "LD 03/12 (concordance n° 14, provisoire) : accroche_orvane, « au bord de la carte ». La table-carte de CA2 sur la table basse du premier plan (plateau x 660 à 1075, y 750 à 800, environ 7,5 m). À recaler quand le calque est en source. Demande à Narrative : @plan accroche_carte avant la réplique."
   }
 }
