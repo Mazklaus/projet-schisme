@@ -2553,23 +2553,25 @@ static func zone_tete(img: Image) -> Rect2i:
 
 
 ## Mémoire vidéo estimée des textures du décor (RGBA8 non compressé + mipmaps ignorés), en octets.
-## Sert au budget de perf : voir src/perf/budget.gd.
+## Sert au budget de perf : voir src/perf/budget.gd. Une texture partagée par plusieurs calques
+## (normales communes aux états jour et nuit d'orvane_rues) n'est chargée qu'une fois : comptée
+## une fois (Lead 03/12).
 func memoire_textures() -> int:
 	var total := 0
+	var vues := {}
 	for c in calques:
 		var tex := (c.get_node("Image") as Sprite2D).texture as CanvasTexture
-		for t in [tex.diffuse_texture, tex.normal_texture]:
-			if t != null:
-				total += t.get_width() * t.get_height() * 4
+		var lst: Array = [tex.diffuse_texture, tex.normal_texture]
 		for nom in ["Ombre", "Tete", "Avant"]:
 			var s := c.get_node_or_null(nom) as Sprite2D
 			if s == null or (nom == "Tete" and s.region_enabled):
 				continue  # une tête détachée partage la texture du calque
 			var st := s.texture
-			var lst: Array = [st.diffuse_texture, st.normal_texture] if st is CanvasTexture else [st]
-			for t in lst:
-				if t != null:
-					total += t.get_width() * t.get_height() * 4
+			lst.append_array([st.diffuse_texture, st.normal_texture] if st is CanvasTexture else [st])
+		for t in lst:
+			if t != null and not vues.has(t):
+				vues[t] = true
+				total += t.get_width() * t.get_height() * 4
 	return total
 
 

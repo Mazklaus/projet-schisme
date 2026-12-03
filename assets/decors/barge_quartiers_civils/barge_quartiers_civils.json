@@ -125,12 +125,22 @@
       "fichier": "calques/40_personnages.png",
       "auteur": "CA1 / kit Blender",
       "distance_m": 3.45,
-      "contenu": "Sefa Morn assise de profil (trois-quarts dos) à sa table, sur un tabouret, avant-bras droit posé sur le plateau, tête penchée sur ses feuillets ; un dormeur couché sur le flanc sur la couchette du haut, dos à la caméra, tête à gauche dans le bras replié, couverture jusqu'à l'épaule (TP4 méthode A, 01/12)",
+      "contenu": "un dormeur couché sur le flanc sur la couchette du haut, dos à la caméra, tête à gauche dans le bras replié, couverture jusqu'à l'épaule (TP4 méthode A, 01/12) ; Sefa sortie dans 40b_sefa_table (TP4 02/12)",
       "normal": "calques/40_personnages_normal.png",
       "ombre": "calques/40_personnages_ombre.png (multiply, noir + alpha, sous 40)",
       "generateur": "cA1/barge_quartiers_civils/rendu_qc.py + post_qc.py (kit_civil, Tools)",
       "statut": "v1 CA1, à valider DA, puis retouche TP2",
       "note": "distance : 1,9 et 5 m ; ombres portées par la lampe-lumen (passe Cycles ponctuelle) : sol, plateau, mur du fond. CA2 : l'ombre-boîte « Sefa assise » de 20_sol_ombre fait doublon, à retirer."
+    },
+    {
+      "fichier": "calques/40b_sefa_table.png",
+      "auteur": "CA1 / kit Blender (séparé de 40_personnages par TP4, 02/12)",
+      "distance_m": 3.45,
+      "contenu": "Sefa Morn assise de profil (trois-quarts dos) à sa table, sur un tabouret, avant-bras droit posé sur le plateau, tête penchée sur ses feuillets ; son ombre portée dans 40b_sefa_table_ombre. Tabouret et table restent dans 30_mobilier",
+      "normal": "calques/40b_sefa_table_normal.png",
+      "ombre": "calques/40b_sefa_table_ombre.png",
+      "note": "LD 02/12 : à masquer pendant plaque_sefa_scene (le rig de Sefa debout la remplace) ; script chaine-images/retouche/sefa_table/separer_sefa.py",
+      "note_ombre": "multiply, noir + alpha, sous le calque (chemin seul : decor_25d.gd teste ResourceLoader.exists sur la chaîne entière)"
     },
     {
       "fichier": "calques/41_figurant_peintre.png",
@@ -154,6 +164,14 @@
       "distance_m": 2.7,
       "contenu": "figurant : poète de trois quarts dos, livre tenu contre la poitrine, pieds en (445, 900) ; ombre de contact peinte",
       "note": "validé DA 01/12 ; à masquer dans la mise en scène sefa_seule (c03)"
+    },
+    {
+      "fichier": "calques/43_figurant_frere.png",
+      "normal": "calques/43_figurant_frere_normal.png",
+      "auteur": "TP4 (méthode A, 02/12)",
+      "distance_m": 3.0,
+      "contenu": "figurant : frère de la 27e (poi_frere), adossé à la membrure de droite (corps penché de 5°, genou fléchi), avant-bras croisés sur le plastron, tête nue tournée vers les civils ; pieds en (1480, 870) ; ombre portée sur la membrure et ombre de contact peintes dans le calque",
+      "retouche": "calques/43_figurant_frere.retouche.json"
     },
     {
       "fichier": "calques/50_avant_plan.png",
