@@ -555,6 +555,31 @@
         }
       ],
       "_note": "Lead 02/12 (CA2, flotte v2) : la flotte s'arrache, 10_flotte_verriere (tuyères à plein, traînées) remplace 10_flotte en fondu de 1,5 s"
+    },
+    "loge_entrer": {
+      "figures": [
+        {
+          "id": "vaskar",
+          "perso": "vaskar",
+          "de": [
+            1400,
+            716
+          ],
+          "vers": [
+            1130,
+            718
+          ],
+          "duree": 1.6,
+          "geste": "tendre_main",
+          "regard": "gauche",
+          "_point": "LD 03/12 (concordance n° 9) : Vaskar entre dans le cercle et tend la main vers celle de Dremm, au-dessus du feu côté droit (x 1060 à 1090) ; tendre_main en bloc Astartes (#310)"
+        },
+        {
+          "id": "dremm",
+          "geste": "tendre_main",
+          "_point": "LD 03/12 (n° 9) : Dremm, déjà en scène en (1010, 708), tend la main vers Vaskar ; les deux mains se rejoignent entre eux. Les mains des frères peints au centre restent à peindre (TP)"
+        }
+      ]
     }
   },
   "depart": {
