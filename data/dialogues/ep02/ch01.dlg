@@ -162,7 +162,7 @@ FRÈRE: Avant l'aube, à Orvane. Ici, il regarde encore. Il faudra faire mieux.
 // MONTRER : au sommet de la tour, un éclair blanc (état eclair) ; une silhouette immense apparaît (gabarit_48_horus).
 // MONTRER : un seul tir (son du tir unique d'Horus).
 // MONTRER : quelque chose tombe de la tour, lentement, avec une cape d'or (accessoire à animer, voir la concordance).
-@attendre 4
+@attendre 5.5
 @plan horus_loin
 > Le Maître de Guerre. Son visage ne montre rien.
 -> soir_trone
