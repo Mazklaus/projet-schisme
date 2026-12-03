@@ -498,7 +498,11 @@ func _preparer() -> void:
 	var b := Decor25D.blanc_os()
 	# Variante d'armure de l'épisode (vert d'eau) : remplace teinte, désaturation et crasse du
 	# blanc os ; coupée (data/vert_eau.json « actif » faux), rien ne change.
-	var variante := {} if rig.type_rig != "astartes" else Decor25D.variante_armure(episode_courant())
+	# Autoload lu à l'exécution : un nom d'autoload cité en dur ne compile pas sous -s (bancs de
+	# captures et de concordance, « Identifier not found: Jeu »).
+	var jeu = (Engine.get_main_loop() as SceneTree).root.get_node_or_null(^"Jeu")
+	var episode := String(jeu.etat.episode) if jeu else ""
+	var variante := {} if rig.type_rig != "astartes" else Decor25D.variante_armure(episode)
 	if rig.type_rig == "astartes" and not b.is_empty():
 		var t := OS_TEINTE_RIG
 		var r := b
@@ -843,18 +847,6 @@ static func cle_pour(cle: Dictionary, perso: String) -> Dictionary:
 	if not seul.is_empty() and not perso in seul:
 		return {}
 	return cle
-
-
-## Épisode en cours, sans nommer l'autoload Jeu : les outils lancés en script (capture_rig,
-## concordance, capturer_episode : -s) compilent ce fichier sans autoloads, et « Jeu » y est
-## un identifiant inconnu qui fait échouer toute la chaîne.
-static func episode_courant() -> String:
-	var ml := Engine.get_main_loop()
-	var jeu: Node = (ml as SceneTree).root.get_node_or_null(^"Jeu") if ml is SceneTree else null
-	if jeu == null:
-		return ""
-	var etat = jeu.get("etat")
-	return String(etat.episode) if etat != null else ""
 
 
 ## Pièces d'un rig qui gardent le blanc os sous une variante d'armure (« exceptions » :
