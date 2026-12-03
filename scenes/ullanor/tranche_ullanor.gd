@@ -133,6 +133,11 @@ func _attacher_figurants_cine() -> void:
 	horus.position = Vector2(928, 362)
 	horus.scale = Vector2(1, 0.55)
 	fond.add_child(horus)
+	# DA 03/12 : à cette distance, les deux silhouettes provisoires ne se lisent que comme un
+	# bâtonnet blanc et un point jaune au-dessus de la flèche (plans 1a et 1e). Transparentes :
+	# les @echelle et @fondu du script restent sans effet visible.
+	for s in [empereur, horus]:
+		s.modulate.a = 0.0
 	var voie := ullanor.get_node("Calque_30_voie")
 	# IlsePlaque : même hauteur à l'écran que l'ancienne image (70 px × 0,45) avec la v2 de CA1 (340 px).
 	for d in [["PoutreSeule", "poutre", 0.12], ["Civiere", "civiere", 0.3], ["IlsePlaque", "ilse_plaque", 0.093]]:
