@@ -1,1 +1,33 @@
-{"methode": "main", "auteur": "CA2", "date": "2026-11-30", "outil": "/mnt/project-files/etude-heresie/cA2/finition/planete_croisade.py", "note": "planète repeinte (DA 30/11 : disque plat et arc décalé) : sphère éclairée par la clé en haut à droite, océans, terres, nuages en bandes, terminateur, limbe atmosphérique ; étoiles et fond inchangés"}
+{
+ "methode": "A",
+ "force": 0.7,
+ "sortie": "00_exterieur_croisade.png",
+ "controle": 0.6,
+ "graine": 13,
+ "largeur": 1920,
+ "profondeur": "chaine-images/finition-ep01/vs_galerie/ciel_croisade/profondeur.png",
+ "base_blender": "chaine-images/finition-ep01/vs_galerie/ciel_croisade/00_exterieur_croisade.png (base CA2 02/12, 1080 et 4k/)",
+ "invite": "deep space seen from orbit, black starfield with faint dusty nebula veils in muted blue violet and rust, a vast pale blue-grey gas giant with soft horizontal cloud bands lit from the left, dark night side, thin atmospheric limb, quiet and cold",
+ "negatif": "lens flare, cross flare, starburst, diffraction spikes, sun, bright star, glow, spaceship, ship, station, city lights, text, letters, rings around the planet, second planet, moon, face, eye",
+ "protection": "disque planète centre (1749,1239) r 699 à 1080 : bord ±5 px et limbe 18 px (45 %) repris de la base ; gain ≤ 1 sur le ciel et sur la planète",
+ "4k": "peinture 1080 agrandie Lanczos, bord, limbe et étoiles fines de la base 4k reportés",
+ "valeurs": "moyenne 0,164, p99 0,553",
+ "valide": "v3 Ullanor ocre (DA 02/12 11h42 : refus du monde océan) : en attente CA2/DA ; ciel et Voie lactée inchangés",
+ "planete": {
+  "zone": "disque centre (1749,1239) r 699 à 1080, masque _outils/disque.png",
+  "entree": "_outils/init_ocre.png (init_ocre.py : surface de la planète du pont #283, 00_exterieur_orbite TP4, drapée en latitude/longitude, modelé du disque v2, voile de poussière ocre)",
+  "force": 0.45,
+  "controle": 0.6,
+  "graine": 13,
+  "lumiere": 24,
+  "couleur": 0.75,
+  "invite": "dusty ochre desert world seen from orbit, arid tan and rust continents, a few shallow grey seas, pale dust storms and thin haze veils, thin dusty atmosphere at the limb, lit from the left, dark night side, painterly",
+  "negatif": "gas giant, jupiter, swirl, vortex, hurricane, concentric bands, rings, lens flare, city lights, blue ocean, green, text, letters, face, eye",
+  "recollage": "planete.py : disque sur le ciel v2 (inchangé), bord ±5 px et limbe 18 px de la base, gain ≤ 1"
+ },
+ "methode_detail": "méthode A : img2img SDXL Lightning + ControlNet profondeur (retoucher.py), lumière et couleur basse fréquence reprises de la base (lumiere 24, couleur 0,6), puis finir_ciel.py",
+ "force_detail": {
+  "ciel": 0.7,
+  "planete": 0.45
+ }
+}
