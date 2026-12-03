@@ -5,22 +5,23 @@
     "sequence": [
       {
         "position": [
-          948,
-          780
+          910,
+          660
         ],
-        "zoom": 1.8,
+        "zoom": 2.3,
         "duree": 0
       },
       {
         "position": [
-          948,
-          770
+          930,
+          658
         ],
-        "zoom": 1.9,
+        "zoom": 2.4,
         "duree": 6.0,
         "courbe": "lineaire"
       }
-    ]
+    ],
+    "_note": "LD 03/12 (concordance m1) : plan serré sur la main de l'Archiviste (doigts jusqu'à x 812, y 763 à 847 du calque) et la plaque d'Ilse (x 760 à 1135, y 752 à 942), au lieu de la table entière où la main restait au bord gauche, dans le noir. Position en repère de la référence (3 m) : la main et la plaque (1 à 1,1 m) ont une parallaxe d'environ 2,8, d'où un centre vers (910, 660) pour les avoir au milieu. Légère glissée vers la plaque."
   },
   "archive_etagere": {
     "decor": "archive",
