@@ -365,5 +365,18 @@
   "couleur": "albédo × occlusion",
   "normales": "Blender (espace caméra, OpenGL Y+)",
   "graine_retouche": 13
+ },
+ "poses_image": {
+  "assis_sol": {
+   "fichier": "pose_assis_sol.png",
+   "sol_px": [
+    331.9,
+    808.2
+   ],
+   "px_par_m": 400,
+   "taille_m": 2.56,
+   "fondu_s": 0.35,
+   "_doc": "CA1 03/12 v3b : Dremm assis par terre (c03 quartiers_civils, dremm_sefa), genou droit relevé pied à plat sur sa semelle, jambe gauche allongée botte d armure bout vers le haut, semelle visible, mains en avant (il raconte), tête nue sortie du col, sourire calme ; trois-quarts droit (ROT 70), regard à droite vers la table de Sefa. Ombre de contact incluse (ellipse floue). Jamais de miroir."
+  }
  }
 }

@@ -109,10 +109,11 @@
           "id": "dremm",
           "perso": "dremm",
           "de": [
-            1060,
-            905
+            915,
+            840
           ],
-          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; assis par terre à gauche de la table de Sefa, à sa hauteur (dremm_sefa_loin) ; geste assis à venir (sprite CA1)",
+          "posture": "assis_sol",
+          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; assis par terre à gauche de la table de Sefa, à sa hauteur (dremm_sefa_loin) ; pose image assis_sol de CA1 (v3b, validée DA 03/12), jamais de miroir ; point du LD (915, 840) transmis par CA1 le 03/12 : à (1060, 905) la pose assise couvrait Sefa",
           "regard": "d"
         }
       ]
