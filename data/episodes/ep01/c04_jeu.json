@@ -107,10 +107,11 @@
       "ilse": {
         "nom": "ilse",
         "position": [
-          730,
-          845
+          728,
+          836
         ],
-        "_point": "LD 02/12 : Ilse accroupie au bout de la ligne de l'Armée, devant le muret de TP4 (fiche 29-orvane-rues-muret.md) ; @geste accroupi puis tete_levee dans assaut_ilse_scene"
+        "_point": "LD 02/12 : Ilse accroupie au bout de la ligne de l'Armée, devant le muret de TP4 (fiche 29-orvane-rues-muret.md) ; @geste accroupi puis tete_levee dans assaut_ilse_scene ; Gameplay 03/12 (DA, CA1) : pose image v2, pieds (728, 836) au bout du muret, échelle 1,2 pour ~175 px comme ses voisins accroupis ; liseré et valeur par cle_figures orvane_rues (nuit, seulement ilse).",
+        "echelle": 1.2
       }
     },
     "abris": {
