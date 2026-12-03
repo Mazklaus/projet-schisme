@@ -1,0 +1,26 @@
+{
+ "methode": "A",
+ "auteur": "TP4",
+ "date": "2026-12-02",
+ "force": 0.55,
+ "controle": 0.6,
+ "reglages": {
+  "graine": 13,
+  "largeur": 768,
+  "profondeur": "passe Blender (prof_cadre.png)",
+  "fond": "capture en jeu de l'état divisée par le canvas_modulate"
+ },
+ "base_blender": "/mnt/project-files/etude-heresie/chaine-images/retouche/milicien_rues/mort.py (caméra du décor ; Soldate de soldat_A.py couchée face contre le pavé, tête (938, 872), pieds (993, 940))",
+ "4k": "agrandissement Lanczos ×2 du calque 1080",
+ "statut": "à valider DA (captures en jeu des quatre états, chaine-images/retouche/milicien_rues/milicien_4etats_zoom2.jpg)",
+ "calque": "36_milicien_drap",
+ "sortie": "36_milicien_drap.png",
+ "etat_rendu": "matin",
+ "contenu": "le même corps sous un drap sale au même endroit (retombée, ligne 21)",
+ "apres": [
+  "tête qui dépassait du drap repeinte en drap",
+  "drap assombri ×0,72 (ressortait blanc au matin)",
+  "calque_figurant.py flou 0,5 contraste 0,95",
+  "ombre_blender.py : ombre portée Blender"
+ ]
+}

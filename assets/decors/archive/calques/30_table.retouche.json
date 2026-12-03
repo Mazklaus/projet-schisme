@@ -13,5 +13,6 @@
  "negatif": "text, letters, writing, script, glyphs, runes, numbers on the pages, candle, flame, fire, extra lamp, second light, cross, ring, halo, skull, eye, face, smooth, blurry, plastic",
  "palette": "75 % de l'image sous #1A1612 (fond noir) ; 41 % de la table opaque",
  "valide": "en attente CA2",
- "post_ca2": "falloff de la lampe (archive : >= 50 % sous #1A1612) : x 0,42..1 autour de (1160,700), globe et laiton exclus ; base Blender cA2/finition/archive_table.py"
+ "post_ca2": "falloff de la lampe (archive : >= 50 % sous #1A1612) : x 0,42..1 autour de (1160,700), globe et laiton exclus ; base Blender cA2/finition/archive_table.py",
+ "post_tp3_relief": "03/12 (GD, seuil 0,86 en jeu) : matière moyenne lisible en jeu, relief_jeu.py k 2.0 grain 0.05, zone zone_table.png, 1080 et 4k (--ech 2) ; sauvegarde avant_relief_2026-12-03/ ; chaine-images/retouche/plats_0312/"
 }

@@ -1,0 +1,12 @@
+{
+ "statut": "fige",
+ "methode": "retouche",
+ "provenance": "pixels de Sefa issus de 40_personnages (passe img2img g74, DA 27/11 05:37), séparés tels quels en calque propre par TP4 le 02/12 (chaine-images/retouche/sefa_table/separer_sefa.py) ; aucune nouvelle passe",
+ "force": 0.6,
+ "profondeur": "ControlNet profondeur 0,5 (passe g74 de 40_personnages)",
+ "base": "calques/4k/40_personnages.png (rendu CA1 / kit Blender)",
+ "sortie": "essais/qc/qc_g74.png",
+ "date": "2026-11-27T05:35:11",
+ "reglages": {"force": 0.6, "controle": 0.5, "graines": "74"},
+ "note": "fiche écrite par le Lead le 03/12 d'après 40_personnages.retouche.json (contrat des décors pret_jeu) ; DA : Sefa à sa table validée avec #331"
+}

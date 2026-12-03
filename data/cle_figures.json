@@ -150,5 +150,27 @@
     "prime": true,
     "lisere_lumiere": 0.4,
     "note": "LD 03/12 (DA, galerie du serment) : rigs en contre-jour devant la baie. Liseré froid fin de la planète (clé du décor en 900, 630) sur les épaulières et les crânes ; pas d'ombre latérale (la source est derrière eux). Débouchage v3 de Gameplay après retour DA (gamma 1, plus sombre, os plus chaud) : valeur 5,6, plancher 0,1, teinte #DACBB6."
+  },
+  "orvane_rues": {
+    "etats": {
+      "nuit": {
+        "seulement": [
+          "ilse"
+        ],
+        "source_px": [
+          900,
+          640
+        ],
+        "rim": 1.2,
+        "couleur": "#EB8C3C",
+        "rim_px": 2.5,
+        "rim_teinte": 1.0,
+        "rim_seuil": 0.0,
+        "pic": 0.45,
+        "ombre": 0.25,
+        "exposition": 0.85,
+        "note": "DA/CA1 03/12 : Ilse accroupie dans la ligne de l'Armée (c04 assaut) : liseré chaud du brasero de la barricade (235,140,60) comme les soldats peints de 36_ligne_armee_nuit, valeur d'un cran sous l'essai. « seulement » : Vaskar et les autres figures ne changent pas."
+      }
+    }
   }
 }
