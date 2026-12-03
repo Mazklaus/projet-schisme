@@ -60,5 +60,43 @@
    }
   ],
   "_points": "Playtest GD 02/12 : obligatoire replacé au bout du chemin (règle §2 des synthèses), sinon les points au-delà sont perdus quand il lance la suite."
+ },
+ "mises_en_scene": {
+  "sanguinius": {
+   "figures": [
+    {
+     "id": "dremm",
+     "perso": "dremm",
+     "de": [
+      560,
+      790
+     ],
+     "_point": "LD 02/12 : à gauche du point d'impact (820, 740), regard à droite vers Sanguinius ; dans le cadre sanguinius_sol"
+    },
+    {
+     "id": "krenn",
+     "perso": "krenn",
+     "de": [
+      1090,
+      760
+     ],
+     "regard": "gauche",
+     "_point": "LD 02/12 : à droite de l'impact, tourné vers lui (vue pied_gauche) ; hocher sur sa réplique"
+    }
+   ]
+  },
+  "ilse_reaffectee": {
+   "figures": [
+    {
+     "id": "krenn",
+     "perso": "krenn",
+     "de": [
+      700,
+      860
+     ],
+     "_point": "LD 02/12 : dans la tranchée, au-dessus de la boîte de dialogue (à 995, elle le cachait), regard à droite vers le fond"
+    }
+   ]
+  }
  }
 }

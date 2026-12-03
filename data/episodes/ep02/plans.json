@@ -1,3 +1,486 @@
 {
-  "_note": "Plans caméra de l'épisode 2 (Lead 02/12, maquette) : vide, les @plan absents sont ignorés ; le LD les pose depuis sa composition."
+  "_note": "Plans caméra de l'épisode 2 : posés par le LD le 02/12 depuis sa composition (episode-02/mise-en-scene/02 et 03), recalés dans les décors de maquette (chaque cadre reste dans le décor : demi-largeur 960/zoom, demi-hauteur 540/zoom).",
+  "archive_couronne": {
+    "_note": "Archive ép. 2 : poussée lente sur la table, où la couronne cabossée sera posé (plan d'accessoires de la DA) ; à recaler sur l'objet à sa livraison (LD 02/12).",
+    "decor": "archive",
+    "sequence": [
+      {
+        "position": [
+          948,
+          775
+        ],
+        "zoom": 1.8,
+        "duree": 0
+      },
+      {
+        "position": [
+          948,
+          770
+        ],
+        "zoom": 2.0,
+        "duree": 6.0,
+        "courbe": "lineaire"
+      }
+    ]
+  },
+  "archive_vox": {
+    "_note": "Archive ép. 2 : poussée lente sur la table, où le vox sera posé (plan d'accessoires de la DA) ; à recaler sur l'objet à sa livraison (LD 02/12).",
+    "decor": "archive",
+    "sequence": [
+      {
+        "position": [
+          948,
+          775
+        ],
+        "zoom": 1.8,
+        "duree": 0
+      },
+      {
+        "position": [
+          948,
+          770
+        ],
+        "zoom": 2.0,
+        "duree": 6.0,
+        "courbe": "lineaire"
+      }
+    ]
+  },
+  "archive_carapace": {
+    "_note": "Archive ép. 2 : poussée lente sur la table, où le fragment de carapace sera posé (plan d'accessoires de la DA) ; à recaler sur l'objet à sa livraison (LD 02/12).",
+    "decor": "archive",
+    "sequence": [
+      {
+        "position": [
+          948,
+          775
+        ],
+        "zoom": 1.8,
+        "duree": 0
+      },
+      {
+        "position": [
+          948,
+          770
+        ],
+        "zoom": 2.0,
+        "duree": 6.0,
+        "courbe": "lineaire"
+      }
+    ]
+  },
+  "archive_boite": {
+    "_note": "Archive ép. 2 : poussée lente sur la table, où la boîte sera posé (plan d'accessoires de la DA) ; à recaler sur l'objet à sa livraison (LD 02/12).",
+    "decor": "archive",
+    "sequence": [
+      {
+        "position": [
+          948,
+          775
+        ],
+        "zoom": 1.8,
+        "duree": 0
+      },
+      {
+        "position": [
+          948,
+          770
+        ],
+        "zoom": 2.0,
+        "duree": 6.0,
+        "courbe": "lineaire"
+      }
+    ]
+  },
+  "archive_parchemin": {
+    "_note": "Archive ép. 2 : poussée lente sur la table, où le parchemin sera posé (plan d'accessoires de la DA) ; à recaler sur l'objet à sa livraison (LD 02/12).",
+    "decor": "archive",
+    "sequence": [
+      {
+        "position": [
+          948,
+          775
+        ],
+        "zoom": 1.8,
+        "duree": 0
+      },
+      {
+        "position": [
+          948,
+          770
+        ],
+        "zoom": 2.0,
+        "duree": 6.0,
+        "courbe": "lineaire"
+      }
+    ]
+  },
+  "archive_epaulieres": {
+    "_note": "Archive ép. 2 : poussée lente sur la table, où les épaulières sera posé (plan d'accessoires de la DA) ; à recaler sur l'objet à sa livraison (LD 02/12).",
+    "decor": "archive",
+    "sequence": [
+      {
+        "position": [
+          948,
+          775
+        ],
+        "zoom": 1.8,
+        "duree": 0
+      },
+      {
+        "position": [
+          948,
+          770
+        ],
+        "zoom": 2.0,
+        "duree": 6.0,
+        "courbe": "lineaire"
+      }
+    ]
+  },
+  "vs_dans_la_baie": {
+    "_note": "1.1 ralliement : le Vengeful Spirit emplit la baie (état vs), légère poussée vers la verrière (LD 02/12).",
+    "decor": "barge_galerie",
+    "sequence": [
+      {
+        "position": [
+          960,
+          540
+        ],
+        "zoom": 1.0,
+        "duree": 0
+      },
+      {
+        "position": [
+          900,
+          520
+        ],
+        "zoom": 1.25,
+        "duree": 8.0,
+        "courbe": "lineaire"
+      }
+    ]
+  },
+  "tour_loin": {
+    "_note": "1.5 la chute : de la cour au sommet de la tour ; le cadre final garde toute la chute, de (790, 180) aux toits (y 560) (fiche LD 03 ; composition 02, recalé dans le décor). ATTENTION : dans palais_6319, la tour (0,011), le palais et la cour (0,03) sont presque fixes à l'écran (distance de référence = l'avant-plan à 2 m) ; ces cadrages supposent la correction demandée au Lead (distance_reference_m ou recadrages CA2).",
+    "decor": "palais_6319",
+    "sequence": [
+      {
+        "position": [
+          960,
+          540
+        ],
+        "zoom": 1.0,
+        "duree": 0
+      },
+      {
+        "position": [
+          800,
+          320
+        ],
+        "zoom": 1.35,
+        "duree": 3.5,
+        "courbe": "douce"
+      }
+    ]
+  },
+  "horus_loin": {
+    "_note": "1.5 : le sommet de la tour, Horus minuscule (recadrage CA2 horus_loin), tenu 5 s. ATTENTION : dans palais_6319, la tour (0,011), le palais et la cour (0,03) sont presque fixes à l'écran (distance de référence = l'avant-plan à 2 m) ; ces cadrages supposent la correction demandée au Lead (distance_reference_m ou recadrages CA2).",
+    "decor": "palais_6319",
+    "sequence": [
+      {
+        "position": [
+          383,
+          -404
+        ],
+        "zoom": 2.2,
+        "duree": 0
+      },
+      {
+        "position": [
+          383,
+          -404
+        ],
+        "zoom": 2.35,
+        "duree": 5.0,
+        "courbe": "lineaire"
+      }
+    ]
+  },
+  "cour_vide": {
+    "_note": "1.5 respiration_cour : la cour vide, 7 s, sans musique (nœud à ajouter par la Narrative). ATTENTION : dans palais_6319, la tour (0,011), le palais et la cour (0,03) sont presque fixes à l'écran (distance de référence = l'avant-plan à 2 m) ; ces cadrages supposent la correction demandée au Lead (distance_reference_m ou recadrages CA2).",
+    "decor": "palais_6319",
+    "sequence": [
+      {
+        "position": [
+          960,
+          570
+        ],
+        "zoom": 1.1,
+        "duree": 0
+      },
+      {
+        "position": [
+          980,
+          560
+        ],
+        "zoom": 1.15,
+        "duree": 7.0,
+        "courbe": "lineaire"
+      }
+    ]
+  },
+  "sanguinius_ciel": {
+    "_note": "3.2 : la lumière qui descend (gabarit 48 vers (860, 280)).",
+    "decor": "murder_epines",
+    "sequence": [
+      {
+        "position": [
+          860,
+          420
+        ],
+        "zoom": 1.3,
+        "duree": 0
+      },
+      {
+        "position": [
+          860,
+          360
+        ],
+        "zoom": 1.5,
+        "duree": 4.0,
+        "courbe": "lineaire"
+      }
+    ]
+  },
+  "sanguinius_sol": {
+    "_note": "3.2 : il touche le sol à (820, 740) ; plan tenu pendant les répliques.",
+    "decor": "murder_epines",
+    "sequence": [
+      {
+        "position": [
+          820,
+          640
+        ],
+        "zoom": 1.6,
+        "duree": 0
+      },
+      {
+        "position": [
+          820,
+          650
+        ],
+        "zoom": 1.65,
+        "duree": 8.0,
+        "courbe": "lineaire"
+      }
+    ]
+  },
+  "trois_vaisseaux": {
+    "_note": "3.5 : trois vaisseaux, les feux de salut à 4 s.",
+    "decor": "murder_ciel",
+    "sequence": [
+      {
+        "position": [
+          960,
+          540
+        ],
+        "zoom": 1.0,
+        "duree": 0
+      },
+      {
+        "position": [
+          960,
+          500
+        ],
+        "zoom": 1.1,
+        "duree": 8.0,
+        "courbe": "lineaire"
+      }
+    ]
+  },
+  "magnus_loin": {
+    "_note": "5.2 : Magnus de loin (même cadrage que nikaea_large selon CA2 ; à recaler quand CA1 pose les figures).",
+    "decor": "nikaea_amphitheatre",
+    "sequence": [
+      {
+        "position": [
+          518,
+          600
+        ],
+        "zoom": 2.0,
+        "duree": 0
+      },
+      {
+        "position": [
+          530,
+          600
+        ],
+        "zoom": 2.1,
+        "duree": 5.0,
+        "courbe": "lineaire"
+      }
+    ]
+  },
+  "primarques_loin": {
+    "_note": "5.2 : panoramique lent sur les Primarques (composition : 300 → 700, ramené dans le décor).",
+    "decor": "nikaea_amphitheatre",
+    "sequence": [
+      {
+        "position": [
+          600,
+          600
+        ],
+        "zoom": 1.6,
+        "duree": 0
+      },
+      {
+        "position": [
+          1000,
+          600
+        ],
+        "zoom": 1.6,
+        "duree": 5.0,
+        "courbe": "douce"
+      }
+    ]
+  },
+  "nikaea_decret": {
+    "_note": "5.4 : l'estrade, tenu sur les cartons. CA2 a prévu un cadrage séparé (calques/nikaea_decret/) : à reprendre quand le Lead le branche.",
+    "decor": "nikaea_amphitheatre",
+    "sequence": [
+      {
+        "position": [
+          959,
+          700
+        ],
+        "zoom": 1.8,
+        "duree": 0
+      },
+      {
+        "position": [
+          959,
+          690
+        ],
+        "zoom": 1.85,
+        "duree": 8.0,
+        "courbe": "lineaire"
+      }
+    ]
+  },
+  "conseil_loin": {
+    "_note": "6.1 : Horus et Sanguinius au bout de la galerie, tenu 10 s, sans texte.",
+    "decor": "vs_galerie_privee",
+    "sequence": [
+      {
+        "position": [
+          1144,
+          560
+        ],
+        "zoom": 1.4,
+        "duree": 0
+      },
+      {
+        "position": [
+          1144,
+          556
+        ],
+        "zoom": 1.42,
+        "duree": 10.0,
+        "courbe": "lineaire"
+      }
+    ]
+  },
+  "horus_legion": {
+    "_note": "6.2 : vers Horus en contre-jour (1031, 387).",
+    "decor": "vs_grand_hangar",
+    "sequence": [
+      {
+        "position": [
+          960,
+          540
+        ],
+        "zoom": 1.0,
+        "duree": 0
+      },
+      {
+        "position": [
+          1031,
+          420
+        ],
+        "zoom": 1.5,
+        "duree": 8.0,
+        "courbe": "douce"
+      }
+    ]
+  },
+  "bannieres_oeil": {
+    "_note": "6.2 : les bannières de l'Œil, tenu. CA2 a prévu un cadrage séparé (calques/bannieres_oeil/, pas encore livré) : à reprendre à la livraison.",
+    "decor": "vs_grand_hangar",
+    "sequence": [
+      {
+        "position": [
+          960,
+          450
+        ],
+        "zoom": 1.2,
+        "duree": 0
+      },
+      {
+        "position": [
+          960,
+          440
+        ],
+        "zoom": 1.25,
+        "duree": 6.0,
+        "courbe": "lineaire"
+      }
+    ]
+  },
+  "flotte_change_cap": {
+    "_note": "6.5 : la flotte tourne. Le calque 10_flotte_detour est en profondeur 0 (fixe à l'écran) : seul le zoom autour du centre agit ; on reste large pour garder les cinq vaisseaux.",
+    "decor": "vs_galerie",
+    "sequence": [
+      {
+        "position": [
+          960,
+          540
+        ],
+        "zoom": 1.0,
+        "duree": 0
+      },
+      {
+        "position": [
+          960,
+          540
+        ],
+        "zoom": 1.08,
+        "duree": 8.0,
+        "courbe": "lineaire"
+      }
+    ]
+  },
+  "nikaea_large": {
+    "_note": "5.2 : les gradins qui se remplissent, 6 s (composition 02 §5.2).",
+    "decor": "nikaea_amphitheatre",
+    "sequence": [
+      {
+        "position": [
+          960,
+          540
+        ],
+        "zoom": 1.0,
+        "duree": 0
+      },
+      {
+        "position": [
+          960,
+          530
+        ],
+        "zoom": 1.05,
+        "duree": 6.0,
+        "courbe": "lineaire"
+      }
+    ]
+  }
 }
