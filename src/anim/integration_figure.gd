@@ -491,7 +491,11 @@ func _preparer() -> void:
 	var b := Decor25D.blanc_os()
 	# Variante d'armure de l'épisode (vert d'eau) : remplace teinte, désaturation et crasse du
 	# blanc os ; coupée (data/vert_eau.json « actif » faux), rien ne change.
-	var variante := {} if rig.type_rig != "astartes" else Decor25D.variante_armure(String(Jeu.etat.episode))
+	# Autoload lu à l'exécution : un nom d'autoload cité en dur ne compile pas sous -s (bancs de
+	# captures et de concordance, « Identifier not found: Jeu »).
+	var jeu = (Engine.get_main_loop() as SceneTree).root.get_node_or_null(^"Jeu")
+	var episode := String(jeu.etat.episode) if jeu else ""
+	var variante := {} if rig.type_rig != "astartes" else Decor25D.variante_armure(episode)
 	if rig.type_rig == "astartes" and not b.is_empty():
 		var t := OS_TEINTE_RIG
 		var r := b
