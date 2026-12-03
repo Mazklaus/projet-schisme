@@ -935,21 +935,21 @@
       {
         "position": [
           998,
-          752
+          772
         ],
-        "zoom": 4.0,
+        "zoom": 3.3,
         "duree": 0
       },
       {
         "position": [
           998,
-          748
+          766
         ],
-        "zoom": 4.15,
+        "zoom": 3.45,
         "duree": 10,
         "courbe": "lineaire"
       }
     ],
-    "_note": "LD 03/12 (DA) : plan à deux du serment, cadré à mi-cuisse. Rigs de Vaskar (930, 925) et Dremm (1066, 915), environ 280 px de haut dans le décor, têtes vers y 645 : à zoom 4, la tête jusqu'à mi-cuisse fait environ 70 % du cadre. La courbe de la planète passe derrière eux. galerie_etoiles reste le plan d'installation (ligne 63-19). Demande à Narrative : @plan galerie_serment en tête de galerie_fin_haute."
+    "_note": "LD 03/12 (DA) : plan à deux du serment. Rigs de Vaskar (930, 925) et Dremm (1066, 915), environ 280 px de haut dans le décor : à zoom 3,3 à 3,45, ils prennent l'essentiel de la hauteur, les visages se lisent, la courbe de la planète passe derrière eux. Au zoom 4, la définition des rigs ne tenait plus (arêtes en marches). galerie_etoiles reste le plan d'installation (63-19). Narrative #346 pose le @plan en tête de galerie_fin_haute."
   }
 }
