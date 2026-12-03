@@ -164,6 +164,9 @@ uniform float peau_force = 1.0;
 // Valeur de la peau relevée × ce facteur (clé « peau_valeur », DA 02/12, pont : en salle sombre,
 // le visage relevé sortait pâle à côté des visages peints du calque).
 uniform float peau_valeur = 1.0;
+// Valeur de la figure × ce facteur (clé « exposition » de cle_figures, DA 03/12 : Ilse accroupie
+// d'un cran sous l'essai, au niveau des soldats peints de la ligne d'orvane_rues).
+uniform float exposition = 1.0;
 // Pièce qui peut porter de la peau (1) ou non (0) : sur un Astartes, seule la tête. Sans ça, l'ivoire
 // plus saturé de la vue gauche de Dremm passait pour de la peau : ni plafond, ni accord, teinte
 // chaude du visage (DA 01/12, galerie de fin).
@@ -221,7 +224,7 @@ void fragment() {
 	vec3 a0 = ambiance / max(comp_canvas, vec3(0.001));
 	float la = dot(a0, vec3(0.2126, 0.7152, 0.0722));
 	vec3 amb_peau = min(mix(vec3(la), a0, PEAU_ACCORD) * PEAU_VALEUR * peau_valeur, vec3(1.0)) * comp_canvas;
-	COLOR.rgb *= mix(ambiance, amb_peau, peau * peau_force);
+	COLOR.rgb *= mix(ambiance, amb_peau, peau * peau_force) * exposition;
 	v_visage = piece_visage;
 	float hors_accord = max(peau, piece_visage);
 	if (sat_max < 1.0) {
@@ -471,6 +474,10 @@ static func cle_figures(d: Decor25D) -> Dictionary:
 			# décor ne la donne (0 : aucune).
 			"portee": float(f.get("portee", 0.0)) if a_source else 0.0,
 			"portee_longueur": float(f.get("portee_longueur", 1.0)),
+			"exposition": float(f.get("exposition", 1.0)),
+			# Figures concernées (persos) : vide = toutes. Une clé posée pour une seule figure
+			# (Ilse dans la ligne d'orvane_rues) ne change pas les autres (Vaskar validé DA).
+			"seulement": f.get("seulement", []) if typeof(f.get("seulement")) == TYPE_ARRAY else [],
 		}
 	d.set_meta("cle_figures", res)
 	d.set_meta("cle_figures_etat", d.etat)
@@ -565,7 +572,8 @@ func _preparer() -> void:
 		k.scale = Vector2(wk, wk * (0.26 if rig.type_rig == "astartes" else 0.24)) / 256.0
 		rig.add_child(k)
 		rig.move_child(k, mini(2, rig.get_child_count() - 1))
-	_cle = cle_figures(decor)
+	_cle = cle_pour(cle_figures(decor), String(rig.perso))
+	materiau.set_shader_parameter("exposition", float(_cle.get("exposition", 1.0)))
 	if not _cle.is_empty():
 		var cc: Color = _cle.couleur
 		materiau.set_shader_parameter("cle_ombre", _cle.ombre)
@@ -831,6 +839,14 @@ func ambiance_locale(p: Vector2) -> Color:
 	_froid = froid_de(tn, chaleur) if rig.type_rig == "astartes" else 0.0
 	var teinte := teinte_accordee(tn, rig.type_rig == "astartes", chaleur, _sombre * (1.0 - _dos))
 	return Color(teinte.x * force, teinte.y * force, teinte.z * force)
+
+
+## Clé d'un décor pour une figure : {} si la clé est réservée à d'autres (« seulement »).
+static func cle_pour(cle: Dictionary, perso: String) -> Dictionary:
+	var seul: Array = cle.get("seulement", [])
+	if not seul.is_empty() and not perso in seul:
+		return {}
+	return cle
 
 
 ## Pièces d'un rig qui gardent le blanc os sous une variante d'armure (« exceptions » :
