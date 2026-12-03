@@ -9,5 +9,6 @@
  "note": "couche de multiplication : pas d'img2img possible sur un rapport d'ombre, d'où la méthode main",
  "outils": "avant_tp4_exterieurs_2026-12-02/outils/ombre_peinte.py",
  "sauvegarde": "avant_tp4_exterieurs_2026-12-02/",
- "statut": "à valider DA"
+ "statut": "à valider DA",
+ "post_tp3_alpha": "03/12 (TP3) : même ombre réencodée en noir + alpha = 1 - gris (le shader d'ombre multiplie par mix(1, rgb, a) : rendu identique). L'ancien calque opaque plein cadre masquait 20_pont à la mesure en jeu."
 }
