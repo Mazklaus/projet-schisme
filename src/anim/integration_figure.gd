@@ -115,6 +115,10 @@ uniform float cj_accord = 0.0;
 uniform vec3 cj_teinte = vec3(0.90, 0.94, 1.0);
 uniform float cj_valeur = 1.0;
 uniform float cj_plancher = 0.0;
+// Courbe de l'accord de contre-jour (clé « gamma », DA 03/12, galerie du serment) : valeur vue
+// v -> v^gamma après « valeur ». > 1 creuse les ombres et garde le modelé (aisselles, joints),
+// là où le plancher aplatissait tout en plastique gris.
+uniform float cj_gamma = 1.0;
 const float SPEC_GARDE = 0.6;
 const float SPEC_GENOU = 0.16;
 // Blanc os des Astartes (data/blanc_os.json) : ivoire chaud un peu désaturé sur les blancs, et
@@ -241,7 +245,11 @@ void fragment() {
 		// Plancher (DA 02/12, citadelle à l'aube : pas de noirs francs) : valeur vue minimale,
 		// approchée en douceur (les creux remontent, les clairs ne bougent pas).
 		float lv4 = l4 * cj_valeur;
-		float pl = cj_plancher * dot(comp_canvas, vec3(0.2126, 0.7152, 0.0722));
+		float lc4 = dot(comp_canvas, vec3(0.2126, 0.7152, 0.0722));
+		if (cj_gamma != 1.0) {
+			lv4 = lc4 * pow(clamp(lv4 / max(lc4, 1e-4), 0.0, 1.0), cj_gamma);
+		}
+		float pl = cj_plancher * lc4;
 		if (pl > 0.0) {
 			lv4 += pl * exp(-lv4 / pl);
 		}
@@ -473,6 +481,7 @@ static func cle_figures(d: Decor25D) -> Dictionary:
 			"portee_longueur": float(f.get("portee_longueur", 1.0)),
 			# La clé prime sur l'accord de contre-jour du ciel (accord de contre-jour des Astartes).
 			"prime": bool(f.get("prime", false)),
+			"gamma": float(f.get("gamma", 1.0)),
 		}
 	d.set_meta("cle_figures", res)
 	d.set_meta("cle_figures_etat", d.etat)
@@ -752,6 +761,7 @@ func actualiser() -> void:
 		materiau.set_shader_parameter("cj_teinte", tcj)
 		materiau.set_shader_parameter("cj_valeur", vcj)
 		materiau.set_shader_parameter("cj_plancher", float(_cle.get("plancher", 0.0)) if par_cle else 0.0)
+		materiau.set_shader_parameter("cj_gamma", float(_cle.get("gamma", 1.0)) if par_cle else 1.0)
 
 
 ## Armure os (Luna Wolves, défaut) : accord os et plafond de saturation. Une autre légion
