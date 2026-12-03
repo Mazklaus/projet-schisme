@@ -153,6 +153,16 @@ func test_plein_ecran_survit_au_nettoyage_et_se_retire_seul() -> void:
 	assert_null(mes.get_node_or_null("PleinEcran"), "retiré seul à la fin")
 
 
+
+func test_plein_ecran_sous_texte() -> void:
+	# LD 03/12 : insert peint pour porter la réplique, sous l'UI de dialogue (layer 20).
+	mes.jouer({"plein_ecran": {"dossier": "res://assets/plans/oeil_vaskar", "image": "10_oeil_ouvert.png",
+		"sous_texte": true, "entree_s": 0.05, "tenue_s": 0.1, "sortie_s": 0.05}}, decor)
+	var c := mes.get_node_or_null("PleinEcran") as CanvasLayer
+	assert_not_null(c)
+	assert_true(c.layer < 20, "sous la boîte de dialogue")
+	c.free()
+
 func test_masquer_cache_les_figurants_puis_les_rend() -> void:
 	var poete := Node2D.new()
 	decor.add_child(poete)
