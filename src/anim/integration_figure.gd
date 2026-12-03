@@ -733,15 +733,20 @@ func actualiser() -> void:
 		var vcj := CJ_VALEUR
 		if not armure_os(rig):
 			acc = 0.0
-		elif not _cle.is_empty() and float(_cle.accord) > acc:
-			acc = float(_cle.accord)
+		var par_cle := false
+		if armure_os(rig) and not _cle.is_empty() and float(_cle.accord) > 0.0:
+			# La clé du décor fixe la teinte, la valeur et le plancher de l'accord, même quand le
+			# contre-jour de ciel en demande un plus fort (galerie du serment, DA 03/12 : l'accord
+			# 0,8 du LD cédait à celui du ciel, 0,83, et valeur et plancher restaient sans effet).
+			acc = maxf(acc, float(_cle.accord))
 			var t: Color = _cle.teinte
 			tcj = Vector3(t.r, t.g, t.b)
 			vcj = float(_cle.valeur)
+			par_cle = true
 		materiau.set_shader_parameter("cj_accord", acc)
 		materiau.set_shader_parameter("cj_teinte", tcj)
 		materiau.set_shader_parameter("cj_valeur", vcj)
-		materiau.set_shader_parameter("cj_plancher", float(_cle.get("plancher", 0.0)) if acc == float(_cle.get("accord", -1.0)) else 0.0)
+		materiau.set_shader_parameter("cj_plancher", float(_cle.get("plancher", 0.0)) if par_cle else 0.0)
 
 
 ## Armure os (Luna Wolves, défaut) : accord os et plafond de saturation. Une autre légion
