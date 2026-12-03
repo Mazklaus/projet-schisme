@@ -116,9 +116,10 @@ uniform vec3 cj_teinte = vec3(0.90, 0.94, 1.0);
 uniform float cj_valeur = 1.0;
 uniform float cj_plancher = 0.0;
 // Courbe de l'accord de contre-jour (clé « gamma », DA 03/12, galerie du serment) : valeur vue
-// v -> v^gamma après « valeur ». > 1 creuse les ombres et garde le modelé (aisselles, joints),
+// v -> 0,32 (v / 0,32)^gamma après « valeur ». > 1 creuse les ombres et garde le modelé (aisselles, joints),
 // là où le plancher aplatissait tout en plastique gris.
 uniform float cj_gamma = 1.0;
+const float CJ_PIVOT = 0.32;
 const float SPEC_GARDE = 0.6;
 const float SPEC_GENOU = 0.16;
 // Blanc os des Astartes (data/blanc_os.json) : ivoire chaud un peu désaturé sur les blancs, et
@@ -247,7 +248,8 @@ void fragment() {
 		float lv4 = l4 * cj_valeur;
 		float lc4 = dot(comp_canvas, vec3(0.2126, 0.7152, 0.0722));
 		if (cj_gamma != 1.0) {
-			lv4 = lc4 * pow(clamp(lv4 / max(lc4, 1e-4), 0.0, 1.0), cj_gamma);
+			// Pivot à CJ_PIVOT de valeur vue : « valeur » place les moyens, gamma écarte creux et hauts.
+			lv4 = lc4 * min(CJ_PIVOT * pow(max(lv4 / max(lc4, 1e-4), 0.0) / CJ_PIVOT, cj_gamma), 1.0);
 		}
 		float pl = cj_plancher * lc4;
 		if (pl > 0.0) {
