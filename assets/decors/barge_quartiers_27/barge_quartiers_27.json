@@ -98,12 +98,12 @@
     {
       "fichier": "calques/42_carte.png",
       "normal": "calques/42_carte_normal.png",
-      "auteur": "CA2 (base3d Blender, cA2/finition/barge_q27_carte.py)",
+      "auteur": "CA2 (base3d Blender, cA2/finition/barge_q27_carte.py), TP2 (méthode A)",
       "distance_m": 6.0,
-      "contenu": "table-carte (chantier 28 du LD, n° 14 ; accroche_orvane « Un monde humain, au bord de la carte ») : pupitre de campagne incliné posé sur la couchette basse du premier plan, carte stellaire sur vélin (archipel de systèmes reliés en pointillés, Orvane seul au bord droit, cerclé de rouge), épingles à tête, compas ouvert sur le rebord ; aucun texte, aucune croix",
+      "contenu": "table-carte (chantier 28 du LD, n° 14 ; accroche_orvane « Un monde humain, au bord de la carte ») : pupitre de campagne incliné posé sur la couchette basse du premier plan, carte stellaire sur vélin (archipel de systèmes reliés en pointillés, Orvane seul au bord droit, cerclé de rouge), épingles à tête, stylet de laiton sur le rebord, un seul pli en biais ; aucun texte, aucune croix",
       "note": "APRÈS 40_personnages (la carte est devant les râteliers du fond), avant 45_lampe et 50_avant_plan",
       "retouche": "calques/42_carte.retouche.json",
-      "statut": "base Blender (03/12), méthode A en attente TP"
+      "statut": "méthode A (TP2, force 0,32, encre.py), micro-retouches DA faites (03/12)"
     },
     {
       "fichier": "calques/45_lampe.png",
