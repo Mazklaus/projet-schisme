@@ -471,6 +471,8 @@ static func cle_figures(d: Decor25D) -> Dictionary:
 			# décor ne la donne (0 : aucune).
 			"portee": float(f.get("portee", 0.0)) if a_source else 0.0,
 			"portee_longueur": float(f.get("portee_longueur", 1.0)),
+			# La clé prime sur l'accord de contre-jour du ciel (accord de contre-jour des Astartes).
+			"prime": bool(f.get("prime", false)),
 		}
 	d.set_meta("cle_figures", res)
 	d.set_meta("cle_figures_etat", d.etat)
@@ -734,10 +736,13 @@ func actualiser() -> void:
 		if not armure_os(rig):
 			acc = 0.0
 		var par_cle := false
-		if armure_os(rig) and not _cle.is_empty() and float(_cle.accord) > 0.0:
-			# La clé du décor fixe la teinte, la valeur et le plancher de l'accord, même quand le
-			# contre-jour de ciel en demande un plus fort (galerie du serment, DA 03/12 : l'accord
-			# 0,8 du LD cédait à celui du ciel, 0,83, et valeur et plancher restaient sans effet).
+		# « prime » (clé du décor) : la clé fixe la teinte, la valeur et le plancher de l'accord même
+		# quand le contre-jour de ciel en demande un plus fort (galerie du serment, DA 03/12 :
+		# l'accord 0,8 du LD cédait à celui du ciel, 0,83, et valeur et plancher restaient sans
+		# effet). Sans elle, comportement d'avant (la loge et le briefing, validés ainsi).
+		var prime: bool = not _cle.is_empty() and bool(_cle.get("prime", false))
+		if armure_os(rig) and not _cle.is_empty() and float(_cle.accord) > 0.0 \
+				and (float(_cle.accord) > acc or prime):
 			acc = maxf(acc, float(_cle.accord))
 			var t: Color = _cle.teinte
 			tcj = Vector3(t.r, t.g, t.b)
