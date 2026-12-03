@@ -269,6 +269,53 @@
         "outil_main"
       ]
     },
+    "graver_assise_sans_mur": {
+      "_doc_alias": "Même geste que graver_assise ; la pose image du même nom (Ilse, CA1 03/12) n'a que l'ombre au sol (c01 aube_plaque_lointaine, pas de mur).",
+      "_doc": "Graver assise (Ilse au bivouac, DA 01/12) : jambes de « assis » (sur une caisse, pieds devant), buste penché en avant, avant-bras vers les genoux ; les mains qui gravent (mains_graver) bougent par petits coups irréguliers (deux fréquences sans rapport simple), la tête suit à peine.",
+      "duree": 2.0,
+      "entree_s": 1.6,
+      "son": "fin",
+      "tenir": true,
+      "bassin_y": 70,
+      "os": {
+        "cuisse_avant": -88,
+        "jambe_avant": 88,
+        "pied_avant": 0,
+        "cuisse_arriere": -84,
+        "jambe_arriere": 84,
+        "pied_arriere": 0,
+        "torse": 22,
+        "tete": 20,
+        "bras_avant": 0,
+        "bras_arriere": 0,
+        "mains_graver": -6
+      },
+      "oscillation": {
+        "mains_graver": [
+          2.2,
+          1.3,
+          1.2,
+          3.1
+        ],
+        "tete": [
+          0.8,
+          0.37
+        ]
+      },
+      "montre": [
+        "mains_graver"
+      ],
+      "cache": [
+        "avant_bras_avant",
+        "avant_bras_arriere",
+        "main_arriere",
+        "main_avant",
+        "main_avant_pointe",
+        "main_avant_poing",
+        "main_avant_pommeau",
+        "outil_main"
+      ]
+    },
     "accroupi": {
       "duree": 1.5,
       "son": "fin",
