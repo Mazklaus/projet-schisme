@@ -27,6 +27,7 @@ func test_geste_et_face_du_personnage_joue() -> void:
 	assert_lt(rig.scale.x, 0.0, "tourné vers la gauche")
 	await wait_seconds(1.2)
 	assert_true(rig.pieces.has("pinceau") and rig.pieces.pinceau.visible, "pinceau en main")
+	assert_true(rig.pieces.tete_regard_avant.visible and not rig.pieces.tete.visible, "tête au regard avant pendant le geste")
 	assert_eq(rig.position, avant, "pas de trajet pour le joueur")
 	ch.modifier_figure("vaskar", {"id": "vaskar", "face": "droite"})
 	assert_gt(rig.scale.x, 0.0)
