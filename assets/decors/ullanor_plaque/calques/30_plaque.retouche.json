@@ -48,5 +48,6 @@
     "seuil": 0.86,
     "capture": "ullanor_plaque.png, build local pl_tp3 (03/12)"
   },
-  "post": "1080 = réduction Lanczos prémultipliée du 4k ; zone gravée (alpha de 30_plaque_proteger) recopiée au pixel près depuis la v4, 1080 et 4k (contrôle : 0 pixel différent)"
+  "post": "1080 = réduction Lanczos prémultipliée du 4k ; zone gravée (alpha de 30_plaque_proteger) recopiée au pixel près depuis la v4, 1080 et 4k (contrôle : 0 pixel différent)",
+  "retouche_apres": "CA2 03/12 : regravure v5 par-dessus la passe TP3, traits rayés aux mêmes places que v4, trous d alpha bouchés (cA2/finition/ullanor_plaque_gravures_v5.py) ; 1080 = réduction du 4k."
 }

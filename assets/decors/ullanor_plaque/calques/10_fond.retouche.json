@@ -7,18 +7,18 @@
     "diffusers/controlnet-depth-sdxl-1.0-small",
     "madebyollin/sdxl-vae-fp16-fix"
   ],
-  "invite": ", out of focus background at dawn, dusty sky with warm clouds, blurred silhouettes of giant war machines in the haze, shallow depth of field, soft bokeh, painterly brushstrokes, grimdark oil painting, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
-  "invite_negative": "text, letters, inscription, glyphs, symbols, runes, cross, skull, eagle, people, faces, plants, grass, water, snow, modern, cartoon, smooth, flat, candles, sharp, crisp details, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
+  "invite": ", out of focus dawn sky, broad soft cloud banks, large gentle masses of warm haze and light, smooth gradients, heavily blurred, shallow depth of field, painterly, grimdark oil painting, grimdark oil painting, painterly brushstrokes, rich texture, dramatic rim light, cinematic, highly detailed",
+  "invite_negative": "text, letters, inscription, glyphs, symbols, runes, cross, skull, eagle, people, faces, plants, grass, water, snow, modern, cartoon, candles, sharp, crisp details, grain, noise, speckles, small clouds, mottled, stippled, text, letters, watermark, signature, logo, blurry, lowres, cartoon, toy, plastic, 3d render, deformed, extra limbs, bad anatomy, modern clothes, skull mask, chaos star, glowing eyes, glowing lenses, emissive lights, neon",
   "reglages": {
     "modele": "xl",
-    "preset": "out of focus background at dawn, dusty sky with warm clouds, blurred silhouettes of giant war machines in the haze, shallow depth of field, soft bokeh, painterly brushstrokes, grimdark oil painting",
+    "preset": "out of focus dawn sky, broad soft cloud banks, large gentle masses of warm haze and light, smooth gradients, heavily blurred, shallow depth of field, painterly, grimdark oil painting",
     "invite": "",
-    "force": 0.66,
+    "force": 0.45,
     "pas": 8,
     "cfg": 2.0,
     "controle": 0.4,
     "largeur": 1536,
-    "profondeur": "",
+    "profondeur": "../fond_profondeur.png",
     "fond": "3C322A",
     "marge": 0.08,
     "alpha_nouveau": false,
@@ -28,25 +28,25 @@
     "masque": "",
     "proteger": "",
     "origine": "",
-    "negatif": "text, letters, inscription, glyphs, symbols, runes, cross, skull, eagle, people, faces, plants, grass, water, snow, modern, cartoon, smooth, flat, candles, sharp, crisp details",
+    "negatif": "text, letters, inscription, glyphs, symbols, runes, cross, skull, eagle, people, faces, plants, grass, water, snow, modern, cartoon, candles, sharp, crisp details, grain, noise, speckles, small clouds, mottled, stippled",
     "identite": "",
     "identite_force": 0.6,
-    "graines": "64"
+    "graines": "91"
   },
   "statut": "essai",
   "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
   "methode": "A",
-  "force": 0.66,
+  "force": 0.45,
   "controle": 0.4,
-  "profondeur": "profondeur estimée (Depth-Anything) sur la base matiere_0312",
+  "graine": 91,
+  "profondeur": "profondeur estimée (Depth-Anything) de la passe g64, ../fond_profondeur.png",
   "base_blender": "/mnt/project-files/etude-heresie/chaine-images/finition-ep01/ullanor_plaque/matiere_0312/4k/10_fond.png (CA2, aube peinte, base matiere_0312)",
-  "graine": 64,
   "auteur": "TP3",
+  "post": "ciel seul : passe 0,45 (graine 91) floutée en nuées horizontales (flou anisotrope sigma 8 px vertical, 60 px horizontal en 4k), masses larges remontées x3.0 autour d un flou très large (60x240), collée dans le ciel de fond_g64 par le masque masque_ciel.png (profondeur <= 4 au-dessus de l horizon, adouci 10 px) ; Titans, citadelle et sol = g64 inchangés ; 1080 = réduction Lanczos prémultipliée",
   "en_jeu": {
-    "avant": 0.928,
-    "apres": 0.847,
+    "10_fond": 0.84,
+    "avant_g64": 0.847,
     "seuil": 0.86,
-    "capture": "ullanor_plaque.png, build local pl_tp3 (03/12)"
-  },
-  "post": "1080 = réduction Lanczos prémultipliée du 4k"
+    "capture": "ullanor_plaque.png, build local avec sol g61, armure g82, plaque g73"
+  }
 }

@@ -48,5 +48,6 @@
     "seuil": 0.86,
     "capture": "ullanor_plaque.png, build local pl_tp3 (03/12)"
   },
-  "post": "1080 = réduction Lanczos prémultipliée du 4k"
+  "post": "1080 = réduction Lanczos prémultipliée du 4k",
+  "retouche_apres": "CA2 03/12 : boue ocre reposée par-dessus la passe TP3, même forme et place que l avant (cA2/finition/ullanor_plaque_boue_v2.py) ; 1080 = réduction du 4k."
 }
