@@ -326,6 +326,9 @@
       "montre": [
         "casque_main"
       ],
+      "cache": [
+        "arme_fourreau"
+      ],
       "os": {
         "bras_avant": -8,
         "avant_bras_avant": -75,
