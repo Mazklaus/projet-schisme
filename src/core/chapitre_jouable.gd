@@ -186,6 +186,8 @@ var _ecran_buste: Sprite2D
 var _racine_buste: Node2D
 var _cle_buste := ""
 var _cle_eclairage := ""
+## Un @plan nommé joué pendant l'exploration garde la caméra jusqu'à la fin du nœud.
+var _plan_tenu := false
 
 
 ## « @plan large | serre | serre:<perso> » : surcharge de la régie (Narrative).
@@ -198,6 +200,11 @@ func executer_commande(nom: String, args: Array) -> void:
 	if nom == "plan" and _regie.plan != "large":
 		_regie.plan_nomme()
 		_afficher_gros_plan("large")
+	# Plan caméra nommé dans un nœud de point d'intérêt (zone jouable) : il tient jusqu'à la fin
+	# du nœud ; sans cela, la caméra reprenait le suivi du joueur dès la fin de la séquence (LD 02/12).
+	if nom == "plan" and not args.is_empty() and phase == "jeu" and plans.has(String(args[0])):
+		_plan_tenu = true
+		camera.cible = null
 	await super.executer_commande(nom, args)
 
 
@@ -2116,9 +2123,18 @@ func _dialogue_fini() -> void:
 		"vers_jeu":
 			_commencer_jeu(_zone_demandee)
 		"jeu":
+			rendre_camera_au_joueur()
 			joueur.actif = true
 		_:
 			_finir()
+
+
+## Fin d'un nœud de point d'intérêt : un plan tenu rend la caméra au suivi du joueur, en douceur.
+func rendre_camera_au_joueur() -> void:
+	if not _plan_tenu:
+		return
+	_plan_tenu = false
+	camera.cible = joueur
 
 
 # --------------------------------------------------------------------------- exploration
