@@ -6,12 +6,13 @@
  "controle": 0.65,
  "graine": 13,
  "largeur": 1920,
- "profondeur": "chaine-images/finition-ep01/archive/rayonnages_base3d/10_fond_profondeur.png",
- "base_blender": "chaine-images/finition-ep01/archive/rayonnages_base3d/10_fond.png (base CA2 02/12, + 4k/)",
+ "profondeur": "chaine-images/finition-ep01/archive/rayonnages_v2/10_fond_profondeur.png",
+ "base_blender": "chaine-images/finition-ep01/archive/rayonnages_v2/10_fond.png (base CA2 v2 02/12 15h47, anti-quadrillage, + 4k/)",
  "invite": "back wall of an old archive room, low stone ceiling with a few fine cracks, a long wooden bookcase with rows of old leather-bound books of uneven heights, plain blank spines, some books leaning, a few lying flat in piles, rolled scrolls lying on the shelves, small boxes, dark gothic archive, warm sepia brown, old leather and vellum, dust, gloom, thick oil paint, visible brushstrokes",
  "negatif": "text, letters, writing, script, glyphs, runes, numbers, titles on the spines, labels, cross, crossed lines, saltire, X, ring, wheel, disk, halo, skull, eye, face, candle, flame, extra lamp, glow, symmetrical stacks of ovals, plates, smooth, plastic",
- "4k": "peinture 1080 agrandie Lanczos, alpha de la base 4k",
+ "4k": "peinture 1080 agrandie Lanczos, alpha de la base v2 4k",
  "flou": "non appliqué : CA2 passe le flou léger après (DA : un peu plus flou que la table)",
  "valide": "en attente CA2 / DA",
- "post_ca2": "flou léger après retouche (DA : un peu plus flou que la table) : sigma 1,1 px en 1080"
+ "post_ca2": "flou léger après retouche (DA : un peu plus flou que la table) : sigma 1,1 px en 1080 (x2 en 4k) ; normales 10_fond_normal_a de la base v2",
+ "version": "v2 anti-quadrillage (DA 02/12) : hauteurs d'étagères décalées par travée, débords sur les montants, montant central dans l'ombre"
 }

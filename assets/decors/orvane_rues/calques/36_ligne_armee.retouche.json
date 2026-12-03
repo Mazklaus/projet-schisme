@@ -1,0 +1,26 @@
+{
+ "calque": "36_ligne_armee",
+ "methode": "A",
+ "sortie": "36_ligne_armee.png",
+ "auteur": "TP4",
+ "date": "2026-12-02",
+ "force": 0.55,
+ "controle": 0.6,
+ "base_blender": "/mnt/project-files/etude-heresie/chaine-images/retouche/ligne_armee_rues/ligne.py aube (caméra du décor ; Soldate de soldat_A.py, muret de sacs et gravats)",
+ "profondeur": "rendu Blender (passe View Z 7 à 9,5 m), ControlNet profondeur",
+ "reglages": {
+  "graine": 13,
+  "largeur": 1024,
+  "fiche": "chaine-images/retouche/ligne_armee_rues/aube.retouche.json",
+  "fond": "capture en jeu de l'état divisée par le canvas_modulate de l'état"
+ },
+ "contenu": "muret 0,9 m (x 280-760, pied y 815) et quatre soldats de l'Armée accroupis de notre côté, de dos ou trois quarts dos (fiche LD 29) ; boîte d'Ilse laissée libre",
+ "apres": [
+  "calque_figurant.py flou 0,5 contraste 0,95",
+  "ombre_blender.py : ombre portée Blender au lieu de l'ellipse de contact",
+  "fusil du 4e soldat ramené en gris métal (l'img2img l'avait fait en bois clair)",
+  "reglage_da.py (DA 02/12) : sacs désaturés vers un gris toile et éclaircis, soldats x0,8, liseré fin sur casques et épaules (froid à l'aube, chaud la nuit)"
+ ],
+ "4k": "agrandissement Lanczos ×2 du calque 1080",
+ "statut": "à valider DA (captures en jeu des quatre états)"
+}
