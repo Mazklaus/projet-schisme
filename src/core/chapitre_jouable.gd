@@ -1200,6 +1200,14 @@ func _lancer_figure(f: Node2D, e: Dictionary, trajet: Array) -> void:
 			t.tween_method(func(p: Vector2): _placer_figure_de_plan(f, p), trajet[i - 1], trajet[i], d_seg)
 	if marche and e.get("boucle") != true:
 		t.tween_callback(func(): if is_instance_valid(f): (f as RigPersonnage).marche = 0.0)
+	# « disparait_s » (LD, faux Empereur de la chute, ép. 2) : au bout du chemin, la figure (rig ou
+	# sprite) s'efface en autant de secondes puis quitte la scène.
+	if e.get("boucle") != true and float(e.get("disparait_s", 0.0)) > 0.0:
+		t.tween_property(f, "modulate:a", 0.0, float(e.disparait_s))
+		t.tween_callback(func():
+			if is_instance_valid(f):
+				props.erase(String(f.name))
+				f.queue_free())
 
 
 ## Point à la fraction u (0 à 1) de la longueur d'une ligne brisée.
