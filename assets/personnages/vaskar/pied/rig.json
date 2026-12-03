@@ -360,6 +360,19 @@
       ],
       "parent": "avant_bras_avant",
       "provisoire": true
+    },
+    "pinceau": {
+      "fichier": "pinceau.png",
+      "pose": [
+        51,
+        278
+      ],
+      "pivot": [
+        24,
+        80
+      ],
+      "parent": "avant_bras_avant",
+      "_doc": "Pinceau A11 de TP2 (validé DA 03/12, pivot à la prise du manche) : tenu dans le poing, montré par le geste « peindre » (ateliers_frere, ép. 2)."
     }
   },
   "_doc": "Généré par cA1/pied/decouper_pied.py (contrat v1). Coordonnées en px source (x2). Pièces marquées provisoire à remplacer. Normales rendues par Blender et ombre de contact : tools/sprites/preparer_sprite.py.",
