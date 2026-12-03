@@ -319,7 +319,8 @@
           ],
           "_point": "Gameplay 03/12 : pose peinte de CA1 (v2, casque renversé dans la boue) posée en sprite, Krenn jeune n'ayant pas de rig ; image recentrée sur le point sous les genoux (1020, 900), « de » abaissé de l'ombre sous ce point (61 px × 0,475) ; échelle 0,475 (190 px/m, essai de CA1)."
         }
-      ]
+      ],
+      "boite": "haut"
     },
     "unification_fin": {
       "plan": "unif_depart",
