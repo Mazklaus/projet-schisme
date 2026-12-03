@@ -429,7 +429,10 @@ static func calques_en_texte(calques: Array) -> Array:
 		var nom := m.get_string(1)
 		if nom.get_file().begins_with("gabarit_") or nom.begins_with("repere_") or texte.contains("ne pas rendre"):
 			continue
-		var c := {"fichier": ("%s.png" if nom.begins_with("../") or nom.begins_with("calques/") else "calques/%s.png") % nom, "note": texte}
+		# « melange » vide par défaut : sans lui, depuis_guide() prend un calque sans distance pour
+		# des particules et le passe en addition (tous les décors de l'ép. 2 en texte sortaient
+		# translucides : les râteliers de vs_ateliers à travers le frère A11, Lead 03/12).
+		var c := {"fichier": ("%s.png" if nom.begins_with("../") or nom.begins_with("calques/") else "calques/%s.png") % nom, "note": texte, "melange": ""}
 		var options := texte.substr(m.get_end())
 		if options.contains("additif"):
 			c.melange = "addition"
