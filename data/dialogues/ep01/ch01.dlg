@@ -397,9 +397,10 @@ DREMM: Dors. Demain, on monte à bord de son vaisseau.
 
 === aube_plaque_offerte
 // Branche « la sortir » : elle sait qui l'a sauvée.
-> Contre son armure, quelqu'un a posé une plaque gravée.
-> Tout en bas, une ligne nouvelle.
 @plan plaque_gros
+> Contre son armure, quelqu'un a posé une plaque gravée.
+@plan plaque_ligne
+> Tout en bas, une ligne nouvelle.
 > VASKAR HOL — vivant.
 -> aube_depart
 
