@@ -217,6 +217,7 @@ def main(argv=None):
     ap.add_argument("--passes", type=int, default=4, help="passes par chapitre au plus (branches des choix)")
     ap.add_argument("--partie", help="nom d'une partie ajoutée à la concordance existante (ex. B)")
     ap.add_argument("--inverse", action="store_true", help="QTE réussie et dernières options d'abord")
+    ap.add_argument("--hors-main", action="store_true", help="accepte un clone qui n'est pas à origin/main (essai)")
     ap.add_argument("--relance", action="store_true", help="attendre la relance au vox de chaque exploration")
     ap.add_argument("--choix", action="append", default=[], metavar="NŒUD=RANG",
                     help="option imposée à toutes les passes (répétable)")
@@ -225,6 +226,16 @@ def main(argv=None):
     sortie = Path(a.sortie or racine / "qa" / "concordance") / a.episode
     sha = subprocess.run(["git", "-C", str(racine), "rev-parse", "--short", "HEAD"],
                          capture_output=True, text=True).stdout.strip() or "local"
+    # La concordance juge main : un clone sur une branche en retard rend d'anciens décors (02/12,
+    # partie A rendue sur une branche sans #319 ni #274). Refus, sauf --hors-main pour un essai.
+    subprocess.run(["git", "-C", str(racine), "fetch", "-q", "origin", "main"], check=False)
+    principal = subprocess.run(["git", "-C", str(racine), "rev-parse", "--short", "origin/main"],
+                               capture_output=True, text=True).stdout.strip()
+    if principal and principal != sha and not a.hors_main:
+        sys.exit(f"le clone est à {sha}, main à {principal} : lancer depuis un clone à jour de main "
+                 "(git checkout --detach origin/main) ou ajouter --hors-main pour un essai")
+    if principal != sha:
+        sha += " (hors main)"
     chapitres = [c for c in a.chapitres.split(",") if c]
     choix = {k: int(v) for k, v in (x.split("=", 1) for x in a.choix)}
     partie = a.partie or "A"
