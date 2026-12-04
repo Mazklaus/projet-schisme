@@ -1590,7 +1590,13 @@ func jouer_geste(args: Array) -> void:
 		push_warning("@geste : « %s » n'est pas découpé (sprite), geste « %s » ignoré" % [qui, args[1]])
 		return
 	var rig := f as RigPersonnage
-	if not rig.jouer_geste(String(args[1])):
+	# Geste tenu (accroupi, agenouiller, assis…) : il devient la posture de fond, pour qu'un geste
+	# passager qui suit (« @geste ilse tete_levee » après « accroupi », ép. 1 assaut_ilse_scene) se
+	# pose par-dessus et y revienne, au lieu de relever la figure. « repos » la relève.
+	var nom_g := String(args[1])
+	var gi: Dictionary = rig._gestes.get("gestes", {}).get(nom_g, {})
+	var ok := rig.prendre_posture(nom_g) if (nom_g == "repos" or bool(gi.get("tenir", false))) and not rig.images_pose.has(nom_g) else rig.jouer_geste(nom_g)
+	if not ok:
 		return
 	if args.size() > 2 and String(args[2]) == "attendre":
 		await get_tree().create_timer(rig.duree_visible(String(args[1]))).timeout
