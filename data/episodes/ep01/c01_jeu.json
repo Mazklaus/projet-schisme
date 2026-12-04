@@ -13,13 +13,14 @@
       120
     ],
     "personnage": "vaskar_enfant",
-    "echelle": 0.55,
+    "echelle": 0.75,
     "declencheurs": [
       {
         "x": 1180,
         "noeud": "cthonia_proche"
       }
-    ]
+    ],
+    "_echelle_note": "Lead 02/12 : décor à caméra : « echelle » module la taille réelle en perspective (1,0 = 1,70 m), la résolution du rig n'y joue pas ; 0,75 comme les points de plan de Cthonia"
   },
   "ouverture": {
     "pois": {

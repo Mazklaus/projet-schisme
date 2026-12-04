@@ -2224,7 +2224,13 @@ func _placer_joueur(d: Node2D) -> void:
 		joueur.add_child(joueur.sprite)
 	joueur.sprite.scale = Vector2.ONE * float(config.get("echelle", 1.0)) * _echelle_figure(joueur.sprite)
 	if joueur.sprite is RigPersonnage:
-		IntegrationFigure.integrer(joueur.sprite, d as Decor25D)
+		var integ := IntegrationFigure.integrer(joueur.sprite, d as Decor25D)
+		# Décor à caméra : l'intégration recalcule l'échelle par la perspective (taille réelle) ;
+		# « echelle » de la zone la module, comme pour un point de plan (sinon ignorée : enfant
+		# de Cthonia à 1,70 m, LD 02/12).
+		if integ and integ.echelle_au_sol(integ.pieds().y) > 0.0:
+			integ.facteur = float(config.get("echelle", 1.0))
+			integ.actualiser()
 	# Respiration au repos (sprite d'un bloc) : l'échelle du chapitre devient l'échelle de repos.
 	# Un rig respire et marche de lui-même.
 	if joueur.sprite is Sprite2D:
