@@ -621,9 +621,10 @@
         "image": "20_insert_ramassee.png",
         "couleur_entree": "#2A1E18",
         "entree_s": 0.4,
-        "tenue_s": 3.0,
-        "sortie_s": 0.6
+        "jusqu_a_ligne": 2,
+        "sortie_s": 0.3
       },
+      "_point": "LD 08/12 (DA) : l'insert tombait sous « Un vaisseau d'or part vers Terra… » (tenue fixe de 3 s, le joueur lit plus vite). Il tient maintenant jusqu'à la réplique suivante et sort en 0,3 s sur le plan des flottes.",
       "_note": "LD 03/12 (concordance n° 5) : la poutre n'est pas dans ullanor_aube et une main au loin ne se lirait pas : insert plein cadre de TP4 (une main ramasse la plaque dans les gravats, sous la poutre, à l'aube) sur la réplique « Au loin, sous la poutre… »."
     }
   },
