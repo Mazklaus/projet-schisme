@@ -260,7 +260,8 @@
       "fichier": "calques/40_horus.png",
       "auteur": "CA1",
       "distance_m": 900,
-      "contenu": "Horus debout sur le dais, x ~968, pieds y 640, ~45 px de haut, bras levé : une silhouette lisible en contre-jour"
+      "contenu": "Horus debout sur le dais, x ~968, pieds y 640, ~45 px de haut, bras levé : une silhouette lisible en contre-jour",
+      "figure": true
     },
     {
       "fichier": "calques/45_vaskar.png",
@@ -282,7 +283,8 @@
         ],
         "rotation_max_deg": 15,
         "plat": false
-      }
+      },
+      "figure": true
     },
     {
       "fichier": "calques/48_dremm.png",
@@ -304,7 +306,8 @@
         ],
         "rotation_max_deg": 15,
         "plat": false
-      }
+      },
+      "figure": true
     },
     {
       "fichier": "calques/50_avant_plan.png",
