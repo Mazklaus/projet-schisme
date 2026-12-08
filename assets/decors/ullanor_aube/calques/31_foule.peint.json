@@ -1,14 +1,50 @@
 {
- "outil": "peindre_plan.py",
- "source": "/home/user/tp3/install_tmp/ullanor_aube/31_foule.png",
+ "outil": "compose.py + ecrire.py (TP2, chaine-images/retouche/foule_ullanor/scripts)",
+ "methode": "A par composition : figurines du kit astartes_lw v4c peint (méthode A par pièce : retouche img2img CA1, passe os_v4c, têtes nues img2img 0,72) et du rig Ilse peint pour l'Armée impériale, posées en rangs irréguliers puis éclairées pour l'état avec leurs normales. Pas d'img2img sur la foule entière : à cette taille elle invente des heaumes et brouille épaulières et sacs (piège noté au bivouac).",
+ "commande": "GD/DA 08/12 : remplacer le cimetière de blocs blancs par le kit v4c vu de loin, un tiers d'Armée plus petite et plus sombre vers le fond et les bords, casser la grille, os un cran sous la voie, hampes hautes au croissant",
  "sortie": "calques/31_foule.png",
- "date": "2026-11-29T23:02:23",
+ "normale": "calques/31_foule_normal.png",
+ "4k": "calques/4k/31_foule.png (et _normal), 3840x2160",
+ "date": "2026-12-08T16:00:23",
+ "etat": "aube",
  "reglages": {
-  "paliers": 7,
-  "sp": 9,
-  "sr": 20,
-  "grosse": 16,
-  "fine": 6,
-  "ouverture": 0
+  "echelle": "hauteur = 0,11 x (y_pieds - 620) px pour un Astartes de 2,45 m, x 1,70/2,45 pour l'Armée",
+  "rangs": "progression géométrique 1,036 depuis y 636, ondulation sinus 0,18 hauteur, pas latéral 0,62 hauteur x U(0,75 ; 1,35)",
+  "trous": "5 % + taches basse fréquence (jusqu'à 45 %), 10 allées de compagnie de 1,6 à 3,2 m convergeant vers la fuite (970, 650)",
+  "armee": "35% des figures (12114 sur 34996), plus au fond et sur les bords, treillis x(0,78 ; 0,80 ; 0,72)",
+  "tetes_tournees": "10 % des Astartes (tete_face nue), 15 % de l'Armée",
+  "valeur": "os x0,42 + liseré solaire",
+  "voile": "(1 - profondeur)^2 x 0,40",
+  "hampes": "8 hampes hautes (5,2 x hauteur d'un Astartes), bannière au croissant de 30_voie, jamais en miroir, pas de texte ni de croix",
+  "raccords": "bannières et totems de 30_voie recopiés par-dessus (mêmes pixels) ; figurines grises au bord du couloir repeintes (inpaint de 30_voie) ; bord avant lissé, fondu de 8 px"
+ },
+ "mesures_luminance": {
+  "colonnes": "y, foule médiane, foule p90, voie médiane (1080)",
+  "valeurs": [
+   [
+    660,
+    90,
+    null,
+    100
+   ],
+   [
+    700,
+    76,
+    87,
+    126
+   ],
+   [
+    740,
+    59,
+    71,
+    122
+   ],
+   [
+    780,
+    50,
+    64,
+    103
+   ]
+  ]
  }
 }

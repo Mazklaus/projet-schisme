@@ -893,10 +893,9 @@
    "calques/30_voie.retouche.json": "9f0806f74d62f288973e98ee868c9ee5",
    "calques/30_voie_normal.png": "0c70c3a637853b34dd8c8fab78506f4a",
    "calques/30_voie_ombre.png": "18f9032093d572b51b7b90bb8906bd13",
-   "calques/31_foule.peint.json": "c8d546f741fb3f2dc159a6335d51ecaa",
-   "calques/31_foule.png": "9de49f88b8a9bd965bd881efc800e9e4",
-   "calques/31_foule.retouche.json": "34643640724fc4ae0358b291f430e28f",
-   "calques/31_foule_normal.png": "3116e4d580a31779507bc4c2eb549132",
+   "calques/31_foule.peint.json": "51af9f96fb068eae8e92e3b41437c179",
+   "calques/31_foule.png": "c1fce2ac3b8f94041af078c406c1d78c",
+   "calques/31_foule_normal.png": "11de0cb4baf2cbfd58041181b3c700ff",
    "calques/35_dais.peint.json": "8c5640913b6e9efb39f7fcea70dabeab",
    "calques/35_dais.png": "b22b0a5eadf796309bf9e6a3d29e9bb8",
    "calques/35_dais.retouche.json": "10439c824a5cd255cddcb189db823786",
@@ -906,7 +905,7 @@
    "calques/50_avant_plan.png": "953650d41a235f3220282d4a993116ca",
    "calques/50_avant_plan.retouche.json": "7451d5aa34e419e3ca85c6ba454b29c9",
    "calques/90_particules.png": "1eb6ef3a9318d444c5b221373c93770e",
-   "ullanor_aube.json": "a7f6c330b65cb1453c202f7c9c50e589"
+   "ullanor_aube.json": "aed35813189b410ad2fd48a43151a8cf"
   },
   "source": "episode-01/ullanor_aube"
  },
@@ -953,9 +952,9 @@
    "calques/30_voie.retouche.json": "f867a0ffe407abc738c9547939cb4858",
    "calques/30_voie_normal.png": "d5a9fe84a5be9664e5376df72a8afd0f",
    "calques/30_voie_ombre.png": "19313f9c3d2454be9724988ce5054efa",
-   "calques/31_foule.png": "8098c87c2a537ba45713590334575e99",
-   "calques/31_foule.retouche.json": "aca04290b52b429654b2bfa36779519f",
-   "calques/31_foule_normal.png": "81a7d0b792bed30c2d21279b75762791",
+   "calques/31_foule.peint.json": "85fb95d2d5440f5e5e2e693e76e34a5a",
+   "calques/31_foule.png": "b3021ffeb2d03deedacdd9d839a4fd27",
+   "calques/31_foule_normal.png": "a95ee588ca80cb97659db7d80abff5b9",
    "calques/32_feux.png": "5955ca605f8832fc4dd59a7dd34ff16b",
    "calques/35_dais.peint.json": "0005918d09553150b6bfd2cc0e40200a",
    "calques/35_dais.png": "5693f5267d687cab27076023a423dcb6",
@@ -964,7 +963,7 @@
    "calques/50_avant_plan.png": "953650d41a235f3220282d4a993116ca",
    "calques/50_avant_plan.retouche.json": "7451d5aa34e419e3ca85c6ba454b29c9",
    "calques/90_particules.png": "2c7ac144aecd9482081be1ea97998852",
-   "ullanor_nuit.json": "db0848adb2d0b0650692f2801364959b"
+   "ullanor_nuit.json": "302b05dd4254ee767c3f8f9f6c8289fa"
   },
   "source": "episode-01/ullanor_nuit"
  },

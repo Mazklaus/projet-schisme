@@ -210,7 +210,7 @@
     {
       "fichier": "calques/31_foule.png",
       "distance_m": 300,
-      "note": "CA1 27/11 : foule en contre-jour (remplace les figurines blanches de 30_voie), même distance que la voie ; pas de _normal"
+      "note": "TP2 08/12 : armée de la Légion (kit astartes_lw v4c peint) et Armée impériale, rangs ondulés, hampes au croissant, éclairée pour l'état avec _normal (remplace la foule CA1 du 27/11, archivée)"
     },
     {
       "fichier": "calques/35_dais.png",
