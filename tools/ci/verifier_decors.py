@@ -67,7 +67,10 @@ def verifier_guide(dossier, chemin, g):
             print(f"::warning file={chemin}::{f} absent (calque ignoré par le moteur)")
             continue
         taille = Image.open(p).size
-        if list(taille) != list(cadre):
+        pos = k.get("position", k.get("position_px"))
+        if isinstance(pos, list) and len(pos) == 2:
+            pass  # calque placé par « position » (rogné à sa zone utile, ou décalé) : taille libre
+        elif list(taille) != list(cadre):
             erreurs.append(f"{f} : {taille[0]}×{taille[1]} au lieu du cadre {cadre[0]}×{cadre[1]}")
         t = k.get("tete")
         if isinstance(t, dict):

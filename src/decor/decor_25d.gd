@@ -520,6 +520,9 @@ static func depuis_planche(g: Dictionary, dossier: String) -> Dictionary:
 		for cle in ["etat", "intensite_par_etat", "couleur_intensite_par_etat", "modulate_par_etat", "boucle"]:
 			if k.has(cle):
 				c[cle] = k[cle]
+		# Calque rogné à sa zone utile (budget de textures, orvane_rues 08/12) : coin haut-gauche.
+		if typeof(k.get("position")) == TYPE_ARRAY and k.position.size() >= 2:
+			c.position = [float(k.position[0]), float(k.position[1])]
 		if k.has("couleur") or k.has("intensite"):
 			var t := Color(k.get("couleur", "#FFFFFF"))
 			t.a = float(k.get("intensite", 1.0))
