@@ -297,8 +297,26 @@ func _explorer(phase: String) -> void:
 		return
 	if bool(_travail.get("relance", false)) and "relance_faite" in sc and not sc.get("relance_faite") \
 			and not Dictionary(sc.get("config")).get("relance", {}).is_empty():
+		# La relance passe par le bandeau vox (jouer_vox : lecteur à part, ni boîte ni noeud_entre) :
+		# attendre qu'elle parte, puis capturer le bandeau comme une ligne et marquer le nœud vu.
+		var r: Dictionary = Dictionary(sc.get("config")).get("relance", {})
 		sc.set("inactif", 1.0e6)
-		await create_timer(0.5).timeout
+		var t0 := Time.get_ticks_msec()
+		while is_instance_valid(sc) and not bool(sc.get("relance_faite")) and Time.get_ticks_msec() - t0 < 3000:
+			await process_frame
+		var vox = sc.get("_vox") if is_instance_valid(sc) else null
+		if vox is Control and (vox as Control).visible:
+			Engine.time_scale = 1.0
+			await create_timer(1.0).timeout
+			if is_instance_valid(sc) and (vox as Control).visible:
+				var texte := String(vox.get("text"))
+				var noeud := String(r.get("noeud", ""))
+				_noeuds_vus.get_or_add(_chapitre, {})[noeud] = true
+				var perso := texte.get_slice("\u00A0:", 0).get_slice(" ", 0).rstrip(",").to_lower() if texte.contains("\u00A0:") else ""
+				_enregistrer({"type": "replique", "noeud": noeud, "personnage": perso, "humeur": "vox",
+					"texte": texte.get_slice("\u00A0: ", 1) if texte.contains("\u00A0: ") else texte})
+		else:
+			await create_timer(0.5).timeout
 		return
 	var pois: Dictionary = sc.get("pois")
 	var vus: Dictionary = sc.get("pois_vus")
