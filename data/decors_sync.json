@@ -45,7 +45,7 @@
  },
  "barge_briefing": {
   "fichiers": {
-   "barge_briefing.json": "3eb0d3a5d6fd7aa2580c0aeb7f4d54a2",
+   "barge_briefing.json": "124d2b0bee13cb40dc2e9edb860bbe6b",
    "calques/20_salle.png": "e794864c8eb333835df0894afbcefee2",
    "calques/20_salle.retouche.json": "e2b4f75e21253b3449e4ca50d88fb681",
    "calques/20_salle_normal.png": "c76a5b07a21e9e4d95665c1e3f706edc",
@@ -94,7 +94,7 @@
  },
  "barge_galerie": {
   "fichiers": {
-   "barge_galerie.json": "9a1382fe90584ab7b5b4c5308b7af0c0",
+   "barge_galerie.json": "e60709ae48d069f2221ff44e8e17c9ad",
    "calques/00_exterieur_aube.png": "a92439eacdea843f739c5e6e6367e747",
    "calques/00_exterieur_aube.retouche.json": "a27e05eeab0dfd2b20deb3beced4e593",
    "calques/00_exterieur_nuit.png": "dc9dbdd27f207740013afc609650b0cb",
@@ -259,7 +259,7 @@
  },
  "barge_quartiers_codicier": {
   "fichiers": {
-   "barge_quartiers_codicier.json": "31b38fe1e2d8dd10bff427271cf04fb8",
+   "barge_quartiers_codicier.json": "01a1737b13c2531af353ae4e01673bd2",
    "calques/10_voute.png": "6c152c9ed43e52d33a7d17b4924cd905",
    "calques/10_voute_normal.png": "08a4221254f8de95230ac23d454e51d0",
    "calques/20_salle.png": "a4de13e171c23e99527b19b48916d346",
@@ -477,17 +477,17 @@
    "calques/20_ville_en_retard.png": "28725a1a08e3e3d26f300c182be284ad",
    "calques/20_ville_en_retard.retouche.json": "7981f975c8559516e4cf52992d31aa7b",
    "calques/20_ville_normal.png": "2a7ed44488b8877abbd2bad660be5328",
-   "calques/34_mat_drisse_a_l_heure.png": "5f417af51ba4088c2f59d440fa0b721b",
+   "calques/34_mat_drisse_a_l_heure.png": "343645dab6f90a4f7dedc9762d859581",
    "calques/34_mat_drisse_a_l_heure.retouche.json": "dab518b425ce0565af537a51944d497c",
-   "calques/34_mat_drisse_en_retard.png": "3f71766655147514a0f0ba95a147af49",
+   "calques/34_mat_drisse_en_retard.png": "7859c97ea6b6812d10c839c054051341",
    "calques/34_mat_drisse_en_retard.retouche.json": "cdb85bfb57986f8df8c1fafbbea4d88b",
-   "calques/35_drapeau_gouverneur_a_l_heure.png": "7856ddea5c716be074caa18f722343c5",
+   "calques/35_drapeau_gouverneur_a_l_heure.png": "e4a07007932a157455651373011db746",
    "calques/35_drapeau_gouverneur_a_l_heure.retouche.json": "96ff16065c8abd13d831f9a56a518b0b",
-   "calques/35_drapeau_gouverneur_en_retard.png": "066ee867d18837f457cc52f488892114",
+   "calques/35_drapeau_gouverneur_en_retard.png": "17a7f3a67c053b04daf530a65e03eefc",
    "calques/35_drapeau_gouverneur_en_retard.retouche.json": "f6cc4a2557ce8b9f0654141c17a52900",
-   "calques/36_etendard_croissant_a_l_heure.png": "7381bdd8e94255209da7974a36464965",
+   "calques/36_etendard_croissant_a_l_heure.png": "fa76a623421d51613cecda8074f18bc5",
    "calques/36_etendard_croissant_a_l_heure.retouche.json": "061b08df5e5b355f32a388402f88ec81",
-   "calques/36_etendard_croissant_en_retard.png": "93c047106075f3f4e5cd9fd7a28e0a72",
+   "calques/36_etendard_croissant_en_retard.png": "737c9fe6980bcde875057def37d3687b",
    "calques/36_etendard_croissant_en_retard.retouche.json": "48a4b33cc584201f4cecf3d75e91292d",
    "calques/37_fenetre_drapeaux.png": "cc8da0dbb70243a8f788b9df0e5c959b",
    "calques/46_feux.png": "4f8fcdb838e109a8a165ad43e4229793",
@@ -520,7 +520,7 @@
    "calques/70_fumees_a_l_heure.png": "2aa067afc968dc49d5d76d4ea6a51a42",
    "calques/70_fumees_en_retard.png": "3f8f12c655f7001eb9b6d63301cba9e6",
    "calques/90_particules.png": "4bef41d1ab55ad7309f3feaf42eed720",
-   "orvane_aube.json": "1787a4f5cfc8b542e3a1a0114a0d851b"
+   "orvane_aube.json": "9a9adf2075f0986d6bd247e8772f8803"
   },
   "source": "episode-01/orvane_aube"
  },
