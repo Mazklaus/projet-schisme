@@ -19,6 +19,9 @@ extends Node
 const LASER := Color("#FF7A3A")
 const BOLT := Color("#FFE6B0")
 const COEUR := Color(1.0, 0.97, 0.9)
+## Cœur d'un trait laser : sa couleur × ce facteur (additif sur le halo, reste orange) ; longueur en px.
+const COEUR_LASER := 0.8
+const LONGUEUR_LASER := 105.0
 const POINTS_TRAIT := 12
 const Z_EFFETS := 80
 const RESERVE_TIRS := 10
@@ -357,7 +360,15 @@ func _particules(e: Dictionary) -> void:
 		g.colors = PackedColorArray([Color(1, 1, 1, 0), Color.WHITE, Color(1, 1, 1, 0)])
 		g.offsets = PackedFloat32Array([0.0, 0.2, 1.0])
 		p.color_ramp = g
-	p.color = Color(String(e.couleur)) if e.has("couleur") else pre.couleur
+	p.color = pre.couleur
+	if e.has("couleur"):
+		# Une couleur sans alpha (#RRGGBB) garde l'opacité du préréglage : une fumée « #8A8A88 »
+		# sortait opaque, en tache claire sur l'armure (retombée d'Orvane, DA 08/12).
+		var hexa := String(e.couleur).trim_prefix("#")
+		var c := Color(String(e.couleur))
+		if hexa.length() <= 6:
+			c.a = pre.couleur.a
+		p.color = c
 	p.z_index = Z_EFFETS
 	if pre.get("addition", false):
 		var m := CanvasItemMaterial.new()
@@ -579,14 +590,37 @@ func _tirer(e: Dictionary, bouche: PointLight2D) -> void:
 	var bolter: bool = e.get("type") == "bolter"
 	var trace := _trait_libre()
 	var couleur := Color(String(e.couleur)) if e.has("couleur") else (BOLT if bolter else LASER)
-	(trace.get_child(0) as Line2D).self_modulate = couleur
-	# Bolter : halo chaud large. Laser : halo #FF7A3A doux autour d'un cœur blanc épais.
-	(trace.get_child(0) as Line2D).width = 11.0 if bolter else 14.0
-	(trace.get_child(0) as Line2D).self_modulate.a = 1.0 if bolter else 0.55
-	(trace.get_child(1) as Line2D).width = 1.8 if bolter else 3.2
+	var halo := trace.get_child(0) as Line2D
+	var coeur := trace.get_child(1) as Line2D
+	halo.self_modulate = couleur
+	if bolter:
+		# Bolter : halo chaud large, cœur blanc chaud, fuseau (inchangé).
+		halo.width = 11.0
+		halo.self_modulate.a = 1.0
+		coeur.width = 1.8
+		coeur.self_modulate = COEUR
+		for l in [halo, coeur]:
+			l.texture = null
+			l.width_curve = _courbe_tete()
+			l.gradient = _gradient_trainee()
+	else:
+		# Laser (DA 08/12, assaut d'Orvane) : de la lumière, pas une lame. Trait fin à tête claire
+		# mais orange, traîne qui s'efface vers l'arrière, halo additif large et faible, bords doux
+		# (texture en dégradé sur la largeur : plus d'arête ni de facettes).
+		halo.width = 26.0
+		halo.self_modulate.a = 0.22
+		coeur.width = 3.0
+		coeur.self_modulate = Color(couleur.r * COEUR_LASER, couleur.g * COEUR_LASER, couleur.b * COEUR_LASER).lerp(Color(1.0, 0.78, 0.55), 0.25)
+		for l in [halo, coeur]:
+			l.texture = _texture_bords_doux()
+			l.texture_mode = Line2D.LINE_TEXTURE_STRETCH
+			l.width_curve = _courbe_laser()
+		coeur.gradient = _gradient_laser()
+		# Le halo s'éteint aussi devant la tête : sinon son quad finit en bord droit (DA 08/12).
+		halo.gradient = _gradient_halo_laser()
 	trace.visible = true
 	trace.modulate.a = 1.0
-	var longueur := 160.0 if bolter else 140.0
+	var longueur := 160.0 if bolter else LONGUEUR_LASER
 	var duree := maxf(de.distance_to(vers) / VITESSE_TIR_PX_S, 0.06)
 	var ancien: Tween = trace.get_meta("tween") if trace.has_meta("tween") else null
 	if ancien and ancien.is_valid():
@@ -655,6 +689,54 @@ static func _gradient_trainee() -> Gradient:
 		_degrade_trainee.colors = PackedColorArray([Color(1, 1, 1, 0), Color(1, 1, 1, 0.6), Color.WHITE])
 		_degrade_trainee.offsets = PackedFloat32Array([0.0, 0.6, 1.0])
 	return _degrade_trainee
+
+
+## Laser : alpha de la traîne, nul à l'arrière, plein à la tête.
+static var _degrade_laser: Gradient
+static func _gradient_laser() -> Gradient:
+	if _degrade_laser == null:
+		_degrade_laser = Gradient.new()
+		_degrade_laser.colors = PackedColorArray([Color(1, 1, 1, 0), Color(1, 1, 1, 0.25), Color(1, 1, 1, 0.85), Color.WHITE])
+		_degrade_laser.offsets = PackedFloat32Array([0.0, 0.45, 0.85, 1.0])
+	return _degrade_laser
+
+
+## Halo du laser : nul aux deux bouts (traîne et devant la tête), plein juste derrière la tête.
+static var _degrade_halo: Gradient
+static func _gradient_halo_laser() -> Gradient:
+	if _degrade_halo == null:
+		_degrade_halo = Gradient.new()
+		_degrade_halo.colors = PackedColorArray([Color(1, 1, 1, 0), Color(1, 1, 1, 0.35), Color.WHITE, Color(1, 1, 1, 0)])
+		_degrade_halo.offsets = PackedFloat32Array([0.0, 0.5, 0.82, 1.0])
+	return _degrade_halo
+
+
+## Laser : largeur presque constante (pas de fuseau), tête à peine arrondie.
+static var _courbe_laser_cache: Curve
+static func _courbe_laser() -> Curve:
+	if _courbe_laser_cache == null:
+		_courbe_laser_cache = Curve.new()
+		_courbe_laser_cache.add_point(Vector2(0.0, 0.7))
+		_courbe_laser_cache.add_point(Vector2(0.9, 1.0))
+		_courbe_laser_cache.add_point(Vector2(1.0, 0.75))
+	return _courbe_laser_cache
+
+
+## Dégradé d'alpha sur la largeur du trait (bords doux, centre plein).
+static var _bords_doux: Texture2D
+static func _texture_bords_doux() -> Texture2D:
+	if _bords_doux == null:
+		var g := Gradient.new()
+		g.colors = PackedColorArray([Color(1, 1, 1, 0), Color(1, 1, 1, 0.6), Color.WHITE, Color(1, 1, 1, 0.6), Color(1, 1, 1, 0)])
+		g.offsets = PackedFloat32Array([0.0, 0.3, 0.5, 0.7, 1.0])
+		var t := GradientTexture2D.new()
+		t.gradient = g
+		t.width = 4
+		t.height = 32
+		t.fill_from = Vector2(0, 0)
+		t.fill_to = Vector2(0, 1)
+		_bords_doux = t
+	return _bords_doux
 
 
 static func _courbe_tete() -> Curve:
@@ -959,6 +1041,11 @@ func _plein_ecran(e: Dictionary) -> void:
 	var image := _texture_plein_ecran(load(chemin))
 	image.modulate.a = 0.0
 	couche.add_child(image)
+	if bool(e.get("sous_texte", false)):
+		# Règle UI (DA 08/12) : sous une narration, le quart bas de l'insert s'assombrit de 20 %
+		# au plus, en plus du voile de la boîte (marge de lisibilité). Enfant de l'image : il
+		# entre et sort avec elle.
+		image.add_child(MiseEnScene.degrade_bas(QUART_BAS_ALPHA))
 	var paupieres: Array[TextureRect] = []
 	for f in e.get("clignement", []):
 		var c := dossier.path_join(String(f))
@@ -993,6 +1080,33 @@ func _plein_ecran(e: Dictionary) -> void:
 		t.tween_interval(tenue)
 	t.tween_property(image, "modulate:a", 0.0, sortie)
 	t.tween_callback(couche.queue_free)
+
+
+## Assombrissement du quart bas des inserts « sous_texte » (DA 08/12).
+const QUART_BAS_ALPHA := 0.2
+
+
+## Dégradé noir sur le quart bas de l'écran, de 0 en haut à « alpha » en bas.
+static func degrade_bas(alpha: float) -> TextureRect:
+	var g := Gradient.new()
+	g.colors = PackedColorArray([Color(0, 0, 0, 0), Color(0, 0, 0, alpha)])
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.fill_from = Vector2(0, 0)
+	gt.fill_to = Vector2(0, 1)
+	gt.width = 4
+	gt.height = 64
+	var r := TextureRect.new()
+	r.name = "QuartBas"
+	r.texture = gt
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_SCALE
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.anchor_left = 0.0
+	r.anchor_right = 1.0
+	r.anchor_top = 0.75
+	r.anchor_bottom = 1.0
+	return r
 
 
 func _texture_plein_ecran(tex: Texture2D) -> TextureRect:

@@ -153,6 +153,26 @@ def calques_declares(d):
     return sortie
 
 
+def calques_figures(d):
+    """Calques marqués "figure": true dans le JSON du décor (clé explicite, jamais déduite du nom)."""
+    brut = (d or {}).get("calques") or [] if isinstance(d, dict) else []
+    if isinstance(brut, dict):
+        brut = [dict(v, fichier=v.get("fichier", k)) for k, v in brut.items() if isinstance(v, dict)]
+    sortie = set()
+    for k in brut:
+        if isinstance(k, dict) and k.get("figure") is True:
+            f = k.get("fichier") or k.get("nom") or ""
+            if f:
+                f = f if f.startswith("calques/") else "calques/" + f
+                sortie.add(f if f.endswith(".png") else f + ".png")
+    return sortie
+
+
+def statut_decor_fini(statut):
+    """Statut « decor_fini » en tête (décor validé, figures v4c manquantes ; GD 08/12)."""
+    return re.match(r"\s*d[ée]cor_fini(?![\w])", str(statut or ""), re.I) is not None
+
+
 def chemins_couches(d):
     """{calques/<f>.png: (valeur « normal », valeur « ombre »)} des calques décrits par un objet."""
     brut = d.get("calques") or []
@@ -487,10 +507,17 @@ def finition_decor(dossier, racine):
                                             f"(écart moyen {e:.0f}/255) : 4k d'avant la retouche ?")
     r["pret_jeu"] = isinstance(d, dict) and d.get("pret_jeu") is True
     if "fini" in str(r["statut"]).lower() or r["pret_jeu"]:
-        etat = "fini" if "fini" in str(r["statut"]).lower() else "pret_jeu"
+        etat = ("decor_fini" if statut_decor_fini(r["statut"]) else
+                "fini" if "fini" in str(r["statut"]).lower() else "pret_jeu")
+        # decor_fini (GD 08/12) : décor validé, figures v4c encore à venir ; les calques marqués
+        # "figure": true dans le JSON relèvent de la ligne « figures v4c » et n'exigent pas de fiche.
+        # Le statut fini, lui, exige une fiche pour chaque calque, figures comprises.
+        figures = calques_figures(d) if etat == "decor_fini" else set()
         for f, _, _ in calques:
             p = os.path.join(dossier, f)
             b = os.path.basename(f)
+            if f in figures:
+                continue
             if not os.path.isfile(p) or b.startswith("gabarit_") or any(x in b for x in AUTO_LISSE + SANS_FICHE) \
                     or b.endswith("_feu.png") \
                     or b.endswith("_ombre.png") or b.startswith("00_"):
@@ -804,8 +831,22 @@ def indicateurs(r):
     sp = r.get("sprites", [])
     anime = round(100 * sum(1 for x in sp if x["etat"] == "animé") / len(sp)) if sp else 0
     fin = r.get("finition", [])
-    fini = round(100 * sum(1 for x in fin if "fini" in str(x["statut"]).lower()) / len(fin)) if fin else 0
-    return {"peint": peint, "peint_ancien": ancien, "anime": anime, "fini": fini, "scenes": ns, "points": points_ouverts(r)}
+    # « fini » inchangé, sauf decor_fini (GD 08/12) : il contient le mot mais n'est pas un décor fini
+    fini = round(100 * sum(1 for x in fin if "fini" in str(x["statut"]).lower()
+                           and not re.match(r"\s*d[ée]cor_fini", str(x["statut"]), re.I)) / len(fin)) if fin else 0
+    return {"peint": peint, "peint_ancien": ancien, "anime": anime, "fini": fini, "scenes": ns, "points": points_ouverts(r),
+            "decor_fini": len(decors_finis(r)), "decors": len(fin)}
+
+
+def decor_fini(statut):
+    """Décor validé, posé par le Lead (GD 08/12) : statut « decor_fini » (figures v4c encore manquantes) ou
+    « fini » (un décor fini est forcément decor_fini), en tête du statut, seul ou suivi d'un espace, d'une
+    virgule ou d'une parenthèse. « fini_sans_peindre_plan » et « essai (…, fini_sans_peindre_plan) » n'en sont pas."""
+    return re.match(r"\s*(d[ée]cor_)?fini(?![\w])", str(statut or ""), re.I) is not None
+
+
+def decors_finis(r):
+    return sorted(x["decor"] for x in r.get("finition", []) if decor_fini(x.get("statut")))
 
 
 def historique(chemin, r, racine):
@@ -820,7 +861,7 @@ def historique(chemin, r, racine):
     i = indicateurs(r)
     ligne = {"date": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"), "commit": commit, "peint": i["peint"],
              "anime": i["anime"], "fini": i["fini"], "scenes": i["scenes"], "points_ouverts": i["points"],
-             "peint_ancien": i["peint_ancien"]}
+             "peint_ancien": i["peint_ancien"], "decor_fini": i["decor_fini"]}
     lignes = []
     if os.path.isfile(chemin):
         with open(chemin, encoding="utf-8") as f:
@@ -863,15 +904,17 @@ def rapport_md(r):
     i = indicateurs(r)
     L += [f"**Thermomètre** : {i['peint']} % peint, {i['anime']} % des personnages en plan large animés, "
           f"{i['fini']} % des décors finis. (Ancienne mesure, fiches seules : {i['peint_ancien']} % peint.)", "",
+          f"**Décors finis (decor_fini)** (decor_fini ou fini posé par le Lead en tête du statut) : {i['decor_fini']} sur "
+          f"{i['decors']}" + (" : " + ", ".join(f"`{d}`" for d in decors_finis(r)) if decors_finis(r) else "") + ".", "",
           f"*Peint = retouche appliquée à force ≥ {FORCE_MIN:.2f} (méthode A : fiche complète avec force, profondeur et base_blender) et zone du calque hors aplats sur la capture en jeu "
           f"(seuil {SEUIL_STYLE:.2f}, étalonné sur Ullanor et la galerie de la barge)"
           + ("" if CAPTURES else " ; sans build de captures, seule la retouche est vérifiée") + ".*", ""]
     if r.get("historique"):
-        L += ["| Date | Commit | Peint | Peint (ancienne mesure) | Animé | Fini | Points ouverts |",
-              "|---|---|---|---|---|---|---|"]
+        L += ["| Date | Commit | Peint | Peint (ancienne mesure) | Animé | Fini | Décors finis | Points ouverts |",
+              "|---|---|---|---|---|---|---|---|"]
         for h in r["historique"][-15:]:
             L.append(f"| {h['date']} | {h['commit']} | {h['peint']} % | {h.get('peint_ancien') or h['peint']} % | "
-                     f"{h['anime']} % | {h['fini']} % | {h['points_ouverts']} |")
+                     f"{h['anime']} % | {h['fini']} % | {h.get('decor_fini') or '–'} | {h['points_ouverts']} |")
         L.append("")
     refus = [(f["decor"], f["refuses"]) for f in r.get("finition", []) if f.get("refuses")]
     if refus:

@@ -57,7 +57,12 @@
         "aube",
         "matin"
       ],
-      "methode_a": "TP4 (méthode A) ; variante nuit : 10_fond_nuit.png"
+      "methode_a": "TP4 (méthode A) ; variante nuit : 10_fond_nuit.png",
+      "position": [
+        405,
+        399
+      ],
+      "_rognage": "Lead 08/12 : calque rogné à sa zone utile (622x215 en 405, 399) pour le budget de textures ; originaux plein cadre dans avant_rognage_2026-12-08/, la 4k n'est pas rognée"
     },
     {
       "fichier": "calques/10_fond_nuit.png",
@@ -65,7 +70,12 @@
       "parallaxe": 0.05,
       "note": "citadelle à 600 m, place",
       "etat": "nuit",
-      "methode_a": "TP4 : brasero, flaque sur les pavés et ciel froid peints"
+      "methode_a": "TP4 : brasero, flaque sur les pavés et ciel froid peints",
+      "position": [
+        405,
+        399
+      ],
+      "_rognage": "Lead 08/12 : calque rogné à sa zone utile (622x215 en 405, 399) pour le budget de textures ; originaux plein cadre dans avant_rognage_2026-12-08/, la 4k n'est pas rognée"
     },
     {
       "fichier": "calques/30_facades.png",
@@ -137,7 +147,12 @@
         "matin"
       ],
       "methode_a": "TP4 (méthode A) ; variante nuit : 35_barricade_nuit.png",
-      "derriere_figures": true
+      "derriere_figures": true,
+      "position": [
+        0,
+        0
+      ],
+      "_rognage": "Lead 08/12 : calque rogné à sa zone utile (1139x689 en 0, 0) pour le budget de textures ; originaux plein cadre dans avant_rognage_2026-12-08/, la 4k n'est pas rognée"
     },
     {
       "fichier": "calques/35_barricade_nuit.png",
@@ -147,7 +162,12 @@
       "eclaire": true,
       "etat": "nuit",
       "methode_a": "TP4 : brasero, flaque sur les pavés et ciel froid peints",
-      "derriere_figures": true
+      "derriere_figures": true,
+      "position": [
+        0,
+        0
+      ],
+      "_rognage": "Lead 08/12 : calque rogné à sa zone utile (1139x689 en 0, 0) pour le budget de textures ; originaux plein cadre dans avant_rognage_2026-12-08/, la 4k n'est pas rognée"
     },
     {
       "fichier": "calques/36_ligne_armee.png",
@@ -160,7 +180,12 @@
         "aube"
       ],
       "derriere_figures": true,
-      "methode_a": "TP4 : ligne de l'Armée derrière le muret (fiche LD 29), contre-jour d'aube ; variante nuit : 36_ligne_armee_nuit.png"
+      "methode_a": "TP4 : ligne de l'Armée derrière le muret (fiche LD 29), contre-jour d'aube ; variante nuit : 36_ligne_armee_nuit.png",
+      "position": [
+        167,
+        597
+      ],
+      "_rognage": "Lead 08/12 : calque rogné à sa zone utile (658x325 en 167, 597) pour le budget de textures ; originaux plein cadre dans avant_rognage_2026-12-08/, la 4k n'est pas rognée"
     },
     {
       "fichier": "calques/36_ligne_armee_nuit.png",
@@ -170,7 +195,12 @@
       "eclaire": true,
       "etat": "nuit",
       "derriere_figures": true,
-      "methode_a": "TP4 : ligne de l'Armée, liseré chaud du brasero de la barricade"
+      "methode_a": "TP4 : ligne de l'Armée, liseré chaud du brasero de la barricade",
+      "position": [
+        167,
+        596
+      ],
+      "_rognage": "Lead 08/12 : calque rogné à sa zone utile (659x326 en 167, 596) pour le budget de textures ; originaux plein cadre dans avant_rognage_2026-12-08/, la 4k n'est pas rognée"
     },
     {
       "fichier": "calques/36_milicien.png",
@@ -184,7 +214,12 @@
       "eclaire": true,
       "derriere_figures": true,
       "distance_m": 7.0,
-      "methode_a": "TP4 : milicien mort face contre le pavé au pied du mur de droite (concordance c04 poi_milicien, place LD 02/12 : tête (938, 872), pieds (993, 940)), drapeau d'Orvane plié sous le bras, casque renversé à côté"
+      "methode_a": "TP4 : milicien mort face contre le pavé au pied du mur de droite (concordance c04 poi_milicien, place LD 02/12 : tête (938, 872), pieds (993, 940)), drapeau d'Orvane plié sous le bras, casque renversé à côté",
+      "position": [
+        836,
+        796
+      ],
+      "_rognage": "Lead 08/12 : calque rogné à sa zone utile (349x210 en 836, 796) pour le budget de textures ; originaux plein cadre dans avant_rognage_2026-12-08/, la 4k n'est pas rognée"
     },
     {
       "fichier": "calques/36_milicien_nuit.png",
@@ -195,7 +230,12 @@
       "eclaire": true,
       "derriere_figures": true,
       "distance_m": 7.0,
-      "methode_a": "TP4 : milicien mort, variante nuit (braises du brasero)"
+      "methode_a": "TP4 : milicien mort, variante nuit (braises du brasero)",
+      "position": [
+        869,
+        794
+      ],
+      "_rognage": "Lead 08/12 : calque rogné à sa zone utile (317x212 en 869, 794) pour le budget de textures ; originaux plein cadre dans avant_rognage_2026-12-08/, la 4k n'est pas rognée"
     },
     {
       "fichier": "calques/36_milicien_drap.png",
@@ -206,7 +246,29 @@
       "eclaire": true,
       "derriere_figures": true,
       "distance_m": 7.0,
-      "methode_a": "TP4 : le milicien sous un drap au même endroit (retombée, ligne 21 « des corps sous des draps », LD 02/12)"
+      "methode_a": "TP4 : le milicien sous un drap au même endroit (retombée, ligne 21 « des corps sous des draps », LD 02/12)",
+      "position": [
+        835,
+        795
+      ],
+      "_rognage": "Lead 08/12 : calque rogné à sa zone utile (350x210 en 835, 795) pour le budget de textures ; originaux plein cadre dans avant_rognage_2026-12-08/, la 4k n'est pas rognée"
+    },
+    {
+      "fichier": "calques/36_retombee.png",
+      "normal": "calques/36_retombee_normal.png",
+      "etat": "matin",
+      "ordre": 36,
+      "parallaxe": 1.0,
+      "eclaire": true,
+      "derriere_figures": true,
+      "distance_m": 5.8,
+      "fiche": "calques/36_retombee.retouche.json",
+      "methode_a": "TP4 : la retombée (GD n° 21-22, LD 03/12) : trois corps sous des draps au pied de la maison de gauche, un quatrième contre le mur de droite, et des civils assis sous des couvertures en deux petits groupes (une mère et deux enfants), têtes baissées",
+      "position": [
+        0,
+        696
+      ],
+      "_rognage": "Lead 08/12 : calque rogné à sa zone utile (1036x309 en 0, 696) pour le budget de textures ; originaux plein cadre dans avant_rognage_2026-12-08/, la 4k n'est pas rognée"
     },
     {
       "fichier": "calques/37_brume.png",
@@ -219,7 +281,12 @@
         "matin": 0.6
       },
       "note": "nappe et voile de fond de rue, masqués par la profondeur (façades proches nettes) ; sous les personnages",
-      "derriere_figures": true
+      "derriere_figures": true,
+      "position": [
+        536,
+        0
+      ],
+      "_rognage": "Lead 08/12 : calque rogné à sa zone utile (255x636 en 536, 0) pour le budget de textures ; originaux plein cadre dans avant_rognage_2026-12-08/, la 4k n'est pas rognée"
     },
     {
       "fichier": "calques/45_fenetres_allumees.png",
@@ -232,7 +299,12 @@
         "aube": 0.1,
         "matin": 0.0
       },
-      "derriere_figures": true
+      "derriere_figures": true,
+      "position": [
+        0,
+        0
+      ],
+      "_rognage": "Lead 08/12 : calque rogné à sa zone utile (1451x936 en 0, 0) pour le budget de textures ; originaux plein cadre dans avant_rognage_2026-12-08/, la 4k n'est pas rognée"
     },
     {
       "fichier": "calques/46_feu.png",
@@ -326,7 +398,12 @@
           "#C8C8D0",
           0.3
         ]
-      }
+      },
+      "position": [
+        1714,
+        0
+      ],
+      "_rognage": "Lead 08/12 : calque rogné à sa zone utile (33x1080 en 1714, 0) pour le budget de textures ; originaux plein cadre dans avant_rognage_2026-12-08/, la 4k n'est pas rognée"
     },
     {
       "fichier": "calques/90_particules.png",

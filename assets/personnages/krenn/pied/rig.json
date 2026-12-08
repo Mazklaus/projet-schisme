@@ -4,21 +4,21 @@
  "vue": "pied",
  "planche": [
   345,
-  497
+  500
  ],
  "pieds": [
   182,
-  487
+  490
  ],
  "pieces": {
   "arme_fourreau": {
    "fichier": "arme_fourreau.png",
    "pose": [
-    63,
-    243
+    61,
+    246
    ],
    "pivot": [
-    29,
+    31,
     33
    ],
    "parent": "bassin"
@@ -27,7 +27,7 @@
    "fichier": "avant_bras_avant.png",
    "pose": [
     47,
-    215
+    218
    ],
    "pivot": [
     24,
@@ -39,7 +39,7 @@
    "fichier": "avant_bras_arriere.png",
    "pose": [
     210,
-    215
+    218
    ],
    "pivot": [
     24,
@@ -51,7 +51,7 @@
    "fichier": "bassin.png",
    "pose": [
     70,
-    236
+    239
    ],
    "pivot": [
     84,
@@ -63,7 +63,7 @@
    "fichier": "bras_avant.png",
    "pose": [
     45,
-    163
+    166
    ],
    "pivot": [
     28,
@@ -75,7 +75,7 @@
    "fichier": "bras_arriere.png",
    "pose": [
     208,
-    163
+    166
    ],
    "pivot": [
     28,
@@ -86,12 +86,12 @@
   "casque_main": {
    "fichier": "casque_main.png",
    "pose": [
-    32,
-    280
+    52,
+    310
    ],
    "pivot": [
-    41,
-    -8
+    21,
+    -35
    ],
    "parent": "avant_bras_avant"
   },
@@ -99,7 +99,7 @@
    "fichier": "cuisse_avant.png",
    "pose": [
     58,
-    261
+    264
    ],
    "pivot": [
     63,
@@ -111,7 +111,7 @@
    "fichier": "cuisse_arriere.png",
    "pose": [
     161,
-    261
+    264
    ],
    "pivot": [
     26,
@@ -123,7 +123,7 @@
    "fichier": "epauliere_avant.png",
    "pose": [
     4,
-    80
+    83
    ],
    "pivot": [
     69,
@@ -135,7 +135,7 @@
    "fichier": "epauliere_arriere.png",
    "pose": [
     176,
-    80
+    83
    ],
    "pivot": [
     60,
@@ -147,7 +147,7 @@
    "fichier": "main_avant.png",
    "pose": [
     54,
-    264
+    267
    ],
    "pivot": [
     19,
@@ -159,7 +159,7 @@
    "fichier": "main_arriere.png",
    "pose": [
     217,
-    264
+    267
    ],
    "pivot": [
     19,
@@ -171,7 +171,7 @@
    "fichier": "pied_avant.png",
    "pose": [
     59,
-    445
+    448
    ],
    "pivot": [
     62,
@@ -183,22 +183,22 @@
    "fichier": "pied_arriere.png",
    "pose": [
     153,
-    446
+    448
    ],
    "pivot": [
     34,
-    8
+    9
    ],
    "parent": "jambe_arriere"
   },
   "tete": {
    "fichier": "tete.png",
    "pose": [
-    123,
-    5
+    128,
+    8
    ],
    "pivot": [
-    30,
+    34,
     99
    ],
    "parent": "torse"
@@ -206,12 +206,12 @@
   "tete_casque": {
    "fichier": "tete_casque.png",
    "pose": [
-    116,
-    31
+    128,
+    4
    ],
    "pivot": [
-    37,
-    73
+    25,
+    103
    ],
    "parent": "torse"
   },
@@ -219,7 +219,7 @@
    "fichier": "jambe_avant.png",
    "pose": [
     72,
-    315
+    318
    ],
    "pivot": [
     49,
@@ -231,7 +231,7 @@
    "fichier": "jambe_arriere.png",
    "pose": [
     160,
-    315
+    318
    ],
    "pivot": [
     27,
@@ -243,7 +243,7 @@
    "fichier": "torse.png",
    "pose": [
     36,
-    4
+    7
    ],
    "pivot": [
     118,
@@ -255,7 +255,7 @@
    "fichier": "main_avant_pommeau.png",
    "pose": [
     54,
-    263
+    266
    ],
    "pivot": [
     19,
@@ -268,7 +268,7 @@
    "fichier": "bras_tendu.png",
    "pose": [
     48,
-    154
+    157
    ],
    "pivot": [
     25,
@@ -280,7 +280,7 @@
    "fichier": "bras_tendu_arriere.png",
    "pose": [
     201,
-    154
+    157
    ],
    "pivot": [
     35,
@@ -292,11 +292,11 @@
    "fichier": "tete_face.png",
    "pose": [
     126,
-    4
+    8
    ],
    "pivot": [
-    27,
-    100
+    34,
+    99
    ],
    "parent": "torse"
   },
@@ -304,7 +304,7 @@
    "fichier": "bras_croises.png",
    "pose": [
     67,
-    151
+    154
    ],
    "pivot": [
     4,
@@ -316,33 +316,59 @@
    "fichier": "main_avant_pointe.png",
    "pose": [
     54,
-    264
+    267
    ],
    "pivot": [
     19,
     8
    ],
-   "parent": "avant_bras_avant"
+   "parent": "avant_bras_avant",
+   "provisoire": true
   },
   "main_avant_poing": {
    "fichier": "main_avant_poing.png",
    "pose": [
     54,
-    264
+    267
    ],
    "pivot": [
     19,
     8
    ],
-   "parent": "avant_bras_avant"
+   "parent": "avant_bras_avant",
+   "provisoire": true
+  },
+  "yeux_fermes": {
+   "fichier": "yeux_fermes.png",
+   "pose": [
+    132,
+    51
+   ],
+   "pivot": [
+    27,
+    9
+   ],
+   "parent": "tete"
+  },
+  "yeux_fermes_face": {
+   "fichier": "yeux_fermes_face.png",
+   "pose": [
+    137,
+    51
+   ],
+   "pivot": [
+    33,
+    9
+   ],
+   "parent": "tete_face"
   }
  },
  "_doc": "Généré par cA1/pied/decouper_pied.py (contrat v1). Coordonnées en px source (x2). Pièces marquées provisoire à remplacer.",
  "ombre": {
   "fichier": "ombre_contact.png",
   "pose": [
-   68,
-   458
+   67,
+   461
   ]
  }
 }
