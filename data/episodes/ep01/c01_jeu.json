@@ -584,7 +584,7 @@
         "image": "10_insert_gravure.png",
         "couleur_entree": "#1A120C",
         "entree_s": 0.4,
-        "tenue_s": 3.2,
+        "jusqu_a_ligne": 2,
         "sortie_s": 0.6
       },
       "_note": "LD 03/12 (concordance n° 2) : insert plein cadre de TP4, les mains d'Ilse qui gravent la plaque au poinçon, sur la première réplique. Tant que l'image n'est pas livrée, le moteur l'ignore (avertissement seul)."
@@ -596,7 +596,7 @@
         "image": "10_insert_gravure.png",
         "couleur_entree": "#1A120C",
         "entree_s": 0.4,
-        "tenue_s": 2.6,
+        "jusqu_a_ligne": 2,
         "sortie_s": 0.6,
         "apres_ligne": 3
       },
@@ -609,7 +609,7 @@
         "image": "10_insert_gravure.png",
         "couleur_entree": "#1A120C",
         "entree_s": 0.4,
-        "tenue_s": 2.6,
+        "jusqu_a_ligne": 2,
         "sortie_s": 0.6
       },
       "_note": "LD 03/12 (n° 3) : même insert sur « Il la regarde graver un nom de plus. »"

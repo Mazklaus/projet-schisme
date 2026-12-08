@@ -209,6 +209,9 @@ func ligne() -> void:
 func couper() -> void:
 	_coupe = true
 	_en_attente.clear()
+	for a in _sorties_ligne:
+		a[1].call()
+	_sorties_ligne.clear()
 	for em in _emetteurs():
 		em.set_meta("arrete", true)
 	for nom in _boucles.keys():
@@ -1033,8 +1036,10 @@ void fragment() {
 ##    "clignement": ["20_paupiere_mi.png", "21_paupiere_fermee.png"], "clignement_s": 0.7,
 ##    "couleur_entree": "#FFE8C0", "entree_s": 0.35, "tenue_s": 1.4, "sortie_s": 0.6}
 ## « sous_texte »: true : sous la boîte de dialogue (inserts peints pour porter le texte).
-## « jusqu_a_ligne »: N : l'insert tient jusqu'à la N-ième réplique affichée depuis son entrée
-## (1 = la réplique qu'il porte, 2 = la suivante), puis sort ; « tenue_s » est alors ignorée.
+## « jusqu_a_ligne »: N : l'insert tient jusqu'à la N-ième réplique, en comptant pour 1 celle
+## qu'il porte (la réplique affichée s'il entre en cours de nœud par apres_ligne ou debut_s, sinon
+## la première du nœud) : 2 = il sort à la réplique suivante. « tenue_s » est alors ignorée. Il sort
+## aussi au début du fondu d'un changement de décor (couper()). Règle DA 08/12 pour les inserts.
 ## Il ne déborde plus sur la réplique d'après si le joueur lit vite (DA 08/12, insert ramassée).
 func _plein_ecran(e: Dictionary) -> void:
 	var dossier := String(e.get("dossier", ""))
@@ -1101,7 +1106,9 @@ func _plein_ecran(e: Dictionary) -> void:
 			var ts := couche.create_tween()
 			ts.tween_property(image, "modulate:a", 0.0, sortie)
 			ts.tween_callback(couche.queue_free)
-		_sorties_ligne.append([_lignes_total + maxi(int(e.jusqu_a_ligne), 1), sortir])
+		# Entré en cours de nœud, il porte la réplique déjà affichée (comptée dans _lignes_total).
+		var portee := _lignes_total + (0 if lignes > 0 else 1)
+		_sorties_ligne.append([portee + maxi(int(e.jusqu_a_ligne), 1) - 1, sortir])
 		return
 	else:
 		t.tween_interval(tenue)
