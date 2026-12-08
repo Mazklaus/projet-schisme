@@ -598,6 +598,14 @@
         "tete": 14
       }
     },
+    "assis_sol": {
+      "_doc": "Posture : assis par terre (Dremm, c03 quartiers_civils, dremm_sefa). Sans pose image livrée, le rig garde la posture « assis » (bassin descendu) ; avec la pose image du même nom (CA1 03/12), c'est elle qui s'affiche.",
+      "duree": 1.4,
+      "son": "fin",
+      "tenir": true,
+      "bassin_y": 70,
+      "os": {"cuisse_avant": -88, "jambe_avant": 88, "pied_avant": 0, "cuisse_arriere": -84, "jambe_arriere": 84, "pied_arriere": 0, "torse": -4, "tete": 3}
+    },
     "peindre": {
       "_doc": "Repeindre l'épaulière d'un frère (Vaskar, ép. 2 ch. 6, ateliers_frere) : main à hauteur d'épaule, pinceau A11 tenu comme un stylo, pointe vers le haut et l'avant ; petits coups appliqués du poignet. Tenu jusqu'au changement de zone. Astartes : bras tendu arrière (le seul qui passe devant le torse en trois-quarts), levé.",
       "duree": 2.0,

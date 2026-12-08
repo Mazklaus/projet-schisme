@@ -112,6 +112,7 @@
             915,
             840
           ],
+          "posture": "assis_sol",
           "_point": "LD 03/12 (point retenu par la DA, test v3 de CA1) : assis par terre à gauche de la table de Sefa, la jambe allongée ne passe pas devant la chaise de Sefa ; s'il croise le peintre, Dremm passe devant (plus près). Geste assis_sol (sprite CA1 v3, sol_px 331.5, 808.2) à brancher par Gameplay après validation. Ancien point (1060, 905) du 30/11.",
           "regard": "d"
         }
