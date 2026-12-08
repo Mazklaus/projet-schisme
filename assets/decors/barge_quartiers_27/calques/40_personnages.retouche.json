@@ -32,6 +32,18 @@
     "identite_force": 0.6,
     "graines": "93"
   },
-  "statut": "essai",
-  "note": "passer statut a 'fige' quand la DA a choisi et le GD valide"
+  "statut": "validé DA (v4c) 08/12",
+  "note": "passer statut a 'fige' quand la DA a choisi et le GD valide",
+  "force": 0.68,
+  "profondeur": "passes _prof des rendus CA1 (cA1/scenes_5b/barge_quartiers_27/)",
+  "v4c": {
+    "date": "2026-12-08",
+    "auteur": "TP4",
+    "chaine": "v4c figée (cA1/astartes_5b/fige/v4c/peindre_5b.py, graine 13, IDENTITE=aucune ; seuil relatif TP4 pour les rendus sombres)",
+    "figures": "9 armures vides (z36, z30, z24, z21, d_z21, d_z15, d_z12, z9, z6) et 2 frères attablés (casqué, tête nue)",
+    "methode": "lumière et formes du rendu CA1 éclairé en scène ; matière = détail local de la peinture v4c (rapport au flou 3 px) ; os 37°, sat 0,15 (0,24 dans la lumière de la lampe) ; valeur calée sur le p90 de chaque figure validée ; p99 <= 0,56",
+    "retouches": "z6 : casque retiré du col (DA 08/12 : aucune tête ni casque lisible dans le col), gorgerin prolongé ; tête du frère tête nue = tête validée 01/12 (peinte, non photo) ; planche de couchette recollée devant z9 ; restes de l'ancienne version hors silhouettes effacés ; cheminées de sac de z6 et z9 abaissées sous la ligne du sac (DA 08/12, cheminees.py) ; haut du sac de z6 abaissé sous la ligne des épaulières (liseré moteur orange côté lampe sur l'encoche)",
+    "outils": "chaine-images/retouche/figures_scene_5b/barge_quartiers_27/_controle/v4c_tp4/",
+    "mesures": "_controle/v4c_tp4/40_personnages_mesures.json"
+  }
 }
