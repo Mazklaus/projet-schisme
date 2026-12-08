@@ -110,7 +110,8 @@
     "rim_teinte": 1.0,
     "pic": 0.35,
     "lisere_lumiere": 0.3,
-    "note": "DA 02/12 (fini du codicier) : le rig de Vaskar sortait lisse et clair. Accord de salle sombre comme le briefing (0,8 vers #D8C4A0, valeur ×0,8, sat ≤ 0,28) et liseré chaud côté lampe du pupitre (clé du décor en 1382, 618), rien côté étagères. Mesure : valeur p90 0,20 → 0,13 (frère peint du calque 40 : 0,18)."
+    "note": "DA 02/12 (fini du codicier) : le rig de Vaskar sortait lisse et clair. Accord de salle sombre comme le briefing (0,8 vers #D8C4A0, valeur ×0,8, sat ≤ 0,28) et liseré chaud côté lampe du pupitre (clé du décor en 1382, 618), rien côté étagères. Mesure : valeur p90 0,20 → 0,13 (frère peint du calque 40 : 0,18). DA 08/12 (Vaskar v4c) : tete_releve 0, le relevé gris de la tête côté lampe faisait un visage pâle et froid.",
+    "tete_releve": 0.0
   },
   "ullanor_bivouac": {
     "accord": 0.85,
