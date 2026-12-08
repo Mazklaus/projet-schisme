@@ -805,7 +805,18 @@ def indicateurs(r):
     anime = round(100 * sum(1 for x in sp if x["etat"] == "animé") / len(sp)) if sp else 0
     fin = r.get("finition", [])
     fini = round(100 * sum(1 for x in fin if "fini" in str(x["statut"]).lower()) / len(fin)) if fin else 0
-    return {"peint": peint, "peint_ancien": ancien, "anime": anime, "fini": fini, "scenes": ns, "points": points_ouverts(r)}
+    return {"peint": peint, "peint_ancien": ancien, "anime": anime, "fini": fini, "scenes": ns, "points": points_ouverts(r),
+            "decor_fini": len(decors_finis(r)), "decors": len(fin)}
+
+
+def decor_fini(statut):
+    """Statut posé « fini » par le Lead (GD 08/12) : le mot fini en tête du statut, seul ou suivi d'un
+    espace ou d'une parenthèse. « fini_sans_peindre_plan » et « essai (…, fini_sans_peindre_plan) » n'en sont pas."""
+    return re.match(r"\s*fini(?![\w])", str(statut or ""), re.I) is not None
+
+
+def decors_finis(r):
+    return sorted(x["decor"] for x in r.get("finition", []) if decor_fini(x.get("statut")))
 
 
 def historique(chemin, r, racine):
@@ -820,7 +831,7 @@ def historique(chemin, r, racine):
     i = indicateurs(r)
     ligne = {"date": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"), "commit": commit, "peint": i["peint"],
              "anime": i["anime"], "fini": i["fini"], "scenes": i["scenes"], "points_ouverts": i["points"],
-             "peint_ancien": i["peint_ancien"]}
+             "peint_ancien": i["peint_ancien"], "decor_fini": i["decor_fini"]}
     lignes = []
     if os.path.isfile(chemin):
         with open(chemin, encoding="utf-8") as f:
@@ -863,15 +874,17 @@ def rapport_md(r):
     i = indicateurs(r)
     L += [f"**Thermomètre** : {i['peint']} % peint, {i['anime']} % des personnages en plan large animés, "
           f"{i['fini']} % des décors finis. (Ancienne mesure, fiches seules : {i['peint_ancien']} % peint.)", "",
+          f"**Décors au statut fini** (posé par le Lead, mot « fini » en tête du statut) : {i['decor_fini']} sur "
+          f"{i['decors']}" + (" : " + ", ".join(f"`{d}`" for d in decors_finis(r)) if decors_finis(r) else "") + ".", "",
           f"*Peint = retouche appliquée à force ≥ {FORCE_MIN:.2f} (méthode A : fiche complète avec force, profondeur et base_blender) et zone du calque hors aplats sur la capture en jeu "
           f"(seuil {SEUIL_STYLE:.2f}, étalonné sur Ullanor et la galerie de la barge)"
           + ("" if CAPTURES else " ; sans build de captures, seule la retouche est vérifiée") + ".*", ""]
     if r.get("historique"):
-        L += ["| Date | Commit | Peint | Peint (ancienne mesure) | Animé | Fini | Points ouverts |",
-              "|---|---|---|---|---|---|---|"]
+        L += ["| Date | Commit | Peint | Peint (ancienne mesure) | Animé | Fini | Décors finis | Points ouverts |",
+              "|---|---|---|---|---|---|---|---|"]
         for h in r["historique"][-15:]:
             L.append(f"| {h['date']} | {h['commit']} | {h['peint']} % | {h.get('peint_ancien') or h['peint']} % | "
-                     f"{h['anime']} % | {h['fini']} % | {h['points_ouverts']} |")
+                     f"{h['anime']} % | {h['fini']} % | {h.get('decor_fini') or '–'} | {h['points_ouverts']} |")
         L.append("")
     refus = [(f["decor"], f["refuses"]) for f in r.get("finition", []) if f.get("refuses")]
     if refus:
