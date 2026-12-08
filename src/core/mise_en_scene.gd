@@ -81,6 +81,10 @@ var _coupe := false
 ## Boucles de particules partagées : une seule par nom de son dans le décor ; nom -> [lecteur, n].
 var _boucles: Dictionary = {}
 var _en_attente: Array = []  # [N, Callable] : déclenchés à la N-ième réplique du nœud
+## Répliques comptées depuis le début du chapitre (jamais remis à zéro, contrairement à « lignes »).
+var _lignes_total := 0
+## [N, Callable] : sorties des pleins écrans « jusqu_a_ligne », au N-ième total de répliques.
+var _sorties_ligne: Array = []
 var _effets: Array[Node] = []
 var _tirs: Array[Node2D] = []
 var _tweens_calques: Array[Tween] = []
@@ -183,6 +187,14 @@ func plan(nom: String) -> void:
 ## Une réplique de plus dans le nœud : lance ce qui attendait cette ligne.
 func ligne() -> void:
 	lignes += 1
+	_lignes_total += 1
+	var gardees: Array = []
+	for a in _sorties_ligne:
+		if _lignes_total >= int(a[0]):
+			a[1].call()
+		else:
+			gardees.append(a)
+	_sorties_ligne = gardees
 	var restants: Array = []
 	for a in _en_attente:
 		if lignes >= int(a[0]):
@@ -197,6 +209,9 @@ func ligne() -> void:
 func couper() -> void:
 	_coupe = true
 	_en_attente.clear()
+	for a in _sorties_ligne:
+		a[1].call()
+	_sorties_ligne.clear()
 	for em in _emetteurs():
 		em.set_meta("arrete", true)
 	for nom in _boucles.keys():
@@ -1021,6 +1036,11 @@ void fragment() {
 ##    "clignement": ["20_paupiere_mi.png", "21_paupiere_fermee.png"], "clignement_s": 0.7,
 ##    "couleur_entree": "#FFE8C0", "entree_s": 0.35, "tenue_s": 1.4, "sortie_s": 0.6}
 ## « sous_texte »: true : sous la boîte de dialogue (inserts peints pour porter le texte).
+## « jusqu_a_ligne »: N : l'insert sort à la N-ième réplique du nœud (même compte que
+## « apres_ligne » et que les éclairs), même si le nœud a changé entre-temps ; « tenue_s » est alors
+## ignorée. Il sort aussi au début du fondu d'un changement de décor (couper()). Règle DA 08/12 :
+## un insert sous texte sort à la réplique qui suit celle qu'il porte.
+## Il ne déborde plus sur la réplique d'après si le joueur lit vite (DA 08/12, insert ramassée).
 func _plein_ecran(e: Dictionary) -> void:
 	var dossier := String(e.get("dossier", ""))
 	var chemin := dossier.path_join(String(e.get("image", "")))
@@ -1076,6 +1096,19 @@ func _plein_ecran(e: Dictionary) -> void:
 		t.tween_interval(0.05)
 		t.tween_callback(func(): paupieres[0].visible = false)
 		t.tween_interval(maxf(tenue - avant - 0.16, 0.0))
+	elif e.has("jusqu_a_ligne"):
+		var sortir := func():
+			if not is_instance_valid(couche):
+				return
+			if t.is_valid():
+				t.kill()
+			fond.visible = false
+			var ts := couche.create_tween()
+			ts.tween_property(image, "modulate:a", 0.0, sortie)
+			ts.tween_callback(couche.queue_free)
+		# N-ième réplique du nœud, reportée sur le compte total (qui survit au changement de nœud).
+		_sorties_ligne.append([_lignes_total - lignes + maxi(int(e.jusqu_a_ligne), lignes + 1), sortir])
+		return
 	else:
 		t.tween_interval(tenue)
 	t.tween_property(image, "modulate:a", 0.0, sortie)

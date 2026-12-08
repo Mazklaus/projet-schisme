@@ -505,7 +505,7 @@
         "image": "10_insert_gravure.png",
         "couleur_entree": "#1A120C",
         "entree_s": 0.4,
-        "tenue_s": 3.2,
+        "jusqu_a_ligne": 2,
         "sortie_s": 0.6
       },
       "_note": "LD 03/12 (concordance n° 2) : insert plein cadre de TP4, les mains d'Ilse qui gravent la plaque au poinçon, sur la première réplique. Tant que l'image n'est pas livrée, le moteur l'ignore (avertissement seul)."
@@ -517,7 +517,7 @@
         "image": "10_insert_gravure.png",
         "couleur_entree": "#1A120C",
         "entree_s": 0.4,
-        "tenue_s": 2.6,
+        "jusqu_a_ligne": 4,
         "sortie_s": 0.6,
         "apres_ligne": 3
       },
@@ -530,7 +530,7 @@
         "image": "10_insert_gravure.png",
         "couleur_entree": "#1A120C",
         "entree_s": 0.4,
-        "tenue_s": 2.6,
+        "jusqu_a_ligne": 2,
         "sortie_s": 0.6
       },
       "_note": "LD 03/12 (n° 3) : même insert sur « Il la regarde graver un nom de plus. »"
@@ -542,9 +542,10 @@
         "image": "20_insert_ramassee.png",
         "couleur_entree": "#2A1E18",
         "entree_s": 0.4,
-        "tenue_s": 3.0,
-        "sortie_s": 0.6
+        "jusqu_a_ligne": 2,
+        "sortie_s": 0.3
       },
+      "_point": "LD 08/12 (DA) : l'insert tombait sous « Un vaisseau d'or part vers Terra… » (tenue fixe de 3 s, le joueur lit plus vite). Il tient maintenant jusqu'à la réplique suivante et sort en 0,3 s sur le plan des flottes.",
       "_note": "LD 03/12 (concordance n° 5) : la poutre n'est pas dans ullanor_aube et une main au loin ne se lirait pas : insert plein cadre de TP4 (une main ramasse la plaque dans les gravats, sous la poutre, à l'aube) sur la réplique « Au loin, sous la poutre… ».",
       "masquer": [
         "45_ilse"
