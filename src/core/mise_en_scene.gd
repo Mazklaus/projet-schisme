@@ -607,7 +607,9 @@ func _tirer(e: Dictionary, bouche: PointLight2D) -> void:
 			l.texture = _texture_bords_doux()
 			l.texture_mode = Line2D.LINE_TEXTURE_STRETCH
 			l.width_curve = _courbe_laser()
-			l.gradient = _gradient_laser()
+		coeur.gradient = _gradient_laser()
+		# Le halo s'éteint aussi devant la tête : sinon son quad finit en bord droit (DA 08/12).
+		halo.gradient = _gradient_halo_laser()
 	trace.visible = true
 	trace.modulate.a = 1.0
 	var longueur := 160.0 if bolter else LONGUEUR_LASER
@@ -689,6 +691,16 @@ static func _gradient_laser() -> Gradient:
 		_degrade_laser.colors = PackedColorArray([Color(1, 1, 1, 0), Color(1, 1, 1, 0.25), Color(1, 1, 1, 0.85), Color.WHITE])
 		_degrade_laser.offsets = PackedFloat32Array([0.0, 0.45, 0.85, 1.0])
 	return _degrade_laser
+
+
+## Halo du laser : nul aux deux bouts (traîne et devant la tête), plein juste derrière la tête.
+static var _degrade_halo: Gradient
+static func _gradient_halo_laser() -> Gradient:
+	if _degrade_halo == null:
+		_degrade_halo = Gradient.new()
+		_degrade_halo.colors = PackedColorArray([Color(1, 1, 1, 0), Color(1, 1, 1, 0.35), Color.WHITE, Color(1, 1, 1, 0)])
+		_degrade_halo.offsets = PackedFloat32Array([0.0, 0.5, 0.82, 1.0])
+	return _degrade_halo
 
 
 ## Laser : largeur presque constante (pas de fuseau), tête à peine arrondie.
