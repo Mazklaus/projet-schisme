@@ -1,0 +1,13 @@
+{
+ "methode": "A",
+ "sortie": "episode-01/ullanor_aube/calques/45_ilse.png (+4k)",
+ "force": 0.55,
+ "controle": 0.6,
+ "graine": 13,
+ "profondeur": "cA1/pied/ilse_assise/graver_assise_v3b/rendu/complet_prof.png",
+ "base_blender": "cA1/pied/ilse_assise/soldat_assise.py (rendu graver_assise_v3b)",
+ "peinture": "cA1/pied/ilse_assise/peint/v6_graver_assise_rgb.retouche.json puis v3c (valeur de la plaque, poser_fesses, ombres) : pose_graver_assise_sans_mur.png, validée DA 03/12 (écharpe 10h41)",
+ "integration": "TP3 08/12 : eclairer.py (contre-jour du soleil rasant à gauche (240, 612), #FFC9A0 : valeurs x0,82 vers le sol de la voie, ombre propre côté spectateur, liseré chaud sur les bords tournés vers le soleil), poser.py (caméra 1,70 m, horizon 620 : 146 px/m au sol y 868, une personne debout de 1,70 m y fait 248 px ; échelle 0,352 en 1080, 0,705 en 4k ; point (330, 868) sur la bande de terre devant la foule, au-dessus du cordon de crânes : plus bas que le point du LD (585, 790), où elle paraissait plus grande que les Astartes du dernier rang juste derrière elle ; ombre de contact et ombre longue vers la droite). Outils : chaine-images/retouche/ilse_aube_0812/outils/",
+ "essais_refuses": "repasse à force 0,65 (graines 13, 8, 5, 21 ; chaine-images/retouche/ilse_aube_0812/essais_065/) : la diffusion perd l'écharpe, la plaque ou le casque, ou invente une armure et des insignes ; la base peinte de CA1 est gardée",
+ "statut": "à valider DA (commande GD 08/12, concordance c01_101)"
+}
