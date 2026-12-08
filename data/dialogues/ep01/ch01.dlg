@@ -81,6 +81,8 @@ DREMM (enfant): Et on montera ensemble.
 @titre 4 Ullanor. 000.M31.
 @attendre 2.5
 @musique ullanor_triomphe 0.5
+// Krenn (1250, 880) est coupé par le bord du cadre en 1b, 1c et 1g : on l'efface, puis on le rend pour 1e (LD, DA et GD 08/12).
+@fondu Ullanor/Monde/krenn 0 0.6
 @plan 1b
 @ambiance ullanor_vent 0.1
 @echelle Ullanor/Calque_10_fond/Empereur 1 1 1.5
@@ -99,6 +101,7 @@ DREMM (enfant): Et on montera ensemble.
 @attendre 3
 @musique ullanor_attente 4
 // 1e : le rang des Luna Wolves, panoramique jusqu'à Vaskar.
+@fondu Ullanor/Monde/krenn 1 0
 @plan 1e
 FRÈRE: Il rentre sur Terra. Ils le disent tous.
 // 1f : gros plan sur Vaskar, qui regarde la citadelle vide. Fondu dans le jeu.
