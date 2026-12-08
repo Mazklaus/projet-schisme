@@ -517,7 +517,7 @@
         "image": "10_insert_gravure.png",
         "couleur_entree": "#1A120C",
         "entree_s": 0.4,
-        "jusqu_a_ligne": 2,
+        "jusqu_a_ligne": 4,
         "sortie_s": 0.6,
         "apres_ligne": 3
       },
