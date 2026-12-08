@@ -47,6 +47,14 @@
      815,
      922
     ]
+   },
+   "krenn": {
+    "nom": "krenn",
+    "position": [
+     1404,
+     740
+    ],
+    "_note": "LD 02/12 : Krenn au bout de la table (gabarit d'un frère, composition 02 §1.2) ; croiser_bras dans poi_dremm_briefing"
    }
   },
   "_points": "Playtest GD 02/12 : obligatoire replacé au bout du chemin (règle §2 des synthèses), sinon les points au-delà sont perdus quand il lance la suite."
@@ -160,5 +168,132 @@
    }
   },
   "_points": "Playtest GD 02/12 : obligatoire replacé au bout du chemin (règle §2 des synthèses), sinon les points au-delà sont perdus quand il lance la suite."
+ },
+ "mises_en_scene": {
+  "ralliement": {
+   "figures": [
+    {
+     "id": "vaskar",
+     "perso": "vaskar",
+     "de": [
+      600,
+      925
+     ],
+     "vue": "dos",
+     "regard": "d",
+     "_point": "LD 02/12 : de dos, face à la baie (composition 02 §1.1)"
+    },
+    {
+     "id": "krenn",
+     "perso": "krenn",
+     "de": [
+      820,
+      910
+     ],
+     "_point": "LD 02/12 : devant la verrière, regard à droite vers la baie ; tete_levee sur « La maison »"
+    },
+    {
+     "id": "dremm",
+     "perso": "dremm",
+     "de": [
+      1066,
+      915
+     ],
+     "regard": "gauche",
+     "_point": "LD 02/12 : adossé au meneau comme à galerie_fin de l'ép. 1, tourné vers ses frères"
+    }
+   ]
+  },
+  "tour": {
+   "_note": "LD 03/12, ciné 1.5 « la tour et la chute » (fiche 03). Coordonnées dans le plan de référence (palais à 57 m) : un point T du calque de la tour (175 m, parallaxe 0,326) se reporte par P = T + (c − (960, 540)) × 0,674, c étant le centre de la caméra du plan où la figure se voit : tour_loin finit en (800, 320), horus_loin est en (383, −404). Maquette faux_empereur (LD) en attendant A1 de CA2 ; « disparait_s » demande #365. Le .dlg passe à horus_loin vers 9 s (tour_loin 3,5 s + @attendre 5,5, demande GD) : la chute tient entre 3,6 et 7,6 s, la fumée se lit avant la coupe.",
+   "etat_decor": [
+    {
+     "etat": "eclair",
+     "duree_s": 0.08,
+     "debut_s": 2.5,
+     "son": "e2_tir_unique"
+    },
+    {
+     "etat": "assaut",
+     "duree_s": 0.35,
+     "debut_s": 2.62,
+     "_note": "DA 03/12 : flash bref (2-3 images) puis retour rapide, le ciel ne reste pas blanc"
+    }
+   ],
+   "eclairs": [
+    {
+     "position_px": [
+      664,
+      22
+     ],
+     "couleur": "#FFFFFF",
+     "energie": 0.5,
+     "depuis": 1.0,
+     "duree": 0.15,
+     "debut_s": 2.5
+    }
+   ],
+   "figures": [
+    {
+     "id": "horus_tour",
+     "perso": "horus_maquette",
+     "de": [
+      664,
+      35
+     ],
+     "debut_s": 2.7,
+     "_point": "sommet de la tour (772, 205 dans le calque), révélé après l'éclair"
+    },
+    {
+     "id": "faux_empereur",
+     "perso": "faux_empereur",
+     "chemin": [
+      [
+       667,
+       40
+      ],
+      [
+       677,
+       152
+      ],
+      [
+       692,
+       272
+      ]
+     ],
+     "duree": 4.0,
+     "courbe": "entree",
+     "rotation_deg": 90,
+     "debut_s": 3.6,
+     "son": "e2_chute_cape",
+     "_point": "chute le long de la tour, (775, 200) → (800, 420) dans le calque ; finit dans la fumée de la ville ; s'efface dans la fumée au bout du chemin (disparait_s, Lead #365)",
+     "disparait_s": 0.4
+    },
+    {
+     "id": "horus_proche",
+     "perso": "horus_maquette",
+     "de": [
+      383,
+      -459
+     ],
+     "debut_s": 7.0,
+     "_point": "le même Horus vu dans horus_loin : le sommet (772, 205) reporté pour la caméra (383, −404)"
+    }
+   ],
+   "particules": [
+    {
+     "type": "fumee",
+     "zone_px": [
+      650,
+      240,
+      90,
+      60
+     ],
+     "densite": 0.6,
+     "debut_s": 7.3,
+     "duree": 4.0
+    }
+   ]
+  }
  }
 }

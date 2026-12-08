@@ -158,5 +158,29 @@
     ]
    }
   }
+ },
+ "mises_en_scene": {
+  "corps_principal": {
+   "figures": [
+    {
+     "id": "sefa",
+     "perso": "sefa",
+     "de": [
+      1330,
+      830
+     ],
+     "_point": "LD 02/12 : à la rambarde, regard à droite vers la baie (composition 02 §2.1)"
+    },
+    {
+     "id": "vaskar",
+     "perso": "vaskar",
+     "de": [
+      1180,
+      870
+     ],
+     "_point": "LD 02/12 : arrêté à gauche de Sefa, il la regarde à droite"
+    }
+   ]
+  }
  }
 }
