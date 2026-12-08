@@ -310,6 +310,26 @@
    "px_par_m": 400,
    "fondu_s": 0.35,
    "_doc": "CA1 03/12 : même pose et même cadre que accroupi, tête levée vers les géants (« Une soldate lève la tête. Un poinçon à la ceinture. ») : fondu image -> image."
+  },
+  "graver_assise": {
+   "fichier": "pose_graver_assise.png",
+   "sol_px": [
+    184.7,
+    483.0
+   ],
+   "px_par_m": 400,
+   "fondu_s": 0.35,
+   "_doc": "CA1 03/12 v3c : Ilse assise par terre contre le pied du mur, avant-bras droit dans une écharpe de toile écrue fine qui suit l avant-bras (main dégagée devant la poitrine), petit nœud au coude, sangle autour du cou ; la main gauche tient le poinçon en poing (manche de bois), pointe sur une plaque rectangulaire de métal gris-laiton terni aux coins cassés (reflet chaud au bord haut, ombre portée sur le genou) couchée en biais sur son genou relevé ; trois-quarts face droite (ROT 50), tête baissée. Ombres sol + mur (mur à gauche de l écran). c05 poi_ilse_grave_scene. Jamais de miroir."
+  },
+  "graver_assise_sans_mur": {
+   "fichier": "pose_graver_assise_sans_mur.png",
+   "sol_px": [
+    184.7,
+    483.0
+   ],
+   "px_par_m": 400,
+   "fondu_s": 0.35,
+   "_doc": "Même image, ombre de sol seule : c01 aube_plaque_lointaine."
   }
  }
 }
