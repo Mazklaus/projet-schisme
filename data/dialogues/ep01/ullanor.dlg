@@ -112,7 +112,6 @@ DREMM (vox): Rassemblement. Le Maître de Guerre parle. Maintenant.
 // 5a : le silence de la plaine.
 @musique stop 2
 @ambiance ullanor_vent 2
-@montrer Ullanor/Calque_40_horus
 -> fin_5a_sauvee [si choix_ep01_ullanor == 1]
 // 5a (auxiliaires, obéi) : Vaskar est à sa place ; Dremm hoche la tête une fois.
 @plan 5a_rang
