@@ -206,7 +206,12 @@
       "eclaire": true,
       "derriere_figures": true,
       "distance_m": 7.0,
-      "methode_a": "TP4 : le milicien sous un drap au même endroit (retombée, ligne 21 « des corps sous des draps », LD 02/12)"
+      "methode_a": "TP4 : le milicien sous un drap au même endroit (retombée, ligne 21 « des corps sous des draps », LD 02/12)",
+      "position": [
+        835,
+        795
+      ],
+      "_rognage": "Lead 08/12 : calque rogné à sa zone utile (350x210 en 835, 795) pour le budget de textures ; originaux plein cadre dans avant_rognage_2026-12-08/, la 4k n'est pas rognée"
     },
     {
       "fichier": "calques/36_retombee.png",
@@ -218,7 +223,12 @@
       "derriere_figures": true,
       "distance_m": 5.8,
       "fiche": "calques/36_retombee.retouche.json",
-      "methode_a": "TP4 : la retombée (GD n° 21-22, LD 03/12) : trois corps sous des draps au pied de la maison de gauche, un quatrième contre le mur de droite, et des civils assis sous des couvertures en deux petits groupes (une mère et deux enfants), têtes baissées"
+      "methode_a": "TP4 : la retombée (GD n° 21-22, LD 03/12) : trois corps sous des draps au pied de la maison de gauche, un quatrième contre le mur de droite, et des civils assis sous des couvertures en deux petits groupes (une mère et deux enfants), têtes baissées",
+      "position": [
+        0,
+        696
+      ],
+      "_rognage": "Lead 08/12 : calque rogné à sa zone utile (1036x309 en 0, 696) pour le budget de textures ; originaux plein cadre dans avant_rognage_2026-12-08/, la 4k n'est pas rognée"
     },
     {
       "fichier": "calques/37_brume.png",
