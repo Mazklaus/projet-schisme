@@ -147,3 +147,21 @@ func test_chemin_avec_courbe_et_rotation() -> void:
 	assert_almost_eq(centre_ecran.distance_to(attendu), 0.0, 0.5, "le centre suit le chemin")
 	Jeu.etat = sauve[0]
 	Catalogue.episodes = sauve[1]
+
+
+func test_disparait_s_retire_la_figure_au_bout_du_chemin() -> void:
+	# LD (chute de la ciné 1.5, ép. 2) : le faux Empereur (sprite) s'efface au bout de sa chute.
+	var sauve: Array = [Jeu.etat.duplicate(true), Catalogue.episodes.duplicate(true)]
+	var ch := await _chapitre()
+	var d := ch.decor_par_id(ch.decor_courant)
+	var n := ch.poser_figures_de_plan([{"id": "chute_fin", "perso": "empereur",
+		"chemin": [[790, 180], [830, 560]], "duree": 0.2, "disparait_s": 0.2}], d)
+	assert_eq(n, 1)
+	var f: Node2D = ch.props.chute_fin
+	await wait_seconds(0.3)
+	assert_true(is_instance_valid(f) and f.modulate.a < 1.0, "en fondu après le chemin")
+	await wait_seconds(0.3)
+	assert_false(is_instance_valid(f), "retirée")
+	assert_false(ch.props.has("chute_fin"), "plus dans les props")
+	Jeu.etat = sauve[0]
+	Catalogue.episodes = sauve[1]
