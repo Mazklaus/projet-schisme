@@ -498,8 +498,8 @@
    "calques/50_toit_en_retard.retouche.json": "75c9751d1065169b04eff45891cda46d",
    "calques/50_toit_normal.png": "040c1861a05a83eea3b5cb96969b7ae5",
    "calques/51_lisere.png": "dcf6af65d8282bfb1d86e8b9e0242072",
-   "calques/52_frere_porteur_vox.png": "b81a3dde42746600566f49cc0d2c4ce0",
-   "calques/52_frere_porteur_vox.retouche.json": "9cf765fae49bd10815f388d646cfc5c8",
+   "calques/52_frere_porteur_vox.png": "72acfc0f7970c96d83c70db596eb646e",
+   "calques/52_frere_porteur_vox.retouche.json": "b8dea927454aec474e2f2b189790e97b",
    "calques/52_frere_porteur_vox_ombre.png": "bd15dee053d3ccaa2b5ccc107f223fd6",
    "calques/60_vaisseau_1_a_l_heure.png": "0c0a5546d2cc76f41f3583a10249eaaf",
    "calques/60_vaisseau_1_en_retard.png": "00e451bfdc8e7064fbc660f87d77b4c3",
@@ -519,8 +519,8 @@
    "calques/60_vaisseaux_en_retard.retouche.json": "ef6fc3b63316b3b2034bde15d28c362d",
    "calques/70_fumees_a_l_heure.png": "2aa067afc968dc49d5d76d4ea6a51a42",
    "calques/70_fumees_en_retard.png": "3f8f12c655f7001eb9b6d63301cba9e6",
-   "calques/90_particules.png": "4bef41d1ab55ad7309f3feaf42eed720",
-   "orvane_aube.json": "9a9adf2075f0986d6bd247e8772f8803"
+   "calques/90_particules.png": "14c57016c803767a3a5736fe12547e40",
+   "orvane_aube.json": "f45493bb3910faaf18a6aa4a5b494b33"
   },
   "source": "episode-01/orvane_aube"
  },
