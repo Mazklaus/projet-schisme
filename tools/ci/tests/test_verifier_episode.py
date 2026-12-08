@@ -284,3 +284,24 @@ class TestRolesGeneriques(Base):
         restants = {x["perso"] for x in self.analyser()["sans_buste"]}
         self.assertIn("inconnu", restants)
         self.assertNotIn("frere", restants)
+
+
+class DecorFini(unittest.TestCase):
+    """Colonne decor_fini du tableau (GD 08/12) : statut posé « fini » par le Lead, pas les essais."""
+
+    def test_statuts(self):
+        for st in ("fini", "Fini", "fini (accord GD 30/11)", " fini, validé DA", "decor_fini",
+                   "decor_fini (figures v4c manquantes)", "décor_fini"):
+            self.assertTrue(ve.decor_fini(st), st)
+        for st in ("fini_sans_peindre_plan", "essai (méthode A, fini_sans_peindre_plan)", "pret_jeu", "", "decor_fini_v2", "essai decor_fini",
+                   None, "validé DA (v2 TP2, fini_sans_peindre_plan)", "finition en cours"):
+            self.assertFalse(ve.decor_fini(st), st)
+
+    def test_indicateurs(self):
+        r = {"scenes": [], "sprites": [], "finition": [{"decor": "b", "statut": "fini (GD)"},
+                                                        {"decor": "a", "statut": "fini_sans_peindre_plan"},
+                                                        {"decor": "c", "statut": "decor_fini"}]}
+        r.update({k: [] for k in ("absents", "incomplets", "a_importer", "sans_ambiance", "ambiances_absentes",
+                                  "sans_buste", "un_seul_cote", "chapitres_sans_dlg")})
+        i = ve.indicateurs(r)
+        self.assertEqual((i["fini"], i["decor_fini"], i["decors"]), (67, 2, 3))
