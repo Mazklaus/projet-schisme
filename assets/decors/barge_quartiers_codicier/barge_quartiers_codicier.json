@@ -158,15 +158,6 @@
       "retouche": "calques/37_mains_varo.retouche.json"
     },
     {
-      "fichier": "calques/40_personnages.png",
-      "auteur": "CA1 (rendu 5b) / TP2 (5b, 01/12)",
-      "distance_m": 6.6,
-      "contenu": "Vaskar debout dans l'embrasure, de profil, tourné vers la pièce, casque à la main côté couloir ; v2 : côté pièce en pénombre (cuite dans l'albédo), seul un reflet chaud de la lumen sur le plastron ; contact net au sol dans 40_personnages_ombre",
-      "lumiere": false,
-      "ambiance": false,
-      "note_lumiere": "01/12 Lead : la lanterne et le rebond sont peints dans le fichier (TP2, accord ambre 50 %) ; hors Light2D et hors ambiance pour que le jeu rende les valeurs du fichier (sinon p90 0,36 au lieu de 0,24)"
-    },
-    {
       "fichier": "calques/45_lampe.png",
       "auteur": "CA2 / TP2 (v2)",
       "contenu": "lumen du pupitre (globe et cage) découpé de la même 20_salle retouchée (alpha de la découpe éclairée CA2) : à poser devant les personnages qui passent derrière",
@@ -205,7 +196,8 @@
       "distance_m": 6.6,
       "contenu": "liseré froid #8FA0B0, net, sur le dos, l'arrière des jambes et l'arête des épaulières de Vaskar (lumière du couloir) ; mode ADD au-dessus de 40, PROTÉGÉ (pas de retouche TP2), à animer avec la PointLight2D du couloir",
       "retire": "01/12 Lead : liseré dessiné pour l'ancien Vaskar de profil, ne correspond plus au frère 5b (demande DA, TP2)"
-    }
+    },
+    "calques/40_personnages.png (Lead 08/12 : Vaskar peint retiré par TP4, doublon du rig vaskar/pied ; calque vidé)"
   ],
   "statut_avant_decor_fini": "essai",
   "boucles": [
