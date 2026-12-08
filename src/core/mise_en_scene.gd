@@ -357,7 +357,15 @@ func _particules(e: Dictionary) -> void:
 		g.colors = PackedColorArray([Color(1, 1, 1, 0), Color.WHITE, Color(1, 1, 1, 0)])
 		g.offsets = PackedFloat32Array([0.0, 0.2, 1.0])
 		p.color_ramp = g
-	p.color = Color(String(e.couleur)) if e.has("couleur") else pre.couleur
+	p.color = pre.couleur
+	if e.has("couleur"):
+		# Une couleur sans alpha (#RRGGBB) garde l'opacité du préréglage : une fumée « #8A8A88 »
+		# sortait opaque, en tache claire sur l'armure (retombée d'Orvane, DA 08/12).
+		var hexa := String(e.couleur).trim_prefix("#")
+		var c := Color(String(e.couleur))
+		if hexa.length() <= 6:
+			c.a = pre.couleur.a
+		p.color = c
 	p.z_index = Z_EFFETS
 	if pre.get("addition", false):
 		var m := CanvasItemMaterial.new()
