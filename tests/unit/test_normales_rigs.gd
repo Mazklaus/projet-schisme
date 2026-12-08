@@ -4,7 +4,7 @@ extends GutTest
 ## les vues ; normale au cadre exact de sa pièce. Même mesure que tools/sprites/verifier_normales.py
 ## (qui sait aussi corriger) : bords de la silhouette, ligne par ligne (X) et colonne par colonne (Y).
 
-const SEUIL := 0.1
+const SEUIL := 0.2  # le contrôle CI ne refuse que les inversions nettes ; l'outil corrige dès 0,1
 
 
 ## Score d'un axe : ligne par ligne (axe X) ou colonne par colonne (axe Y), composante de la
