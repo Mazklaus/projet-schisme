@@ -213,7 +213,7 @@
   "apercus": [
     "apercu.png"
   ],
-  "statut": "essai v2",
+  "statut": "decor_fini (GD 08/12, après relecture DA de la concordance du 08/12, partie A sur e7834f28 : décor validé, figures v4c encore à venir)",
   "sauvegarde_avant_base3d": "avant_base3d_2026-11-30/",
   "pret_jeu": true,
   "calques_retires": [
@@ -244,5 +244,6 @@
     "main": {
       "canvas_modulate": "#D2DCE0"
     }
-  }
+  },
+  "statut_avant_decor_fini": "essai v2"
 }

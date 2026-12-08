@@ -179,7 +179,7 @@
     "apercu_nuit.png",
     "apercu_aube.png"
   ],
-  "statut": "essai",
+  "statut": "decor_fini (GD 08/12, après relecture DA de la concordance du 08/12, partie A sur e7834f28 : décor validé, figures v4c encore à venir)",
   "etats_supplementaires": {
     "vs": {
       "episode": 2,
@@ -207,5 +207,6 @@
   "reserves_da": [],
   "sauvegarde_avant_v3": "avant_v3_lumens_2026-11-30/",
   "pret_jeu": true,
-  "pret_jeu_accord": "Validé DA sur capture en jeu, accord GD et autorisation de l'utilisateur, 2026-11-30 ; fini en attente des figures 5b"
+  "pret_jeu_accord": "Validé DA sur capture en jeu, accord GD et autorisation de l'utilisateur, 2026-11-30 ; fini en attente des figures 5b",
+  "statut_avant_decor_fini": "essai"
 }

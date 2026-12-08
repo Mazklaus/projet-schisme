@@ -47,6 +47,9 @@ var profil: Dictionary = PROFIL_HUMAIN.duplicate()
 ## Règle GD/DA (30/11) : un héros nommé (Dremm, Vaskar) est toujours tête nue ; seuls les frères
 ## d'un kit portent le casque (freres.json « casque », vrai par défaut). rig.json « casque_porte ».
 var casque_porte := false
+## Gorgerin peint au bas des pièces de tête (rig.json « gorgerin » : pièce -> début de la bande,
+## en part de la hauteur) : traité comme de l'armure par IntegrationFigure, pas comme de la peau.
+var gorgerin: Dictionary = {}
 var squelette: Skeleton2D
 var os: Dictionary = {}       # nom -> Bone2D
 var pieces: Dictionary = {}   # nom -> Sprite2D
@@ -242,6 +245,7 @@ func construire(d: Dictionary, dossier: String) -> void:
 	# pièces génèrent leurs mipmaps ; les enfants héritent du filtre.
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	casque_porte = bool(d.get("casque_porte", false))
+	gorgerin = d.get("gorgerin", {}) if typeof(d.get("gorgerin")) == TYPE_DICTIONARY else {}
 	var pieds := _vec(d.get("pieds", [0, 0]))
 	var P: Dictionary = d.pieces
 	_hauteur = 0.0

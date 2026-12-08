@@ -260,7 +260,8 @@
       "fichier": "calques/40_horus.png",
       "auteur": "CA1",
       "distance_m": 900,
-      "contenu": "VIDE (DA 08/12) : la silhouette provisoire d'Horus sur le dais (volume 3D non peint) est retirée, le dais reste vide. Calque transparent gardé pour les @montrer/@cacher des dialogues. Horus est montré par le gros plan 5b."
+      "contenu": "VIDE (DA 08/12) : la silhouette provisoire d'Horus sur le dais (volume 3D non peint) est retirée, le dais reste vide. Calque transparent gardé pour les @montrer/@cacher des dialogues. Horus est montré par le gros plan 5b.",
+      "figure": true
     },
     {
       "fichier": "calques/45_vaskar.png",
@@ -282,7 +283,8 @@
         ],
         "rotation_max_deg": 15,
         "plat": false
-      }
+      },
+      "figure": true
     },
     {
       "fichier": "calques/48_dremm.png",
@@ -304,7 +306,8 @@
         ],
         "rotation_max_deg": 15,
         "plat": false
-      }
+      },
+      "figure": true
     },
     {
       "fichier": "calques/50_avant_plan.png",

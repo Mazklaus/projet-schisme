@@ -102,6 +102,22 @@ func _preparer() -> void:
 		monde.add_child(sp)
 		Decor25D.accorder_sprite(sp)
 	decor.appliquer_rebond(amb.color)
+	# « mise_en_scene » : effets d'une mise en scène de fiche (particules…) joués sur le décor,
+	# par exemple {"fiche": "res://data/episodes/ep01/c04_jeu.json", "nom": "retombee_rues"}.
+	# Script chargé à l'exécution : MiseEnScene dépend de l'autoload Son, absent à la compilation.
+	var mes = _t.get("mise_en_scene")
+	if typeof(mes) == TYPE_DICTIONARY:
+		var m: Dictionary = mes
+		if mes.has("fiche"):
+			var fiche = JSON.parse_string(FileAccess.get_file_as_string(String(mes.fiche)))
+			m = fiche.get("mises_en_scene", {}).get(String(mes.nom), {})
+		var ms: Node = load("res://src/core/mise_en_scene.gd").new()
+		root.add_child(ms)
+		ms.jouer(m, decor)
+		# Les particules partent déjà pleines (pas de montée en régime sur une capture courte).
+		for n in ms.effets():
+			if n is CPUParticles2D:
+				n.preprocess = n.lifetime
 	var soleil := PostSoleil.new()
 	root.add_child(soleil)
 	soleil.suivre(decor)

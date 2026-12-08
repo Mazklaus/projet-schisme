@@ -413,7 +413,18 @@
           "anim": "hololithe",
           "_note": "DA 30/11 : le calque 45 (v3b) seul, animé par shader ; plus d'hologramme horus_holo"
         }
-      ]
+      ],
+      "plein_ecran": {
+        "dossier": "res://assets/plans/briefing_salut",
+        "image": "10_insert_salut_dremm.png",
+        "couleur_entree": "#0E1A22",
+        "sous_texte": true,
+        "apres_ligne": 2,
+        "entree_s": 0.3,
+        "tenue_s": 2.4,
+        "sortie_s": 0.5
+      },
+      "_note_insert": "LD 08/12 (GD, régie du fini) : en plan large, le salut de Dremm (@geste dremm saluer, après « Approche ») ne se lit pas. Insert serré sur le gantelet de Dremm qui frappe le plastron, lumière bleue de l'hololithe, sur la réplique suivante. Image à peindre (TP) ; tant qu'elle n'existe pas, le moteur l'ignore (avertissement seul)."
     },
     "approche": {
       "calques": [
@@ -578,35 +589,58 @@
         {
           "de": [
             [
-              600,
-              760
+              640,
+              740
             ],
             [
-              620,
-              680
+              565,
+              605
             ]
           ],
-          "vers": "joueur",
+          "vers": [
+            [
+              300,
+              600
+            ],
+            [
+              430,
+              600
+            ]
+          ],
           "type": "laser",
           "couleur": "#FF7A3A",
           "cadence_s": 0.5,
-          "dispersion_px": 260,
-          "cible_abri": true
+          "dispersion_px": 40,
+          "cible_abri": true,
+          "_note": "LD 08/12 (DA, ligne 23) : l'ennemi tient la barricade du fond de la rue, au-dessus des casques de la ligne de l'Armée (têtes vers y 675-700). Ses tirs frappent la façade gauche au-dessus de la ligne : aucun départ sur un ami, aucun trait sur une figure."
         },
         {
           "de": [
-            250,
+            [
+              820,
+              900
+            ],
             [
               300,
-              500
+              420
             ]
           ],
-          "vers": "joueur",
+          "vers": [
+            [
+              1300,
+              1450
+            ],
+            [
+              250,
+              360
+            ]
+          ],
           "type": "laser",
           "couleur": "#FF7A3A",
           "cadence_s": 1.4,
-          "dispersion_px": 260,
-          "cible_abri": true
+          "dispersion_px": 40,
+          "cible_abri": true,
+          "_note": "LD 08/12 (DA, ligne 23) : tireurs aux fenêtres du fond, côté droit ; cible fixe sur la façade droite au-dessus des fenêtres (pas le joueur) : aucun trait ne descend vers Ilse (728, 836) ni ne passe sur la tête de Vaskar au point d'Ilse."
         },
         {
           "de": [
@@ -679,10 +713,13 @@
         ],
         "vers": [
           [
-            600,
+            620,
             760
           ],
-          640
+          [
+            565,
+            605
+          ]
         ],
         "cadence_s": 0.9,
         "eclair_bouche": true,
@@ -703,10 +740,10 @@
         {
           "type": "braises",
           "zone_px": [
-            600,
-            600,
-            160,
-            80
+            620,
+            555,
+            140,
+            55
           ],
           "densite": 0.3
         }
@@ -715,8 +752,8 @@
         {
           "debut_s": 20,
           "position_px": [
-            680,
-            660
+            690,
+            590
           ],
           "couleur": "#FFC870",
           "energie": 2.5,
@@ -725,8 +762,8 @@
         {
           "debut_s": 70,
           "position_px": [
-            680,
-            660
+            690,
+            590
           ],
           "couleur": "#FFC870",
           "energie": 2.5,
@@ -735,8 +772,8 @@
         {
           "debut_s": 120,
           "position_px": [
-            680,
-            660
+            690,
+            590
           ],
           "couleur": "#FFC870",
           "energie": 2.5,
@@ -1480,7 +1517,9 @@
           "apres_ligne": 2,
           "son": "hololithe_eteint"
         }
-      ]
+      ],
+      "boite": "haut",
+      "_note_boite": "LD 08/12 (GD, régie du fini) : boîte en haut, l'hololithe d'Horus (890, 880) est dans le bas du cadre"
     },
     "citadelle_a_l_heure": {
       "hologramme": [
@@ -1505,7 +1544,9 @@
           "apres_ligne": 3,
           "son": "hololithe_eteint"
         }
-      ]
+      ],
+      "boite": "haut",
+      "_note_boite": "LD 08/12 (GD, régie du fini) : boîte en haut, l'hololithe d'Horus (890, 880) est dans le bas du cadre"
     },
     "retombee_rues": {
       "particules": [

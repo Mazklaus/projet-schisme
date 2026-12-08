@@ -20,6 +20,36 @@
    "noeud": "poi_sefa",
    "cite": "sefa",
    "raison": "faux positif (DA 02/12)"
+  },
+  {
+   "noeud": "mot_connu",
+   "cite": "des civils",
+   "raison": "le serviteur est peint près du brasero (DA 08/12)"
+  },
+  {
+   "noeud": "message_ilse_vivante",
+   "cite": "des civils",
+   "raison": "le serviteur est peint près du brasero (DA 08/12)"
+  },
+  {
+   "noeud": "poi_frere",
+   "cite": "des civils",
+   "raison": "les civils sont peints (DA 08/12)"
+  },
+  {
+   "noeud": "poi_milicien",
+   "cite": "l'Armée",
+   "raison": "le milicien au sol est peint dans orvane_rues (DA 08/12)"
+  },
+  {
+   "noeud": "assaut_ilse_scene",
+   "cite": "l'Armée",
+   "raison": "la ligne accroupie est peinte dans orvane_rues (DA 08/12)"
+  },
+  {
+   "noeud": "codicier",
+   "cite": "varo",
+   "raison": "Varo est peint au bureau (DA 08/12)"
   }
  ]
 }

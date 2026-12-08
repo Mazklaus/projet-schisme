@@ -85,3 +85,12 @@ func test_narration_nue_et_dispositions() -> void:
 	assert_eq(boite._panneau.anchor_top, 0.0, "plaque en haut")
 	boite.disposition = "nimporte"
 	assert_eq(boite.disposition, "bas")
+
+
+func test_quart_bas_des_inserts_sous_texte() -> void:
+	var r := MiseEnScene.degrade_bas(MiseEnScene.QUART_BAS_ALPHA)
+	autofree(r)
+	assert_eq(r.anchor_top, 0.75, "quart bas de l'écran")
+	var g: Gradient = (r.texture as GradientTexture2D).gradient
+	assert_almost_eq(g.colors[1].a, 0.2, 0.001, "20 % au plus (DA 08/12)")
+	assert_eq(g.colors[0].a, 0.0)

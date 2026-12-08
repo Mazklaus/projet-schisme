@@ -14,6 +14,7 @@ extends Chapitre
 ##     "decor": "cthonia_tunnel",            décor de la zone (par défaut : le décor courant)
 ##     "depart": [300, 900],                 position du joueur au début
 ##     "personnage": "vaskar", "echelle": 0.6,
+##     "echelle_rig": 0.3,                   facteur sur la perspective du rig joué (« echelle » : sprite seul)
 ##     "limites": [100, 800, 3640, 200],     zone de marche (x, y, largeur, hauteur)
 ##     "pois": {"poi_lampe": [900, 880]},    points d'intérêt (nœud → position) ; E pour lire
 ##     "figurants": {"poi_lampe": "frere_1"},  sprite posé sur un point (placeholder sinon)
@@ -2247,7 +2248,13 @@ func _placer_joueur(d: Node2D) -> void:
 		joueur.add_child(joueur.sprite)
 	joueur.sprite.scale = Vector2.ONE * float(config.get("echelle", 1.0)) * _echelle_figure(joueur.sprite)
 	if joueur.sprite is RigPersonnage:
-		IntegrationFigure.integrer(joueur.sprite, d as Decor25D)
+		var integ := IntegrationFigure.integrer(joueur.sprite, d as Decor25D)
+		# « echelle_rig » : facteur sur l'échelle de perspective du rig joué (« echelle » ne vaut
+		# que pour un sprite d'un bloc). Cthonia (GD 08/12) : l'enfant à la taille des enfants
+		# peints, et non à celle que donne la caméra à 45 cm du sol.
+		if integ and config.has("echelle_rig"):
+			integ.facteur = float(config.echelle_rig)
+			integ.actualiser()
 	# Respiration au repos (sprite d'un bloc) : l'échelle du chapitre devient l'échelle de repos.
 	# Un rig respire et marche de lui-même.
 	if joueur.sprite is Sprite2D:

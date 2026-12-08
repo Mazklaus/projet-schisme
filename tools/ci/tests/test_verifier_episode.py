@@ -151,6 +151,27 @@ class TestFinition(Base):
         err = self.analyser()["erreurs"]
         self.assertTrue(any("10_salle.png incomplète (manque profondeur, base_blender)" in e for e in err))
 
+    def test_decor_fini_figures(self):
+        png(f"{self.r}/assets/decors/salle_reelle/calques/30_mur.png", plat=False)
+        p = f"{self.r}/assets/decors/salle_reelle/salle_reelle.json"
+        with open(p, encoding="utf-8") as f:
+            d = json.load(f)
+        for c in ("10_salle", "20_table"):
+            ecrire(f"{self.r}/assets/decors/salle_reelle/calques/{c}.retouche.json",
+                   {"sortie": "x.png", "date": "2020-01-01T00:00:00", "methode": "main", "auteur": "CA2"})
+        cal = d["calques"]
+        i = next(n for n, c in enumerate(cal) if "30_mur" in (c["fichier"] if isinstance(c, dict) else c))
+        cal[i] = dict(cal[i], figure=True) if isinstance(cal[i], dict) else {"fichier": cal[i], "figure": True}
+        d["statut"] = "decor_fini (figures v4c à venir)"; ecrire(p, d)
+        err = self.analyser()["erreurs"]
+        self.assertFalse(any("30_mur.png sans fiche" in e for e in err))        # figure : ligne figures v4c
+        d["statut"] = "fini"; ecrire(p, d)
+        err = self.analyser()["erreurs"]
+        self.assertTrue(any("fini : calques/30_mur.png sans fiche" in e for e in err))   # fini : fiche exigée
+        cal[i].pop("figure"); d["statut"] = "decor_fini"; ecrire(p, d)
+        err = self.analyser()["erreurs"]
+        self.assertTrue(any("decor_fini : calques/30_mur.png sans fiche" in e for e in err))  # sans la clé
+
     def test_methodes_retouche_et_main(self):
         ret = f"{self.r}/assets/decors/salle_reelle/calques/10_salle.retouche.json"
         ecrire(ret, {"sortie": "x.png", "date": "2020-01-01T00:00:00", "methode": "main"})
@@ -284,3 +305,24 @@ class TestRolesGeneriques(Base):
         restants = {x["perso"] for x in self.analyser()["sans_buste"]}
         self.assertIn("inconnu", restants)
         self.assertNotIn("frere", restants)
+
+
+class DecorFini(unittest.TestCase):
+    """Colonne decor_fini du tableau (GD 08/12) : statut posé « fini » par le Lead, pas les essais."""
+
+    def test_statuts(self):
+        for st in ("fini", "Fini", "fini (accord GD 30/11)", " fini, validé DA", "decor_fini",
+                   "decor_fini (figures v4c manquantes)", "décor_fini"):
+            self.assertTrue(ve.decor_fini(st), st)
+        for st in ("fini_sans_peindre_plan", "essai (méthode A, fini_sans_peindre_plan)", "pret_jeu", "", "decor_fini_v2", "essai decor_fini",
+                   None, "validé DA (v2 TP2, fini_sans_peindre_plan)", "finition en cours"):
+            self.assertFalse(ve.decor_fini(st), st)
+
+    def test_indicateurs(self):
+        r = {"scenes": [], "sprites": [], "finition": [{"decor": "b", "statut": "fini (GD)"},
+                                                        {"decor": "a", "statut": "fini_sans_peindre_plan"},
+                                                        {"decor": "c", "statut": "decor_fini"}]}
+        r.update({k: [] for k in ("absents", "incomplets", "a_importer", "sans_ambiance", "ambiances_absentes",
+                                  "sans_buste", "un_seul_cote", "chapitres_sans_dlg")})
+        i = ve.indicateurs(r)
+        self.assertEqual((i["fini"], i["decor_fini"], i["decors"]), (67, 2, 3))
