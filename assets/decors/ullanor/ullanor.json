@@ -260,7 +260,7 @@
       "fichier": "calques/40_horus.png",
       "auteur": "CA1",
       "distance_m": 900,
-      "contenu": "Horus debout sur le dais, x ~968, pieds y 640, ~45 px de haut, bras levé : une silhouette lisible en contre-jour",
+      "contenu": "VIDE (DA 08/12) : la silhouette provisoire d'Horus sur le dais (volume 3D non peint) est retirée, le dais reste vide. Calque transparent gardé pour les @montrer/@cacher des dialogues. Horus est montré par le gros plan 5b.",
       "figure": true
     },
     {

@@ -94,28 +94,80 @@
     },
     {
       "fichier": "calques/40_personnages.png",
-      "auteur": "CA1 / kit Blender",
-      "distance_m": 2.75,
-      "contenu": "Vaskar enfant : seule la main dépasse, intersection basse gauche (639, 722) ; Dremm enfant en élan derrière la lampe levée (poing sur l'anse), écharpe rouge à part (42) ; gabarit : calques/gabarit_40_personnages.png (pas un asset)",
+      "auteur": "CA1 / kit Blender, TP4 (méthode A), TP3 (lavis 08/12)",
+      "distance_m": 3.9,
+      "contenu": "Dremm enfant seul, en élan, le bras qui tire vers le point commun (1320, 560) où il tient le poignet de Vaskar dans l'état « main » ; écharpe rouge à part (42). La main de Vaskar dans les gravats est passée dans 40_main_vaskar.",
       "normal": "calques/40_personnages_normal.png",
-      "ombre": "calques/40_personnages_ombre.png",
       "generateur": "cA1/cthonia_tunnel/rendu_enfants.py (Blender, -- 1920|3840) puis post_cthonia.py",
-      "statut": "Dremm enfant repeint en méthode A par TP4 (exception GD 01/12), à valider DA ; main de Vaskar inchangée (TP2 g63, validée 27/11)",
-      "note": "distance : 1,6 (main) et 3,9 (Dremm) m (valeur représentative ci-dessus)"
+      "statut": "repeint en lavis sépia-ocre postérisé (style des flash-backs, règle DA 01/12), TP3 08/12, chaine-images/retouche/cthonia_concordance_0812/outils/composer.py (commande GD 08/12, concordance c01_007 à c01_069), validé DA 08/12",
+      "note": "base : version validée DA 02/12 21h12 (bras qui tire vers le poignet de Vaskar)",
+      "etats": [
+        "noir",
+        "main"
+      ]
+    },
+    {
+      "fichier": "calques/40_main_vaskar.png",
+      "auteur": "TP2 (g63) puis TP3 (lavis 08/12)",
+      "distance_m": 1.6,
+      "etats": [
+        "noir"
+      ],
+      "contenu": "Vaskar enfant : seule la main dépasse des gravats, intersection basse gauche (639, 722) ; état « noir » seulement (avant qu'il sorte)",
+      "ombre": "calques/40_personnages_ombre.png",
+      "statut": "main inchangée (validée 27/11), passée en lavis sépia-ocre postérisé (style des flash-backs, règle DA 01/12), TP3 08/12, chaine-images/retouche/cthonia_concordance_0812/outils/composer.py"
     },
     {
       "fichier": "calques/41_lisere_main.png",
       "auteur": "CA1",
       "distance_m": 1.6,
       "mode": "additif",
-      "contenu": "liseré chaud peint sur le bout des doigts et les phalanges de Vaskar tournés vers la lampe (demande DA : trouver la main dans le noir) ; peut suivre le scintillement de la lampe"
+      "contenu": "liseré chaud peint sur le bout des doigts et les phalanges de Vaskar tournés vers la lampe (demande DA : trouver la main dans le noir) ; peut suivre le scintillement de la lampe",
+      "etats": [
+        "noir"
+      ]
     },
     {
       "fichier": "calques/42_echarpe_dremm.png",
       "normal": "calques/42_echarpe_dremm_normal.png",
       "auteur": "TP4 (méthode A)",
       "distance_m": 3.85,
-      "contenu": "écharpe rouge de Dremm enfant, calque à part pour la boucle d'ondulation (GD 01/12) ; sous elle, le corps (40) garde un drap sombre"
+      "contenu": "écharpe rouge de Dremm enfant, calque à part pour la boucle d'ondulation (GD 01/12) ; sous elle, le corps (40) garde un drap sombre",
+      "statut": "passée dans le même lavis (rouge gardé), TP3 08/12, validé DA 08/12",
+      "etats": [
+        "noir",
+        "main"
+      ]
+    },
+    {
+      "fichier": "calques/43_vaskar_tire.png",
+      "auteur": "CA1 (vaskar_enfant_tire v2b) puis TP3 (lavis 08/12)",
+      "distance_m": 3.6,
+      "etats": [
+        "main"
+      ],
+      "contenu": "Vaskar enfant tiré hors du noir par Dremm (c01_009 « Dremm le tire d'un coup »), poignet dans le poing de Dremm au point commun (1320, 560), pieds en (1360, 700), échelle 0,45 (DA 02/12) ; marque de l'étai à la tempe ; le poing de Dremm est recollé par-dessus le poignet ; ombre de contact peinte",
+      "statut": "commande GD 08/12, validé DA 08/12"
+    },
+    {
+      "fichier": "calques/43_dremm_debout.png",
+      "auteur": "TP3 (08/12) : corps du rig v5 de CA1 avec la pièce bras_croises, tête de Dremm reprise de 40, écharpe rouille peinte ; lavis",
+      "distance_m": 3.6,
+      "etats": [
+        "seul"
+      ],
+      "contenu": "Dremm enfant debout, bras croisés, face à Vaskar sorti seul, la tête tournée vers sa tempe marquée (c01_069 « Tête de pierre. Tu saignes. ») ; pieds en (1335, 704) ; remplace dans cet état le Dremm en élan (40) et son écharpe (42), qui se lisait comme un second enfant qui sort des gravats (DA 08/12)",
+      "statut": "demandé par la DA le 08/12 (retouche sans nouvelle revue de planche, capture en jeu dans la PR)"
+    },
+    {
+      "fichier": "calques/43_vaskar_seul.png",
+      "auteur": "CA1 (rig v5 recomposé au repos, sans l'outil) puis TP3 (lavis 08/12)",
+      "distance_m": 3.5,
+      "etats": [
+        "seul"
+      ],
+      "contenu": "Vaskar enfant sorti seul (c01_069 « Tête de pierre. Tu saignes. »), debout à droite de Dremm, pieds en (1430, 712), tempe marquée par l'étai ; ombre de contact peinte",
+      "statut": "commande GD 08/12, validé DA 08/12"
     },
     {
       "fichier": "calques/45_lampe.png",
@@ -153,5 +205,17 @@
   ],
   "statut": "fini (accord GD : validé DA en jeu, flash-back lavis sépia ; autorisation nominative de l'utilisateur 02/12)",
   "pret_jeu": true,
-  "pret_jeu_note": "02/12 Lead : pret_jeu sur accord du GD et autorisation nominative de l'utilisateur (02/12 01:48Z)"
+  "pret_jeu_note": "02/12 Lead : pret_jeu sur accord du GD et autorisation nominative de l'utilisateur (02/12 01:48Z)",
+  "etats": {
+    "noir": {
+      "note": "Vaskar dans les gravats : seule sa main dépasse (nœuds cthonia, cthonia_proche)"
+    },
+    "main": {
+      "note": "Dremm tient le poignet de Vaskar et le tire hors du noir (cthonia_main, cthonia_fin par la main)"
+    },
+    "seul": {
+      "note": "Vaskar est sorti seul, debout à droite ; Dremm debout bras croisés face à lui (cthonia_seul, cthonia_fin par le seul)"
+    }
+  },
+  "etat_initial": "noir"
 }

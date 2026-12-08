@@ -1,6 +1,6 @@
 {
   "plan": "ullanor_aube",
-  "description": "Ullanor à l'aube, le lendemain du Triomphe (ch. 1, scène 8) : la Légion encore en rang dans la poussière qui retombe. État aube des calques de la tranche. Pas de personnages ni d'Horus : le moteur pose Ilse, Vaskar et la plaque.",
+  "description": "Ullanor à l'aube, le lendemain du Triomphe (ch. 1, scène 8) : la Légion encore en rang dans la poussière qui retombe. État aube des calques de la tranche. Pas d'Horus. Ilse assise en écharpe est peinte (45_ilse, branche aube_plaque_lointaine) ; le moteur pose Vaskar et la plaque.",
   "etat_de": "tranche-verticale/ullanor.json",
   "cadre_px": [
     1920,
@@ -113,6 +113,13 @@
         "aube": 1.0,
         "avant_aube": 0.6
       }
+    },
+    {
+      "fichier": "calques/45_ilse.png",
+      "auteur": "CA1 (Ilse assise v3c, méthode A) puis TP3 (intégration 08/12)",
+      "distance_m": 2.0,
+      "contenu": "Ilse assise par terre au bord gauche de la voie, sur la bande de terre entre la dernière rangée et le cordon de crânes, pieds vers (330, 868) : avant-bras droit en écharpe de toile écrue, elle grave une ligne sur la plaque posée sur son genou (c01_101 « Au bord de la voie, la soldate, le bras en écharpe, grave une ligne de plus »). Échelle humaine 1,70 m (146 px/m à y 868). Contre-jour du soleil levant à gauche. Visible seulement dans la branche aube_plaque_lointaine : la mise en scène le masque dans aube_plaque_offerte et aube_plaque_ramassee (Ilse morte).",
+      "statut": "validée DA 08/12 (taille gardée ; ombre portée courte et manche blanche descendue faites)"
     },
     {
       "fichier": "calques/50_avant_plan.png",

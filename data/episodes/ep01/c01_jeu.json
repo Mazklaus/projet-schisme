@@ -141,58 +141,21 @@
     },
     "cthonia_proche": {
       "plan": "cthonia_main_tendue",
-      "figures": [
-        {
-          "id": "dremm_enfant",
-          "perso": "dremm_enfant",
-          "de": [
-            1300,
-            760
-          ],
-          "echelle": 0.75,
-          "geste": "tendre_main",
-          "regard": "g"
-        }
-      ],
+      "figures": [],
       "eclairs": [
         {
           "cible": "lampe",
           "energie": 0.9,
           "duree": 1.0
         }
-      ]
+      ],
+      "masquer": [
+        "joueur"
+      ],
+      "_figures": "TP3 08/12 (commande GD, concordance c01_007 à c01_069) : Dremm et Vaskar enfants sont peints en lavis dans le décor, par état (noir, main, seul) ; le grand rig du joueur est masqué, plus de figures de rig ici."
     },
     "cthonia_main": {
       "plan": "cthonia_sortie",
-      "figures": [
-        {
-          "id": "vaskar_enfant",
-          "perso": "vaskar_enfant",
-          "de": [
-            1180,
-            880
-          ],
-          "vers": [
-            1440,
-            840
-          ],
-          "duree": 1.2,
-          "courbe": "sortie",
-          "echelle": 0.75,
-          "_point": "LD 02/12 (concordance c01_009) : Vaskar enfant s'arrête à droite de Dremm enfant peint (40_personnages, x 1170 à 1310, pieds vers y 670) ; à (1300, 800) le rig le couvrait entièrement."
-        },
-        {
-          "id": "dremm_enfant",
-          "perso": "dremm_enfant",
-          "de": [
-            1300,
-            760
-          ],
-          "echelle": 0.75,
-          "geste": "rire",
-          "debut_s": 1.2
-        }
-      ],
       "particules": [
         {
           "type": "poussiere",
@@ -206,39 +169,18 @@
           "duree": 0.8,
           "densite": 1.0
         }
-      ]
+      ],
+      "masquer": [
+        "joueur"
+      ],
+      "etat_decor": {
+        "etat": "main",
+        "duree_s": 0.35
+      },
+      "_figures": "TP3 08/12 (commande GD, concordance c01_007 à c01_069) : Dremm et Vaskar enfants sont peints en lavis dans le décor, par état (noir, main, seul) ; le grand rig du joueur est masqué, plus de figures de rig ici."
     },
     "cthonia_seul": {
       "plan": "cthonia_seul",
-      "figures": [
-        {
-          "id": "vaskar_enfant",
-          "perso": "vaskar_enfant",
-          "de": [
-            1180,
-            880
-          ],
-          "vers": [
-            1440,
-            840
-          ],
-          "duree": 3.0,
-          "courbe": "lineaire",
-          "echelle": 0.75,
-          "_point": "LD 02/12 (concordance c01_009) : Vaskar enfant s'arrête à droite de Dremm enfant peint (40_personnages, x 1170 à 1310, pieds vers y 670) ; à (1300, 800) le rig le couvrait entièrement."
-        },
-        {
-          "id": "dremm_enfant",
-          "perso": "dremm_enfant",
-          "de": [
-            1360,
-            760
-          ],
-          "echelle": 0.75,
-          "geste": "croiser_bras",
-          "debut_s": 3.0
-        }
-      ],
       "particules": [
         {
           "type": "gravats",
@@ -260,38 +202,27 @@
           "duree": 0.4,
           "son": "gravats"
         }
-      ]
+      ],
+      "masquer": [
+        "joueur"
+      ],
+      "etat_decor": {
+        "etat": "seul",
+        "duree_s": 1.2
+      },
+      "_figures": "TP3 08/12 (commande GD, concordance c01_007 à c01_069) : Dremm et Vaskar enfants sont peints en lavis dans le décor, par état (noir, main, seul) ; le grand rig du joueur est masqué, plus de figures de rig ici."
     },
     "cthonia_fin": {
       "plan": "cthonia_regard",
-      "figures": [
-        {
-          "id": "vaskar_enfant",
-          "perso": "vaskar_enfant",
-          "de": [
-            1440,
-            840
-          ],
-          "echelle": 0.75,
-          "regard": "haut",
-          "_point": "LD 02/12 (concordance c01_009) : Vaskar enfant s'arrête à droite de Dremm enfant peint (40_personnages, x 1170 à 1310, pieds vers y 670) ; à (1300, 800) le rig le couvrait entièrement."
-        },
-        {
-          "id": "dremm_enfant",
-          "perso": "dremm_enfant",
-          "de": [
-            1360,
-            760
-          ],
-          "echelle": 0.75,
-          "regard": "haut"
-        }
-      ],
       "fondu_sortie": {
         "couleur": "#FFE8C0",
         "duree": 0.8,
         "_note": "Raccord par le regard (secours) : fondu au blanc chaud, en attendant le plan de l'œil de Vaskar adulte (CA1, GD 27/11)."
-      }
+      },
+      "masquer": [
+        "joueur"
+      ],
+      "_figures": "TP3 08/12 (commande GD, concordance c01_007 à c01_069) : Dremm et Vaskar enfants sont peints en lavis dans le décor, par état (noir, main, seul) ; le grand rig du joueur est masqué, plus de figures de rig ici."
     },
     "ouverture": {
       "foule": {
@@ -530,17 +461,6 @@
     "aube_plaque_lointaine": {
       "figures": [
         {
-          "id": "ilse",
-          "perso": "ilse",
-          "de": [
-            545,
-            812
-          ],
-          "posture": "graver_assise_sans_mur",
-          "regard": "d",
-          "_point": "LD 03/12 (chantier 28) : sur la bande de terre entre la dernière rangée de la foule (y 790) et le cordon de crânes du bord gauche de la voie, tournée vers la voie et le poteau cassé (690, 780) ; plan lointain (tiers gauche, tiers bas). Trop grande : remonter vers (585, 790) plutôt que réduire l'échelle."
-        },
-        {
           "id": "vaskar",
           "vers": [
             1320,
@@ -550,7 +470,8 @@
           "regard": "gauche",
           "_point": "LD 03/12 : sur ce nœud seulement, Vaskar s'écarte de la voie vers la droite et finit en amorce au bord droit du plan lointain, tourné vers Ilse (il la regarde de loin sans qu'elle sache). Son point de aube reste le bon pour les autres branches. À (1260, 990) il couvrait le poteau de droite (1300, 740) au zoom 1,45 : poussé à (1320, 1000) selon la consigne du LD."
         }
-      ]
+      ],
+      "_ilse": "TP3 08/12 (commande GD, concordance c01_101) : Ilse assise en écharpe est peinte dans ullanor_aube (calque 45_ilse, pieds (330, 868)) ; plus de figure de rig pour elle."
     },
     "nuit": {
       "figures": [
@@ -625,7 +546,17 @@
         "sortie_s": 0.3
       },
       "_point": "LD 08/12 (DA) : l'insert tombait sous « Un vaisseau d'or part vers Terra… » (tenue fixe de 3 s, le joueur lit plus vite). Il tient maintenant jusqu'à la réplique suivante et sort en 0,3 s sur le plan des flottes.",
-      "_note": "LD 03/12 (concordance n° 5) : la poutre n'est pas dans ullanor_aube et une main au loin ne se lirait pas : insert plein cadre de TP4 (une main ramasse la plaque dans les gravats, sous la poutre, à l'aube) sur la réplique « Au loin, sous la poutre… »."
+      "_note": "LD 03/12 (concordance n° 5) : la poutre n'est pas dans ullanor_aube et une main au loin ne se lirait pas : insert plein cadre de TP4 (une main ramasse la plaque dans les gravats, sous la poutre, à l'aube) sur la réplique « Au loin, sous la poutre… ».",
+      "masquer": [
+        "45_ilse"
+      ],
+      "_ilse": "TP3 08/12 : Ilse peinte (45_ilse) masquée dans cette branche (elle n'est au bord de la voie que dans aube_plaque_lointaine)."
+    },
+    "aube_plaque_offerte": {
+      "masquer": [
+        "45_ilse"
+      ],
+      "_ilse": "TP3 08/12 : Ilse peinte (45_ilse) masquée dans cette branche (elle n'est au bord de la voie que dans aube_plaque_lointaine)."
     }
   },
   "nuit": {
