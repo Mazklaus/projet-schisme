@@ -804,7 +804,9 @@ def indicateurs(r):
     sp = r.get("sprites", [])
     anime = round(100 * sum(1 for x in sp if x["etat"] == "animé") / len(sp)) if sp else 0
     fin = r.get("finition", [])
-    fini = round(100 * sum(1 for x in fin if "fini" in str(x["statut"]).lower()) / len(fin)) if fin else 0
+    # « fini » inchangé, sauf decor_fini (GD 08/12) : il contient le mot mais n'est pas un décor fini
+    fini = round(100 * sum(1 for x in fin if "fini" in str(x["statut"]).lower()
+                           and not re.match(r"\s*d[ée]cor_fini", str(x["statut"]), re.I)) / len(fin)) if fin else 0
     return {"peint": peint, "peint_ancien": ancien, "anime": anime, "fini": fini, "scenes": ns, "points": points_ouverts(r),
             "decor_fini": len(decors_finis(r)), "decors": len(fin)}
 

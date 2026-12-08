@@ -299,8 +299,9 @@ class DecorFini(unittest.TestCase):
 
     def test_indicateurs(self):
         r = {"scenes": [], "sprites": [], "finition": [{"decor": "b", "statut": "fini (GD)"},
-                                                        {"decor": "a", "statut": "fini_sans_peindre_plan"}]}
+                                                        {"decor": "a", "statut": "fini_sans_peindre_plan"},
+                                                        {"decor": "c", "statut": "decor_fini"}]}
         r.update({k: [] for k in ("absents", "incomplets", "a_importer", "sans_ambiance", "ambiances_absentes",
                                   "sans_buste", "un_seul_cote", "chapitres_sans_dlg")})
         i = ve.indicateurs(r)
-        self.assertEqual((i["fini"], i["decor_fini"], i["decors"]), (100, 1, 2))
+        self.assertEqual((i["fini"], i["decor_fini"], i["decors"]), (67, 2, 3))
