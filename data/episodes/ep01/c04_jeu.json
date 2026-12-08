@@ -665,7 +665,7 @@
       "figures": [
         {
           "id": "frere_0",
-          "perso": "frere",
+          "perso": "frere_5",
           "de": [
             100,
             880
@@ -678,7 +678,7 @@
         },
         {
           "id": "frere_1",
-          "perso": "frere",
+          "perso": "frere_6",
           "de": [
             180,
             880
@@ -691,7 +691,7 @@
         },
         {
           "id": "frere_2",
-          "perso": "frere",
+          "perso": "frere_7",
           "de": [
             260,
             880
