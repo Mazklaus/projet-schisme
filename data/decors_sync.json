@@ -323,7 +323,8 @@
    "calques/42_echarpe_dremm.png": "8f3971888f93d1135eab989145b6f6d8",
    "calques/42_echarpe_dremm.retouche.json": "891d11e5e7bcab0956cb8fb1f22867ec",
    "calques/42_echarpe_dremm_normal.png": "4878dc4c8a1bb7b277cb400af74293a4",
-   "calques/43_vaskar_seul.png": "05a74ca0b66974212cfa2348d47601fc",
+   "calques/43_dremm_debout.png": "fa7215b4609d42b2409345ce611c9248",
+   "calques/43_vaskar_seul.png": "aab98670ab005683a07f71f1660d08bd",
    "calques/43_vaskar_tire.png": "b77037f5df2e5bb57de6a12685c127aa",
    "calques/45_lampe.png": "0347b2cf123f298ca196a02da953f531",
    "calques/45_lampe.retouche.json": "8b991bf4765732a18106922c2d2b7772",
@@ -336,7 +337,7 @@
    "calques/50_avant_plan_normal.png": "c0eddd20b971843ba12d3d2a3c0e0786",
    "calques/90_poussiere.png": "0818342388ad47d63c90b46d9d61a4ae",
    "calques/gabarit_40_personnages.png": "4e134eb35d1f6462a897c519b4bda241",
-   "cthonia_tunnel.json": "7057bf4db66741cfeff8dfaf3436cf8c"
+   "cthonia_tunnel.json": "afe6f2204e8d5a776f77d3d1abaa6837"
   },
   "source": "episode-01/cthonia_tunnel"
  },

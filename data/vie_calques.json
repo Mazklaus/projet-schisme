@@ -9,6 +9,10 @@
       "vie": {"souffle": [2.4, 3.1, 700]},
       "_note": "TP3 08/12 : Vaskar enfant tiré, souffle court (il vient de sortir), pieds fixes vers y 700"
     },
+    "43_dremm_debout": {
+      "vie": {"souffle": [2.0, 3.6, 704]},
+      "_note": "TP3 08/12 : Dremm enfant debout bras croisés (état seul), souffle calme, pieds fixes vers y 704"
+    },
     "43_vaskar_seul": {
       "vie": {"souffle": [2.4, 3.1, 712]},
       "_note": "TP3 08/12 : Vaskar enfant sorti seul, souffle court, pieds fixes vers y 712"
