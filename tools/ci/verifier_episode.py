@@ -810,9 +810,10 @@ def indicateurs(r):
 
 
 def decor_fini(statut):
-    """Statut posé « fini » par le Lead (GD 08/12) : le mot fini en tête du statut, seul ou suivi d'un
-    espace ou d'une parenthèse. « fini_sans_peindre_plan » et « essai (…, fini_sans_peindre_plan) » n'en sont pas."""
-    return re.match(r"\s*fini(?![\w])", str(statut or ""), re.I) is not None
+    """Décor validé, posé par le Lead (GD 08/12) : statut « decor_fini » (figures v4c encore manquantes) ou
+    « fini » (un décor fini est forcément decor_fini), en tête du statut, seul ou suivi d'un espace, d'une
+    virgule ou d'une parenthèse. « fini_sans_peindre_plan » et « essai (…, fini_sans_peindre_plan) » n'en sont pas."""
+    return re.match(r"\s*(d[ée]cor_)?fini(?![\w])", str(statut or ""), re.I) is not None
 
 
 def decors_finis(r):
@@ -874,7 +875,7 @@ def rapport_md(r):
     i = indicateurs(r)
     L += [f"**Thermomètre** : {i['peint']} % peint, {i['anime']} % des personnages en plan large animés, "
           f"{i['fini']} % des décors finis. (Ancienne mesure, fiches seules : {i['peint_ancien']} % peint.)", "",
-          f"**Décors au statut fini** (posé par le Lead, mot « fini » en tête du statut) : {i['decor_fini']} sur "
+          f"**Décors finis (decor_fini)** (decor_fini ou fini posé par le Lead en tête du statut) : {i['decor_fini']} sur "
           f"{i['decors']}" + (" : " + ", ".join(f"`{d}`" for d in decors_finis(r)) if decors_finis(r) else "") + ".", "",
           f"*Peint = retouche appliquée à force ≥ {FORCE_MIN:.2f} (méthode A : fiche complète avec force, profondeur et base_blender) et zone du calque hors aplats sur la capture en jeu "
           f"(seuil {SEUIL_STYLE:.2f}, étalonné sur Ullanor et la galerie de la barge)"

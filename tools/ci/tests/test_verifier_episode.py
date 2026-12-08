@@ -290,9 +290,10 @@ class DecorFini(unittest.TestCase):
     """Colonne decor_fini du tableau (GD 08/12) : statut posé « fini » par le Lead, pas les essais."""
 
     def test_statuts(self):
-        for st in ("fini", "Fini", "fini (accord GD 30/11)", " fini, validé DA"):
+        for st in ("fini", "Fini", "fini (accord GD 30/11)", " fini, validé DA", "decor_fini",
+                   "decor_fini (figures v4c manquantes)", "décor_fini"):
             self.assertTrue(ve.decor_fini(st), st)
-        for st in ("fini_sans_peindre_plan", "essai (méthode A, fini_sans_peindre_plan)", "pret_jeu", "",
+        for st in ("fini_sans_peindre_plan", "essai (méthode A, fini_sans_peindre_plan)", "pret_jeu", "", "decor_fini_v2", "essai decor_fini",
                    None, "validé DA (v2 TP2, fini_sans_peindre_plan)", "finition en cours"):
             self.assertFalse(ve.decor_fini(st), st)
 
