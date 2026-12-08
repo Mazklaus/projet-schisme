@@ -154,6 +154,13 @@ uniform float cle_rim_teinte = 0.0;
 // Valeur vue minimale d'un pixel pour porter le liseré : une pièce arrière sombre (bras dans
 // l'ombre) ne le prend plus, sinon il flotte hors du corps (DA 02/12, Dremm et Vaskar à l'aube).
 uniform float cle_rim_seuil = 0.0;
+// Liseré des deux côtés, sur la tête et le haut du corps seulement (clé « rim_deux_cotes », DA
+// 08/12 : lampe dans le dos de Vaskar à orvane_rues de nuit, contour chaud de la tête et des épaulières).
+uniform float cle_rim_deux = 0.0;
+// Liseré continu (clé « rim_continu », DA 08/12 : les tirets décollés du bord se lisaient comme un
+// contour découpé) : trait plein, posé à l'intérieur de la pièce sur son bord réel (pixels opaques
+// seulement, pas la frange d'anticrénelage), qui s'efface en douceur vers l'intérieur.
+uniform float cle_rim_continu = 0.0;
 const float TETE_RELEVE = 0.04;
 // Liseré de la clé, ajouté au fragment : la passe light() ne doit pas le rééclairer (pic doré).
 varying vec3 v_rim;
@@ -281,7 +288,28 @@ void fragment() {
 		vec2 pas = vec2(cle_cote * miroir_x * TEXTURE_PIXEL_SIZE.x, 0.0);
 		float vide = 1.0 - texture(TEXTURE, UV + pas * cle_rim_px).a;
 		float troncon = step(0.35, fract(sin(floor(UV.y / max(TEXTURE_PIXEL_SIZE.y, 1e-5) / 7.0) * 12.9898) * 43758.5453));
+		if (cle_rim_continu > 0.0) {
+			// Distance au bord côté source, en quatre pas sur cle_rim_px : 1 au bord, 1/4 au fond.
+			float vc = 0.0;
+			for (int k = 1; k <= 4; k++) {
+				float s = float(k) / 4.0;
+				vc = max(vc, (1.0 - texture(TEXTURE, UV + pas * cle_rim_px * s).a) * (1.25 - s));
+			}
+			vc *= smoothstep(0.75, 0.98, texture(TEXTURE, UV).a);
+			vide = mix(vide, vc, cle_rim_continu);
+			troncon = mix(troncon, 1.0, cle_rim_continu);
+		}
 		float cote_rim = max(smoothstep(0.15, 0.6, cx), piece_tete * smoothstep(-0.1, 0.15, cx));
+		if (cle_rim_deux > 0.0) {
+			// Source dans le dos : les deux contours de la tête et du haut du corps (au-dessus de
+			// 70 % de la hauteur), quel que soit le côté.
+			float vide_autre = 1.0 - texture(TEXTURE, UV - pas * cle_rim_px).a;
+			float haut_corps = smoothstep(0.66, 0.74, clamp((pieds_y - monde_y) / max(hauteur, 1.0), 0.0, 1.0));
+			float deux = cle_rim_deux * max(piece_tete, haut_corps);
+			vide = max(vide, vide_autre * deux);
+			// Seulement la tête et le haut des épaulières : pas de liseré le long des jambes.
+			cote_rim = mix(cote_rim, deux, cle_rim_deux);
+		}
 		float rim = cle_rim * cote_rim * vide * troncon;
 		// Tête côté source relevée de TETE_RELEVE (valeur vue), pour que le profil se lise.
 		COLOR.rgb += comp_canvas * TETE_RELEVE * piece_tete * smoothstep(-0.3, 0.3, cx) * step(0.001, cle_rim) * COLOR.a;
@@ -465,51 +493,70 @@ static func cle_figures(d: Decor25D) -> Dictionary:
 		f = f.duplicate()
 		f.merge(f.etats[d.etat], true)
 	if typeof(f) == TYPE_DICTIONARY:
-		var j = JSON.parse_string(FileAccess.get_file_as_string(chemin)) if FileAccess.file_exists(chemin) else null
-		var c = j.get("cle") if typeof(j) == TYPE_DICTIONARY else null
-		if typeof(c) != TYPE_DICTIONARY:
-			c = {}
-		if typeof(f.get("source_px")) == TYPE_ARRAY and typeof(c.get("position_px")) != TYPE_ARRAY:
-			c = c.duplicate()
-			c["position_px"] = f.source_px
-		var k := (d.taille.y / 1080.0) if d.taille.y > 0.0 else 1.0
-		var a_source := typeof(c.get("position_px")) == TYPE_ARRAY
-		var coul = c.get("couleur", "#FFD08A")
-		res = {
-			# Sans « cle.position_px » au décor, pas de côté : ni liseré ni ombre latérale.
-			"position": Vector2(float(c.position_px[0]), float(c.position_px[1])) * k if a_source else Vector2.ZERO,
-			"ombre": float(f.get("ombre", 0.0)) if a_source else 0.0,
-			"rim": float(f.get("rim", 0.0)) if a_source else 0.0,
-			"couleur": Color(String(f.get("couleur", coul if typeof(coul) == TYPE_STRING else "#FFD08A"))),
-			"ombre_contact": float(f.get("ombre_contact", 1.0)),
-			"pic": float(f.get("pic", 0.30)),
-			"rim_px": float(f.get("rim_px", 2.0)),
-			"rim_teinte": float(f.get("rim_teinte", 0.0)),
-			"rim_seuil": float(f.get("rim_seuil", 0.0)),
-			# Part du liseré de lumière (normales, light()) gardée : 1 = inchangé.
-			"lisere_lumiere": float(f.get("lisere_lumiere", 1.0)),
-			# Accord de l'armure des Astartes (DA 01/12, Vaskar de dos) : part tirée vers « teinte »
-			# (os), à la valeur de chaque pixel × « valeur », et plafond de saturation.
-			"accord": float(f.get("accord", 0.0)),
-			"teinte": Color(String(f.get("teinte", "#DBCCAD"))),
-			"valeur": float(f.get("valeur", 1.0)),
-			"sat_max": float(f.get("sat_max", 1.0)),
-			"plancher": float(f.get("plancher", 0.0)),
-			"peau_valeur": float(f.get("peau_valeur", 1.0)),
-			# Force de l'ombre portée projetée depuis la source de la clé quand aucune lampe du
-			# décor ne la donne (0 : aucune).
-			"portee": float(f.get("portee", 0.0)) if a_source else 0.0,
-			"portee_longueur": float(f.get("portee_longueur", 1.0)),
-			# La clé prime sur l'accord de contre-jour du ciel (accord de contre-jour des Astartes).
-			"prime": bool(f.get("prime", false)),
-			"gamma": float(f.get("gamma", 1.0)),
-			"exposition": float(f.get("exposition", 1.0)),
-			# Figures concernées (persos) : vide = toutes. Une clé posée pour une seule figure
-			# (Ilse dans la ligne d'orvane_rues) ne change pas les autres (Vaskar validé DA).
-			"seulement": f.get("seulement", []) if typeof(f.get("seulement")) == TYPE_ARRAY else [],
-		}
+		res = _traduire_cle(f, d, chemin)
+		# « par_figure » : {perso: réglages} par-dessus ceux de l'état, pour une figure seulement
+		# (DA 08/12 : Vaskar à orvane_rues de nuit prend un liseré, la clé d'Ilse reste la sienne).
+		if typeof(f.get("par_figure")) == TYPE_DICTIONARY:
+			var pf := {}
+			for perso in f.par_figure:
+				var f2: Dictionary = f.duplicate()
+				f2.erase("par_figure")
+				f2.erase("seulement")
+				f2.merge(f.par_figure[perso], true)
+				pf[String(perso)] = _traduire_cle(f2, d, chemin)
+			res["par_figure"] = pf
 	d.set_meta("cle_figures", res)
 	d.set_meta("cle_figures_etat", d.etat)
+	return res
+
+
+## Réglages de clé traduits pour le shader, depuis l'entrée brute f de cle_figures.json.
+static func _traduire_cle(f: Dictionary, d: Decor25D, chemin: String) -> Dictionary:
+	var j = JSON.parse_string(FileAccess.get_file_as_string(chemin)) if FileAccess.file_exists(chemin) else null
+	var c = j.get("cle") if typeof(j) == TYPE_DICTIONARY else null
+	if typeof(c) != TYPE_DICTIONARY:
+		c = {}
+	if typeof(f.get("source_px")) == TYPE_ARRAY and typeof(c.get("position_px")) != TYPE_ARRAY:
+		c = c.duplicate()
+		c["position_px"] = f.source_px
+	var k := (d.taille.y / 1080.0) if d.taille.y > 0.0 else 1.0
+	var a_source := typeof(c.get("position_px")) == TYPE_ARRAY
+	var coul = c.get("couleur", "#FFD08A")
+	var res := {
+		# Sans « cle.position_px » au décor, pas de côté : ni liseré ni ombre latérale.
+		"position": Vector2(float(c.position_px[0]), float(c.position_px[1])) * k if a_source else Vector2.ZERO,
+		"ombre": float(f.get("ombre", 0.0)) if a_source else 0.0,
+		"rim": float(f.get("rim", 0.0)) if a_source else 0.0,
+		"couleur": Color(String(f.get("couleur", coul if typeof(coul) == TYPE_STRING else "#FFD08A"))),
+		"ombre_contact": float(f.get("ombre_contact", 1.0)),
+		"pic": float(f.get("pic", 0.30)),
+		"rim_px": float(f.get("rim_px", 2.0)),
+		"rim_teinte": float(f.get("rim_teinte", 0.0)),
+		"rim_seuil": float(f.get("rim_seuil", 0.0)),
+		# Part du liseré de lumière (normales, light()) gardée : 1 = inchangé.
+		"lisere_lumiere": float(f.get("lisere_lumiere", 1.0)),
+		# Accord de l'armure des Astartes (DA 01/12, Vaskar de dos) : part tirée vers « teinte »
+		# (os), à la valeur de chaque pixel × « valeur », et plafond de saturation.
+		"accord": float(f.get("accord", 0.0)),
+		"teinte": Color(String(f.get("teinte", "#DBCCAD"))),
+		"valeur": float(f.get("valeur", 1.0)),
+		"sat_max": float(f.get("sat_max", 1.0)),
+		"plancher": float(f.get("plancher", 0.0)),
+		"peau_valeur": float(f.get("peau_valeur", 1.0)),
+		# Force de l'ombre portée projetée depuis la source de la clé quand aucune lampe du
+		# décor ne la donne (0 : aucune).
+		"portee": float(f.get("portee", 0.0)) if a_source else 0.0,
+		"portee_longueur": float(f.get("portee_longueur", 1.0)),
+		# La clé prime sur l'accord de contre-jour du ciel (accord de contre-jour des Astartes).
+		"prime": bool(f.get("prime", false)),
+		"gamma": float(f.get("gamma", 1.0)),
+		"exposition": float(f.get("exposition", 1.0)),
+		# Figures concernées (persos) : vide = toutes. Une clé posée pour une seule figure
+		# (Ilse dans la ligne d'orvane_rues) ne change pas les autres (Vaskar validé DA).
+		"seulement": f.get("seulement", []) if typeof(f.get("seulement")) == TYPE_ARRAY else [],
+		"rim_deux_cotes": float(f.get("rim_deux_cotes", 0.0)),
+		"rim_continu": float(f.get("rim_continu", 0.0)),
+	}
 	return res
 
 
@@ -612,6 +659,8 @@ func _preparer() -> void:
 		materiau.set_shader_parameter("cle_rim_px", float(_cle.get("rim_px", 2.0)))
 		materiau.set_shader_parameter("cle_rim_teinte", float(_cle.get("rim_teinte", 0.0)))
 		materiau.set_shader_parameter("cle_rim_seuil", float(_cle.get("rim_seuil", 0.0)))
+		materiau.set_shader_parameter("cle_rim_deux", float(_cle.get("rim_deux_cotes", 0.0)))
+		materiau.set_shader_parameter("cle_rim_continu", float(_cle.get("rim_continu", 0.0)))
 		materiau.set_shader_parameter("cle_couleur", Vector3(cc.r, cc.g, cc.b))
 		# Salle sombre (DA 02/12, pont) : le liseré des normales sortait blanc et en créneaux ; il
 		# cède la place au liseré de clé (2 px, interrompu, gris-bleu).
@@ -882,6 +931,8 @@ func ambiance_locale(p: Vector2) -> Color:
 
 ## Clé d'un décor pour une figure : {} si la clé est réservée à d'autres (« seulement »).
 static func cle_pour(cle: Dictionary, perso: String) -> Dictionary:
+	if typeof(cle.get("par_figure")) == TYPE_DICTIONARY and cle.par_figure.has(perso):
+		return cle.par_figure[perso]
 	var seul: Array = cle.get("seulement", [])
 	if not seul.is_empty() and not perso in seul:
 		return {}
