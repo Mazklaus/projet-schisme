@@ -398,9 +398,31 @@ func test_kit_option_inconnue_garde_le_defaut_du_kit() -> void:
 	assert_true(d.pieces.has("arme_dos"))
 
 
-func test_frere_sans_kit_livre() -> void:
-	assert_null(RigPersonnage.charger_frere("frere_1"), "kit astartes_lw pas encore livré : silhouette")
+func test_frere_du_kit_livre() -> void:
+	# Kit astartes_lw v4c (TP2, 08/12) : frere_1 casqué, bolter, cie_1, sergent.
+	var r := RigPersonnage.charger_frere("frere_1")
+	assert_not_null(r, "kit astartes_lw livré")
+	add_child_autofree(r)
+	r.avancer(0.016)
+	assert_true(r.casque_porte, "casque par défaut")
+	assert_true(r.pieces.has("arme_dos"), "bolter au dos")
+	assert_false(r.pieces.has("arme_fourreau"))
+	assert_not_null(r.pieces.jambe_avant.get_node_or_null("Calque_genou_sergent_avant"), "liseré de sergent")
+	var nu := RigPersonnage.charger_frere("frere_6")
+	add_child_autofree(nu)
+	assert_false(nu.casque_porte, "tête nue")
+	assert_true(nu.pieces.has("arme_fourreau"), "épée au fourreau")
 	assert_null(RigPersonnage.charger_frere("personne"))
+
+
+func test_kit_tetes_nues_livrees() -> void:
+	var d = JSON.parse_string(FileAccess.get_file_as_string("res://assets/personnages/astartes_lw/pied/rig.json"))
+	for n in ["nue_1", "nue_2", "nue_3"]:
+		for piece in d.options.tete[n].pieces.values():
+			assert_true(FileAccess.file_exists("res://assets/personnages/astartes_lw/pied/" + piece.fichier), piece.fichier)
+	var f = JSON.parse_string(FileAccess.get_file_as_string(RigPersonnage.FRERES))
+	for nom in f.freres:
+		assert_true(d.options.tete.has(String(f.freres[nom].get("tete", "casque"))), nom + " : tête livrée")
 
 
 func test_registre_des_freres() -> void:
