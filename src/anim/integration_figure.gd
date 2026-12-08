@@ -551,7 +551,18 @@ func _preparer() -> void:
 		var visage := 1.0 if est_visage_astartes(rig.type_rig, String(n), String(rig.get_meta("vue_rig", ""))) else 0.0
 		s.set_instance_shader_parameter("piece_visage", visage)
 		s.set_instance_shader_parameter("garde_os", 1.0 if String(n) in gardees else 0.0)
+		# Calques de la pièce et marques héraldiques (porteur Node2D, puis le calque) : même
+		# matériau que la pièce, sinon ils sortent non éclairés (arches de compagnie blanches de nuit).
+		var calques: Array = []
 		for c in s.get_children():
+			if c is Sprite2D:
+				calques.append(c)
+			elif c is Node2D and String(c.name).begins_with("Heraldique_"):
+				(c as Node2D).use_parent_material = true
+				for cc in c.get_children():
+					if cc is Sprite2D:
+						calques.append(cc)
+		for c in calques:
 			if c is Sprite2D:
 				(c as Sprite2D).use_parent_material = true
 				(c as Sprite2D).light_mask = s.light_mask
