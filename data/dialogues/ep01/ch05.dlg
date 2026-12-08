@@ -21,9 +21,9 @@
 === graver
 @decor orvane_soir
 @ambiance ep05_orvane_soir 2
-@jeu
 > Le soir. La 27e grave ses morts sur un mur de la citadelle.
 FRÈRE: Trois. Pour une ville entière.
+@jeu
 -> FIN
 
 === poi_mur

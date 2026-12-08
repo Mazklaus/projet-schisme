@@ -18,9 +18,9 @@
 === tizca
 @decor tizca_ville
 @ambiance e4_tizca 2
-@jeu
 // MONTRER : Tizca ; des pyramides de cristal sous un soleil blanc ; des bibliothèques ouvertes sur la rue.
 AKHENET: Je suis revenu de Nikaea. La ville, elle, n'en a jamais entendu parler.
+@jeu
 -> FIN
 
 // Points de la zone 3a. poi_decret_frere est obligatoire et lance le décret, la transe, puis la pyramide.

@@ -91,9 +91,9 @@ KRENN: Assieds-toi, Hol. Il part, alors je vais te le raconter.
 @musique stop 2
 @titre 3.5 Terra. Avant la Croisade.
 > La boue. Les ruines. Le feu, partout.
-@jeu
 // Le jeune Krenn avance dans la tranchée, puis se met à couvert.
 SOLDAT: Baisse la tête, gamin ! Ils tirent sur tout ce qui bouge !
+@jeu
 -> FIN
 
 === unification_lumiere
@@ -207,6 +207,7 @@ DREMM: Ils nous suivent. Ils nous suivront toujours.
 DREMM: Personne ne commande ici. Ni capitaine, ni sergent.
 DREMM: Juste des frères qui se parlent sans casque.
 FRÈRE DE LA LOGE: Asaro dit que tu es le meilleur de sa compagnie.
+@plan serre:vaskar
 VASKAR: Asaro exagère.
 FRÈRE DE LA LOGE: Asaro n'exagère jamais quand il parle de toi.
 DREMM: On se jure une chose, Hol. Une seule.
