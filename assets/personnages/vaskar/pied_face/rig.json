@@ -370,5 +370,9 @@
    48,
    462
   ]
+ },
+ "profil": {
+  "marche": 0.3,
+  "_doc": "Vue de face (marche vers la caméra) : les jambes avancent vers l'objectif, pas sur le côté ; balancement réduit."
  }
 }
