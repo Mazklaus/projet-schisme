@@ -1,10 +1,11 @@
 {
- "calque": "45_hololith",
- "sortie": "45_hololith.png",
- "auteur": "CA2",
- "methode": "main",
- "methode_detail": "v3 (DA 30/11) : silhouette de Primarque : stature +30 % (tête y 266, pieds y 637), épaulières x1,25, cape tombant de l'épaule gauche (v3b : plis verticaux, bas irrégulier, volume à l'épaule) ; kit Astartes 5b rendu dans Blender en émission (Layer Weight), bras le long du corps, trois quarts, additif cyan #8FD6E8, lignes de balayage, deux glitchs, cône élargi. Aucun symbole, tête sans traits. Pas d'img2img.",
- "outil": "/mnt/project-files/etude-heresie/cA2/finition/hololith_briefing.py",
- "statut": "pret_jeu",
- "date": "2026-11-30"
+  "calque": "45_hololith",
+  "sortie": "45_hololith.png",
+  "auteur": "CA2",
+  "methode": "main",
+  "methode_detail": "v3 (DA 30/11) : silhouette de Primarque : stature +30 % (tête y 266, pieds y 637), épaulières x1,25, cape tombant de l'épaule gauche (v3b : plis verticaux, bas irrégulier, volume à l'épaule) ; kit Astartes 5b rendu dans Blender en émission (Layer Weight), bras le long du corps, trois quarts, additif cyan #8FD6E8, lignes de balayage, deux glitchs, cône élargi. Aucun symbole, tête sans traits. Pas d'img2img.",
+  "outil": "/mnt/project-files/etude-heresie/cA2/finition/hololith_briefing.py",
+  "statut": "pret_jeu",
+  "date": "2026-11-30",
+  "tp4_2026-12-08": "trou à la silhouette de l'ancien frère central (bloc au-dessus des épaules) rebouché par interpolation ligne à ligne, sauf derrière le crâne ovale (chaine-images/retouche/figures_scene_5b/barge_briefing/_controle/holo_trou_tp4.py) ; original dans barge_briefing/avant_tp4_gradin_v4c_2026-12-08/"
 }

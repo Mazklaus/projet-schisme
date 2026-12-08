@@ -1,5 +1,5 @@
 {
-  "statut": "fige",
+  "statut": "validé DA (v4c gradin) 08/12",
   "choix": "DA 27/11 05:45",
   "face": {
     "entree": "/mnt/project-files/etude-heresie/episode-01/barge_briefing/calques/4k/40_personnages.png",
@@ -75,5 +75,18 @@
     "statut": "essai",
     "note": "passer statut a 'fige' quand la DA a choisi et le GD valide"
   },
-  "post": "pixels sombres (figures de dos) pris dans la passe dos, le reste dans la passe face ; officiers fondus à droite mélangés à 60 % avec la base"
+  "post": "pixels sombres (figures de dos) pris dans la passe dos, le reste dans la passe face ; officiers fondus à droite mélangés à 60 % avec la base",
+  "force": 0.68,
+  "profondeur": "/mnt/project-files/etude-heresie/cA1/scenes_5b/barge_briefing/<frere>_prof.png",
+  "v4c_gradin": {
+    "date": "2026-12-08",
+    "auteur": "TP4",
+    "chaine": "v4c figée (cA1/astartes_5b/fige/v4c/peindre_5b.py, graine 13, IDENTITE=aucune)",
+    "entree": "rendus CA1 cA1/scenes_5b/barge_briefing/frere_gradin_{casque_g,tete_nue,casque_d}_eclaire.png, teinte cyan neutralisée avant peinture",
+    "accord": "travail/A/briefing/accord_os.py (copie dans chaine-images/retouche/figures_scene_5b/barge_briefing/_controle/accord_os_tp4.py) : matière os 38-40°, sat 0,15, valeur méd 0,14 (peinture 5b + modelé du rendu, gamma 1,6), ombres froides, liseré cyan 1 px côté hologramme, tête nue peinte (yeux éteints)",
+    "figures": "trois frères du gradin, mêmes places ; les deux frères de devant restent retirés (capitaines)",
+    "force": 0.68,
+    "profondeur": "passes _prof de CA1",
+    "tete_centrale_v2": "08/12 : bloc rectangulaire au-dessus des épaules retiré, crâne ovale sombre en contre-jour, liseré cyan sur le crâne et les oreilles (_controle/tete_centre_tp4.py) ; trou correspondant de 45_hololith rebouché (holo_trou_tp4.py)"
+  }
 }
