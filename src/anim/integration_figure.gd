@@ -179,6 +179,8 @@ instance uniform float peut_peau = 1.0;
 // Visage d'un Astartes (tete, tete_face, yeux_fermes*) : hors de l'accord os et du plafond de
 // saturation, sinon le visage sort gris (DA 02/12, Dremm vue gauche). Le casque reste accordé.
 instance uniform float piece_visage = 0.0;
+// Début de la bande du gorgerin peint dans la pièce tête (part de sa hauteur) ; 2 : aucun.
+instance uniform float gorgerin_y = 2.0;
 varying float v_visage;
 // Pièce de tête : le liseré de la clé prend tout son profil côté source (DA 01/12, Vaskar de dos :
 // la tête étroite tombait sous le seuil de position dans la figure).
@@ -223,15 +225,22 @@ void fragment() {
 	float peau = peut_peau * step(c2.b, c2.g) * step(c2.g, c2.r) * smoothstep(peau_sat_min, peau_sat_min + 0.12, sat2) * (1.0 - smoothstep(0.65, 0.8, sat2)) * smoothstep(0.36, 0.48, mx2);
 	// Pièce visage d'un Astartes : peau d'office, la pièce décide et non la teinte (DA 02/12, pont :
 	// le visage désaturé par CA1 passait sous peau_sat_min et prenait l'ambiance bleue, mauve).
-	peau = max(peau, piece_visage);
+	// Le gorgerin peint dans la pièce tête (sombre, grain saturé dans les noirs, règle DA 02/12) est de l'armure : sans
+	// ça, il prenait l'ambiance de la peau et sortait en rectangle noir en salle sombre (DA 08/12,
+	// Dremm vue gauche à la galerie). Il reste hors de l'accord os (hors_accord ci-dessous).
+	// Seulement sous gorgerin_y (rig.json « gorgerin » : début de la bande, en part de la hauteur
+	// de la pièce) : les cheveux sombres et la barbe restent du visage.
+	float gorgerin = piece_visage * (1.0 - smoothstep(0.55, 0.70, sat2)) * (1.0 - smoothstep(0.28, 0.38, mx2))
+		* smoothstep(gorgerin_y, gorgerin_y + 0.04, UV.y);
+	peau = max(peau, piece_visage * (1.0 - gorgerin));
 	// Accord de la peau calculé sur l'ambiance de scène, puis la même compensation du
 	// CanvasModulate que l'armure (sinon visage brique sous #121010).
 	vec3 a0 = ambiance / max(comp_canvas, vec3(0.001));
 	float la = dot(a0, vec3(0.2126, 0.7152, 0.0722));
 	vec3 amb_peau = min(mix(vec3(la), a0, PEAU_ACCORD) * PEAU_VALEUR * peau_valeur, vec3(1.0)) * comp_canvas;
 	COLOR.rgb *= mix(ambiance, amb_peau, peau * peau_force) * exposition;
-	v_visage = piece_visage;
-	float hors_accord = max(peau, piece_visage);
+	v_visage = piece_visage * (1.0 - gorgerin);
+	float hors_accord = max(peau, piece_visage * (1.0 - gorgerin));
 	if (sat_max < 1.0) {
 		vec3 c3 = COLOR.rgb;
 		float mx3 = max(c3.r, max(c3.g, c3.b));
@@ -550,6 +559,7 @@ func _preparer() -> void:
 		s.set_instance_shader_parameter("piece_tete", 1.0 if String(n).begins_with("tete") else 0.0)
 		var visage := 1.0 if est_visage_astartes(rig.type_rig, String(n), String(rig.get_meta("vue_rig", ""))) else 0.0
 		s.set_instance_shader_parameter("piece_visage", visage)
+		s.set_instance_shader_parameter("gorgerin_y", float(rig.gorgerin.get(String(n), 2.0)) if visage > 0.0 else 2.0)
 		s.set_instance_shader_parameter("garde_os", 1.0 if String(n) in gardees else 0.0)
 		for c in s.get_children():
 			if c is Sprite2D:
