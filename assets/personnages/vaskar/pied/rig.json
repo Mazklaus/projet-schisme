@@ -428,5 +428,9 @@
       "_doc": "CA1 02/12 v4 (tête en plongée, ombre réduite) (commande GD, pont d'embarquement, @geste accroupir) : genou droit au sol, buste penché, main droite vers les plaques ; une image, fondu depuis le rig debout, jamais de miroir. taille_m 2,56 = hauteur du rig (466 px) / (400 px/m x 0,455, echelle_vers_rig de CA1). masque_visage : visage hors de l'accord os (DA 02/12).",
       "masque_visage": "pose_accroupi_visage.png"
     }
+  },
+  "gorgerin": {
+    "tete": 0.72,
+    "tete_face": 0.72
   }
 }
