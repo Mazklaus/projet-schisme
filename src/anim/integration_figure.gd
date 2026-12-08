@@ -157,6 +157,10 @@ uniform float cle_rim_seuil = 0.0;
 // Liseré des deux côtés, sur la tête et le haut du corps seulement (clé « rim_deux_cotes », DA
 // 08/12 : lampe dans le dos de Vaskar à orvane_rues de nuit, contour chaud de la tête et des épaulières).
 uniform float cle_rim_deux = 0.0;
+// Liseré continu (clé « rim_continu », DA 08/12 : les tirets décollés du bord se lisaient comme un
+// contour découpé) : trait plein, posé à l'intérieur de la pièce sur son bord réel (pixels opaques
+// seulement, pas la frange d'anticrénelage), qui s'efface en douceur vers l'intérieur.
+uniform float cle_rim_continu = 0.0;
 const float TETE_RELEVE = 0.04;
 // Liseré de la clé, ajouté au fragment : la passe light() ne doit pas le rééclairer (pic doré).
 varying vec3 v_rim;
@@ -275,6 +279,17 @@ void fragment() {
 		vec2 pas = vec2(cle_cote * miroir_x * TEXTURE_PIXEL_SIZE.x, 0.0);
 		float vide = 1.0 - texture(TEXTURE, UV + pas * cle_rim_px).a;
 		float troncon = step(0.35, fract(sin(floor(UV.y / max(TEXTURE_PIXEL_SIZE.y, 1e-5) / 7.0) * 12.9898) * 43758.5453));
+		if (cle_rim_continu > 0.0) {
+			// Distance au bord côté source, en quatre pas sur cle_rim_px : 1 au bord, 1/4 au fond.
+			float vc = 0.0;
+			for (int k = 1; k <= 4; k++) {
+				float s = float(k) / 4.0;
+				vc = max(vc, (1.0 - texture(TEXTURE, UV + pas * cle_rim_px * s).a) * (1.25 - s));
+			}
+			vc *= smoothstep(0.75, 0.98, texture(TEXTURE, UV).a);
+			vide = mix(vide, vc, cle_rim_continu);
+			troncon = mix(troncon, 1.0, cle_rim_continu);
+		}
 		float cote_rim = max(smoothstep(0.15, 0.6, cx), piece_tete * smoothstep(-0.1, 0.15, cx));
 		if (cle_rim_deux > 0.0) {
 			// Source dans le dos : les deux contours de la tête et du haut du corps (au-dessus de
@@ -531,6 +546,7 @@ static func _traduire_cle(f: Dictionary, d: Decor25D, chemin: String) -> Diction
 		# (Ilse dans la ligne d'orvane_rues) ne change pas les autres (Vaskar validé DA).
 		"seulement": f.get("seulement", []) if typeof(f.get("seulement")) == TYPE_ARRAY else [],
 		"rim_deux_cotes": float(f.get("rim_deux_cotes", 0.0)),
+		"rim_continu": float(f.get("rim_continu", 0.0)),
 	}
 	return res
 
@@ -634,6 +650,7 @@ func _preparer() -> void:
 		materiau.set_shader_parameter("cle_rim_teinte", float(_cle.get("rim_teinte", 0.0)))
 		materiau.set_shader_parameter("cle_rim_seuil", float(_cle.get("rim_seuil", 0.0)))
 		materiau.set_shader_parameter("cle_rim_deux", float(_cle.get("rim_deux_cotes", 0.0)))
+		materiau.set_shader_parameter("cle_rim_continu", float(_cle.get("rim_continu", 0.0)))
 		materiau.set_shader_parameter("cle_couleur", Vector3(cc.r, cc.g, cc.b))
 		# Salle sombre (DA 02/12, pont) : le liseré des normales sortait blanc et en créneaux ; il
 		# cède la place au liseré de clé (2 px, interrompu, gris-bleu).
