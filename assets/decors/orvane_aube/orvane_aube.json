@@ -5,7 +5,7 @@
   "sans_ombre_raison": "ombres cuites par état, méthode A",
   "nom": "orvane_aube",
   "lieu": "Orvane, la citadelle prise, vue d'un toit (ép. 1 ch. 4 §6, @plan citadelle_tombe ; @plan hololithe_horus se superpose)",
-  "statut": "v2 méthode A (TP3 01/12) : citadelle, ville et toit peints par état, à valider en jeu par la DA",
+  "statut": "decor_fini (GD 08/12, après relecture DA de la concordance du 08/12, partie A sur e7834f28 : décor validé, figures v4c encore à venir)",
   "resolution": [
     1920,
     1080
@@ -450,5 +450,6 @@
       "fichier": "calques/60_vaisseaux.png",
       "retrait": "02/12 Lead : remplacé par 60_vaisseaux_a_l_heure / _en_retard de CA2 (v2) ; sauvegarde : calques/avant_vaisseaux_0212/"
     }
-  ]
+  ],
+  "statut_avant_decor_fini": "v2 méthode A (TP3 01/12) : citadelle, ville et toit peints par état, à valider en jeu par la DA"
 }

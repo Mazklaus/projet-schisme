@@ -389,5 +389,6 @@
       ]
     }
   ],
-  "_vie": "Vie du décor (Gameplay, 27/11) : « vie » des calques (dérive des fumées, drapeaux, têtes des Titans qui balaient par à-coups, tressaillements de servo, fumée des évents par bouffées) et « particules » (fumée des Titans, braises, poussière dans la lumière). La composition peinte est inchangée."
+  "_vie": "Vie du décor (Gameplay, 27/11) : « vie » des calques (dérive des fumées, drapeaux, têtes des Titans qui balaient par à-coups, tressaillements de servo, fumée des évents par bouffées) et « particules » (fumée des Titans, braises, poussière dans la lumière). La composition peinte est inchangée.",
+  "statut": "decor_fini (GD 08/12, après relecture DA de la concordance du 08/12, partie A sur e7834f28 : décor validé, figures v4c encore à venir)"
 }
