@@ -3,7 +3,15 @@
   "cthonia_tunnel": {
     "40_personnages": {
       "vie": {"souffle": [2.0, 3.6, 681]},
-      "_note": "GD 01/12 : respiration de Dremm enfant, pieds fixes vers y 681 ; la main de Vaskar (y 679–749) est sous la ligne des pieds et ne bouge pas"
+      "_note": "GD 01/12 : respiration de Dremm enfant, pieds fixes vers y 681 (la main de Vaskar est passée dans 40_main_vaskar, immobile, TP3 08/12)"
+    },
+    "43_vaskar_tire": {
+      "vie": {"souffle": [2.4, 3.1, 700]},
+      "_note": "TP3 08/12 : Vaskar enfant tiré, souffle court (il vient de sortir), pieds fixes vers y 700"
+    },
+    "43_vaskar_seul": {
+      "vie": {"souffle": [2.4, 3.1, 712]},
+      "_note": "TP3 08/12 : Vaskar enfant sorti seul, souffle court, pieds fixes vers y 712"
     },
     "42_echarpe_dremm": {
       "vie": {"souffle": [2.0, 3.6, 681], "drapeaux": [[1180, 520, 104, 86]], "drapeau_px": 2.5},

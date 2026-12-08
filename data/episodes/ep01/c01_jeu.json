@@ -140,58 +140,21 @@
     },
     "cthonia_proche": {
       "plan": "cthonia_main_tendue",
-      "figures": [
-        {
-          "id": "dremm_enfant",
-          "perso": "dremm_enfant",
-          "de": [
-            1300,
-            760
-          ],
-          "echelle": 0.75,
-          "geste": "tendre_main",
-          "regard": "g"
-        }
-      ],
+      "figures": [],
       "eclairs": [
         {
           "cible": "lampe",
           "energie": 0.9,
           "duree": 1.0
         }
-      ]
+      ],
+      "masquer": [
+        "joueur"
+      ],
+      "_figures": "TP3 08/12 (commande GD, concordance c01_007 à c01_069) : Dremm et Vaskar enfants sont peints en lavis dans le décor, par état (noir, main, seul) ; le grand rig du joueur est masqué, plus de figures de rig ici."
     },
     "cthonia_main": {
       "plan": "cthonia_sortie",
-      "figures": [
-        {
-          "id": "vaskar_enfant",
-          "perso": "vaskar_enfant",
-          "de": [
-            1180,
-            880
-          ],
-          "vers": [
-            1440,
-            840
-          ],
-          "duree": 1.2,
-          "courbe": "sortie",
-          "echelle": 0.75,
-          "_point": "LD 02/12 (concordance c01_009) : Vaskar enfant s'arrête à droite de Dremm enfant peint (40_personnages, x 1170 à 1310, pieds vers y 670) ; à (1300, 800) le rig le couvrait entièrement."
-        },
-        {
-          "id": "dremm_enfant",
-          "perso": "dremm_enfant",
-          "de": [
-            1300,
-            760
-          ],
-          "echelle": 0.75,
-          "geste": "rire",
-          "debut_s": 1.2
-        }
-      ],
       "particules": [
         {
           "type": "poussiere",
@@ -205,39 +168,18 @@
           "duree": 0.8,
           "densite": 1.0
         }
-      ]
+      ],
+      "masquer": [
+        "joueur"
+      ],
+      "etat_decor": {
+        "etat": "main",
+        "duree_s": 0.35
+      },
+      "_figures": "TP3 08/12 (commande GD, concordance c01_007 à c01_069) : Dremm et Vaskar enfants sont peints en lavis dans le décor, par état (noir, main, seul) ; le grand rig du joueur est masqué, plus de figures de rig ici."
     },
     "cthonia_seul": {
       "plan": "cthonia_seul",
-      "figures": [
-        {
-          "id": "vaskar_enfant",
-          "perso": "vaskar_enfant",
-          "de": [
-            1180,
-            880
-          ],
-          "vers": [
-            1440,
-            840
-          ],
-          "duree": 3.0,
-          "courbe": "lineaire",
-          "echelle": 0.75,
-          "_point": "LD 02/12 (concordance c01_009) : Vaskar enfant s'arrête à droite de Dremm enfant peint (40_personnages, x 1170 à 1310, pieds vers y 670) ; à (1300, 800) le rig le couvrait entièrement."
-        },
-        {
-          "id": "dremm_enfant",
-          "perso": "dremm_enfant",
-          "de": [
-            1360,
-            760
-          ],
-          "echelle": 0.75,
-          "geste": "croiser_bras",
-          "debut_s": 3.0
-        }
-      ],
       "particules": [
         {
           "type": "gravats",
@@ -259,38 +201,27 @@
           "duree": 0.4,
           "son": "gravats"
         }
-      ]
+      ],
+      "masquer": [
+        "joueur"
+      ],
+      "etat_decor": {
+        "etat": "seul",
+        "duree_s": 1.2
+      },
+      "_figures": "TP3 08/12 (commande GD, concordance c01_007 à c01_069) : Dremm et Vaskar enfants sont peints en lavis dans le décor, par état (noir, main, seul) ; le grand rig du joueur est masqué, plus de figures de rig ici."
     },
     "cthonia_fin": {
       "plan": "cthonia_regard",
-      "figures": [
-        {
-          "id": "vaskar_enfant",
-          "perso": "vaskar_enfant",
-          "de": [
-            1440,
-            840
-          ],
-          "echelle": 0.75,
-          "regard": "haut",
-          "_point": "LD 02/12 (concordance c01_009) : Vaskar enfant s'arrête à droite de Dremm enfant peint (40_personnages, x 1170 à 1310, pieds vers y 670) ; à (1300, 800) le rig le couvrait entièrement."
-        },
-        {
-          "id": "dremm_enfant",
-          "perso": "dremm_enfant",
-          "de": [
-            1360,
-            760
-          ],
-          "echelle": 0.75,
-          "regard": "haut"
-        }
-      ],
       "fondu_sortie": {
         "couleur": "#FFE8C0",
         "duree": 0.8,
         "_note": "Raccord par le regard (secours) : fondu au blanc chaud, en attendant le plan de l'œil de Vaskar adulte (CA1, GD 27/11)."
-      }
+      },
+      "masquer": [
+        "joueur"
+      ],
+      "_figures": "TP3 08/12 (commande GD, concordance c01_007 à c01_069) : Dremm et Vaskar enfants sont peints en lavis dans le décor, par état (noir, main, seul) ; le grand rig du joueur est masqué, plus de figures de rig ici."
     },
     "ouverture": {
       "foule": {
