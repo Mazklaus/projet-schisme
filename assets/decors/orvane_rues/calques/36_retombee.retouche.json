@@ -1,0 +1,45 @@
+{
+  "methode": "A",
+  "auteur": "TP4",
+  "date": "2026-12-03",
+  "calque": "36_retombee",
+  "etat_rendu": "matin",
+  "commande": "GD 03/12 n° 21 (corps sous des draps) et n° 22 (civils assis sous des couvertures) ; positions LD 03/12 (remplacent les 16 points de la fiche)",
+  "base_blender": [
+    "etude-heresie/chaine-images/retouche/retombee/draps.py (corps de soldat_A sous un drap, drapé en cône jusqu'au sol, d2..d5)",
+    "etude-heresie/chaine-images/retouche/retombee/assis.py (kit_civil assis, couvertures rétractées sur le corps, groupes A et B)",
+    "etude-heresie/chaine-images/retouche/retombee/assis_id.py (passe ID des figures, groupe A)"
+  ],
+  "zones": {
+    "gauche": {
+      "force": 0.38,
+      "controle": 0.6,
+      "graine": 13,
+      "largeur": 896
+    },
+    "d2": {
+      "force": 0.38,
+      "controle": 0.6,
+      "graine": 13,
+      "largeur": 768
+    },
+    "civils": {
+      "force": 0.5,
+      "controle": 0.72,
+      "graine": 13,
+      "largeur": 1024,
+      "couverture": {
+        "force": 0.38,
+        "controle": 0.75
+      }
+    }
+  },
+  "fond": "capture en jeu matin divisée par le canvas_modulate C4C8D2",
+  "finition": "calque_figurant.py (flou 0,5, contraste 0,95) puis ombre_blender.py (ombres portées Blender, 0,8)",
+  "4k": "agrandissement Lanczos ×2 du calque 1080",
+  "statut": "validé DA (v4b) 08/12",
+  "v2_da": "03/12 : civils refaits (homme âgé, femme au capuchon, ouvrier, mère tête nue et deux enfants), couverture rayée partagée peinte en 2D puis repassée en img2img local (0,38), draps redrapés près du corps (cône pente 2,4, ourlet au pavé) et modelés par une lumière rasante, repeints à 0,38 ; finition des civils : filtre à préservation de bords, légère postérisation, tons sourds froids, plafond de valeur au p97 des draps",
+  "v3_da": "03/12 : groupe de droite repris en 2D sur masques de figures (passe ID Blender assis_id.py) : paliers de valeur mère 46 / enfant 62 / enfant 76 / ouvrier 38, têtes des enfants en cheveux sombres, fichu de la mère passé en brun-gris éteint, plafond 100 sur le groupe, liseré froid #686E7A en haut des têtes et sur l'épaule gauche de la mère ; bord d'alpha des civils : couleur du bord prise à l'intérieur, anneaux fins retirés par ouverture en niveaux de gris, coupure du bord de rendu Blender (y 990) adoucie, érosion 1 px et flou 0,7, ombre de contact #16181C diffuse sous les corps ; corps sous drap à gauche : 7 plis, valeur aux pieds et aux épaules, pied des pans assombri (v3_retombee.py). Le second enfant, caché par le linceul du milicien (36_milicien_drap, devant), est remonté de 36 px contre l'épaule droite de la mère (fond inpainté). Groupe du milieu non retouché en valeur.",
+  "v4_da": "08/12 : alpha forcé à 1 à l intérieur des figures (groupe de droite, corps de gauche) ; groupe de droite repassé en img2img seul (force 0,42, contrôle 0,75, ControlNet profondeur, graine 13, groupeA/peint_g13.png), filtre à préservation de bords et tons froids comme le groupe du milieu, puis paliers en GAIN sur les pixels peints (mère 46, enfant 58, enfant 64 en brun-gris chaud, ouvrier 38) ; liseré froid en haut des têtes ; acquis v3 gardés (groupe du milieu, bord et ombre de contact, plis du drap, fichu éteint)",
+  "v4b_da": "08/12 : tête d homme pour l ouvrier (passe locale img2img 0,62 sur masque_tete, cheveux ras, barbe de quelques jours, groupeA/peint_tete.png), main de l ouvrier baissée d un palier et désaturée, corps sous drap à gauche assombri de 22 % (contraste x1,15) pour peser sur le pavé ; 37_brume a un alpha nul sur ce corps, le voile venait du calque lui-même"
+}

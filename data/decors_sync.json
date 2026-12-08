@@ -695,6 +695,9 @@
    "calques/36_milicien_nuit.png": "5bf91b25f9b033bc8461f75fa204004d",
    "calques/36_milicien_nuit.retouche.json": "45b43fa813e625af7f9b7df9acfeba5b",
    "calques/36_milicien_nuit_normal.png": "723e7e6dc052a3bc4821c2d36e24f8cf",
+   "calques/36_retombee.png": "f45f199cfd443193ba60c218cd19cd7e",
+   "calques/36_retombee.retouche.json": "e1597a0a5aeb57fe9cb9ac4472e461d9",
+   "calques/36_retombee_normal.png": "f08042c817af2e96c6818143cda90b2f",
    "calques/37_brume.png": "3cf4d2ab377fdc253f36b4d9aa6afdb2",
    "calques/37_brume.retouche.json": "e3f7e28d99e8fb944bc1e9939181e5f9",
    "calques/45_fenetres_allumees.png": "eac2d9f4aa66014a6a2068e1121b435e",
@@ -716,7 +719,7 @@
    "calques/60_brume.png": "a62f91538c9ffcd6b49d7c6753d095cb",
    "calques/90_particules.png": "7fd268f2c1203dcf317e3541a4322a80",
    "calques/gabarit_40_personnages.png": "e88a687e68a90d922fae5f69892cceaf",
-   "orvane_rues.json": "a8f42834d5a65b722f09ac56938ad4fc"
+   "orvane_rues.json": "86b869e5b4dc6136e4f96ba8c5c41a79"
   },
   "source": "episode-01/orvane_rues"
  },

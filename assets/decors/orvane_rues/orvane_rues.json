@@ -209,6 +209,18 @@
       "methode_a": "TP4 : le milicien sous un drap au même endroit (retombée, ligne 21 « des corps sous des draps », LD 02/12)"
     },
     {
+      "fichier": "calques/36_retombee.png",
+      "normal": "calques/36_retombee_normal.png",
+      "etat": "matin",
+      "ordre": 36,
+      "parallaxe": 1.0,
+      "eclaire": true,
+      "derriere_figures": true,
+      "distance_m": 5.8,
+      "fiche": "calques/36_retombee.retouche.json",
+      "methode_a": "TP4 : la retombée (GD n° 21-22, LD 03/12) : trois corps sous des draps au pied de la maison de gauche, un quatrième contre le mur de droite, et des civils assis sous des couvertures en deux petits groupes (une mère et deux enfants), têtes baissées"
+    },
+    {
       "fichier": "calques/37_brume.png",
       "ordre": 37,
       "fusion": "mélange (alpha)",
