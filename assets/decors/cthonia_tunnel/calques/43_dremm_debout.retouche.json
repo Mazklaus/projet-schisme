@@ -1,0 +1,12 @@
+{
+ "methode": "main (lavis sépia-ocre postérisé procédural des flash-backs, sans diffusion : exempté de la méthode A, règle DA 01/12)",
+ "auteur": "TP3",
+ "date": "2026-12-08",
+ "profondeur": "sans objet : flash-back en lavis 2D, pas de passe img2img (règle DA/GD 01/12)",
+ "lavis": "Kuwahara double, paliers de 22, rampe de couleur relevée sur 20_galerie, bords de taches assombris, voile et grain, cerne adouci ; calcul en 4k puis réduction 1080",
+ "outils": "chaine-images/retouche/cthonia_concordance_0812 (outils/lavis.py, outils/composer.py)",
+ "statut": "validé DA 08/12 (concordance GD, PR #383)",
+ "sortie": "calques/43_dremm_debout.png (+4k)",
+ "base": "corps du rig v5 de CA1 en bras_croises, haillons gris-suie, tête de Dremm reprise de 40_personnages retournée vers la tempe de Vaskar, écharpe rouille peinte ; pieds (1335,704), 252 px (DA 08/12 : remplace le Dremm en élan dans l'état seul)",
+ "etat": "seul"
+}

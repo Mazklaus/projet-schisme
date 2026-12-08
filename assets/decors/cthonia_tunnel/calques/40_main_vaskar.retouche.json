@@ -1,0 +1,12 @@
+{
+ "methode": "main (lavis sépia-ocre postérisé procédural des flash-backs, sans diffusion : exempté de la méthode A, règle DA 01/12)",
+ "auteur": "TP3",
+ "date": "2026-12-08",
+ "profondeur": "sans objet : flash-back en lavis 2D, pas de passe img2img (règle DA/GD 01/12)",
+ "lavis": "Kuwahara double, paliers de 22, rampe de couleur relevée sur 20_galerie, bords de taches assombris, voile et grain, cerne adouci ; calcul en 4k puis réduction 1080",
+ "outils": "chaine-images/retouche/cthonia_concordance_0812 (outils/lavis.py, outils/composer.py)",
+ "statut": "validé DA 08/12 (concordance GD, PR #383)",
+ "sortie": "calques/40_main_vaskar.png (+4k)",
+ "base": "main de Vaskar enfant de 40_personnages (retouche TP2 g63, 27/11), séparée en calque à part",
+ "etat": "noir"
+}
