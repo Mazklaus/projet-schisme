@@ -173,5 +173,9 @@
         "note": "DA/CA1 03/12 : Ilse accroupie dans la ligne de l'Armée (c04 assaut) : liseré chaud du brasero de la barricade (235,140,60) comme les soldats peints de 36_ligne_armee_nuit, valeur d'un cran sous l'essai. « seulement » : Vaskar et les autres figures ne changent pas."
       }
     }
+  },
+  "ullanor_nuit": {
+    "gain_lumieres": 0.67,
+    "note": "DA 08/12 (veillée, ctl_49c) : le côté des avant-bras tourné vers les feux sortait en plaques jaunes uniformes ; éclairage des feux sur les rigs baissé d'un tiers. Pas de source de clé : ni liseré de clé ni ombre latérale."
   }
 }
