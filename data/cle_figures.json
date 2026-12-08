@@ -6,7 +6,8 @@
     "ombre_contact": 0.7,
     "couleur": "#D9A070",
     "pic": 0.38,
-    "note": "DA 01/12 (Vaskar enfant) : liseré chaud côté lanterne (droite), côté gauche à -35 %, ombre de contact plus serrée ; DA 01/12 (2) : liseré orange de lanterne (≈ 30°), 2 px interrompu, pic ≤ 0,30"
+    "note": "DA 01/12 (Vaskar enfant) : liseré chaud côté lanterne (droite), côté gauche à -35 %, ombre de contact plus serrée ; DA 01/12 (2) : liseré orange de lanterne (≈ 30°), 2 px interrompu, pic ≤ 0,30",
+    "rim_continu": 1.0
   },
   "barge_briefing": {
     "accord": 0.8,
@@ -17,7 +18,8 @@
     "couleur": "#CCD6E8",
     "pic": 0.38,
     "note": "DA 01/12 (Vaskar de dos) : armure os 35–42°, sat ≤ 0,28 ; liseré froid 215–220° côté hololithe (épaulières, crâne), 2 px interrompu Relevé DA 08/12 (tete_releve) : 0, le relevé gris de la tête côté source faisait un visage pâle et froid.",
-    "tete_releve": 0.0
+    "tete_releve": 0.0,
+    "rim_continu": 1.0
   },
   "orvane_barricade": {
     "accord": 0.9,
@@ -69,7 +71,8 @@
         "rim_seuil": 0.05,
         "rim_continu": 1
       }
-    }
+    },
+    "rim_continu": 1.0
   },
   "barge_pont_embarquement": {
     "rim": 0.5,
@@ -83,7 +86,8 @@
     "accord": 0.7,
     "teinte": "#D6C69A",
     "valeur": 0.9,
-    "peau_valeur": 0.72
+    "peau_valeur": 0.72,
+    "rim_continu": 1.0
   },
   "vs_quartiers_27": {
     "accord": 0.9,
@@ -97,7 +101,8 @@
     "rim_teinte": 1.0,
     "rim_seuil": 0.1,
     "pic": 0.4,
-    "lisere_lumiere": 0.3
+    "lisere_lumiere": 0.3,
+    "rim_continu": 1.0
   },
   "barge_quartiers_codicier": {
     "accord": 0.8,
@@ -112,7 +117,8 @@
     "pic": 0.35,
     "lisere_lumiere": 0.3,
     "note": "DA 02/12 (fini du codicier) : le rig de Vaskar sortait lisse et clair. Accord de salle sombre comme le briefing (0,8 vers #D8C4A0, valeur ×0,8, sat ≤ 0,28) et liseré chaud côté lampe du pupitre (clé du décor en 1382, 618), rien côté étagères. Mesure : valeur p90 0,20 → 0,13 (frère peint du calque 40 : 0,18). DA 08/12 (Vaskar v4c) : tete_releve 0, le relevé gris de la tête côté lampe faisait un visage pâle et froid.",
-    "tete_releve": 0.0
+    "tete_releve": 0.0,
+    "rim_continu": 1.0
   },
   "ullanor_bivouac": {
     "accord": 0.85,
@@ -134,7 +140,8 @@
     "portee": 0.7,
     "peau_valeur": 1.4,
     "portee_longueur": 2.0,
-    "tete_releve": 0.0
+    "tete_releve": 0.0,
+    "rim_continu": 1.0
   },
   "vs_cales_loge": {
     "ombre": 0.35,
@@ -149,7 +156,8 @@
     "plancher": 0.2,
     "rim_px": 2.0,
     "note": "LD 02/12 (scène 23, Dremm en rig debout près du brasero, GD/DA) : liseré orange côté feu, aussi lisible que sur les frères peints ; accord vers l'os chauffé des frères peints (v3d) ; valeur 1,35 (DA : à 1,6 le p99 écrêtait à 0,98) et plancher 0,2 (sans eux, rig brun-olive très sombre) ; LD 03/12 (DA, n° 9) : rim_px 3 → 2 (pointillé sur le bord de Vaskar), peau_valeur 1,1 (tête de Dremm un demi-cran plus chaude, armure inchangée).",
-    "peau_valeur": 1.1
+    "peau_valeur": 1.1,
+    "rim_continu": 1.0
   },
   "barge_galerie": {
     "ombre": 0.0,
@@ -167,7 +175,8 @@
     "prime": true,
     "lisere_lumiere": 0.4,
     "peau_valeur": 1.6,
-    "note": "LD 03/12 (DA, galerie du serment) : rigs en contre-jour devant la baie. Liseré froid fin de la planète (clé du décor en 900, 630) sur les épaulières et les crânes ; pas d'ombre latérale (la source est derrière eux). Débouchage v3 de Gameplay après retour DA (gamma 1, plus sombre, os plus chaud) : valeur 5,6, plancher 0,1, teinte #DACBB6."
+    "note": "LD 03/12 (DA, galerie du serment) : rigs en contre-jour devant la baie. Liseré froid fin de la planète (clé du décor en 900, 630) sur les épaulières et les crânes ; pas d'ombre latérale (la source est derrière eux). Débouchage v3 de Gameplay après retour DA (gamma 1, plus sombre, os plus chaud) : valeur 5,6, plancher 0,1, teinte #DACBB6.",
+    "rim_continu": 1.0
   },
   "orvane_rues": {
     "etats": {
