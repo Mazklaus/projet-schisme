@@ -154,8 +154,8 @@ uniform float cle_rim_teinte = 0.0;
 // Valeur vue minimale d'un pixel pour porter le liseré : une pièce arrière sombre (bras dans
 // l'ombre) ne le prend plus, sinon il flotte hors du corps (DA 02/12, Dremm et Vaskar à l'aube).
 uniform float cle_rim_seuil = 0.0;
-// Liseré des deux côtés sur la tête et le haut du corps (clé « rim_deux_cotes », DA 08/12 : lampe
-// dans le dos de Vaskar à orvane_rues de nuit, contour chaud de la tête et des épaulières).
+// Liseré des deux côtés, sur la tête et le haut du corps seulement (clé « rim_deux_cotes », DA
+// 08/12 : lampe dans le dos de Vaskar à orvane_rues de nuit, contour chaud de la tête et des épaulières).
 uniform float cle_rim_deux = 0.0;
 const float TETE_RELEVE = 0.04;
 // Liseré de la clé, ajouté au fragment : la passe light() ne doit pas le rééclairer (pic doré).
@@ -283,7 +283,8 @@ void fragment() {
 			float haut_corps = smoothstep(0.66, 0.74, clamp((pieds_y - monde_y) / max(hauteur, 1.0), 0.0, 1.0));
 			float deux = cle_rim_deux * max(piece_tete, haut_corps);
 			vide = max(vide, vide_autre * deux);
-			cote_rim = max(cote_rim, deux);
+			// Seulement la tête et le haut des épaulières : pas de liseré le long des jambes.
+			cote_rim = mix(cote_rim, deux, cle_rim_deux);
 		}
 		float rim = cle_rim * cote_rim * vide * troncon;
 		// Tête côté source relevée de TETE_RELEVE (valeur vue), pour que le profil se lise.
