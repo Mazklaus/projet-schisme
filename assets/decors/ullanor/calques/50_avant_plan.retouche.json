@@ -1,0 +1,12 @@
+{
+ "methode": "main",
+ "auteur": "DA (calque de premier plan de la tranche, 18/11)",
+ "force": 0,
+ "force_detail": "0 : aucune passe img2img ; flou de premier plan à 3 m, laissé tel quel (décision GD 08/12)",
+ "sortie": "calques/50_avant_plan.png",
+ "profondeur": null,
+ "base_blender": null,
+ "historique": "18/11 tranche verticale (1188a02e), jamais retouché depuis",
+ "date": "2026-12-08",
+ "note": "fiche reconstituée par TP3 depuis git log et ullanor.json (auteur DA, distance_m 3)"
+}

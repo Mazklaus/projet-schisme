@@ -1,0 +1,12 @@
+{
+ "methode": "main (lavis sépia-ocre postérisé procédural des flash-backs, sans diffusion : exempté de la méthode A, règle DA 01/12)",
+ "auteur": "TP3",
+ "date": "2026-12-08",
+ "profondeur": "sans objet : flash-back en lavis 2D, pas de passe img2img (règle DA/GD 01/12)",
+ "lavis": "Kuwahara double, paliers de 22, rampe de couleur relevée sur 20_galerie, bords de taches assombris, voile et grain, cerne adouci ; calcul en 4k puis réduction 1080",
+ "outils": "chaine-images/retouche/cthonia_concordance_0812 (outils/lavis.py, outils/composer.py)",
+ "statut": "validé DA 08/12 (concordance GD, PR #383)",
+ "sortie": "calques/43_vaskar_tire.png (+4k)",
+ "base": "CA1 vaskar_enfant_tire v2b (cA1/pied/vaskar_enfant_tire), pieds (1360,700), échelle 0,45 ; poing de Dremm recollé sur le poignet au point commun (1320,560), ombre de contact",
+ "etat": "main"
+}
