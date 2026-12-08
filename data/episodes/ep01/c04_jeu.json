@@ -667,21 +667,22 @@
           "id": "frere_0",
           "perso": "frere_5",
           "de": [
-            100,
+            120,
             880
           ],
           "geste": "courir",
           "suit_joueur": {
             "avance_px": 200,
             "max_x": 1500
-          }
+          },
+          "_point": "LD 08/12 (DA) : trois frères desserrés d'une demi-largeur d'épaule, frere_1 un pas devant (y 912), x 120, 350, 580, pour qu'on en compte trois. « suit_joueur » n'est pas lu par le moteur : les points sont fixes."
         },
         {
           "id": "frere_1",
           "perso": "frere_6",
           "de": [
-            180,
-            880
+            350,
+            912
           ],
           "geste": "courir",
           "suit_joueur": {
@@ -693,7 +694,7 @@
           "id": "frere_2",
           "perso": "frere_7",
           "de": [
-            260,
+            580,
             880
           ],
           "geste": "courir",
