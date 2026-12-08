@@ -360,6 +360,45 @@
       ],
       "parent": "avant_bras_avant",
       "provisoire": true
+    },
+    "bras_tendu_arriere_stylo": {
+      "fichier": "bras_tendu_arriere_stylo.png",
+      "pose": [
+        191,
+        153
+      ],
+      "pivot": [
+        34,
+        19
+      ],
+      "parent": "torse",
+      "_doc": "CA1 03/12 : main refermée en prise de stylo (geste « peindre ») ; manche par le creux du pouce (109, 9.5) et la pince (123.3, 13.4)."
+    },
+    "tete_regard_avant": {
+      "fichier": "tete_regard_avant.png",
+      "pose": [
+        111,
+        7
+      ],
+      "pivot": [
+        35,
+        99
+      ],
+      "parent": "torse",
+      "_doc": "CA1 03/12 : regard porté vers l'avant et le bas (gestes où Vaskar travaille ou regarde quelqu'un : « tete »: \"regard_avant\")."
+    },
+    "pinceau": {
+      "fichier": "pinceau.png",
+      "pose": [
+        280,
+        147
+      ],
+      "pivot": [
+        30,
+        19
+      ],
+      "parent": "bras_tendu_arriere",
+      "_doc": "Pinceau A11 v2 de TP2 (manche brun foncé, soies claires), réduit à 0,36 de la version 4k et tourné de 110° (pointe vers l'avant, 20° au-dessus du bras) ; prise à la pince de bras_tendu_arriere_stylo (123.3, 13.4)."
     }
   },
   "_doc": "Généré par cA1/pied/decouper_pied.py (contrat v1). Coordonnées en px source (x2). Pièces marquées provisoire à remplacer. Normales rendues par Blender et ombre de contact : tools/sprites/preparer_sprite.py.",

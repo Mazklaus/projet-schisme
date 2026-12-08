@@ -526,6 +526,31 @@
         }
       ]
     },
+    "aube_plaque_lointaine": {
+      "figures": [
+        {
+          "id": "ilse",
+          "perso": "ilse",
+          "de": [
+            545,
+            812
+          ],
+          "posture": "graver_assise_sans_mur",
+          "regard": "d",
+          "_point": "LD 03/12 (chantier 28) : sur la bande de terre entre la dernière rangée de la foule (y 790) et le cordon de crânes du bord gauche de la voie, tournée vers la voie et le poteau cassé (690, 780) ; plan lointain (tiers gauche, tiers bas). Trop grande : remonter vers (585, 790) plutôt que réduire l'échelle."
+        },
+        {
+          "id": "vaskar",
+          "vers": [
+            1320,
+            1000
+          ],
+          "duree": 2.0,
+          "regard": "gauche",
+          "_point": "LD 03/12 : sur ce nœud seulement, Vaskar s'écarte de la voie vers la droite et finit en amorce au bord droit du plan lointain, tourné vers Ilse (il la regarde de loin sans qu'elle sache). Son point de aube reste le bon pour les autres branches. À (1260, 990) il couvrait le poteau de droite (1300, 740) au zoom 1,45 : poussé à (1320, 1000) selon la consigne du LD."
+        }
+      ]
+    },
     "nuit": {
       "figures": [
         {
@@ -549,6 +574,55 @@
           "regard": "d"
         }
       ]
+    },
+    "poi_ilse": {
+      "plein_ecran": {
+        "sous_texte": true,
+        "dossier": "res://assets/plans/plaque_ilse",
+        "image": "10_insert_gravure.png",
+        "couleur_entree": "#1A120C",
+        "entree_s": 0.4,
+        "tenue_s": 3.2,
+        "sortie_s": 0.6
+      },
+      "_note": "LD 03/12 (concordance n° 2) : insert plein cadre de TP4, les mains d'Ilse qui gravent la plaque au poinçon, sur la première réplique. Tant que l'image n'est pas livrée, le moteur l'ignore (avertissement seul)."
+    },
+    "ilse_ecarter": {
+      "plein_ecran": {
+        "sous_texte": true,
+        "dossier": "res://assets/plans/plaque_ilse",
+        "image": "10_insert_gravure.png",
+        "couleur_entree": "#1A120C",
+        "entree_s": 0.4,
+        "tenue_s": 2.6,
+        "sortie_s": 0.6,
+        "apres_ligne": 3
+      },
+      "_note": "LD 03/12 (n° 3) : même insert sur « Elle continue à graver. »"
+    },
+    "ilse_regard": {
+      "plein_ecran": {
+        "sous_texte": true,
+        "dossier": "res://assets/plans/plaque_ilse",
+        "image": "10_insert_gravure.png",
+        "couleur_entree": "#1A120C",
+        "entree_s": 0.4,
+        "tenue_s": 2.6,
+        "sortie_s": 0.6
+      },
+      "_note": "LD 03/12 (n° 3) : même insert sur « Il la regarde graver un nom de plus. »"
+    },
+    "aube_plaque_ramassee": {
+      "plein_ecran": {
+        "sous_texte": true,
+        "dossier": "res://assets/plans/plaque_ilse",
+        "image": "20_insert_ramassee.png",
+        "couleur_entree": "#2A1E18",
+        "entree_s": 0.4,
+        "tenue_s": 3.0,
+        "sortie_s": 0.6
+      },
+      "_note": "LD 03/12 (concordance n° 5) : la poutre n'est pas dans ullanor_aube et une main au loin ne se lirait pas : insert plein cadre de TP4 (une main ramasse la plaque dans les gravats, sous la poutre, à l'aube) sur la réplique « Au loin, sous la poutre… »."
     }
   },
   "nuit": {

@@ -115,6 +115,11 @@ uniform float cj_accord = 0.0;
 uniform vec3 cj_teinte = vec3(0.90, 0.94, 1.0);
 uniform float cj_valeur = 1.0;
 uniform float cj_plancher = 0.0;
+// Courbe de l'accord de contre-jour (clé « gamma », DA 03/12, galerie du serment) : valeur vue
+// v -> 0,32 (v / 0,32)^gamma après « valeur ». > 1 creuse les ombres et garde le modelé (aisselles, joints),
+// là où le plancher aplatissait tout en plastique gris.
+uniform float cj_gamma = 1.0;
+const float CJ_PIVOT = 0.32;
 const float SPEC_GARDE = 0.6;
 const float SPEC_GENOU = 0.16;
 // Blanc os des Astartes (data/blanc_os.json) : ivoire chaud un peu désaturé sur les blancs, et
@@ -244,7 +249,12 @@ void fragment() {
 		// Plancher (DA 02/12, citadelle à l'aube : pas de noirs francs) : valeur vue minimale,
 		// approchée en douceur (les creux remontent, les clairs ne bougent pas).
 		float lv4 = l4 * cj_valeur;
-		float pl = cj_plancher * dot(comp_canvas, vec3(0.2126, 0.7152, 0.0722));
+		float lc4 = dot(comp_canvas, vec3(0.2126, 0.7152, 0.0722));
+		if (cj_gamma != 1.0) {
+			// Pivot à CJ_PIVOT de valeur vue : « valeur » place les moyens, gamma écarte creux et hauts.
+			lv4 = lc4 * min(CJ_PIVOT * pow(max(lv4 / max(lc4, 1e-4), 0.0) / CJ_PIVOT, cj_gamma), 1.0);
+		}
+		float pl = cj_plancher * lc4;
 		if (pl > 0.0) {
 			lv4 += pl * exp(-lv4 / pl);
 		}
@@ -389,6 +399,13 @@ static func camera_du_decor(d: Decor25D) -> Dictionary:
 				# quand elle regarde vers le haut (tangage positif).
 				var h := 540.0 + float(c.focale_px_1080p) * tan(deg_to_rad(float(c.tangage_deg)))
 				cam = {"hauteur_m": float(c.hauteur_m), "horizon": h * k}
+			elif typeof(c.get("position_m")) == TYPE_ARRAY and c.has("focale_px"):
+				# Caméra de la scène 3D (ép. 2 : vs_ateliers, nikaea_*, xenobia_*…) : hauteur = y de
+				# la position (sol à 0), horizon à f·tan(tangage) du centre optique. Sans ce cas, ces
+				# décors n'avaient pas de perspective et les rigs y sortaient 2,4 fois trop petits.
+				var cy := float(c.centre_px[1]) if typeof(c.get("centre_px")) == TYPE_ARRAY else 540.0
+				var h2 := cy + float(c.focale_px) * tan(deg_to_rad(float(c.get("tangage_deg", 0.0))))
+				cam = {"hauteur_m": float(c.position_m[1]), "horizon": h2 * k}
 		elif typeof(j) == TYPE_DICTIONARY and typeof(j.get("horizon_y")) in [TYPE_FLOAT, TYPE_INT]:
 			# Décor sans bloc « camera » (ullanor_aube, ullanor_nuit : horizon_y seul) : caméra à
 			# hauteur d'homme, faute de mieux, pour que les figures suivent la perspective.
@@ -474,6 +491,9 @@ static func cle_figures(d: Decor25D) -> Dictionary:
 			# décor ne la donne (0 : aucune).
 			"portee": float(f.get("portee", 0.0)) if a_source else 0.0,
 			"portee_longueur": float(f.get("portee_longueur", 1.0)),
+			# La clé prime sur l'accord de contre-jour du ciel (accord de contre-jour des Astartes).
+			"prime": bool(f.get("prime", false)),
+			"gamma": float(f.get("gamma", 1.0)),
 			"exposition": float(f.get("exposition", 1.0)),
 			# Figures concernées (persos) : vide = toutes. Une clé posée pour une seule figure
 			# (Ilse dans la ligne d'orvane_rues) ne change pas les autres (Vaskar validé DA).
@@ -745,15 +765,24 @@ func actualiser() -> void:
 		var vcj := CJ_VALEUR
 		if not armure_os(rig):
 			acc = 0.0
-		elif not _cle.is_empty() and float(_cle.accord) > acc:
-			acc = float(_cle.accord)
+		var par_cle := false
+		# « prime » (clé du décor) : la clé fixe la teinte, la valeur et le plancher de l'accord même
+		# quand le contre-jour de ciel en demande un plus fort (galerie du serment, DA 03/12 :
+		# l'accord 0,8 du LD cédait à celui du ciel, 0,83, et valeur et plancher restaient sans
+		# effet). Sans elle, comportement d'avant (la loge et le briefing, validés ainsi).
+		var prime: bool = not _cle.is_empty() and bool(_cle.get("prime", false))
+		if armure_os(rig) and not _cle.is_empty() and float(_cle.accord) > 0.0 \
+				and (float(_cle.accord) > acc or prime):
+			acc = maxf(acc, float(_cle.accord))
 			var t: Color = _cle.teinte
 			tcj = Vector3(t.r, t.g, t.b)
 			vcj = float(_cle.valeur)
+			par_cle = true
 		materiau.set_shader_parameter("cj_accord", acc)
 		materiau.set_shader_parameter("cj_teinte", tcj)
 		materiau.set_shader_parameter("cj_valeur", vcj)
-		materiau.set_shader_parameter("cj_plancher", float(_cle.get("plancher", 0.0)) if acc == float(_cle.get("accord", -1.0)) else 0.0)
+		materiau.set_shader_parameter("cj_plancher", float(_cle.get("plancher", 0.0)) if par_cle else 0.0)
+		materiau.set_shader_parameter("cj_gamma", float(_cle.get("gamma", 1.0)) if par_cle else 1.0)
 
 
 ## Armure os (Luna Wolves, défaut) : accord os et plafond de saturation. Une autre légion
@@ -992,8 +1021,10 @@ static func carte_ambiance(d: Decor25D) -> Image:
 	var ciel_img := Image.create(CARTE.x, CARTE.y, false, Image.FORMAT_RGBA8)
 	ciel_img.fill(Color(0, 0, 0, 1))
 	var t := d.taille if d.taille.x > 0.0 else Vector2(1920, 1080)
+	# Décor au format texte (ép. 2, Decor25D « calques_texte ») : carte vide, figures neutres.
+	var en_texte := bool(d.get_meta("calques_texte", false))
 	for c in d.calques:
-		if not c.visible:
+		if not c.visible or en_texte:
 			continue
 		var nom := String(c.name).to_lower()
 		if nom.contains("avant_plan") or nom.contains("particule") or nom.contains("brume") \

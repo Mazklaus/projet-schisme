@@ -184,7 +184,21 @@
           ],
           "_point": "LD 01/12 : rapproché de Dremm (136 px, environ 1,15 m à cette profondeur) pour que main_epaule atteigne l'épaule ; Dremm reste adossé au meneau (1066). Avant : 764."
         }
-      ]
+      ],
+      "boite": "discrete",
+      "_boite": "LD 03/12 (DA, avant le fini de la galerie) : répliques en mode nu, la boîte ne coupe plus les deux frères. Même clé sur les nœuds de la fin haute et basse."
+    },
+    "galerie_fin_haute": {
+      "boite": "discrete"
+    },
+    "galerie_fin_haute_loge": {
+      "boite": "discrete"
+    },
+    "galerie_fin_haute_suite": {
+      "boite": "discrete"
+    },
+    "galerie_fin_basse": {
+      "boite": "discrete"
     }
   },
   "codicier_entree": {

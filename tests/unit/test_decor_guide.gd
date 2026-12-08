@@ -132,3 +132,9 @@ func test_calque_en_texte_deja_prefixe_par_calques() -> void:
 	var c: Array = Decor25D.calques_en_texte(["calques/30_plaque.png (+normal, gravures cuites)", "10_fond"])
 	assert_eq(c[0].fichier, "calques/10_fond.png", "nom nu : préfixé par calques/")
 	assert_eq(c[1].fichier, "calques/30_plaque.png", "chemin déjà en calques/ : pas de double préfixe")
+
+
+func test_calque_en_texte_opaque_sauf_additif() -> void:
+	var c: Array = Decor25D.calques_en_texte(["10_atelier (+ombre, +normal)", "46_lumens (additif)"])
+	assert_eq(c[0].melange, "", "calque solide : mélange alpha, pas d'addition")
+	assert_eq(c[1].melange, "addition", "« additif » : addition")

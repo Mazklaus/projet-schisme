@@ -1,0 +1,35 @@
+{
+ "methode": "A (base Blender scene_loge.py ateliers_frere + peinture 5b v4c img2img ; tête de profil img2img sous masque ; écharpe peinte en 2D)",
+ "force": 0.58,
+ "force_tete": 0.4,
+ "controle": 0.85,
+ "graines": [
+  21,
+  8
+ ],
+ "sortie": "40_frere_echarpe.png",
+ "profondeur": "/mnt/project-files/etude-heresie/chaine-images/retouche/accessoires_ep02/A11_frere_echarpe/_controle/frere_echarpe_prof_x3.png",
+ "base_blender": "/mnt/project-files/etude-heresie/chaine-images/retouche/accessoires_ep02/A11_frere_echarpe/_controle/scene_loge.py",
+ "point": "ateliers_choix (1231, 880), pieds calés dessus",
+ "narration": "Un frère de l'escouade, le bras en écharpe, regarde son épaulière qu'il ne peut pas repeindre seul.",
+ "mesures": {
+  "p50": 0.256,
+  "p90": 0.316,
+  "p99_max": 0.424,
+  "teinte_armure_deg": 36,
+  "sat_armure": 0.21
+ },
+ "calques": [
+  "39_frere_echarpe_ombre.png (ombre portée, sous la figure)",
+  "40_frere_echarpe.png"
+ ],
+ "version": "v2",
+ "v2": {
+  "date": "2026-12-03",
+  "retours": "DA 10:55",
+  "tete": "rase, retoucher force 0.55 controle 0.85 graine 34, cheveux ras 2D (tete_v2.py)",
+  "echarpe": "toile 2D lin ecru en hamac + bandouliere (tissu_v2.py)",
+  "epauliere": "usure 2D (epaulette.py)",
+  "eclairage": "eclairer.py p90 0.32"
+ }
+}

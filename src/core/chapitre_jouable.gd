@@ -1200,6 +1200,14 @@ func _lancer_figure(f: Node2D, e: Dictionary, trajet: Array) -> void:
 			t.tween_method(func(p: Vector2): _placer_figure_de_plan(f, p), trajet[i - 1], trajet[i], d_seg)
 	if marche and e.get("boucle") != true:
 		t.tween_callback(func(): if is_instance_valid(f): (f as RigPersonnage).marche = 0.0)
+	# « disparait_s » (LD, faux Empereur de la chute, ép. 2) : au bout du chemin, la figure (rig ou
+	# sprite) s'efface en autant de secondes puis quitte la scène.
+	if e.get("boucle") != true and float(e.get("disparait_s", 0.0)) > 0.0:
+		t.tween_property(f, "modulate:a", 0.0, float(e.disparait_s))
+		t.tween_callback(func():
+			if is_instance_valid(f):
+				props.erase(String(f.name))
+				f.queue_free())
 
 
 ## Point à la fraction u (0 à 1) de la longueur d'une ligne brisée.
@@ -1666,16 +1674,31 @@ func changer_vue(ancien: RigPersonnage, qui: String, voulue: String) -> RigPerso
 ## Entrée « figures » sans point (fiches LD) : agit sur la figure « id » déjà en scène.
 ## « de_dos » / « vue » : bascule de vue ; « regard » g|d : la tête tournée (tete_face, côté donné
 ## par rig.json « regard_tete_face »), ou le retour de face ; « geste » : geste du rig ;
-## « vers » : trajet depuis sa place sur « duree » s, en marchant.
+## « vers » : trajet depuis sa place sur « duree » s, en marchant ; « face » gauche|droite : le
+## corps tourné (miroir, ou vue pied_gauche).
+## L'id peut être le personnage joué (« Vaskar prend le pinceau », ép. 2 ateliers_frere) : geste,
+## regard et face s'appliquent à lui ; ni vue ni trajet (c'est le joueur qui se déplace).
 func modifier_figure(id: String, e: Dictionary) -> void:
 	var f = props.get(id)
+	var est_joueur := false
+	if not (f is RigPersonnage) and joueur and joueur.sprite is RigPersonnage \
+			and String(joueur.sprite.name) == id:
+		f = joueur.sprite
+		est_joueur = true
 	if not (f is RigPersonnage):
 		push_warning("figures : « %s » n'est pas en scène (%s)" % [id, e])
 		return
 	var rig := f as RigPersonnage
 	var qui := String(rig.get_meta("perso", id))
+	var face := String(e.get("face", "")).to_lower()
+	if face in ["gauche", "droite"]:
+		if est_joueur:
+			joueur.orienter(face == "gauche")
+		else:
+			orienter([qui, face])
+			rig = props.get(id) if props.get(id) is RigPersonnage else rig
 	var vue := String(e.get("vue", "dos" if bool(e.get("de_dos", false)) else rig.get_meta("vue", "")))
-	if vue != String(rig.get_meta("vue", "")):
+	if not est_joueur and vue != String(rig.get_meta("vue", "")):
 		rig = changer_vue(rig, qui, vue)
 		rig.set_meta("perso", qui)
 	var regard := String(e.get("regard", "")).to_lower().left(1)
@@ -1689,7 +1712,7 @@ func modifier_figure(id: String, e: Dictionary) -> void:
 	if not geste.is_empty() and geste != "marche":
 		rig.jouer_geste(geste)
 	var vers = e.get("vers")
-	if typeof(vers) == TYPE_ARRAY and vers.size() >= 2:
+	if not est_joueur and typeof(vers) == TYPE_ARRAY and vers.size() >= 2:
 		var pt := MiseEnScene.point(vers)
 		var t := rig.create_tween()
 		rig.marche = 1.0

@@ -47,9 +47,9 @@ HORUS: À partir d'aujourd'hui, vous êtes mes fils. Et l'Imperium le saura.
 === ateliers
 @decor vs_ateliers
 @ambiance e2_ateliers 2
-@jeu
 // MONTRER : les serfs repeignent les armures ; le blanc d'os devient vert d'eau (état repeinte, cabines, brume de peinture).
 > L'odeur de peinture, partout.
+@jeu
 -> FIN
 
 // Points de la zone (Game Designer) : les cuves, Dremm, puis le frère blessé (obligatoire, ateliers_choix).

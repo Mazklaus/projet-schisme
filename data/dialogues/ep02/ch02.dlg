@@ -34,10 +34,10 @@ SEFA: Nous étions les premiers. Ça ne durera pas.
 === forteresse
 @decor whisperheads
 @ambiance e2_whisperheads 2
-@jeu
 // MONTRER : des montagnes dans le brouillard, une forteresse au loin sur une crête (état approche).
 DREMM (vox): La Dixième monte à la forteresse. La 27e tient la crête voisine.
 KRENN (vox): Le brouillard est trop épais. Les auspex ne voient rien.
+@jeu
 -> FIN
 
 === poi_fanal

@@ -21,9 +21,9 @@
 === graver
 @decor orvane_soir
 @ambiance ep05_orvane_soir 2
-@jeu
 > Le soir. La 27e grave ses morts sur un mur de la citadelle.
 FRÈRE: Trois. Pour une ville entière.
+@jeu
 -> FIN
 
 === poi_mur
@@ -36,7 +36,7 @@ VASKAR: Il reste de la place.
 -> FIN
 
 === poi_ilse_grave_scene
-@geste ilse graver
+@geste ilse graver_assise
 > Ilse, assise contre le mur, grave sur une plaque neuve. Ce sont des noms d'Orvane.
 VASKAR: Ce ne sont pas les vôtres.
 ILSE: Si. Maintenant, si.
@@ -49,7 +49,7 @@ SEFA: Les leurs aussi. Sinon, qui ?
 
 // ================================================================ 2. La rumeur, de face : C8
 === rumeur_nom
-> Dremm passe le doigt dans un nom frais.
+> Dremm s'arrête devant un nom frais.
 DREMM: Tu crois qu'il aurait dû accepter le nom ?
 DREMM: Les Sons of Horus. Dis-le, pour voir.
 * « Il aurait dû accepter. » -> nom_accepter

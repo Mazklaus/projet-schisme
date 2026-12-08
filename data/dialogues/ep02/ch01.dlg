@@ -87,9 +87,9 @@ DREMM: Ils ont tué l'un des nôtres pendant qu'il leur tendait la main.
 === assaut_palais
 @decor palais_6319
 @ambiance e2_cour_or_assaut 2
-@jeu
 // Séquence légère. La 10e monte au palais en arrière-plan (Loken non nommé à l'écran).
 DREMM (vox): La 27e tient le flanc ouest. La Dixième monte à la tour.
+@jeu
 -> FIN
 
 === poi_garde
@@ -162,7 +162,7 @@ FRÈRE: Avant l'aube, à Orvane. Ici, il regarde encore. Il faudra faire mieux.
 // MONTRER : au sommet de la tour, un éclair blanc (état eclair) ; une silhouette immense apparaît (gabarit_48_horus).
 // MONTRER : un seul tir (son du tir unique d'Horus).
 // MONTRER : quelque chose tombe de la tour, lentement, avec une cape d'or (accessoire à animer, voir la concordance).
-@attendre 4
+@attendre 5.5
 @plan horus_loin
 > Le Maître de Guerre. Son visage ne montre rien.
 -> soir_trone

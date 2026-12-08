@@ -121,10 +121,10 @@ FRÈRE: Les traîtres, je les voyais plus maigres.
 === debarquement
 @decor davin_marais
 @ambiance e3_marais 2
-@jeu
 // MONTRER : la carte (hololithe du casque) montre une forêt sèche ; au sol, un marais, l'eau verte, les arbres morts debout.
 KRENN (vox): Ce marais n'existait pas il y a soixante ans.
 DREMM (vox): Les cartes mentent. Avancez.
+@jeu
 -> FIN
 
 === poi_arbres

@@ -1,0 +1,27 @@
+{
+ "methode": "main (dessin procédural CA2, contre-jour par état, sans diffusion)",
+ "auteur": "CA2 (cA2/finition/orvane_vaisseaux.py) ; fiche reconstituée par TP3 le 03/12 depuis les commits bea2776a et eb3efb8f",
+ "force": 0,
+ "force_detail": "0 : aucune passe img2img",
+ "controle": null,
+ "invite": null,
+ "invite_negative": null,
+ "graine": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "graine_detail": "une graine par transport (NAVIRES du script : 554/293/140 g1, 1514/354/100 g2, 1041/189/74 g3, 759/150/30 g4, 1299/118/24 g5, 1699/232/20 g6) ; elles ne règlent que les plaques et nervures",
+ "sortie": "calques/60_vaisseaux_en_retard.png",
+ "commande": "python3 -I cA2/finition/orvane_vaisseaux.py assets/decors/orvane_aube/calques 1 en_retard (K=2 pour la 4k)",
+ "entree": "calques/00_ciel_en_retard.png (couleur du ciel qui retombe sur le dessus des coques)",
+ "livraison": "cA2/orvane_vaisseaux/calques/60_vaisseaux_en_retard.png (identique au pixel près au calque du dépôt, vérifié par TP3 le 03/12) ; sprites animés 60_vaisseau_1..6_en_retard.png dans cA2/orvane_vaisseaux/sprites",
+ "profondeur": null,
+ "base_blender": null,
+ "etat": "en_retard",
+ "valide": "DA 02/12 (transports v2 sur planche)",
+ "commit": "bea2776a, eb3efb8f"
+}

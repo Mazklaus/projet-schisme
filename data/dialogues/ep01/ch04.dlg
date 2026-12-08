@@ -29,7 +29,7 @@ CAPITAINE (bas): Il paraît qu'elle était belle.
 
 // Obligatoire : lance le briefing.
 === poi_dremm_gantelet
-> Dremm resserre son gantelet. Deux fois.
+> Dremm ne tient pas en place.
 DREMM: Il va nous regarder, Hol. Vraiment nous regarder.
 -> briefing
 
@@ -101,14 +101,14 @@ DREMM: On s'en souviendra. Après.
 @ambiance ep04_orvane_rues 1.5
 // Silence choisi (Sound Designer 01/12) : l'assaut sans musique, il n'a rien d'héroïque.
 @musique stop 2
-@jeu
 // Avancer, se couvrir, franchir des barricades. Pas de système de combat.
 DREMM (vox): La 27e avance. Personne ne traîne.
+@jeu
 -> FIN
 
 // Points d'intérêt de la rue, sans clé (Game Designer, 30/11 ; texte du Narrative).
 === poi_fenetre
-> Au rez-de-chaussée, une fenêtre ouverte. Sur le rebord, une tasse. Elle fume encore.
+> Au rez-de-chaussée, une fenêtre ouverte. Quelqu'un est parti très vite.
 -> FIN
 
 === poi_milicien

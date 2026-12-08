@@ -312,14 +312,15 @@
       "figures": [
         {
           "id": "krenn",
-          "perso": "krenn_jeune",
+          "perso": "krenn_jeune_genoux",
           "de": [
             1020,
-            900
+            975
           ],
-          "geste": "agenouiller"
+          "_point": "Gameplay 03/12 : pose peinte de CA1 (v2, casque renversé dans la boue) posée en sprite, Krenn jeune n'ayant pas de rig ; image recentrée sur le point sous les genoux (1020, 900), « de » abaissé de l'ombre sous ce point (61 px × 0,475) ; échelle 0,475 (190 px/m, essai de CA1)."
         }
-      ]
+      ],
+      "boite": "haut"
     },
     "unification_fin": {
       "plan": "unif_depart",
@@ -555,6 +556,42 @@
         }
       ],
       "_note": "Lead 02/12 (CA2, flotte v2) : la flotte s'arrache, 10_flotte_verriere (tuyères à plein, traînées) remplace 10_flotte en fondu de 1,5 s"
+    },
+    "loge_entrer": {
+      "figures": [
+        {
+          "id": "vaskar",
+          "perso": "vaskar",
+          "de": [
+            1400,
+            716
+          ],
+          "vers": [
+            1190,
+            718
+          ],
+          "duree": 1.6,
+          "geste": "tendre_main",
+          "regard": "gauche",
+          "_point": "LD 03/12 (concordance n° 9) : Vaskar entre dans le cercle et tend la main vers celle de Dremm, au-dessus du feu côté droit (x 1060 à 1090) ; tendre_main en bloc Astartes (#310)"
+        },
+        {
+          "id": "dremm",
+          "geste": "tendre_main",
+          "_point": "LD 03/12 (n° 9) : Dremm, déjà en scène en (1010, 708), tend la main vers Vaskar ; les deux mains se rejoignent entre eux. Les mains des frères peints au centre restent à peindre (TP)"
+        }
+      ],
+      "plein_ecran": {
+        "sous_texte": true,
+        "dossier": "res://assets/plans/loge_serment",
+        "image": "10_insert_gantelets.png",
+        "couleur_entree": "#2A160A",
+        "debut_s": 1.8,
+        "entree_s": 0.4,
+        "tenue_s": 3.0,
+        "sortie_s": 0.6
+      },
+      "_note_insert": "LD 03/12 (DA, concordance n° 9) : insert serré de TP2 sur « Vaskar pose la main sur celles des autres » : quatre ou cinq gantelets empilés au-dessus du brasero, éclairés par en dessous, celui de Vaskar posé en dernier, en haut. Part à 1,8 s, une fois la marche de Vaskar finie dans le plan large ; ressort sur sa réplique. Tant que l'image n'est pas livrée, le moteur l'ignore (avertissement seul)."
     }
   },
   "depart": {

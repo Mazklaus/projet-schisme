@@ -938,6 +938,7 @@ void fragment() {
 ##   {"dossier": "res://assets/plans/oeil_vaskar", "image": "10_oeil_ouvert.png",
 ##    "clignement": ["20_paupiere_mi.png", "21_paupiere_fermee.png"], "clignement_s": 0.7,
 ##    "couleur_entree": "#FFE8C0", "entree_s": 0.35, "tenue_s": 1.4, "sortie_s": 0.6}
+## « sous_texte »: true : sous la boîte de dialogue (inserts peints pour porter le texte).
 func _plein_ecran(e: Dictionary) -> void:
 	var dossier := String(e.get("dossier", ""))
 	var chemin := dossier.path_join(String(e.get("image", "")))
@@ -946,7 +947,9 @@ func _plein_ecran(e: Dictionary) -> void:
 		return
 	var couche := CanvasLayer.new()
 	couche.name = "PleinEcran"
-	couche.layer = 40
+	# « sous_texte »: true (LD, inserts peints avec un quart bas sombre) : sous l'UI de dialogue
+	# (layer 20) pour que la réplique reste lisible ; sans clé, au-dessus de tout (œil de Vaskar).
+	couche.layer = 19 if bool(e.get("sous_texte", false)) else 40
 	add_child(couche)
 	var fond := ColorRect.new()
 	fond.color = Color(String(e.get("couleur_entree", "#FFE8C0")))
