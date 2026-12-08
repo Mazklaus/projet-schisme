@@ -67,7 +67,7 @@ VASKAR: Ce qui tient le plafond. Jusqu'à ce que ça ne tienne plus.
 -> FIN
 
 === poi_frere
-> Un frère de la 27e, adossé à une colonne, regarde les civils s'installer.
+> Un frère de la 27e, à l'écart, regarde les civils s'installer.
 FRÈRE: Des touristes. Ils vont nous suivre partout pour écrire des chansons.
 FRÈRE: Moi, je ne parle pas aux chansons.
 -> FIN
@@ -234,7 +234,6 @@ SEFA: Un jour, peut-être.
 // Dremm rejoint (zone accroche, LD).
 === accroche_dremm
 DREMM: Orvane. Ils refusent la conformité.
-DREMM (assurance): La 27e part avec le détachement. Et le Maître de Guerre nous regarde.
 @plan serre:dremm
-> Dremm sourit.
+DREMM (assurance): La 27e part avec le détachement. Et le Maître de Guerre nous regarde.
 -> FIN
