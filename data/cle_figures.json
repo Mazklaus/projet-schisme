@@ -193,8 +193,9 @@
             "rim_teinte": 1.0,
             "ombre": 0.0,
             "exposition": 1.0,
-            "note": "DA 08/12 (T1) : lampe dans le dos de Vaskar, liseré chaud continu posé sur le bord, côté source seulement (les tirets et le liseré des deux côtés sont refusés). Le reste de la clé d'Ilse (ombre, exposition) ne le touche pas.",
-            "rim_continu": 1.0
+            "note": "DA 08/12 (T1) : lampe dans le dos de Vaskar, liseré chaud continu posé sur le bord, côté source seulement (les tirets et le liseré des deux côtés sont refusés). Le reste de la clé d'Ilse (ombre, exposition) ne le touche pas. tete_releve 0 : le relevé gris de la tête côté source faisait de la tête gauche un masque pâle après le demi-tour (DA 08/12).",
+            "rim_continu": 1.0,
+            "tete_releve": 0.0
           }
         }
       }

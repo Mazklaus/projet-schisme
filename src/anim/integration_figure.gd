@@ -162,6 +162,9 @@ uniform float cle_rim_deux = 0.0;
 // seulement, pas la frange d'anticrénelage), qui s'efface en douceur vers l'intérieur.
 uniform float cle_rim_continu = 0.0;
 const float TETE_RELEVE = 0.04;
+// Part du relevé de la tête côté source gardée (clé « tete_releve », 1 par défaut). DA 08/12 : de
+// nuit à orvane_rues, la tête gauche de Vaskar, côté lampe, sortait en masque gris pâle.
+uniform float cle_tete_releve = 1.0;
 // Liseré de la clé, ajouté au fragment : la passe light() ne doit pas le rééclairer (pic doré).
 varying vec3 v_rim;
 uniform float cle_rim = 0.0;
@@ -303,7 +306,7 @@ void fragment() {
 		}
 		float rim = cle_rim * cote_rim * vide * troncon;
 		// Tête côté source relevée de TETE_RELEVE (valeur vue), pour que le profil se lise.
-		COLOR.rgb += comp_canvas * TETE_RELEVE * piece_tete * smoothstep(-0.3, 0.3, cx) * step(0.001, cle_rim) * COLOR.a;
+		COLOR.rgb += comp_canvas * TETE_RELEVE * cle_tete_releve * piece_tete * smoothstep(-0.3, 0.3, cx) * step(0.001, cle_rim) * COLOR.a;
 		// Compensé du CanvasModulate comme l'ambiance (sinon le liseré disparaît dans le noir) ;
 		// valeur vue plafonnée à cle_pic au point le plus clair.
 		float l_base = dot(COLOR.rgb / comp_canvas, vec3(0.2126, 0.7152, 0.0722));
@@ -547,6 +550,7 @@ static func _traduire_cle(f: Dictionary, d: Decor25D, chemin: String) -> Diction
 		"seulement": f.get("seulement", []) if typeof(f.get("seulement")) == TYPE_ARRAY else [],
 		"rim_deux_cotes": float(f.get("rim_deux_cotes", 0.0)),
 		"rim_continu": float(f.get("rim_continu", 0.0)),
+		"tete_releve": float(f.get("tete_releve", 1.0)),
 	}
 	return res
 
@@ -651,6 +655,7 @@ func _preparer() -> void:
 		materiau.set_shader_parameter("cle_rim_seuil", float(_cle.get("rim_seuil", 0.0)))
 		materiau.set_shader_parameter("cle_rim_deux", float(_cle.get("rim_deux_cotes", 0.0)))
 		materiau.set_shader_parameter("cle_rim_continu", float(_cle.get("rim_continu", 0.0)))
+		materiau.set_shader_parameter("cle_tete_releve", float(_cle.get("tete_releve", 1.0)))
 		materiau.set_shader_parameter("cle_couleur", Vector3(cc.r, cc.g, cc.b))
 		# Salle sombre (DA 02/12, pont) : le liseré des normales sortait blanc et en créneaux ; il
 		# cède la place au liseré de clé (2 px, interrompu, gris-bleu).
