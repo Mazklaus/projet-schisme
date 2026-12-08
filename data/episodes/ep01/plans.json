@@ -385,21 +385,22 @@
       {
         "position": [
           1000,
-          690
+          680
         ],
-        "zoom": 1.8,
+        "zoom": 1.9,
         "duree": 0
       },
       {
         "position": [
-          1000,
-          680
+          998,
+          770
         ],
-        "zoom": 1.9,
-        "duree": 8,
-        "courbe": "lineaire"
+        "zoom": 3.1,
+        "duree": 5,
+        "courbe": "douce"
       }
-    ]
+    ],
+    "_note_regie": "LD 08/12 (GD, régie du fini) : les répliques de galerie_fin tombaient sur le plan large (rigs minuscules sous la boîte). Le plan part des étoiles et se resserre en 5 s sur le plan à deux (Vaskar 930, Dremm 1066), comme galerie_serment, au-dessus de la boîte discrète."
   },
   "_note_mise_en_scene": "Plans de la mise en scène (Level Designer, 27/11) : fiches etude-heresie/episode-01/mise-en-scene/.",
   "cthonia_ouverture": {
