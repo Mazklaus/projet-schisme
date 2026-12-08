@@ -153,6 +153,26 @@ def calques_declares(d):
     return sortie
 
 
+def calques_figures(d):
+    """Calques marqués "figure": true dans le JSON du décor (clé explicite, jamais déduite du nom)."""
+    brut = (d or {}).get("calques") or [] if isinstance(d, dict) else []
+    if isinstance(brut, dict):
+        brut = [dict(v, fichier=v.get("fichier", k)) for k, v in brut.items() if isinstance(v, dict)]
+    sortie = set()
+    for k in brut:
+        if isinstance(k, dict) and k.get("figure") is True:
+            f = k.get("fichier") or k.get("nom") or ""
+            if f:
+                f = f if f.startswith("calques/") else "calques/" + f
+                sortie.add(f if f.endswith(".png") else f + ".png")
+    return sortie
+
+
+def statut_decor_fini(statut):
+    """Statut « decor_fini » en tête (décor validé, figures v4c manquantes ; GD 08/12)."""
+    return re.match(r"\s*d[ée]cor_fini(?![\w])", str(statut or ""), re.I) is not None
+
+
 def chemins_couches(d):
     """{calques/<f>.png: (valeur « normal », valeur « ombre »)} des calques décrits par un objet."""
     brut = d.get("calques") or []
@@ -487,10 +507,17 @@ def finition_decor(dossier, racine):
                                             f"(écart moyen {e:.0f}/255) : 4k d'avant la retouche ?")
     r["pret_jeu"] = isinstance(d, dict) and d.get("pret_jeu") is True
     if "fini" in str(r["statut"]).lower() or r["pret_jeu"]:
-        etat = "fini" if "fini" in str(r["statut"]).lower() else "pret_jeu"
+        etat = ("decor_fini" if statut_decor_fini(r["statut"]) else
+                "fini" if "fini" in str(r["statut"]).lower() else "pret_jeu")
+        # decor_fini (GD 08/12) : décor validé, figures v4c encore à venir ; les calques marqués
+        # "figure": true dans le JSON relèvent de la ligne « figures v4c » et n'exigent pas de fiche.
+        # Le statut fini, lui, exige une fiche pour chaque calque, figures comprises.
+        figures = calques_figures(d) if etat == "decor_fini" else set()
         for f, _, _ in calques:
             p = os.path.join(dossier, f)
             b = os.path.basename(f)
+            if f in figures:
+                continue
             if not os.path.isfile(p) or b.startswith("gabarit_") or any(x in b for x in AUTO_LISSE + SANS_FICHE) \
                     or b.endswith("_feu.png") \
                     or b.endswith("_ombre.png") or b.startswith("00_"):

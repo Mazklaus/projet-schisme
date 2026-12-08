@@ -151,6 +151,27 @@ class TestFinition(Base):
         err = self.analyser()["erreurs"]
         self.assertTrue(any("10_salle.png incomplète (manque profondeur, base_blender)" in e for e in err))
 
+    def test_decor_fini_figures(self):
+        png(f"{self.r}/assets/decors/salle_reelle/calques/30_mur.png", plat=False)
+        p = f"{self.r}/assets/decors/salle_reelle/salle_reelle.json"
+        with open(p, encoding="utf-8") as f:
+            d = json.load(f)
+        for c in ("10_salle", "20_table"):
+            ecrire(f"{self.r}/assets/decors/salle_reelle/calques/{c}.retouche.json",
+                   {"sortie": "x.png", "date": "2020-01-01T00:00:00", "methode": "main", "auteur": "CA2"})
+        cal = d["calques"]
+        i = next(n for n, c in enumerate(cal) if "30_mur" in (c["fichier"] if isinstance(c, dict) else c))
+        cal[i] = dict(cal[i], figure=True) if isinstance(cal[i], dict) else {"fichier": cal[i], "figure": True}
+        d["statut"] = "decor_fini (figures v4c à venir)"; ecrire(p, d)
+        err = self.analyser()["erreurs"]
+        self.assertFalse(any("30_mur.png sans fiche" in e for e in err))        # figure : ligne figures v4c
+        d["statut"] = "fini"; ecrire(p, d)
+        err = self.analyser()["erreurs"]
+        self.assertTrue(any("fini : calques/30_mur.png sans fiche" in e for e in err))   # fini : fiche exigée
+        cal[i].pop("figure"); d["statut"] = "decor_fini"; ecrire(p, d)
+        err = self.analyser()["erreurs"]
+        self.assertTrue(any("decor_fini : calques/30_mur.png sans fiche" in e for e in err))  # sans la clé
+
     def test_methodes_retouche_et_main(self):
         ret = f"{self.r}/assets/decors/salle_reelle/calques/10_salle.retouche.json"
         ecrire(ret, {"sortie": "x.png", "date": "2020-01-01T00:00:00", "methode": "main"})
