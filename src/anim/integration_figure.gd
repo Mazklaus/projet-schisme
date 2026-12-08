@@ -538,6 +538,9 @@ static func _traduire_cle(f: Dictionary, d: Decor25D, chemin: String) -> Diction
 		"rim_seuil": float(f.get("rim_seuil", 0.0)),
 		# Part du liseré de lumière (normales, light()) gardée : 1 = inchangé.
 		"lisere_lumiere": float(f.get("lisere_lumiere", 1.0)),
+		# Part gardée de l'éclairage des Light2D du décor sur la figure (feux de la veillée
+		# d'Ullanor, DA 08/12 : faces tournées vers les feux en plaques jaunes) : 1 = inchangé.
+		"gain_lumieres": float(f.get("gain_lumieres", 1.0)),
 		# Accord de l'armure des Astartes (DA 01/12, Vaskar de dos) : part tirée vers « teinte »
 		# (os), à la valeur de chaque pixel × « valeur », et plafond de saturation.
 		"accord": float(f.get("accord", 0.0)),
@@ -807,6 +810,7 @@ func actualiser() -> void:
 		# plein, les lampes chromaient l'armure (DA 30/11) ; l'os doit rester mat.
 		gain *= lerpf(GAIN_SALLE_SOMBRE, 1.0, smoothstep(0.05, 0.4, c.get_luminance()))
 	gain *= lerpf(1.0, SOMBRE_GAIN, _sombre)
+	gain *= float(_cle.get("gain_lumieres", 1.0))
 	materiau.set_shader_parameter("gain_lumiere", gain)
 	if rig.type_rig == "astartes":
 		materiau.set_shader_parameter("spec_seuil", lerpf(0.62, SOMBRE_SPEC_SEUIL, _sombre))
