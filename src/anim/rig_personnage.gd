@@ -25,10 +25,13 @@ const ORDRE := [
 ]
 ## Variantes : même os que leur pièce de base pour les angles, une seule visible à la fois.
 const VARIANTES := {"main_avant_pointe": "main_avant", "main_avant_poing": "main_avant",
-	"main_avant_pommeau": "main_avant", "tete_face": "tete", "tete_casque": "tete"}
+	"main_avant_pommeau": "main_avant", "tete_face": "tete", "tete_casque": "tete",
+	"tete_regard_avant": "tete", "bras_tendu_arriere_stylo": "bras_tendu_arriere"}
 ## Part de la rotation du bras que suit l'épaulière (une épaulière d'Astartes ne se lève pas
 ## avec le bras comme une aile : elle pivote bien moins que lui).
 const EPAULIERE_SUIT := 0.35
+## Têtes d'un geste (« tete »: "regard_avant"), cachées hors de lui.
+const TETES_AUTRES := ["tete_regard_avant"]
 const MAINS := ["main_avant", "main_avant_pointe", "main_avant_poing", "main_avant_pommeau"]
 ## Profil de mouvement par défaut (humain) ; gestes.json « profils » le précise par type de rig.
 ## Un Astartes (2,45 m, armure énergétique) marche plus lentement, avec moins d'amplitude et plus
@@ -882,8 +885,14 @@ func _variantes(main: String, tete: String, casque_tenu: bool) -> void:
 	casque_tenu = casque_tenu and pieces.has("casque_main")
 	var casque := casque_porte and not casque_tenu and pieces.has("tete_casque")
 	var face: bool = tete == "face" and pieces.has("tete_face") and not casque
+	# Autre tête du geste (« tete »: "regard_avant" → pièce tete_regard_avant), à la place de tete.
+	var autre := "tete_" + tete if not tete.is_empty() and not face and not casque \
+			and pieces.has("tete_" + tete) else ""
 	if pieces.has("tete"):
-		pieces.tete.visible = not face and not casque
+		pieces.tete.visible = not face and not casque and autre.is_empty()
+	for n in TETES_AUTRES:
+		if pieces.has(n):
+			pieces[n].visible = n == autre
 	if pieces.has("tete_face"):
 		pieces.tete_face.visible = face
 	if pieces.has("tete_casque"):

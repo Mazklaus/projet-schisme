@@ -597,6 +597,20 @@
         "torse": -3,
         "tete": 14
       }
+    },
+    "peindre": {
+      "_doc": "Repeindre l'épaulière d'un frère (Vaskar, ép. 2 ch. 6, ateliers_frere) : main à hauteur d'épaule, pinceau A11 tenu comme un stylo, pointe vers le haut et l'avant ; petits coups appliqués du poignet. Tenu jusqu'au changement de zone. Astartes : bras tendu arrière (le seul qui passe devant le torse en trois-quarts), levé.",
+      "duree": 2.0,
+      "son": "fin",
+      "tenir": true,
+      "tete": "regard_avant",
+      "os": {"bras_avant": -48, "avant_bras_avant": -38, "main_avant": 8, "torse": -7, "tete": 6},
+      "astartes": {
+        "montre": ["bras_tendu_arriere_stylo", "pinceau"],
+        "cache": ["bras_arriere", "avant_bras_arriere", "main_arriere"],
+        "os": {"torse": -6, "tete": -4, "bras_tendu_arriere": -15},
+        "oscillation": {"bras_tendu_arriere": [0.7, 2.3, 0.4, 5.7]}
+      }
     }
   },
   "profils": {
