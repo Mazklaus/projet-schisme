@@ -1,0 +1,20 @@
+{
+ "_doc": "Variante VERT D'EAU de l'armure 5b (décision GD 01/12 et 02/12) : à partir de Davin (ép. 3), les armures des Astartes passent de l'os au vert d'eau ; seule l'épaulière de Krenn reste en blanc os. Même schéma que data/blanc_os.json (teinte, force, désaturation, crasse, accord) pour que le shader du blanc os puisse le lire tel quel quand l'épisode le demande (« episodes ») ; non branché à ce jour (Gameplay). Pour les images PEINTES (bustes, sprites), la teinte est posée hors jeu par chaine-images/retouche/variantes/vert_eau/recolorer_vert_eau.py (TP2), qui garde la luminance, la crasse et les éclats et ne touche ni la peau, ni les marques, ni l'or, ni les lentilles. Teinte retenue : « moyen » #9DBFAF (essai TP2 sur frère 3, planche chaine-images/retouche/variantes/vert_eau/planche_vert_eau.jpg ; alternatives #B4CFC2 pâle, #7FA898 soutenu), à confirmer par la DA.",
+ "actif": false,
+ "episodes": ["ep03"],
+ "teinte": "#9DBFAF",
+ "teinte_alternatives": {"pale": "#B4CFC2", "soutenu": "#7FA898"},
+ "force": 1.0,
+ "desaturation": 0.2,
+ "crasse": "#8C8270",
+ "crasse_px": 60,
+ "crasse_frac": 0.22,
+ "crasse_force": 0.45,
+ "calques": ["vaskar", "dremm", "astartes", "frere"],
+ "figurants": ["frere_1", "frere_2", "vaskar", "dremm", "krenn"],
+ "exceptions": {"krenn": {"epauliere_avant": "blanc_os", "note": "seule l'épaulière de Krenn reste blanc os (GD 01/12)"}},
+ "accord_force": 0.5,
+ "plafond_centile": 0.97,
+ "plafond_marge": 1.15,
+ "lisere": 0.25
+}
