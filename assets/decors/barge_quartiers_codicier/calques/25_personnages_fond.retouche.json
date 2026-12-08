@@ -37,7 +37,7 @@
       "statut": "essai"
     }
   ],
-  "statut": "essai",
+  "statut": "validé DA (v4b, capuchon métal) 08/12",
   "force": 0.55,
   "controle": 0.6,
   "profondeur": [
@@ -47,5 +47,6 @@
   "version": "v7 (TP2, Astartes à 2,45 m, accord ambre, 30/11)",
   "post_lead": "30/11 retour DA : valeur baissée d'environ 20 % (×0,88 côté lanterne → ×0,72 côté opposé), original TP2 dans figures_scene_5b",
   "post": "",
-  "couches_contrat": "TP4 30/11 : _normal (profondeur CA1) et _ombre (ombre de contact séparée du calque, rendu identique) par couches_codicier.py"
+  "couches_contrat": "TP4 30/11 : _normal (profondeur CA1) et _ombre (ombre de contact séparée du calque, rendu identique) par couches_codicier.py",
+  "v4b_ca1": "CA1 08/12 12:20 : Varo assis v4b, capuchon en métal sombre (cA1/codicier_fini/varo_assis/25_personnages_fond.png), validé DA 08/12 (capture captures/gameplay/codicier_varo_v4b_x2.jpg) ; installé par le Lead"
 }
