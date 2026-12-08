@@ -19,6 +19,9 @@ extends Node
 const LASER := Color("#FF7A3A")
 const BOLT := Color("#FFE6B0")
 const COEUR := Color(1.0, 0.97, 0.9)
+## Cœur d'un trait laser : sa couleur × ce facteur (additif sur le halo, reste orange) ; longueur en px.
+const COEUR_LASER := 0.8
+const LONGUEUR_LASER := 105.0
 const POINTS_TRAIT := 12
 const Z_EFFETS := 80
 const RESERVE_TIRS := 10
@@ -591,10 +594,13 @@ func _tirer(e: Dictionary, bouche: PointLight2D) -> void:
 	# Bolter : halo chaud large. Laser : halo #FF7A3A doux autour d'un cœur blanc épais.
 	(trace.get_child(0) as Line2D).width = 11.0 if bolter else 14.0
 	(trace.get_child(0) as Line2D).self_modulate.a = 1.0 if bolter else 0.55
-	(trace.get_child(1) as Line2D).width = 1.8 if bolter else 3.2
+	(trace.get_child(1) as Line2D).width = 1.8 if bolter else 2.6
+	# Laser : cœur orange saturé, sans centre blanc (DA 08/12, assaut d'Orvane : le trait additif
+	# blanc se lisait comme une lame chauffée à blanc). Bolter : cœur blanc chaud inchangé.
+	(trace.get_child(1) as Line2D).self_modulate = COEUR if bolter else Color(couleur.r * COEUR_LASER, couleur.g * COEUR_LASER, couleur.b * COEUR_LASER)
 	trace.visible = true
 	trace.modulate.a = 1.0
-	var longueur := 160.0 if bolter else 140.0
+	var longueur := 160.0 if bolter else LONGUEUR_LASER
 	var duree := maxf(de.distance_to(vers) / VITESSE_TIR_PX_S, 0.06)
 	var ancien: Tween = trace.get_meta("tween") if trace.has_meta("tween") else null
 	if ancien and ancien.is_valid():
