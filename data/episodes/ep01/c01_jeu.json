@@ -555,23 +555,24 @@
     "nuit": {
       "figures": [
         {
-          "id": "dremm",
+          "id": "dremm_nuit",
           "perso": "dremm",
           "de": [
-            760,
-            905
+            1110,
+            915
           ],
-          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; près du feu de gauche ; décor sans bloc camera : échelle à régler (Lead)",
-          "regard": "d"
+          "_point": "LD 08/12 (DA) : face à Vaskar (joueur arrêté en 830), en trois-quarts gauche, une largeur d'épaule entre eux, au milieu de la voie, loin des feux (700 à gauche, 1240 à droite). Id dremm_nuit : « dremm » est pris par le figurant poi_dremm de l'ouverture.",
+          "regard": "g",
+          "vue": "gauche"
         },
         {
           "id": "vaskar",
           "perso": "vaskar",
           "de": [
-            640,
+            830,
             935
           ],
-          "_point": "point de rig (GD 30/11) calé par le LD le 30/11 ; un pas devant Dremm, il regarde vers la voie (« Vers la poutre ») ; décor sans bloc camera",
+          "_point": "LD 08/12 (DA) : face à Dremm, trois-quarts droit, au milieu de la voie, loin des feux de gauche (640-700) qui lui brûlaient le ventre.",
           "regard": "d"
         }
       ]
@@ -627,7 +628,7 @@
     }
   },
   "nuit": {
-    "_note": "Marche dirigée (revue Game Designer validée GD, 30/11) ; LD : Vaskar vient s'asseoir à côté de Dremm, qui regarde la voie (vers la droite, règle GD : pas de miroir). Sans point.",
+    "_note": "Marche dirigée (revue Game Designer validée GD, 30/11) ; LD : Vaskar vient s'asseoir à côté de Dremm, qui regarde la voie (vers la droite, règle GD : pas de miroir). Sans point. LD 08/12 (DA) : déclencheur poussé de 620 à 830, le joueur s'arrête sur la voie, hors du halo du feu en (640, 723) qui lui brûlait le ventre ; Dremm l'attend en (1110, 915), tourné vers lui.",
     "decor": "ullanor_nuit",
     "depart": [
       250,
@@ -642,7 +643,7 @@
     "echelle": 0.55,
     "declencheurs": [
       {
-        "x": 620,
+        "x": 830,
         "noeud": "nuit_feu"
       },
       {

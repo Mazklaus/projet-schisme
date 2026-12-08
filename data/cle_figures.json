@@ -202,5 +202,9 @@
         }
       }
     }
+  },
+  "ullanor_nuit": {
+    "gain_lumieres": 0.67,
+    "note": "DA 08/12 (veillée, ctl_49c) : le côté des avant-bras tourné vers les feux sortait en plaques jaunes uniformes ; éclairage des feux sur les rigs baissé d'un tiers. Pas de source de clé : ni liseré de clé ni ombre latérale."
   }
 }
