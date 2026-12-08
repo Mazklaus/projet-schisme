@@ -398,7 +398,18 @@
       "contenu": "frère porteur du vox-hololithe sur le toit du premier plan (pieds vers 790, 1015), lentille du vox en (890, 880) sous la base de l'hologramme",
       "auteur": "CA1 (rendu) / TP2 (figure 5b, 01/12), validé DA",
       "ombre_note": "52_frere_porteur_vox_ombre.png reprise automatiquement sous la figure (4k : ombre agrandie par le Lead, TP2 n'a pas livré de 4k)",
-      "note_lead": "01/12 Lead : posé devant les toits, derrière les rigs (demande LD)"
+      "note_lead": "01/12 Lead : posé devant les toits, derrière les rigs (demande LD)",
+      "couleur_intensite_par_etat": {
+        "a_l_heure": [
+          "#FFFFFF",
+          1.0
+        ],
+        "en_retard": [
+          "#FFFBFF",
+          1.0
+        ]
+      },
+      "note_tp4": "08/12 : v4c (TP4). En retard, le décor tirait l'os du porteur vers 43° : vert légèrement retiré par état (couleur_intensite_par_etat) pour rester dans 35-39° aux deux états."
     },
     {
       "fichier": "calques/90_particules.png",
