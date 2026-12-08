@@ -19,7 +19,8 @@
         "x": 1180,
         "noeud": "cthonia_proche"
       }
-    ]
+    ],
+    "echelle_rig": 0.3
   },
   "ouverture": {
     "pois": {
