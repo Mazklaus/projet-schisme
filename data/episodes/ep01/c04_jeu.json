@@ -611,16 +611,25 @@
             ],
             [
               300,
-              470
+              420
             ]
           ],
-          "vers": "joueur",
+          "vers": [
+            [
+              1300,
+              1450
+            ],
+            [
+              250,
+              360
+            ]
+          ],
           "type": "laser",
           "couleur": "#FF7A3A",
           "cadence_s": 1.4,
-          "dispersion_px": 200,
+          "dispersion_px": 40,
           "cible_abri": true,
-          "_note": "LD 08/12 (DA, ligne 23) : tireurs aux fenêtres du fond, côté droit de la rue (et non plus au bord gauche) ; quand le joueur est au point d'Ilse (1160), ses tirs passent à droite de la ligne de l'Armée."
+          "_note": "LD 08/12 (DA, ligne 23) : tireurs aux fenêtres du fond, côté droit ; cible fixe sur la façade droite au-dessus des fenêtres (pas le joueur) : aucun trait ne descend vers Ilse (728, 836) ni ne passe sur la tête de Vaskar au point d'Ilse."
         },
         {
           "de": [
