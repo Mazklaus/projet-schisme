@@ -1,6 +1,7 @@
 {
   "plan": "ullanor_triomphe",
   "description": "Faux screenshot B (validé seul par le GD) : plan large d'Ullanor juste après le triomphe. Esquisse : esquisse_valeurs.png (1920x1080). Coordonnées ci-dessous en 1080p (cible finale 4K = x2).",
+  "statut": "decor_fini (GD 08/12, après relecture DA de la concordance du 08/12, partie A sur e7834f28 ; méthode A #383 validée DA : décor validé, figures v4c encore à venir)",
   "cadre_px": [
     1920,
     1080
