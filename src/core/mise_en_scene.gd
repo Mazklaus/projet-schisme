@@ -959,6 +959,11 @@ func _plein_ecran(e: Dictionary) -> void:
 	var image := _texture_plein_ecran(load(chemin))
 	image.modulate.a = 0.0
 	couche.add_child(image)
+	if bool(e.get("sous_texte", false)):
+		# Règle UI (DA 08/12) : sous une narration, le quart bas de l'insert s'assombrit de 20 %
+		# au plus, en plus du voile de la boîte (marge de lisibilité). Enfant de l'image : il
+		# entre et sort avec elle.
+		image.add_child(MiseEnScene.degrade_bas(QUART_BAS_ALPHA))
 	var paupieres: Array[TextureRect] = []
 	for f in e.get("clignement", []):
 		var c := dossier.path_join(String(f))
@@ -993,6 +998,33 @@ func _plein_ecran(e: Dictionary) -> void:
 		t.tween_interval(tenue)
 	t.tween_property(image, "modulate:a", 0.0, sortie)
 	t.tween_callback(couche.queue_free)
+
+
+## Assombrissement du quart bas des inserts « sous_texte » (DA 08/12).
+const QUART_BAS_ALPHA := 0.2
+
+
+## Dégradé noir sur le quart bas de l'écran, de 0 en haut à « alpha » en bas.
+static func degrade_bas(alpha: float) -> TextureRect:
+	var g := Gradient.new()
+	g.colors = PackedColorArray([Color(0, 0, 0, 0), Color(0, 0, 0, alpha)])
+	var gt := GradientTexture2D.new()
+	gt.gradient = g
+	gt.fill_from = Vector2(0, 0)
+	gt.fill_to = Vector2(0, 1)
+	gt.width = 4
+	gt.height = 64
+	var r := TextureRect.new()
+	r.name = "QuartBas"
+	r.texture = gt
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_SCALE
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.anchor_left = 0.0
+	r.anchor_right = 1.0
+	r.anchor_top = 0.75
+	r.anchor_bottom = 1.0
+	return r
 
 
 func _texture_plein_ecran(tex: Texture2D) -> TextureRect:
