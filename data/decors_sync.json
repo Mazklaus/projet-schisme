@@ -39,7 +39,7 @@
    "calques/50_avant_plan.png": "f9c3ff1a436a248cf6cb7b6f2c740fa0",
    "calques/50_avant_plan.retouche.json": "a400688fcd5854f226d43e4ed5ccbb1d",
    "calques/50_avant_plan_normal.png": "76a754d60116beba5dfa0d8964e6ba0f",
-   "calques/90_particules.png": "fe78ba2db0cad94b9139c0a200bb6498"
+   "calques/90_particules.png": "3c4884202584f61c717f6d0940a0db93"
   },
   "source": "episode-01/archive"
  },
@@ -80,7 +80,7 @@
    "calques/50_avant_plan_normal.png": "4793db9ba577e1d368cc442a8e5af830",
    "calques/52_main_epaule.png": "44b5163f38bb187fd152504219782ff3",
    "calques/52_main_epaule.retouche.json": "02d741eb64f9fce0beaa9a176da66ca5",
-   "calques/90_particules.png": "9c8ccc855f5a7a97e7eada0a93b381cb",
+   "calques/90_particules.png": "aa6a76bf7ecc260f943d9f51db4cf558",
    "calques/gabarit_40_personnages.png": "82bc5d76783a19ccadffffbb76c8ec80"
   },
   "source": "episode-01/barge_briefing"
@@ -113,7 +113,7 @@
    "calques/40_personnages_ombre.png": "dc7d15219135204db1532ad683e37194",
    "calques/41_lisere_froid.png": "37202d8261402e0f141b85b647bc2508",
    "calques/41_lisere_soleil_vs.png": "352206f52c80c43e0444191793afcdeb",
-   "calques/90_particules.png": "12b6605148c38cabb9e7d4047f226aee",
+   "calques/90_particules.png": "7d724792feacc0ecc2a066e76de3acdf",
    "calques/gabarit_40_personnages.png": "b2f4d7229197aa10b9419b80391f94e6"
   },
   "source": "episode-01/barge_galerie"
@@ -144,7 +144,7 @@
    "calques/40_personnages.png": "b2100d02ab0e062f01f2eabad0926c7d",
    "calques/40_personnages.retouche.json": "ab78e0c7b2e16ee5ac4707802575b2e1",
    "calques/40_personnages_ombre.png": "321b278110df8dc65661e6671a854c3a",
-   "calques/90_particules.png": "aa83d3eee243bbc350529f1f440adaa7",
+   "calques/90_particules.png": "c6fae40a25712fd724f8753b5e9e4f88",
    "calques/gabarit_40_personnages.png": "0161eaf2327fd9be16bbe9ebe0be79fd"
   },
   "source": "episode-01/barge_pont_embarquement"
@@ -178,7 +178,7 @@
    "calques/50_avant_plan.png": "ea1c08d16ee90c9a3d745b411caa05a1",
    "calques/50_avant_plan.retouche.json": "789f2f42a6009dfcb8d19f596e555b11",
    "calques/50_avant_plan_normal.png": "e95226dcd69c9ca391ecf964272878d7",
-   "calques/90_particules.png": "8a505360c3e046f7163cecdfbb3cc52c",
+   "calques/90_particules.png": "52e0d9de31f52f5b4cb6968153115cb7",
    "calques/gabarit_40_personnages.png": "d7eb8dff4c9de8f677d035a22bc60a82",
    "calques/masque_visages_40.png": "ed7c270543d4b96ac7d9afd2f71440e4"
   },
@@ -242,7 +242,7 @@
    "calques/50_avant_plan.retouche.json": "5e4247a6d25223dc9c0f541a658b361b",
    "calques/50_avant_plan_normal.png": "3ad2bc928e5b3cb4f99f792fbf5584a7",
    "calques/50_avant_plan_prof.png": "4861308d14d1bba129fbccd48f01d1d6",
-   "calques/90_particules.png": "bd3a82a7a18c3449b77aecaac88e82f0",
+   "calques/90_particules.png": "b5e7422aa36fe9ba35b9ee00116b90ab",
    "calques/gabarit_40_personnages.png": "ae2b9014f7da7efb28580ffd098f48ca"
   },
   "source": "episode-01/barge_quartiers_civils"
@@ -289,7 +289,7 @@
    "calques/50_avant_plan.png": "4101faf7920bc40fc7bab5a0d13ac342",
    "calques/50_avant_plan.retouche.json": "ba22c42df22c1aa452a1208dc45141f0",
    "calques/50_avant_plan_normal.png": "afd9b3f10c568f141c3c356cdbdec0da",
-   "calques/90_particules.png": "05361840f0675f1d87ceaf95301c691d",
+   "calques/90_particules.png": "a9bb4f66d011efe6825b7395f8c74667",
    "calques/gabarit_25_personnages_fond.png": "0efd919cc9476587c2279913b5431616",
    "calques/gabarit_40_personnages.png": "428cccbd7f4696f0472c97dc04b2bec7"
   },
@@ -339,7 +339,7 @@
    "calques/50_avant_plan.png": "d30c1c5919edee08a92cb4d2b1cba4b8",
    "calques/50_avant_plan.retouche.json": "32c0b8476f3cd26fa6cce3c1cd387086",
    "calques/50_avant_plan_normal.png": "c0eddd20b971843ba12d3d2a3c0e0786",
-   "calques/90_poussiere.png": "0818342388ad47d63c90b46d9d61a4ae",
+   "calques/90_poussiere.png": "5bb1cb47b4e6636b162c12b4078b3faa",
    "calques/gabarit_40_personnages.png": "4e134eb35d1f6462a897c519b4bda241",
    "cthonia_tunnel.json": "afe6f2204e8d5a776f77d3d1abaa6837"
   },
@@ -386,7 +386,7 @@
    "calques/50_avant_plan.png": "935686aa8c4b8396770ea0186190ad60",
    "calques/50_avant_plan_normal.png": "f2b86d001c944a360ac0ab73b876121c",
    "calques/51_lisere.png": "b7b7be9c063a5dbe9a42d7b731c00498",
-   "calques/90_poussiere.png": "3a2ef305a527911d64ca0fd83399c66c",
+   "calques/90_poussiere.png": "0b31827eaecb984ccfb8b2b062aaa8d1",
    "calques/repere_echelle_rhino.png": "ac6bce60f92d0c7ecca4bb5c1927e804",
    "murder_epines.json": "10619a32c6a47e3f85fad035dbf69d2d"
   },
@@ -407,7 +407,7 @@
    "calques/50_avant_plan_prof.png": "e038ccb051c76d2ed36c86031505bbd9",
    "calques/51_lisere.png": "62ff5cc445f856b4f9d0f712055e17e5",
    "calques/60_brume.png": "88c089e5970d49e35198cde4c19968db",
-   "calques/90_poussiere.png": "dc707a18e094c6fa5135607bba04e1e0",
+   "calques/90_poussiere.png": "da075d508819db2550becb7d0ace8ca7",
    "nikaea_amphitheatre.json": "8cadf9ae9346a45a803a57f27ba4ffaf"
   },
   "source": "episode-02/nikaea_amphitheatre"
@@ -448,7 +448,7 @@
    "calques/50_avant_plan_prof.png": "f16ddf24f46a874edd49649ac8a932c1",
    "calques/51_lisere.png": "14c4d01382d41d9c7cc112db04326ee4",
    "calques/60_brume.png": "7c55823fcb35e152cc7dbbcf97278c68",
-   "calques/90_braises.png": "9f993910f52bc213408615c79ec47784",
+   "calques/90_braises.png": "f364b3750b7289e967c6f8f323a8b84c",
    "nikaea_feu.json": "bc119b09861caad00d4239c0c92004dd"
   },
   "source": "episode-02/nikaea_feu"
@@ -527,7 +527,7 @@
    "calques/60_vaisseaux_en_retard.retouche.json": "ef6fc3b63316b3b2034bde15d28c362d",
    "calques/70_fumees_a_l_heure.png": "2aa067afc968dc49d5d76d4ea6a51a42",
    "calques/70_fumees_en_retard.png": "3f8f12c655f7001eb9b6d63301cba9e6",
-   "calques/90_particules.png": "14c57016c803767a3a5736fe12547e40",
+   "calques/90_particules.png": "f5b5372115541e4a631c84388375c612",
    "orvane_aube.json": "f45493bb3910faaf18a6aa4a5b494b33"
   },
   "source": "episode-01/orvane_aube"
@@ -572,7 +572,7 @@
    "calques/50_avant_plan.retouche.json": "97183c91829476c4ff3e0eb3aaa42693",
    "calques/50_avant_plan_normal.png": "833f16b70068d6550f83927787f83746",
    "calques/51_lisere.png": "57ee181b25b16eae623c013f6b6ea3f5",
-   "calques/90_particules.png": "92b5dcb2fa72bb628d25b597d85c0b7d",
+   "calques/90_particules.png": "6acab16e9e318f1c13af3d16ef778280",
    "calques/gabarit_34_civils.png": "8384a68024bf39ffc8560f03bfe264d9",
    "calques/gabarit_40_personnages.png": "47de686bc7b7741c2324d250880ecaa6",
    "orvane_barricade.json": "5b6558ed37eb8ae09effcfc9fabb0769"
@@ -614,7 +614,7 @@
    "calques/50_avant_plan.retouche.json": "0e9ed6a286cfa9eca996f87a05492285",
    "calques/50_avant_plan_normal.png": "3b1e39032cb3e79f82deeeec3dfe60d2",
    "calques/51_lisere.png": "83f18291c6f345cf05a927c2cd7f3ab6",
-   "calques/90_particules.png": "f73d2a24f7f62222c4278f070b79c37e",
+   "calques/90_particules.png": "82acb146aa93b9acf0dda6c32a196b96",
    "calques/gabarit_36_fenetres.png": "6afef37745f8531606fa8185632d3f7a",
    "calques/gabarit_40_personnages.png": "8155744a136169389b1965a21e1dfff1",
    "orvane_bloc.json": "0b3590e3c5c2294303702260fc36dc88"
@@ -725,7 +725,7 @@
    "calques/50_avant_plan_nuit.retouche.json": "efc308ce8c56204276040f0a737f7b20",
    "calques/51_lisere.png": "37ba3b49422721f48c352a5df2cf3dfc",
    "calques/60_brume.png": "a62f91538c9ffcd6b49d7c6753d095cb",
-   "calques/90_particules.png": "a3939a5a1f85f06e639cbc0f26669e51",
+   "calques/90_particules.png": "27ecd6c9ec928fa885bce56674bc914b",
    "calques/gabarit_40_personnages.png": "e88a687e68a90d922fae5f69892cceaf",
    "orvane_rues.json": "e1ae1809e4d5f3699d035c294074cc33"
   },
@@ -787,7 +787,7 @@
    "calques/50_avant_plan_crepuscule.retouche.json": "e25b97d4e72bf458c96048dd50ed69d3",
    "calques/50_avant_plan_normal.png": "cadf776970c3e0d2f3ae3091930ce4a1",
    "calques/51_lisere.png": "915f8168cdeadda0c4f0bc2244d5ff3a",
-   "calques/90_particules.png": "8f7eb71d4973440b78111e1dc395a2e4",
+   "calques/90_particules.png": "606e08b65a2f399dd515d630ae6192b5",
    "calques/gabarit_40_personnages.png": "c1e6231be826d268ca1b4fe157d72685",
    "orvane_soir.json": "702f057ab91d638ab560547b4f9c0ea5"
   },
@@ -823,7 +823,7 @@
    "calques/50_avant_plan.png": "b9dc93394fb5b1f3860fda664500aaa4",
    "calques/50_avant_plan_normal.png": "b796743e88532223b0ea4ecf78fb71bd",
    "calques/51_lisere.png": "7391a8a459d81455ec31a686f5608df9",
-   "calques/90_cendres.png": "564de26d1eddbdb9f8d32c07f9abaad7",
+   "calques/90_cendres.png": "d7ea3dd4b42182e71b311cec3e02ec7d",
    "palais_6319.json": "59a2b7c6da755b705a1b4f598f5770e0"
   },
   "source": "episode-02/palais_6319"
@@ -842,7 +842,7 @@
    "calques/50_avant_plan.png": "a1aaae9a9b51fb484f47c035062032ae",
    "calques/50_avant_plan_normal.png": "27afc97c971e92da81fc31e827a5be7c",
    "calques/51_lisere.png": "d4286e7124429e980d5ccd745458196d",
-   "calques/90_poussiere.png": "8a0523f66d5c42760a136d9d2253f884",
+   "calques/90_poussiere.png": "d9797522e007c28a371d4f3464d86fb8",
    "palais_salle_trone.json": "020faf3e43e323a55465c7eb929094b5"
   },
   "source": "episode-02/palais_salle_trone"
@@ -868,7 +868,7 @@
    "calques/50_tranchee.png": "2b81124bb0c4a80296fa1d800cd13721",
    "calques/50_tranchee.retouche.json": "fe9ddbe8158ef9b4fedf4f9dc70258e4",
    "calques/50_tranchee_normal.png": "198c3ea64a235ffbc3f1eea2cc192fa2",
-   "calques/90_particules.png": "955304ea6d9744f3040574620ff6a3af",
+   "calques/90_particules.png": "b690bbb4e29b64064cabad8ad550fd7d",
    "terra_unification.json": "670df8e309f2ed179fc94c4ff422e3d5"
   },
   "source": "episode-01/terra_unification"
@@ -905,7 +905,7 @@
    "calques/45_ilse.retouche.json": "b533f4d91ce5a4f830cc72acb23d2206",
    "calques/50_avant_plan.png": "953650d41a235f3220282d4a993116ca",
    "calques/50_avant_plan.retouche.json": "7451d5aa34e419e3ca85c6ba454b29c9",
-   "calques/90_particules.png": "1eb6ef3a9318d444c5b221373c93770e",
+   "calques/90_particules.png": "a0841ac06f9ac5a347deb466ea336a31",
    "ullanor_aube.json": "a7f6c330b65cb1453c202f7c9c50e589"
   },
   "source": "episode-01/ullanor_aube"
@@ -963,7 +963,7 @@
    "calques/35_dais_normal.png": "ec7a13d7a79f23a97ca48016628f8cb3",
    "calques/50_avant_plan.png": "953650d41a235f3220282d4a993116ca",
    "calques/50_avant_plan.retouche.json": "7451d5aa34e419e3ca85c6ba454b29c9",
-   "calques/90_particules.png": "2c7ac144aecd9482081be1ea97998852",
+   "calques/90_particules.png": "63081e09567473a7326f63cd2e259a67",
    "ullanor_nuit.json": "db0848adb2d0b0650692f2801364959b"
   },
   "source": "episode-01/ullanor_nuit"
@@ -1061,7 +1061,7 @@
    "calques/50_avant_plan.png": "8c1a5a06823e67aff3158ffd1e28b842",
    "calques/50_avant_plan.retouche.json": "9ce09a1634905819b838348f9b3cf6fb",
    "calques/50_avant_plan_normal.png": "ef0432a27dca92ad10a73704995f3370",
-   "calques/90_particules.png": "8556e94714b0e0634be1dc3ee92e2e8a",
+   "calques/90_particules.png": "21d3b17a1121e863abfe36859b941749",
    "calques/gabarit_25_personnages_fond.png": "7cee6ed9312dcadd76a5f137488754a4",
    "calques/gabarit_40_personnages.png": "c102b78237d3cd5a8ba2000930950b6c",
    "vs_cales_loge.json": "fe6e4a1912df5fafca6247021f98197b"
@@ -1112,7 +1112,7 @@
    "calques/50_avant_plan.png": "f35822ebcf8b93fcaafc9d96ec3acd9a",
    "calques/50_avant_plan.retouche.json": "fbcb53eb2941d5e254bc258df83b5af7",
    "calques/50_avant_plan_normal.png": "21ef23a581b036442d25845bdf331bad",
-   "calques/90_particules.png": "e878d63858c61423af42470c1730b5fe",
+   "calques/90_particules.png": "c35da16e273c275b6f4a2aca0e4bbaa6",
    "calques/gabarit_40_personnages.png": "f59288cd873cffcdea220e96d281fbfa",
    "vs_galerie.json": "c43dcbaa2c12c3c7ede8994350b2b772"
   },
@@ -1234,7 +1234,7 @@
    "calques/50_avant_plan.png": "2f8d07e915081249c14c1fe0bf4fa492",
    "calques/50_avant_plan.retouche.json": "376bf36af70d18f8e4211a3dfca463bb",
    "calques/50_avant_plan_normal.png": "514a0ea0182385009a77786e24e5a231",
-   "calques/90_particules.png": "12fe1441fa15d74449781743ad6945ee",
+   "calques/90_particules.png": "58775a6d577ba7fb474cf7036123d11c",
    "calques/gabarit_40_personnages.png": "f8f7e34849a7a6b1a2b9911f508b9de0",
    "vs_quartiers_27.json": "3508c3cf7981f3442c7d28561e168979"
   },
@@ -1287,7 +1287,7 @@
    "calques/50_avant_plan.png": "55c81ee51d2027bd475c2446794f941b",
    "calques/50_avant_plan_normal.png": "d267ee4d01d27612ffa607cd303d80aa",
    "calques/51_lisere.png": "87ee170800264d12b9bf115087973b7a",
-   "calques/90_particules.png": "65521feb48d58c18dd3d0f4129bba2bc",
+   "calques/90_particules.png": "9a10ddd99ddd4d31e1d2b0996a016307",
    "vs_salle_briefing.json": "05748264e8fd178cc7dde6a73e8c1d4f"
   },
   "source": "episode-02/vs_salle_briefing"
