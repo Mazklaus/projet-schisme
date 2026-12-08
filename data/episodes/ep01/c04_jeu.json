@@ -578,35 +578,49 @@
         {
           "de": [
             [
-              600,
-              760
+              640,
+              740
             ],
             [
-              620,
-              680
+              565,
+              605
             ]
           ],
-          "vers": "joueur",
+          "vers": [
+            [
+              300,
+              600
+            ],
+            [
+              430,
+              600
+            ]
+          ],
           "type": "laser",
           "couleur": "#FF7A3A",
           "cadence_s": 0.5,
-          "dispersion_px": 260,
-          "cible_abri": true
+          "dispersion_px": 40,
+          "cible_abri": true,
+          "_note": "LD 08/12 (DA, ligne 23) : l'ennemi tient la barricade du fond de la rue, au-dessus des casques de la ligne de l'Armée (têtes vers y 675-700). Ses tirs frappent la façade gauche au-dessus de la ligne : aucun départ sur un ami, aucun trait sur une figure."
         },
         {
           "de": [
-            250,
+            [
+              820,
+              900
+            ],
             [
               300,
-              500
+              470
             ]
           ],
           "vers": "joueur",
           "type": "laser",
           "couleur": "#FF7A3A",
           "cadence_s": 1.4,
-          "dispersion_px": 260,
-          "cible_abri": true
+          "dispersion_px": 200,
+          "cible_abri": true,
+          "_note": "LD 08/12 (DA, ligne 23) : tireurs aux fenêtres du fond, côté droit de la rue (et non plus au bord gauche) ; quand le joueur est au point d'Ilse (1160), ses tirs passent à droite de la ligne de l'Armée."
         },
         {
           "de": [
@@ -679,10 +693,13 @@
         ],
         "vers": [
           [
-            600,
+            620,
             760
           ],
-          640
+          [
+            565,
+            605
+          ]
         ],
         "cadence_s": 0.9,
         "eclair_bouche": true,
@@ -703,10 +720,10 @@
         {
           "type": "braises",
           "zone_px": [
-            600,
-            600,
-            160,
-            80
+            620,
+            555,
+            140,
+            55
           ],
           "densite": 0.3
         }
@@ -715,8 +732,8 @@
         {
           "debut_s": 20,
           "position_px": [
-            680,
-            660
+            690,
+            590
           ],
           "couleur": "#FFC870",
           "energie": 2.5,
@@ -725,8 +742,8 @@
         {
           "debut_s": 70,
           "position_px": [
-            680,
-            660
+            690,
+            590
           ],
           "couleur": "#FFC870",
           "energie": 2.5,
@@ -735,8 +752,8 @@
         {
           "debut_s": 120,
           "position_px": [
-            680,
-            660
+            690,
+            590
           ],
           "couleur": "#FFC870",
           "energie": 2.5,
