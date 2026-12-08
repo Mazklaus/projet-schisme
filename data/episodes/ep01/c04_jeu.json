@@ -413,7 +413,18 @@
           "anim": "hololithe",
           "_note": "DA 30/11 : le calque 45 (v3b) seul, animé par shader ; plus d'hologramme horus_holo"
         }
-      ]
+      ],
+      "plein_ecran": {
+        "dossier": "res://assets/plans/briefing_salut",
+        "image": "10_insert_salut_dremm.png",
+        "couleur_entree": "#0E1A22",
+        "sous_texte": true,
+        "apres_ligne": 2,
+        "entree_s": 0.3,
+        "tenue_s": 2.4,
+        "sortie_s": 0.5
+      },
+      "_note_insert": "LD 08/12 (GD, régie du fini) : en plan large, le salut de Dremm (@geste dremm saluer, après « Approche ») ne se lit pas. Insert serré sur le gantelet de Dremm qui frappe le plastron, lumière bleue de l'hololithe, sur la réplique suivante. Image à peindre (TP) ; tant qu'elle n'existe pas, le moteur l'ignore (avertissement seul)."
     },
     "approche": {
       "calques": [
@@ -1480,7 +1491,9 @@
           "apres_ligne": 2,
           "son": "hololithe_eteint"
         }
-      ]
+      ],
+      "boite": "haut",
+      "_note_boite": "LD 08/12 (GD, régie du fini) : boîte en haut, l'hololithe d'Horus (890, 880) est dans le bas du cadre"
     },
     "citadelle_a_l_heure": {
       "hologramme": [
@@ -1505,7 +1518,9 @@
           "apres_ligne": 3,
           "son": "hololithe_eteint"
         }
-      ]
+      ],
+      "boite": "haut",
+      "_note_boite": "LD 08/12 (GD, régie du fini) : boîte en haut, l'hololithe d'Horus (890, 880) est dans le bas du cadre"
     },
     "retombee_rues": {
       "particules": [
