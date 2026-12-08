@@ -150,6 +150,7 @@
     "plancher": 0.1,
     "prime": true,
     "lisere_lumiere": 0.4,
+    "peau_valeur": 1.6,
     "note": "LD 03/12 (DA, galerie du serment) : rigs en contre-jour devant la baie. Liseré froid fin de la planète (clé du décor en 900, 630) sur les épaulières et les crânes ; pas d'ombre latérale (la source est derrière eux). Débouchage v3 de Gameplay après retour DA (gamma 1, plus sombre, os plus chaud) : valeur 5,6, plancher 0,1, teinte #DACBB6."
   },
   "orvane_rues": {
